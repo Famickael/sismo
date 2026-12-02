@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-02",
+ "fenetre_jours": 30,
+ "modele": "claude-sonnet-5-5",
+ "syntheses": {
+  "travail_changement": {
+   "titre": "Outils courts et dialogue organisé pour la santé au travail",
+   "resume": "Les signaux apportent surtout des connaissances sur la santé au travail. Une étude montre que près de la moitié des travailleurs handicapés cachent l'impact de leur état. Côté pratiques, on trouve un questionnaire court validé sur les risques psychosociaux, une organisation du dialogue professionnel sur la qualité du travail et des forums de prévention pour les dirigeants de petites entreprises. Ces deux dernières pratiques ne sont pas encore évaluées. Les propositions sur l'IA restent conceptuelles.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : près de la moitié des travailleurs handicapés cachent les effets de leur état sur leur travail, même après l'avoir révélé. Ce comportement est associé à plus de problèmes de productivité et dépend de la culture perçue et de la stabilité du contrat, plus que de l'existence de dispositifs de soutien.",
+     "nature": "connaissance",
+     "signaux": [
+      "12278c788be03843"
+     ]
+    },
+    {
+     "idee": "Innovation d'outil : un questionnaire de 20 questions mesure le risque psychosocial d'une organisation. Il prédit l'épuisement et la détresse jusqu'à un an plus tard aussi bien que deux outils établis. Sa brièveté le rend utilisable dans de petites structures.",
+     "nature": "innovation",
+     "signaux": [
+      "93363773f84b7dd7"
+     ]
+    },
+    {
+     "idee": "Innovation d'organisation : une recherche-intervention de deux ans dans une collectivité a organisé un dialogue professionnel sur le travail bien fait, entre les équipes de terrain et l'encadrement. Le résumé ne donne pas de résultats, et la pratique s'appuie sur des méthodes déjà connues en ergonomie.",
+     "nature": "innovation",
+     "signaux": [
+      "ab836bcb4719bb01"
+     ]
+    },
+    {
+     "idee": "Innovation de dispositif : des forums destinés aux dirigeants de très petites entreprises transmettraient tôt les connaissances de prévention. La recherche citée indique que l'écart de blessures avec les grandes entreprises s'efface quand des protections adaptées existent. L'effet des forums n'est pas évalué.",
+     "nature": "innovation",
+     "signaux": [
+      "5ba5e39b7edee971"
+     ]
+    },
+    {
+     "idee": "Innovation au stade conceptuel : un article propose de documenter le processus intellectuel plutôt que de chercher à détecter les textes produits par IA. Un autre cadre, encore préliminaire, propose d'intégrer la santé et la sécurité des travailleurs à sept étapes du cycle de vie d'un système d'IA.",
+     "nature": "innovation",
+     "signaux": [
+      "edb4f964a6c45fbd",
+      "6cf7806ab73983fc"
+     ]
+    }
+   ],
+   "limites": "Aucun de ces signaux ne montre l'effet réel des dispositifs décrits sur les pratiques ou la santé dans des TPE, et les lectures sur la résignation des salariés comme sur la restructuration progressive restent des hypothèses peu étayées.",
+   "nb_signaux": 12
+  },
+  "emploi_insertion": {
+   "titre": "Mieux évaluer les effets de l'accès à l'emploi",
+   "resume": "Les signaux sont surtout des connaissances sur l'accès à l'emploi et la reconversion. Une revue de preuves classe ce qui fonctionne dans les programmes locaux de reconversion. Deux études françaises et canadiennes élargissent les effets à mesurer, comme la délinquance, ou montrent des écarts entre orientation et besoins des métiers. La seule nouveauté de méthode concerne le chaînage de données administratives pour évaluer les programmes.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : une revue rapide de preuves sur les programmes locaux de reconversion dans l'OCDE identifie les caractéristiques efficaces. Elle classe la solidité des preuves selon le contexte local et les publics. Ce classement peut servir à argumenter la conception de dispositifs.",
+     "nature": "connaissance",
+     "signaux": [
+      "e30beb2931e93bbd"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : l'arrivée des plateformes de livraison en France est associée à une baisse de 4,7 % des infractions et d'environ 13 % des nouvelles condamnations chez les personnes déjà condamnées. L'étude invite à intégrer la délinquance dans l'évaluation des politiques d'emploi, sans conclure à une insertion durable.",
+     "nature": "connaissance",
+     "signaux": [
+      "79a9e370298ee62f"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : au Canada, 10 % au plus des immigrants économiques visant un métier qualifié obtiennent une certification en quatre ans. Le choix d'un métier en tension n'augmente pas cette probabilité, ce qui interroge l'orientation vers les métiers en pénurie.",
+     "nature": "connaissance",
+     "signaux": [
+      "22c8f3b4e9862ccc"
+     ]
+    },
+    {
+     "idee": "Innovation de méthode, déjà en usage : lier des données administratives permet de voir qui les programmes d'insertion touchent et de mesurer leur efficacité quand un groupe de comparaison existe. Trois projets pilotes l'illustrent, sans résultats chiffrés dans l'extrait.",
+     "nature": "innovation",
+     "signaux": [
+      "6a95ee40773d63d1"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : les pauses comme le décrochage, la césure ou la réorientation deviennent une étape ordinaire de l'entrée dans l'âge adulte. Elles sont inégalement valorisées selon les ressources familiales. Par ailleurs, la baisse des démissions depuis 2022 traduirait une résignation des salariés, hypothèse encore peu étayée.",
+     "nature": "connaissance",
+     "signaux": [
+      "29f1fafe19cdf8e6",
+      "5d25f12c34d576bc"
+     ]
+    }
+   ],
+   "limites": "Ces signaux ne disent pas quelles pratiques d'insertion fonctionnent auprès des entreprises de proximité, ni si les effets observés durent dans le temps.",
+   "nb_signaux": 11
+  },
+  "accompagnement": {
+   "titre": "Ce que l'accompagnement voit mal : dissimulation, pauses, orientation",
+   "resume": "Les signaux n'apportent pas d'innovation établie dans l'accompagnement. Ils éclairent des situations que l'accompagnement repère mal : des travailleurs qui cachent l'impact de leur santé, des pauses de parcours vécues de façon inégale, des orientations décalées des besoins du marché. La seule pratique nouvelle, un centre de compétences allemand sur l'alphabétisation, n'est pas documentée.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : près de la moitié des travailleurs handicapés cachent l'impact de leur état, même après l'avoir déclaré. Pour l'accompagnement, cela signifie que la déclaration ne suffit pas à repérer les besoins. La culture perçue et la stabilité d'emploi pèsent sur ce comportement.",
+     "nature": "connaissance",
+     "signaux": [
+      "12278c788be03843"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : le décrochage, la césure, la réorientation et la rupture professionnelle relèveraient d'un même geste, celui de suspendre sa trajectoire pour la repenser. Ce geste est inégalement valorisé selon les ressources familiales, ce qui éclaire l'accompagnement des jeunes adultes.",
+     "nature": "connaissance",
+     "signaux": [
+      "29f1fafe19cdf8e6"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : les intentions de métier des immigrants qualifiés ne suivent pas la demande de main-d'œuvre, et la certification reste rare avec de fortes différences régionales. Les données administratives liées offrent un moyen de suivre ces parcours.",
+     "nature": "connaissance",
+     "signaux": [
+      "22c8f3b4e9862ccc",
+      "6a95ee40773d63d1"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : une revue de preuves classe les caractéristiques efficaces des programmes locaux de reconversion, de 16 ans à l'âge de la retraite, selon les publics et le contexte local.",
+     "nature": "connaissance",
+     "signaux": [
+      "e30beb2931e93bbd"
+     ]
+    },
+    {
+     "idee": "Innovation d'organisation à suivre : en Allemagne, un centre de compétences chercherait à relier les offres d'alphabétisation des adultes, à renforcer les transitions et à réduire les abandons. Aucun résultat n'est donné.",
+     "nature": "innovation",
+     "signaux": [
+      "f2ae9c76da0bb703"
+     ]
+    }
+   ],
+   "limites": "Ces signaux décrivent des situations et des besoins, mais ne permettent pas de dire quelles pratiques d'accompagnement y répondent efficacement.",
+   "nb_signaux": 7
+  },
+  "formation_adultes": {
+   "titre": "Évaluer autrement à l'ère de l'IA générative",
+   "resume": "La proposition la plus nouvelle concerne l'évaluation : documenter le processus de travail de l'apprenant plutôt que détecter les textes produits par IA. Elle reste conceptuelle. Les autres signaux sont une revue de preuves sur la reconversion, une étude sur les stéréotypes d'âge dans la formation continue et deux dispositifs non évalués, l'un pour les dirigeants de petites entreprises, l'autre pour l'alphabétisation.",
+   "points": [
+    {
+     "idee": "Innovation au stade conceptuel : des usages différents de l'IA générative produisent le même texte final, ce qui rend la détection par provenance peu fiable. L'article propose de documenter le processus intellectuel comme preuve complémentaire. Ses effets sur l'évaluation ne sont pas encore testés.",
+     "nature": "innovation",
+     "signaux": [
+      "edb4f964a6c45fbd"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : une revue rapide de preuves identifie les caractéristiques efficaces des programmes locaux de reconversion et classe la solidité des preuves. Elle fournit des appuis pour concevoir et argumenter des dispositifs.",
+     "nature": "connaissance",
+     "signaux": [
+      "e30beb2931e93bbd"
+     ]
+    },
+    {
+     "idee": "Innovation de dispositif : des forums de transfert de connaissances viseraient les dirigeants de très petites entreprises pour la prévention. Ce format pourrait inspirer des actions courtes pour les TPE, mais son effet n'est pas évalué.",
+     "nature": "innovation",
+     "signaux": [
+      "5ba5e39b7edee971"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : en Allemagne, l'effet des stéréotypes d'âge sur le recrutement et l'accès à la formation continue dépend des pénuries de main-d'œuvre et du degré de numérisation des entreprises. La méthode n'est pas détaillée.",
+     "nature": "connaissance",
+     "signaux": [
+      "df3c93401f230d4a"
+     ]
+    },
+    {
+     "idee": "Innovation d'organisation à suivre : un centre de compétences allemand chercherait à relier les offres de formation de base des adultes pour limiter les abandons. Le signal ne fournit aucune preuve.",
+     "nature": "innovation",
+     "signaux": [
+      "f2ae9c76da0bb703"
+     ]
+    }
+   ],
+   "limites": "Aucun signal ne mesure l'effet d'une pratique de formation sur les apprentissages des adultes ou sur les entreprises de proximité.",
+   "nb_signaux": 5
+  }
+ }
+}

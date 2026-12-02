@@ -113,6 +113,7 @@ Chaque signal garde l'historique de ses notes (date, lecture, valeurs, raison), 
 | Lecture 1 (Claude Sonnet) | Mac mini, launchd | Claude Code, abonnement (`CLAUDE_CODE_OAUTH_TOKEN` du trousseau) | Jeton Claude seulement |
 | Lecture 2 (Codex) | Mac mini | `codex exec`, connexion ChatGPT, sans clé d'API | Aucun transmis |
 | Consolidation, validation, publication des données | Mac mini | Aucune | Jeton GitHub (`gh auth token`) |
+| Synthèse par thématique (`scripts/synthese.py`) | Mac mini, après la consolidation | Claude Sonnet, même cloisonnement que la lecture 1 ; réponse revalidée (identifiants limités à la thématique, longueurs plafonnées) | Jeton Claude seulement |
 | Page | GitHub Pages, dossier `docs/` | Aucune | Aucun |
 
 Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et API lui-même, sans navigateur. Si le Mac mini ne publie rien, la page garde les données précédentes et affiche la date de mise à jour.
@@ -129,16 +130,20 @@ Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et 
 ## 6. Interface
 
 - Sur ordinateur et tablette : une seule hauteur d'écran, défilement horizontal de gauche à droite : l'importance décroît vers la droite. Mosaïque proportionnelle (aire du carreau proportionnelle à l'importance).
-- Panneaux : Filtres, Sujets émergents (languette rose), Méthode et Accessibilité à gauche ; détail des signaux à droite. Tous ont la même largeur. Ouvrir un panneau réduit le panneau ouvert du même côté en languette, sous les languettes précédentes, sauf s'il a été fermé par la croix. Un clic à côté réduit le panneau en languette. L'onglet ouvert est blanc, cerné de la couleur de son panneau, et ouvert du côté du panneau.
+- Languettes à gauche, chacune de sa couleur : Filtres (marine), Tendances (rose), Synthèse (orange), Fonctionnement (bleu), Journal (vert), Accessibilité (anthracite) ; détail des signaux à droite. Ouvrir un panneau réduit le panneau ouvert du même côté en languette, sauf s'il a été fermé par la croix. Un clic à côté réduit le panneau en languette. Le panneau s'ouvre dans la couleur de son onglet, part du bord de l'écran et recouvre la bande d'onglets : c'est l'onglet qui se déplie.
 - Épingle « à lire plus tard » en haut à droite de chaque carreau : elle range le signal en languette à droite sans l'ouvrir ; un second clic le retire. Les carreaux ouverts ou rangés restent grisés ; celui du panneau affiché est en pointillé. Recliquer sur un carreau rejoue l'ouverture depuis le carreau.
-- Sujets émergents : sujets à surveiller et axes, progression vers le seuil (signaux et origines sur 30 jours), signaux du sujet, historique des décisions.
-- Téléphone : expérience propre. Fil vertical du plus important au moins important (trois tailles de carte), onglets en bas à portée du pouce (icône seule), panneaux en feuilles qui montent depuis la barre.
+- Tendances : échelle des notions (sujet, à surveiller, tendance émergente, tendance établie, archivée) avec définitions et nombres ; pour chaque sujet suivi, progression vers le seuil, signaux, historique des décisions. Dans l'interface, « axe » se dit « tendance ».
+- Synthèse : par champ d'application, ce qui est innovant sur 30 jours, chaque idée qualifiée d'innovation ou de connaissance nouvelle et renvoyant aux signaux cités.
+- Fonctionnement : Principe (but, périmètre, lecture d'un carreau, verdicts, limites), Calculs (formules, poids, exemple, double lecture, écho, pépite, tendances, taille des carreaux), Sources. Pas de détails techniques sans intérêt pour le lecteur.
+- Journal : la dernière passe (récolte, lectures, résultat, sources non lues).
+- Légende : une infobulle au survol et au clavier explique chaque mesure. Pas de barre de défilement native sur la mosaïque : l'axe d'importance sert d'indicateur et se clique.
+- Vie privée : aucun cookie ni mesure d'audience ; seuls les réglages d'accessibilité sont gardés en stockage local (exemptés de consentement), ce qui est dit dans le panneau Accessibilité.
+- Téléphone : expérience propre. Fil vertical du plus important au moins important (trois tailles de carte), onglets en bas à portée du pouce (icône seule), panneaux en feuilles qui montent depuis la barre et la recouvrent.
 - Languettes : nom au survol sur ordinateur, icône seule sur téléphone.
 - Clic sur le signal d'origine : ouvre la source dans un nouvel onglet.
-- Méthode : une partie métier et une partie technique, l'historique des axes, les modèles utilisés.
 - Accessibilité : taille du texte, contraste renforcé, réduction des animations, police adaptée à la lecture, affichage en liste pour les lecteurs d'écran, navigation au clavier.
 - Style calé sur opcoep.fr (relevé le 2 décembre 2026, maquette Figma « Sismo — maquette v2 ») : cartes blanches à coins arrondis dont un coin plus marqué, ombre douce, blocs marine aux coins inférieurs arrondis, boutons pilule jaunes, étiquettes de couleur, quart d'anneau jaune pour les pépites. Titres en Montserrat si elle est installée (sinon Avenir Next ou équivalent), texte en Roboto ou police système ; aucune police téléchargée. Pas de hachures.
-- Animations : tout part de l'objet cliqué et y revient. Une languette se déplie en panneau et le panneau se replie dans sa languette ; l'onglet ouvert prend la couleur du panneau et s'y raccorde. Un carreau s'agrandit et glisse jusqu'au bord pour devenir le panneau (sa place reste marquée) ; fermé par la croix, le panneau revient à la place du carreau. Réduction des animations respectée.
+- Animations : tout part de l'objet cliqué et y revient. Une languette se déplie en panneau de sa couleur et le panneau se replie dans sa languette. Un carreau s'agrandit et glisse jusqu'au bord pour devenir le panneau (sa place reste marquée) ; fermé par la croix, le panneau revient à la place du carreau. Réduction des animations respectée.
 - Couleurs relevées sur opcoep.fr le 2 décembre 2026 : marine `#111156`, jaune `#FFD400`, rose `#FF0451`, cyan `#4EB3C5`, vert `#569148`, orange `#FF7B03`, bleu `#282F69`, gris anthracite `#353438`.
 - Responsive sur tous les téléphones, y compris pliables à deux écrans (segments d'affichage) ; zones réservées de l'écran respectées.
 

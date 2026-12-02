@@ -22,13 +22,17 @@
   </div>
   <div class="titre-page">
     <p class="titre-veille">Veille innovation</p>
-    <p class="sous-titre">Apprendre, travailler, accompagner : ce qui change vraiment</p>
+    <p class="sous-titre">Détecter les signaux faibles</p>
   </div>
   <ul class="legende" aria-label="Légende">
-    <li><span class="leg-taille" aria-hidden="true"></span>Taille : importance</li>
-    <li><span class="c-jauge niveau-3" aria-hidden="true"><span class="plein"></span><span class="plein"></span><span class="plein"></span><span></span><span></span></span>Fiabilité</li>
-    <li><svg class="i-onde" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Écho</li>
-    <li><span class="leg-pepite" aria-hidden="true"></span>Pépite</li>
+    <li tabindex="0" aria-describedby="bulle-taille"><span class="leg-taille" aria-hidden="true"></span>Taille : importance
+      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Importance (0 à 100)</strong> L'enjeu du sujet : ampleur, profondeur du changement, nouveauté réelle, proximité (France, Europe, Canada d'abord) et transférabilité aux entreprises de proximité. Plus le carreau est grand et à gauche, plus l'enjeu est fort.</span></li>
+    <li tabindex="0" aria-describedby="bulle-fiab"><span class="c-jauge niveau-3" aria-hidden="true"><span class="plein"></span><span class="plein"></span><span class="plein"></span><span></span><span></span></span>Fiabilité
+      <span class="bulle" role="tooltip" id="bulle-fiab"><strong>Fiabilité (0 à 100), en 5 barres</strong> La solidité de la preuve : qui publie, si la méthode permet d'affirmer ce qui est affirmé, si le protocole et les limites sont exposés. Une barre = 20 points. Barres orange : preuve faible.</span></li>
+    <li tabindex="0" aria-describedby="bulle-echo"><svg class="i-onde" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Écho
+      <span class="bulle" role="tooltip" id="bulle-echo"><strong>Écho (nombre)</strong> Le nombre de sources indépendantes qui parlent du même sujet sur 30 jours. Un écho faible ne veut pas dire peu fiable : c'est souvent là que sont les signaux faibles.</span></li>
+    <li tabindex="0" aria-describedby="bulle-pepite"><span class="leg-pepite" aria-hidden="true"></span>Pépite
+      <span class="bulle" role="tooltip" id="bulle-pepite"><strong>Pépite</strong> Un signal important (70 ou plus), fiable (70 ou plus, méthode solide), jugé innovant, mais repris par une ou deux sources seulement : un signal faible qui mérite l'attention. Repérée par un quart d'anneau jaune.</span></li>
   </ul>
   <p class="maj" id="maj" aria-live="polite">Chargement…</p>
 </header>
@@ -37,20 +41,26 @@
   <div class="mosaique" id="mosaique" tabindex="-1" aria-label="Signaux, du plus important au moins important"></div>
   <ol class="liste" id="liste" hidden aria-label="Signaux, du plus important au moins important"></ol>
   <p class="vide" id="vide" hidden>Aucun signal ne correspond aux filtres.</p>
-  <div class="axe-importance" aria-hidden="true"><span>Plus important</span><span class="fleche"></span><span>Moins important</span></div>
+  <div class="axe-importance" aria-hidden="true"><span>Plus important</span><span class="fleche"><span class="defil" id="defil"></span></span><span>Moins important</span></div>
 </main>
 
 <nav class="languettes gauche" id="languettes-gauche" aria-label="Panneaux">
   <button class="languette" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="nom">Filtres</span><span class="compteur" id="compteur-filtres" hidden></span>
   </button>
-  <button class="languette accent-rose" data-panneau="sujets" aria-label="Sujets émergents" aria-controls="panneau-sujets" aria-expanded="false" aria-keyshortcuts="s">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg><span class="nom">Sujets émergents</span><span class="compteur" id="compteur-sujets" hidden></span>
+  <button class="languette accent-rose" data-panneau="sujets" aria-label="Tendances" aria-controls="panneau-sujets" aria-expanded="false" aria-keyshortcuts="t">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg><span class="nom">Tendances</span><span class="compteur" id="compteur-sujets" hidden></span>
   </button>
-  <button class="languette" data-panneau="methode" aria-label="Méthode" aria-controls="panneau-methode" aria-expanded="false" aria-keyshortcuts="m">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg><span class="nom">Méthode</span>
+  <button class="languette accent-orange" data-panneau="synthese" aria-label="Synthèse par thématique" aria-controls="panneau-synthese" aria-expanded="false" aria-keyshortcuts="s">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7z M5 21h14"/></svg><span class="nom">Synthèse</span>
   </button>
-  <button class="languette" data-panneau="accessibilite" aria-label="Accessibilité" aria-controls="panneau-accessibilite" aria-expanded="false" aria-keyshortcuts="a">
+  <button class="languette accent-bleu" data-panneau="methode" aria-label="Fonctionnement" aria-controls="panneau-methode" aria-expanded="false" aria-keyshortcuts="m">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="nom">Fonctionnement</span>
+  </button>
+  <button class="languette accent-vert" data-panneau="journal" aria-label="Journal" aria-controls="panneau-journal" aria-expanded="false" aria-keyshortcuts="j">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7z M6 5H5v16h14V5h-1 M8.5 11h7 M8.5 15h5"/></svg><span class="nom">Journal</span>
+  </button>
+  <button class="languette accent-anthracite" data-panneau="accessibilite" aria-label="Accessibilité" aria-controls="panneau-accessibilite" aria-expanded="false" aria-keyshortcuts="a">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6"/></svg><span class="nom">Accessibilité</span>
   </button>
 </nav>
@@ -66,26 +76,42 @@
 
 <aside class="panneau gauche accent-rose" id="panneau-sujets" role="dialog" aria-modal="false" aria-labelledby="titre-sujets" hidden>
   <div class="panneau-tete">
-    <h2 id="titre-sujets" tabindex="-1">Sujets émergents</h2>
+    <h2 id="titre-sujets" tabindex="-1">Tendances</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
   </div>
   <div class="panneau-corps texte" id="corps-sujets"></div>
 </aside>
 
-<aside class="panneau gauche" id="panneau-methode" role="dialog" aria-modal="false" aria-labelledby="titre-methode" hidden>
+<aside class="panneau gauche accent-orange" id="panneau-synthese" role="dialog" aria-modal="false" aria-labelledby="titre-synthese" hidden>
   <div class="panneau-tete">
-    <h2 id="titre-methode">Comment fonctionne Sismo</h2>
+    <h2 id="titre-synthese" tabindex="-1">Synthèse par thématique</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
   </div>
-  <div class="onglets" role="tablist" aria-label="Parties de la méthode">
-    <button role="tab" id="onglet-metier" aria-controls="methode-metier" aria-selected="true">Métier</button>
-    <button role="tab" id="onglet-technique" aria-controls="methode-technique" aria-selected="false" tabindex="-1">Technique</button>
-    <button role="tab" id="onglet-journal" aria-controls="methode-journal" aria-selected="false" tabindex="-1">Journal</button>
+  <div class="panneau-corps texte" id="corps-synthese"></div>
+</aside>
+
+<aside class="panneau gauche accent-vert" id="panneau-journal" role="dialog" aria-modal="false" aria-labelledby="titre-journal" hidden>
+  <div class="panneau-tete">
+    <h2 id="titre-journal" tabindex="-1">Journal de la dernière passe</h2>
+    <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
+  </div>
+  <div class="panneau-corps texte" id="corps-journal"></div>
+</aside>
+
+<aside class="panneau gauche accent-bleu" id="panneau-methode" role="dialog" aria-modal="false" aria-labelledby="titre-methode" hidden>
+  <div class="panneau-tete">
+    <h2 id="titre-methode">Fonctionnement</h2>
+    <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
+  </div>
+  <div class="onglets" role="tablist" aria-label="Parties du fonctionnement">
+    <button role="tab" id="onglet-principe" aria-controls="fonct-principe" aria-selected="true">Principe</button>
+    <button role="tab" id="onglet-calculs" aria-controls="fonct-calculs" aria-selected="false" tabindex="-1">Calculs</button>
+    <button role="tab" id="onglet-sources" aria-controls="fonct-sources" aria-selected="false" tabindex="-1">Sources</button>
   </div>
   <div class="panneau-corps">
-    <section role="tabpanel" id="methode-metier" aria-labelledby="onglet-metier" class="texte">
+    <section role="tabpanel" id="fonct-principe" aria-labelledby="onglet-principe" class="texte">
       <h3>Pourquoi</h3>
-      <p>Repérer chaque jour ce qui transforme l'emploi, le travail, la formation et l'accompagnement des adultes, et distinguer ce qui est vraiment innovant de ce qui ne l'est pas. Sismo sert à nourrir des réponses aux appels d'offres et aux appels à projets, à concevoir des dispositifs et à entretenir une culture professionnelle.</p>
+      <p>Repérer chaque jour les signaux faibles qui transforment l'emploi, le travail, la formation et l'accompagnement des adultes, et distinguer ce qui est vraiment innovant de ce qui ne l'est pas. Sismo sert à nourrir des réponses aux appels d'offres et aux appels à projets, à concevoir des dispositifs et à entretenir une culture professionnelle.</p>
       <h3>Le périmètre</h3>
       <p>L'innovation en psychosociologie de l'apprentissage, du travail et de l'accompagnement : les technologies qui changent la manière d'apprendre ou d'accompagner, la recherche (neurosciences, cognition, psychologie sociale et du travail) qui a un effet sur la pédagogie, la formation des adultes, l'accompagnement au sens large et les comportements dans l'entreprise, notamment pendant un changement.</p>
       <p>Chaque signal est décrit sur trois dimensions qui ne se confondent pas : le <strong>champ</strong> (à qui et à quoi cela sert), le <strong>domaine</strong> de connaissance (le mécanisme étudié) et l'<strong>objet</strong> (le moyen qui fait varier la pratique). La charge cognitive est un domaine ; un outil d'IA est un objet.</p>
@@ -93,27 +119,11 @@
       <ul>
         <li><strong>Taille et rang</strong> : l'importance, c'est-à-dire l'enjeu du sujet. Les plus importants sont à gauche ; on fait défiler vers la droite.</li>
         <li><strong>Étiquette de couleur</strong> (en haut à gauche) : le champ d'application principal. À côté, le verdict d'innovation.</li>
-        <li><strong>Barres</strong> (en bas du carreau) : la fiabilité, en cinq crans. Plus la preuve est solide, plus il y a de barres pleines.</li>
-        <li><strong>Onde et chiffre</strong> : l'écho, le nombre d'origines indépendantes qui parlent du même sujet sur 30 jours.</li>
-        <li><strong>Pépite</strong> (anneau jaune dans le coin) : un sujet important, appuyé sur une preuve solide, mais encore peu relayé dans les sources suivies.</li>
+        <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
+        <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
+        <li><strong>Pépite</strong> (anneau jaune dans le coin) : important, fiable, mais encore peu relayé.</li>
+        <li><strong>Épingle</strong> (en haut à droite) : range le signal sur le côté pour le lire plus tard.</li>
       </ul>
-      <h3>Trois mesures, jamais mélangées</h3>
-      <p>L'<strong>importance</strong> dit l'enjeu, la <strong>fiabilité</strong> dit la qualité de la preuve, l'<strong>écho</strong> dit combien on en parle. Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité. Les notes portent sur une affirmation précise : ce qui change, pour qui, par rapport à quelle pratique, sur quelle preuve.</p>
-      <table class="grille">
-        <caption>Importance (sur 100)</caption>
-        <tr><th scope="row">Profondeur du changement (gestes, rôles, organisation)</th><td>30</td></tr>
-        <tr><th scope="row">Nouveauté réelle</th><td>20</td></tr>
-        <tr><th scope="row">Transférabilité aux entreprises de proximité</th><td>20</td></tr>
-        <tr><th scope="row">Ampleur (personnes, métiers, entreprises)</th><td>15</td></tr>
-        <tr><th scope="row">Proximité du terrain étudié (France, Europe, Canada d'abord)</th><td>15</td></tr>
-      </table>
-      <table class="grille">
-        <caption>Fiabilité (sur 100)</caption>
-        <tr><th scope="row">Adéquation de la méthode à l'affirmation</th><td>50</td></tr>
-        <tr><th scope="row">Transparence (protocole, contexte, résultats, limites)</th><td>30</td></tr>
-        <tr><th scope="row">Provenance et responsabilité éditoriale</th><td>20</td></tr>
-      </table>
-      <p><strong>Pépite</strong> : importance d'au moins 70, fiabilité d'au moins 70, méthode d'au moins 3 sur 5, verdict « rupture » ou « amélioration », et au plus 2 origines.</p>
       <h3>Le verdict d'innovation</h3>
       <dl class="verdicts">
         <dt><span class="puce-verdict rupture">Rupture</span></dt><dd>Change la manière de faire, pas seulement l'outil.</dd>
@@ -122,39 +132,80 @@
         <dt><span class="puce-verdict deja_connu">Déjà connu</span></dt><dd>Présenté comme neuf, mais un précédent existe.</dd>
         <dt><span class="puce-verdict effet_annonce">Effet d'annonce</span></dt><dd>Ni changement concret ni preuve dans le texte.</dd>
       </dl>
-      <h3>La double lecture</h3>
-      <p>Chaque signal est lu deux fois, sans que les lecteurs voient le travail l'un de l'autre : d'abord par <strong id="nom-l1">Claude Sonnet (Anthropic)</strong>, qui traduit, résume, classe et note ; puis par <strong id="nom-l2">Codex (OpenAI)</strong>, qui note de son côté à partir du même texte. Quand leurs notes s'écartent de plus de 15 points, le signal est marqué « lectures divergentes » et les deux avis restent visibles. En cas de désaccord sur le verdict, une lecture qui tranche l'emporte sur une lecture « à instruire », et entre deux verdicts tranchés, le plus prudent l'emporte. L'accord de deux lectures du même texte n'est pas une preuve supplémentaire.</p>
-      <h3>Les axes</h3>
-      <p>Les axes sont les thèmes qui ressortent des signaux. Ils sont révisés une fois par semaine, le lundi, pour rester stables. Un sujet devient un axe émergent quand il réunit au moins 5 signaux issus de 3 origines indépendantes en 30 jours, puis un axe établi s'il tient 4 semaines avec des contributions nouvelles. Il est archivé après 90 jours sous le seuil. L'historique de chaque axe est dans le panneau « Sujets émergents » (languette rose).</p>
       <h3>Limites</h3>
       <ul>
         <li>Les notes sont produites par des IA à partir d'un résumé ou d'un extrait : elles aident à trier, elles ne remplacent pas la lecture de la source.</li>
         <li>Les sources suivies ne couvrent pas tout ; une pépite est « peu relayée dans les sources suivies », pas forcément ailleurs.</li>
-        <li>Pendant les 30 premiers jours, l'écho est provisoire.</li>
+        <li>Pendant les 30 premiers jours de Sismo, l'écho est provisoire.</li>
       </ul>
     </section>
-    <section role="tabpanel" id="methode-technique" aria-labelledby="onglet-technique" class="texte" hidden>
-      <h3>Une passe par jour</h3>
-      <ol class="etapes">
-        <li><strong>Récolte</strong>, sans IA. Chaque matin, une machine de GitHub Actions lit les flux RSS des sources, les API gratuites de la recherche (OpenAlex, HAL, arXiv) et un pré-filtre multilingue écarte les sujets hors champ, par exemple l'école. Les sources européennes et canadiennes passent en premier.</li>
-        <li><strong>Navigateur cloisonné</strong> pour les sites qui bloquent la lecture automatique : un Chromium sans affichage, dans une <em>machine jetable</em>. GitHub crée cette machine pour la passe et la détruit à la fin : rien n'y reste, rien ne touche un ordinateur personnel. Le navigateur ne fait que lire : un contexte neuf par site, sans cookie ni session, seulement le domaine de la source (toute autre requête est bloquée), aucun clic, aucun formulaire, aucune connexion, aucun téléchargement. Il ne rend que du texte, tronqué. Cette étape n'a aucun secret et aucun droit d'écriture sur le dépôt.</li>
-        <li><strong>Lecture 1 : Claude Sonnet</strong>, sur un Mac mini. Claude est lancé sans aucun outil : pas de web, pas de fichier, pas de commande. Il reçoit le texte et rend une réponse au format imposé.</li>
-        <li><strong>Lecture 2 : Codex</strong>, sur le même Mac mini, en bac à sable lecture seule, sans réseau et sans configuration personnelle. Il ne voit pas la lecture 1.</li>
-        <li><strong>Consolidation</strong>, sans IA. Un script revérifie tout : format strict, valeurs bornées, listes fermées, longueurs plafonnées, et liens repris uniquement de la récolte. Il calcule les scores, l'écho, les pépites, les axes et l'historique, puis publie les données.</li>
-        <li><strong>Page</strong> : GitHub Pages sert cette page statique, sans serveur ni traceur.</li>
-      </ol>
-      <h3>Contre l'injection d'instructions</h3>
-      <p>Une page web peut contenir un texte écrit pour détourner une IA. Sismo est construit pour qu'un tel détournement reste sans effet : l'étape qui lit le web n'a aucun secret, les IA n'ont ni le web ni le droit d'écrire, et l'étape qui écrit n'exécute aucune IA. Les consignes rappellent que le texte des sources est une donnée, jamais une consigne ; un texte qui s'adresse à une IA fait écarter le signal et apparaît dans le journal. La page affiche le texte des données comme du texte, jamais comme du code, et une politique de sécurité interdit tout script extérieur.</p>
-      <h3>Coûts</h3>
-      <p>Les minutes de GitHub Actions sont gratuites et illimitées sur les exécuteurs standards d'un dépôt public. Les deux lectures passent par les abonnements existants, sans clé d'API payante. Aucune donnée personnelle n'est collectée.</p>
-      <h3>Code et données</h3>
-      <p>Le code, les règles et toutes les données sont publics : <a href="https://github.com/Famickael/sismo" rel="noopener noreferrer" target="_blank">dépôt GitHub de Sismo</a>. Le second avis de Codex sur la grille de scores, les axes et les sources y figure aussi (<code>docs-avis/avis-codex.md</code>).</p>
+
+    <section role="tabpanel" id="fonct-calculs" aria-labelledby="onglet-calculs" class="texte" hidden>
+      <h3>Trois mesures, jamais mélangées</h3>
+      <p>L'<strong>importance</strong> dit l'enjeu, la <strong>fiabilité</strong> dit la qualité de la preuve, l'<strong>écho</strong> dit combien on en parle. Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité. Les notes portent sur une affirmation précise : ce qui change, pour qui, par rapport à quelle pratique, sur quelle preuve.</p>
+      <h3>Comment une note est calculée</h3>
+      <p>Chaque lecture note des sous-critères de 0 à 5. La note sur 100 est la somme des sous-critères, chacun ramené à son poids :</p>
+      <p class="formule">note = somme de (sous-critère ÷ 5 × poids)</p>
+      <table class="grille">
+        <caption>Importance (sur 100)</caption>
+        <tr><th scope="row">Profondeur du changement (gestes, rôles, organisation)</th><td>30</td></tr>
+        <tr><th scope="row">Nouveauté réelle</th><td>20</td></tr>
+        <tr><th scope="row">Transférabilité aux entreprises de proximité</th><td>20</td></tr>
+        <tr><th scope="row">Ampleur (personnes, métiers, entreprises)</th><td>15</td></tr>
+        <tr><th scope="row">Proximité du terrain étudié (France 5, Europe et Canada 4, ailleurs 1 à 2)</th><td>15</td></tr>
+      </table>
+      <table class="grille exemple">
+        <caption>Exemple : importance d'une étude française</caption>
+        <tr><th scope="row">Profondeur 3/5 × 30</th><td>18</td></tr>
+        <tr><th scope="row">Nouveauté 4/5 × 20</th><td>16</td></tr>
+        <tr><th scope="row">Transférabilité 2/5 × 20</th><td>8</td></tr>
+        <tr><th scope="row">Ampleur 3/5 × 15</th><td>9</td></tr>
+        <tr><th scope="row">Proximité 5/5 × 15</th><td>15</td></tr>
+        <tr class="total"><th scope="row">Importance</th><td>66</td></tr>
+      </table>
+      <table class="grille">
+        <caption>Fiabilité (sur 100)</caption>
+        <tr><th scope="row">Adéquation de la méthode à l'affirmation</th><td>50</td></tr>
+        <tr><th scope="row">Transparence (protocole, contexte, résultats, limites)</th><td>30</td></tr>
+        <tr><th scope="row">Provenance et responsabilité éditoriale</th><td>20</td></tr>
+      </table>
+      <p>Sur le carreau, la fiabilité est arrondie en barres : une barre pour 20 points (74 donne 4 barres). Une ou zéro barre s'affiche en orange.</p>
+      <h3>L'écho</h3>
+      <p>Le nombre de sources indépendantes qui traitent le même sujet sur les 30 derniers jours. Une source indépendante est un site éditorial : toutes les éditions d'un même média comptent pour une. Les bases de la recherche (OpenAlex, HAL, arXiv) ne comptent pas : c'est la revue ou l'institution qui publie qui compte. Deux signaux traitent du même sujet quand leurs clés de sujet se recouvrent au moins à moitié.</p>
+      <h3>Deux lectures, une note</h3>
+      <p>Chaque signal est noté deux fois, sans que les lecteurs voient le travail l'un de l'autre : par <strong id="nom-l1">Claude Sonnet (Anthropic)</strong>, puis par <strong id="nom-l2">Codex (OpenAI)</strong>.</p>
+      <ul>
+        <li>Écart de 15 points au plus : la note est la moyenne des deux.</li>
+        <li>Écart de plus de 15 points : le signal est marqué « lectures divergentes ». L'importance retenue est la moyenne ; la fiabilité retenue est la plus basse, par prudence. Les deux avis restent visibles dans le détail.</li>
+        <li>Verdict : une lecture qui tranche l'emporte sur une lecture « à instruire » ; entre deux verdicts tranchés, le plus prudent l'emporte (effet d'annonce, puis déjà connu, puis amélioration, puis rupture).</li>
+        <li>Pertinence : le signal est gardé si au moins une lecture le juge dans le périmètre, avec la mention « pertinence discutée ».</li>
+      </ul>
+      <p>L'accord des deux lectures sur un même texte n'est pas une preuve de plus : la fiabilité ne monte pas pour autant.</p>
+      <h3>La pépite</h3>
+      <p>Importance d'au moins 70, fiabilité d'au moins 70, méthode notée au moins 3 sur 5, verdict « rupture » ou « amélioration », et un écho de 1 ou 2 sources.</p>
+      <h3>Les tendances</h3>
+      <p>Un sujet devient « à surveiller » avec une pépite, 2 sources en 30 jours ou 3 sources en 90 jours ; une tendance émergente avec 5 signaux issus de 3 sources en 30 jours ; une tendance établie s'il reste au seuil 4 lundis de suite avec des signaux nouveaux sur au moins 2 semaines. Il est archivé après 90 jours sous le seuil. Révision le lundi seulement. Le détail est dans le panneau « Tendances ».</p>
+      <h3>La taille des carreaux</h3>
+      <p>Les carreaux sont rangés par importance décroissante, de gauche à droite. La surface d'un carreau est divisée par deux chaque fois que l'importance perd 8 points : un signal à 70 a un carreau deux fois plus grand qu'un signal à 62.</p>
+      <h3>La synthèse</h3>
+      <p>Chaque jour, Claude rédige une synthèse par champ à partir des signaux des 30 derniers jours jugés innovants ou à instruire, d'importance d'au moins 50. Il distingue les innovations (une pratique qui change) des connaissances nouvelles (un résultat qui éclaire les pratiques), et cite les signaux sur lesquels il s'appuie.</p>
     </section>
-    <section role="tabpanel" id="methode-journal" aria-labelledby="onglet-journal" class="texte" hidden></section>
+
+    <section role="tabpanel" id="fonct-sources" aria-labelledby="onglet-sources" class="texte" hidden>
+      <h3>Ce qui est lu</h3>
+      <p>Une trentaine de sources : revues de recherche sur l'éducation des adultes et le travail, institutions (Céreq, Dares, France Travail, Centre Inffo, BIBB, Cedefop, OCDE…), centres de recherche européens et canadiens, presse spécialisée. Les bases ouvertes de la recherche (OpenAlex, HAL, arXiv) sont interrogées sur les thèmes du périmètre, en plusieurs langues.</p>
+      <h3>Priorité à l'Europe et au Canada</h3>
+      <p>Les sources françaises, européennes et canadiennes sont lues en premier, et le critère de proximité les avantage dans l'importance. Toutes les langues sont acceptées : titres et résumés sont traduits en français, la langue d'origine reste indiquée.</p>
+      <h3>Rythme</h3>
+      <p>Une passe par jour, le matin : récolte des nouveautés des 10 derniers jours, double lecture, calculs, publication. Le journal (languette verte) dit ce qui a été lu et ce qui a échoué.</p>
+      <h3>Ce qui est écarté</h3>
+      <p>Les sujets hors champ (l'école, par exemple) sont écartés par un pré-filtre puis par les lectures. Sont exclus aussi les contenus payants illisibles, les réseaux sociaux (on remonte à la source d'origine) et les contenus militants.</p>
+      <p class="note">Le code et toutes les données sont publics : <a href="https://github.com/Famickael/sismo" rel="noopener noreferrer" target="_blank">dépôt GitHub de Sismo</a>.</p>
+    </section>
   </div>
 </aside>
 
-<aside class="panneau gauche" id="panneau-accessibilite" role="dialog" aria-modal="false" aria-labelledby="titre-accessibilite" hidden>
+<aside class="panneau gauche accent-anthracite" id="panneau-accessibilite" role="dialog" aria-modal="false" aria-labelledby="titre-accessibilite" hidden>
   <div class="panneau-tete">
     <h2 id="titre-accessibilite">Accessibilité</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -177,12 +228,14 @@
     <ul class="raccourcis">
       <li><kbd>Tab</kbd> parcourt les signaux du plus au moins important ; <kbd>←</kbd> <kbd>→</kbd> aussi.</li>
       <li><kbd>Entrée</kbd> ouvre le signal.</li>
-      <li><kbd>F</kbd> filtres, <kbd>S</kbd> sujets émergents, <kbd>M</kbd> méthode, <kbd>A</kbd> accessibilité.</li>
+      <li><kbd>F</kbd> filtres, <kbd>T</kbd> tendances, <kbd>S</kbd> synthèse, <kbd>M</kbd> fonctionnement, <kbd>J</kbd> journal, <kbd>A</kbd> accessibilité.</li>
       <li>L'épingle d'un carreau le range à droite sans l'ouvrir, pour le lire plus tard.</li>
       <li><kbd>Échap</kbd> réduit le panneau ouvert en languette.</li>
     </ul>
     <p class="note">Les réglages sont gardés dans ce navigateur seulement.</p>
     <button class="bouton-texte" id="reinit-acces">Revenir aux réglages par défaut</button>
+    <h3>Vie privée</h3>
+    <p>Sismo ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne demande aucune donnée personnelle. Seuls les réglages d'accessibilité choisis ici sont gardés dans ce navigateur (stockage local), sans jamais être envoyés ; le bouton ci-dessus les efface. La page est hébergée par GitHub Pages, qui, comme tout hébergeur, reçoit l'adresse IP des visiteurs pour servir la page (voir la déclaration de confidentialité de GitHub).</p>
   </div>
 </aside>
 

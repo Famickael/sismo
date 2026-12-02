@@ -97,7 +97,7 @@ a { color: var(--bleu); }
   position: absolute; inset: 0 0 26px 0;
   overflow-x: auto; overflow-y: hidden;
   padding: 10px calc(var(--languette-l) + 10px);
-  scrollbar-width: thin; scrollbar-color: var(--bleu) transparent;
+  scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
 .mosaique:focus { outline: none; }
@@ -221,7 +221,13 @@ a { color: var(--bleu); }
   position: absolute; left: calc(var(--languette-l) + 10px); right: calc(var(--languette-l) + 10px); bottom: 4px;
   display: flex; align-items: center; gap: .6rem; font-size: .7rem; color: var(--texte-doux);
 }
-.axe-importance .fleche { flex: 1; height: 2px; background: linear-gradient(90deg, var(--marine), var(--trait)); position: relative; }
+.mosaique::-webkit-scrollbar { display: none; }
+.axe-importance .fleche { flex: 1; height: 2px; background: linear-gradient(90deg, var(--marine), var(--trait)); position: relative; cursor: pointer; }
+.axe-importance .fleche::before { content: ""; position: absolute; inset: -8px 0; }
+.axe-importance .defil { position: absolute; top: -3px; height: 8px; min-width: 24px; border-radius: 4px; background: var(--marine); opacity: .55; transition: opacity var(--duree); pointer-events: none; }
+.axe-importance .fleche:hover .defil { opacity: .85; }
+.axe-importance { pointer-events: none; }
+.axe-importance .fleche { pointer-events: auto; }
 .axe-importance .fleche::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: var(--trait); }
 
 .liste { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; margin: 0; padding: 1rem calc(var(--languette-l) + 16px) 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; align-content: start; }
@@ -240,8 +246,6 @@ a { color: var(--bleu); }
   display: flex; flex-direction: column; justify-content: center; gap: 10px;
   pointer-events: none;
 }
-/* Quand un onglet est relié à son panneau, la bande passe au-dessus pour que l'onglet et le panneau ne fassent qu'un. */
-.languettes.jointe { z-index: 45; }
 .languettes.gauche { left: env(safe-area-inset-left); }
 .languettes.droite { right: env(safe-area-inset-right); align-items: flex-end; }
 .languette {
@@ -250,7 +254,7 @@ a { color: var(--bleu); }
   display: flex; align-items: center; gap: .6rem;
   height: 52px; width: var(--languette-l); flex: 0 0 auto;
   padding: 0 0 0 12px;
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--sur-accent);
   border: 0; border-radius: 0 16px 16px 0;
   box-shadow: 0 4px 14px rgba(17, 17, 86, .25);
   cursor: pointer; overflow: hidden; white-space: nowrap;
@@ -260,47 +264,41 @@ a { color: var(--bleu); }
 .languette svg { flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .languette .nom { opacity: 0; transform: translateX(-6px); transition: opacity var(--duree), transform 260ms var(--courbe); font-family: var(--police-titre); font-size: .9rem; font-weight: 600; padding-right: 16px; }
 .droite .languette .nom { padding: 0 0 0 14px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; transform: translateX(6px); }
-/* Onglet ouvert : il prend la couleur du panneau et s'y raccorde. */
-/* Onglet ouvert : blanc, cerné de la couleur du panneau sur trois côtés, et ouvert du côté du panneau,
-   dont il recouvre le bord : on voit que l'onglet et le panneau ne font qu'un. */
-.languette[aria-expanded="true"] {
-  background: var(--carte); color: var(--accent-ouvert, var(--accent));
-  width: calc(var(--languette-l) + 3px);
-  border: 3px solid var(--accent-ouvert, var(--accent)); border-left-width: 0; border-right-width: 0;
-  box-shadow: none;
-}
-.gauche .languette[aria-expanded="true"] { border-left-width: 3px; border-radius: 0; padding-left: 9px; }
-.droite .languette[aria-expanded="true"] { border-right-width: 3px; border-radius: 0; padding-right: 9px; }
+/* Onglet ouvert : il garde sa couleur ; le panneau qui en sort le recouvre (voir .panneau). */
 .languette.attend { visibility: hidden; }
 .languette .compteur {
   position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px;
   border-radius: 8px; background: var(--jaune); color: var(--marine); font-size: .65rem; font-weight: 800; line-height: 16px; text-align: center;
 }
-.languette.signal { --accent: var(--bleu); --accent-ouvert: var(--marine); height: 46px; }
+.languette.signal { --accent: var(--bleu); height: 46px; }
 .languette.signal .pastille { flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%; margin: 0 3px; border: 2px solid #fff; }
-.languette.signal[aria-expanded="true"] .pastille { border-color: var(--marine); }
-.languette, .panneau { --accent: var(--marine); }
+.languette, .panneau { --accent: var(--marine); --sur-accent: #fff; }
 .accent-rose { --accent: var(--rose) !important; }
+.accent-orange { --accent: var(--orange) !important; --sur-accent: var(--marine) !important; }
+.accent-bleu { --accent: var(--bleu) !important; }
+.accent-vert { --accent: var(--vert) !important; }
+.accent-anthracite { --accent: var(--anthracite) !important; }
+.languette { color: var(--sur-accent); }
+.panneau-tete, .panneau-tete h2, .panneau-tete .bouton-icone { color: var(--sur-accent); }
 @media (hover: hover) and (pointer: fine) {
   .languette:not([aria-expanded="true"]):hover, .languette:not([aria-expanded="true"]):focus-visible { width: 170px; }
   .droite .languette:not([aria-expanded="true"]):hover, .droite .languette:not([aria-expanded="true"]):focus-visible { width: 280px; }
   .languette:hover .nom, .languette:focus-visible .nom { opacity: 1; transform: none; }
-  .languette[aria-expanded="true"]:hover .nom { opacity: 0; }
 }
 
 /* ---------- Panneaux ---------- */
 .panneau {
   position: fixed; z-index: 40;
   top: calc(var(--entete-h) + 14px); bottom: calc(10px + env(safe-area-inset-bottom));
-  width: var(--panneau-l);
+  width: calc(var(--panneau-l) + var(--languette-l));
   display: flex; flex-direction: column;
   background: var(--carte); color: var(--texte);
   box-shadow: var(--ombre);
   border: 3px solid var(--accent);
   overflow: hidden;
 }
-.panneau.gauche { border-left: 0; left: calc(var(--languette-l) + env(safe-area-inset-left)); border-radius: 0 var(--rayon-fort) var(--rayon) 0; }
-.panneau.droite { border-right: 0; right: calc(var(--languette-l) + env(safe-area-inset-right)); border-radius: var(--rayon-fort) 0 0 var(--rayon); }
+.panneau.gauche { border-left: 0; left: env(safe-area-inset-left); border-radius: 0 var(--rayon-fort) var(--rayon) 0; }
+.panneau.droite { border-right: 0; right: env(safe-area-inset-right); border-radius: var(--rayon-fort) 0 0 var(--rayon); }
 /* Pendant que la doublure se transforme, le vrai panneau attend, invisible. */
 .panneau.en-morph { visibility: hidden; }
 .panneau.entre .panneau-tete > *, .panneau.entre .onglets, .panneau.entre .panneau-corps { animation: apparaitre 200ms ease-out both; }
@@ -310,10 +308,10 @@ a { color: var(--bleu); }
 .panneau-tete {
   display: flex; align-items: center; gap: .25rem;
   padding: 1rem .7rem 1rem 1.4rem;
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--sur-accent);
 }
-.panneau-tete h2 { flex: 1; margin: 0; font-family: var(--police-titre); font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.25; }
-.panneau-tete .bouton-icone { color: #fff; }
+.panneau-tete h2 { flex: 1; margin: 0; font-family: var(--police-titre); font-size: 1.15rem; font-weight: 700; color: var(--sur-accent); line-height: 1.25; }
+.panneau-tete .bouton-icone { color: var(--sur-accent); }
 .panneau-tete .bouton-icone:hover { background: rgba(255, 255, 255, .14); }
 .panneau-tete .ranger:hover { background: var(--jaune); color: var(--marine); }
 .detail .panneau-tete {
@@ -327,7 +325,10 @@ a { color: var(--bleu); }
 .detail .fermer { grid-area: f; }
 .detail .tete-meta { grid-area: m; margin: 0; font-size: .78rem; color: #C9CBE6; padding-right: .7rem; }
 .detail .tete-etiquettes .puce-verdict.amelioration { background: #fff; color: var(--marine); }
-.panneau-corps { flex: 1; overflow-y: auto; padding: 1.1rem 1.4rem 1.5rem; overscroll-behavior: contain; }
+.panneau-corps { flex: 1; overflow-y: auto; padding: 1.1rem 1.4rem 1.5rem; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #C9CBE6 transparent; }
+.panneau-corps::-webkit-scrollbar { width: 8px; }
+.panneau-corps::-webkit-scrollbar-thumb { background: #C9CBE6; border-radius: 4px; }
+.liste { scrollbar-width: thin; scrollbar-color: #C9CBE6 transparent; }
 .bouton-icone {
   flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center;
   border: 0; background: transparent; border-radius: 8px; cursor: pointer; color: var(--marine);
@@ -498,7 +499,6 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
 @media (horizontal-viewport-segments: 2) {
   /* Charnière verticale : chaque panneau tient dans un seul écran, jamais à cheval sur la charnière. */
   :root { --panneau-l: calc(env(viewport-segment-width 0 0, 50vw) - var(--languette-l) - 8px); }
-  .panneau.droite { right: calc(var(--languette-l)); }
 }
 @media (vertical-viewport-segments: 2) {
   /* Charnière horizontale : la mosaïque occupe l'écran du haut, les panneaux celui du bas. */
@@ -554,11 +554,8 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
     background: #fff; box-shadow: 0 -3px 12px rgba(17, 17, 86, .12);
     pointer-events: auto; z-index: 46;
   }
-  .languettes.gauche .languette { width: 64px; height: 46px; padding: 0; justify-content: center; border-radius: 16px; margin-bottom: 9px; }
-  .languettes.gauche .languette[aria-expanded="true"] {
-    width: 64px; height: 67px; margin-bottom: 0; padding: 0;
-    border: 3px solid var(--accent); border-top-width: 0; border-radius: 0 0 16px 16px;
-  }
+  .languettes.gauche { padding: 0 4px env(safe-area-inset-bottom); }
+  .languettes.gauche .languette { width: min(52px, 15vw); height: 46px; padding: 0; justify-content: center; border-radius: 14px; margin-bottom: 9px; }
   .languettes.gauche .compteur { top: 3px; right: 6px; }
   /* Signaux rangés : petites languettes au bord droit, au-dessus de la barre. */
   .languettes.droite { top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); height: auto; justify-content: flex-end; }
@@ -566,8 +563,9 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
   /* Panneaux : feuilles qui montent depuis la barre. */
   .panneau.gauche, .panneau.droite {
     left: 0; right: 0; width: auto;
-    top: calc(var(--entete-h) + 10px); bottom: calc(64px + env(safe-area-inset-bottom));
-    border: 3px solid var(--accent); border-bottom: 0;
+    top: calc(var(--entete-h) + 10px); bottom: 0; z-index: 47;
+    padding-bottom: env(safe-area-inset-bottom);
+    border: 0;
     border-radius: 24px 24px 0 0;
   }
   .detail .panneau-tete { padding: .9rem .6rem 1rem 1.1rem; }
@@ -581,3 +579,56 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
   .detail .mesure span { font-size: .75rem; }
   .detail .panneau-corps p, .detail .panneau-corps li { font-size: .95rem; line-height: 1.55; }
 }
+
+/* ---------- Légende : infobulles au survol et au clavier ---------- */
+.legende li { position: relative; cursor: help; border-radius: 6px; }
+.legende li:focus-visible { outline: 2px solid var(--marine); outline-offset: 3px; }
+.bulle {
+  position: absolute; z-index: 60; top: calc(100% + 10px); right: 0; width: 290px;
+  padding: .75rem .9rem; border-radius: 8px 8px 20px 8px;
+  background: var(--marine); color: #fff; box-shadow: var(--ombre);
+  font-size: .8rem; line-height: 1.45; font-weight: 400; white-space: normal; text-align: left;
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity var(--duree), transform var(--duree), visibility 0s linear var(--duree);
+  pointer-events: none;
+}
+.bulle strong { display: block; margin-bottom: .25rem; color: var(--jaune); font-family: var(--police-titre); }
+.legende li:hover .bulle, .legende li:focus .bulle { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+/* ---------- Tendances : l'échelle des notions ---------- */
+.echelle { list-style: none; margin: .4rem 0 1rem; padding: 0; display: grid; gap: .45rem; counter-reset: etape; }
+.echelle li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .7rem; align-items: start; padding: .6rem .75rem; border-radius: 8px 8px 18px 8px; background: var(--fond); }
+.echelle li > span:last-child { display: grid; gap: .1rem; font-size: .85rem; line-height: 1.4; }
+.echelle strong { font-family: var(--police-titre); color: var(--marine); }
+.echelle-nb { display: grid; place-items: center; height: 2.4rem; border-radius: 50%; background: #fff; border: 2px solid var(--trait); font-family: var(--police-titre); font-weight: 800; color: var(--marine); }
+.echelle .emergent .echelle-nb { border-color: var(--rose); color: var(--rose); }
+.echelle .etabli .echelle-nb { background: var(--rose); border-color: var(--rose); color: #fff; }
+.echelle .archive { opacity: .7; }
+
+/* ---------- Synthèse par thématique ---------- */
+.puces-themes { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 1.1rem; }
+.puces-themes button {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px;
+  border: 2px solid var(--teinte); background: #fff; color: var(--marine); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
+}
+.puces-themes button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--teinte); }
+.puces-themes button[aria-pressed="true"] { background: var(--marine); border-color: var(--marine); color: #fff; }
+.synthese h3 { margin-top: 0; }
+.synthese-resume { font-size: 1rem; line-height: 1.55; }
+.synthese-points { padding: 0; list-style: none; display: grid; gap: .8rem; margin: 1rem 0; }
+.synthese-points > li { padding: .8rem .9rem; border-radius: 8px 8px 20px 8px; background: var(--fond); }
+.synthese-points p { margin: .4rem 0; }
+.nature { display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+.nature.innovation { background: var(--jaune); color: var(--marine); }
+.nature.connaissance { background: #E3F3F6; color: #1d5f6b; }
+.synthese-limites { font-size: .88rem; color: var(--texte-doux); }
+
+/* ---------- Fonctionnement : formules et grilles ---------- */
+.formule { padding: .6rem .8rem; border-left: 4px solid var(--jaune); background: var(--fond); font-family: var(--police-titre); font-weight: 600; color: var(--marine); }
+.grille { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .86rem; }
+.grille caption { text-align: left; font-family: var(--police-titre); font-weight: 700; color: var(--marine); padding-bottom: .3rem; }
+.grille th { text-align: left; font-weight: 400; padding: .35rem .4rem .35rem 0; border-bottom: 1px solid var(--trait); }
+.grille td { text-align: right; font-weight: 700; padding: .35rem 0; border-bottom: 1px solid var(--trait); width: 3rem; }
+.grille.exemple { background: var(--fond); border-radius: 8px; }
+.grille.exemple th, .grille.exemple td { padding-left: .6rem; padding-right: .6rem; }
+.grille .total th, .grille .total td { font-weight: 800; border-bottom: 0; color: var(--marine); }
