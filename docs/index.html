@@ -45,32 +45,37 @@
   <div class="axe-importance" aria-hidden="true"><span>Plus important</span><span class="fleche"><span class="defil" id="defil"></span></span><span>Moins important</span></div>
 </main>
 
-<nav class="rail" id="languettes-gauche" aria-label="Réglages">
-  <button class="rail-item" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
+<nav class="languettes gauche" id="languettes-gauche" aria-label="Réglages">
+  <button class="languette" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="nom">Filtres</span><span class="compteur" id="compteur-filtres" hidden></span>
   </button>
-  <button class="rail-item accent-rose" data-panneau="sujets" aria-label="Tendances" aria-controls="panneau-sujets" aria-expanded="false" aria-keyshortcuts="t">
+  <button class="languette accent-rose" data-panneau="sujets" aria-label="Tendances" aria-controls="panneau-sujets" aria-expanded="false" aria-keyshortcuts="t">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg><span class="nom">Tendances</span><span class="compteur" id="compteur-sujets" hidden></span>
   </button>
-  <button class="rail-item accent-orange" data-panneau="synthese" aria-label="Synthèse par thématique" aria-controls="panneau-synthese" aria-expanded="false" aria-keyshortcuts="s">
+  <button class="languette accent-orange" data-panneau="synthese" aria-label="Synthèse par thématique" aria-controls="panneau-synthese" aria-expanded="false" aria-keyshortcuts="s">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7z M5 21h14"/></svg><span class="nom">Synthèse</span>
   </button>
-  <button class="rail-item accent-bleu" data-panneau="methode" aria-label="Fonctionnement" aria-controls="panneau-methode" aria-expanded="false" aria-keyshortcuts="m">
+  <button class="languette accent-bleu" data-panneau="methode" aria-label="Fonctionnement" aria-controls="panneau-methode" aria-expanded="false" aria-keyshortcuts="m">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="nom">Fonctionnement</span>
   </button>
-  <button class="rail-item accent-vert" data-panneau="journal" aria-label="Journal" aria-controls="panneau-journal" aria-expanded="false" aria-keyshortcuts="j">
+  <button class="languette accent-vert" data-panneau="journal" aria-label="Journal" aria-controls="panneau-journal" aria-expanded="false" aria-keyshortcuts="j">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7z M6 5H5v16h14V5h-1 M8.5 11h7 M8.5 15h5"/></svg><span class="nom">Journal</span>
   </button>
-  <button class="rail-item accent-anthracite" data-panneau="accessibilite" aria-label="Accessibilité" aria-controls="panneau-accessibilite" aria-expanded="false" aria-keyshortcuts="a">
+  <button class="languette accent-anthracite" data-panneau="accessibilite" aria-label="Accessibilité" aria-controls="panneau-accessibilite" aria-expanded="false" aria-keyshortcuts="a">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6"/></svg><span class="nom">Accessibilité</span>
   </button>
-  <button class="rail-item ameliorer accent-jaune" data-panneau="ameliorer" aria-label="Améliorer la détection : proposer un site" aria-controls="panneau-ameliorer" aria-expanded="false">
+</nav>
+<nav class="languettes droite" id="languettes-droite" aria-label="Outils">
+  <button class="languette verticale sismo-bouton" id="lancer-sismographe" aria-controls="sismographe" aria-keyshortcuts="g">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-5 3 11 3-14 3 12 2-4h4"/></svg><span class="nom">Lancer le sismographe</span>
+  </button>
+  <button class="languette verticale accent-jaune" data-panneau="ameliorer" aria-label="Améliorer la détection : proposer un site" aria-controls="panneau-ameliorer" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg><span class="nom">Améliorer la détection</span>
   </button>
 </nav>
 <div class="dock" id="dock" role="toolbar" aria-label="Signaux réduits" hidden></div>
 
-<aside class="panneau tiroir" id="panneau-filtres" role="dialog" aria-modal="false" aria-labelledby="titre-filtres" hidden>
+<aside class="panneau gauche" id="panneau-filtres" role="dialog" aria-modal="false" aria-labelledby="titre-filtres" hidden>
   <div class="panneau-tete">
     <h2 id="titre-filtres">Filtres</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -78,7 +83,7 @@
   <div class="panneau-corps" id="corps-filtres"></div>
 </aside>
 
-<aside class="panneau tiroir accent-rose" id="panneau-sujets" role="dialog" aria-modal="false" aria-labelledby="titre-sujets" hidden>
+<aside class="panneau gauche accent-rose" id="panneau-sujets" role="dialog" aria-modal="false" aria-labelledby="titre-sujets" hidden>
   <div class="panneau-tete">
     <h2 id="titre-sujets" tabindex="-1">Tendances</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -86,7 +91,7 @@
   <div class="panneau-corps texte" id="corps-sujets"></div>
 </aside>
 
-<aside class="panneau tiroir accent-orange" id="panneau-synthese" role="dialog" aria-modal="false" aria-labelledby="titre-synthese" hidden>
+<aside class="panneau gauche accent-orange" id="panneau-synthese" role="dialog" aria-modal="false" aria-labelledby="titre-synthese" hidden>
   <div class="panneau-tete">
     <h2 id="titre-synthese" tabindex="-1">Synthèse par thématique</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -94,7 +99,7 @@
   <div class="panneau-corps texte" id="corps-synthese"></div>
 </aside>
 
-<aside class="panneau tiroir accent-vert" id="panneau-journal" role="dialog" aria-modal="false" aria-labelledby="titre-journal" hidden>
+<aside class="panneau gauche accent-vert" id="panneau-journal" role="dialog" aria-modal="false" aria-labelledby="titre-journal" hidden>
   <div class="panneau-tete">
     <h2 id="titre-journal" tabindex="-1">Journal de la dernière passe</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -102,7 +107,7 @@
   <div class="panneau-corps texte" id="corps-journal"></div>
 </aside>
 
-<aside class="panneau tiroir accent-bleu" id="panneau-methode" role="dialog" aria-modal="false" aria-labelledby="titre-methode" hidden>
+<aside class="panneau gauche accent-bleu" id="panneau-methode" role="dialog" aria-modal="false" aria-labelledby="titre-methode" hidden>
   <div class="panneau-tete">
     <h2 id="titre-methode">Fonctionnement</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -129,6 +134,7 @@
         <li><strong>Pépite</strong> (anneau jaune dans le coin) : important, fiable, mais encore peu relayé.</li>
         <li><strong>Épingle</strong> (en haut à droite) : range le signal dans le dock, en bas de l'écran, pour le lire plus tard.</li>
         <li><strong>Fenêtres</strong> : un signal ouvert est une fenêtre qu'on déplace par sa barre de titre, qu'on réduit dans le dock ou qu'on ferme.</li>
+        <li><strong>Sismographe</strong> (languette de droite) : la carte des sujets du moment, recalculée à chaque passe. Chaque sujet est un épicentre ; sa magnitude combine l'importance moyenne de ses signaux et leur nombre.</li>
       </ul>
       <h3>Innovation, éclairage, contexte</h3>
       <p>Tout ce qui est utile n'est pas une innovation. Chaque signal est d'abord qualifié :</p>
@@ -221,7 +227,7 @@
   </div>
 </aside>
 
-<aside class="panneau tiroir accent-jaune" id="panneau-ameliorer" role="dialog" aria-modal="false" aria-labelledby="titre-ameliorer" hidden>
+<aside class="panneau droite accent-jaune" id="panneau-ameliorer" role="dialog" aria-modal="false" aria-labelledby="titre-ameliorer" hidden>
   <div class="panneau-tete">
     <h2 id="titre-ameliorer" tabindex="-1">Améliorer la détection</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -247,7 +253,7 @@
   </div>
 </aside>
 
-<aside class="panneau tiroir accent-anthracite" id="panneau-accessibilite" role="dialog" aria-modal="false" aria-labelledby="titre-accessibilite" hidden>
+<aside class="panneau gauche accent-anthracite" id="panneau-accessibilite" role="dialog" aria-modal="false" aria-labelledby="titre-accessibilite" hidden>
   <div class="panneau-tete">
     <h2 id="titre-accessibilite">Accessibilité</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -270,9 +276,9 @@
     <ul class="raccourcis">
       <li><kbd>Tab</kbd> parcourt les signaux du plus au moins important ; <kbd>←</kbd> <kbd>→</kbd> aussi.</li>
       <li><kbd>Entrée</kbd> ouvre le signal.</li>
-      <li><kbd>F</kbd> filtres, <kbd>T</kbd> tendances, <kbd>S</kbd> synthèse, <kbd>M</kbd> fonctionnement, <kbd>J</kbd> journal, <kbd>A</kbd> accessibilité.</li>
+      <li><kbd>F</kbd> filtres, <kbd>T</kbd> tendances, <kbd>S</kbd> synthèse, <kbd>M</kbd> fonctionnement, <kbd>J</kbd> journal, <kbd>A</kbd> accessibilité, <kbd>G</kbd> sismographe.</li>
       <li>L'épingle d'un carreau le range dans le dock sans l'ouvrir, pour le lire plus tard.</li>
-      <li><kbd>Échap</kbd> ferme le panneau de réglage, ou réduit la fenêtre active dans le dock.</li>
+      <li><kbd>Échap</kbd> referme le panneau dans sa languette, ou réduit la fenêtre active dans le dock.</li>
     </ul>
     <p class="note">Les réglages sont gardés dans ce navigateur seulement.</p>
     <button class="bouton-texte" id="reinit-acces">Revenir aux réglages par défaut</button>
@@ -291,6 +297,30 @@
     <div class="panneau-corps"></div>
   </section>
 </template>
+
+<section class="sismographe" id="sismographe" role="dialog" aria-modal="true" aria-labelledby="sismo-titre" hidden>
+  <header class="sismo-tete">
+    <div>
+      <h2 id="sismo-titre" tabindex="-1">Sismographe</h2>
+      <p class="sismo-sous-titre" id="sismo-sous-titre"></p>
+    </div>
+    <button type="button" class="bouton-texte" id="sismo-rejouer">Rejouer</button>
+    <button type="button" class="bouton-icone sismo-fermer" id="sismo-fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer le sismographe</span></button>
+  </header>
+  <div class="sismo-scene" id="sismo-scene">
+    <svg class="sismo-svg" id="sismo-svg" role="img" aria-labelledby="sismo-titre sismo-resume"></svg>
+    <div class="sismo-bulle" id="sismo-bulle" role="tooltip" hidden></div>
+    <aside class="sismo-detail" id="sismo-detail" hidden></aside>
+  </div>
+  <p class="lecteur" id="sismo-resume"></p>
+  <ul class="sismo-legende" aria-label="Légende du sismographe">
+    <li><span class="lg-epi" aria-hidden="true"></span>Épicentre : un sujet ; taille = magnitude (importance moyenne et nombre de signaux)</li>
+    <li><span class="lg-ondes" aria-hidden="true"></span>Ondes : une par signal au-delà du premier (3 au plus)</li>
+    <li><span class="lg-tendance" aria-hidden="true"></span>Tendance émergente ou établie</li>
+    <li><span class="lg-surveille" aria-hidden="true"></span>À surveiller</li>
+    <li><span class="lg-replique" aria-hidden="true"></span>Réplique : nouveau à la dernière passe</li>
+  </ul>
+</section>
 
 <div class="visite-offre" id="visite-offre" role="dialog" aria-modal="false" aria-labelledby="visite-offre-titre" hidden>
   <p class="visite-offre-titre" id="visite-offre-titre">Première visite ?</p>

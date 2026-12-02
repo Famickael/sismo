@@ -19,8 +19,8 @@
   --interligne: 1.45;
   --espacement: normal;
   --entete-h: 72px;
-  --languette-l: 18px; /* marge droite de la scène */
-  --rail-l: 88px;
+  --languette-l: 58px; /* marge droite de la scène (languettes verticales) */
+  --rail-l: 46px;    /* largeur des languettes de gauche */
   --panneau-l: min(460px, calc(100vw - var(--rail-l) - 12px));
   --rayon: 8px;
   --rayon-fort: 28px;
@@ -405,7 +405,7 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
   .sous-titre { display: none; }
 }
 @media (max-width: 640px) {
-  :root { --entete-h: 56px; --languette-l: 12px; --rail-l: 0px; --rayon-fort: 22px; }
+  :root { --entete-h: 56px; --languette-l: 12px; --rail-l: 0px; --rayon-fort: 22px; --panneau-l: 100vw; }
   .entete { padding: 0 12px 0 10px; gap: .7rem; }
   .marque { height: calc(var(--entete-h) + 6px); padding: 0 .8rem; gap: .4rem; border-radius: 0 0 18px 18px; }
   .marque h1 { font-size: 1.3rem; }
@@ -559,56 +559,8 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
 .accent-jaune { --accent: var(--jaune) !important; --sur-accent: var(--marine) !important; }
 .panneau-tete, .panneau-tete h2, .panneau-tete .bouton-icone { color: var(--sur-accent); }
 
-/* ---------- Rail : réglages toujours visibles, nom sous l'icône ---------- */
-.rail {
-  position: fixed; z-index: 44; left: env(safe-area-inset-left); top: var(--entete-h); bottom: 0;
-  width: var(--rail-l);
-  display: flex; flex-direction: column; align-items: stretch; gap: 4px;
-  padding: 14px 0 12px 8px;
-  background: #fff; box-shadow: 2px 0 10px rgba(17, 17, 86, .07);
-  overflow-y: auto; scrollbar-width: none;
-}
-.rail::-webkit-scrollbar { display: none; }
-.rail-item {
-  position: relative; flex: 0 0 auto;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  min-height: 62px; padding: 8px 4px 7px;
-  border: 0; border-radius: 14px 0 0 14px; background: transparent;
-  color: var(--anthracite); cursor: pointer;
-  transition: background-color var(--duree), color var(--duree);
-}
-.rail-item svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--duree); }
-.accent-jaune svg, .rail-item.accent-orange svg { stroke: color-mix(in srgb, var(--accent) 70%, var(--marine)); }
-.rail-item .nom { font-family: var(--police-titre); font-size: .66rem; font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
-.rail-item:hover { background: color-mix(in srgb, var(--accent) 12%, white); }
-/* Élément actif : il prend sa couleur et touche le tiroir, comme un onglet relié à sa page. */
-.rail-item[aria-expanded="true"] { background: var(--accent); color: var(--sur-accent); }
-.rail-item[aria-expanded="true"] svg { stroke: currentColor; }
-.rail-item .compteur {
-  position: absolute; top: 5px; right: 12px; min-width: 17px; height: 17px; padding: 0 4px;
-  border-radius: 9px; background: var(--rose); color: #fff; font-size: .66rem; font-weight: 800; line-height: 17px; text-align: center;
-}
-.rail-item.accent-rose .compteur { background: var(--marine); }
-/* Améliorer la détection : en bas, pilule jaune, nom toujours affiché. */
-.rail-item.ameliorer { margin-top: auto; margin-right: 8px; border-radius: 14px; background: var(--jaune); color: var(--marine); min-height: 74px; }
-.rail-item.ameliorer svg { stroke: var(--marine); }
-.rail-item.ameliorer:hover { background: #ffe14d; }
-.rail-item.ameliorer[aria-expanded="true"] { margin-right: 0; border-radius: 14px 0 0 14px; }
-
-/* ---------- Tiroirs : glissent depuis le rail ---------- */
 .panneau { display: flex; flex-direction: column; background: var(--carte); color: var(--texte); overflow: hidden; }
-.tiroir {
-  position: fixed; z-index: 43;
-  left: calc(var(--rail-l) + env(safe-area-inset-left)); top: var(--entete-h); bottom: 0;
-  width: var(--panneau-l);
-  border-radius: 0 var(--rayon-fort) 0 0;
-  box-shadow: 12px 0 34px rgba(17, 17, 86, .2);
-  transform: translateX(-104%); opacity: .6;
-  transition: transform 300ms var(--courbe), opacity 300ms var(--courbe);
-}
-.tiroir.ouvert { transform: none; opacity: 1; z-index: 43; }
-.tiroir:not(.ouvert) { z-index: 42; pointer-events: none; }
-.tiroir .panneau-tete { padding: 1.05rem .8rem 1.05rem 1.4rem; }
+.accent-jaune svg { stroke: currentColor; }
 
 /* ---------- Fenêtres de signal ---------- */
 .fenetre {
@@ -691,32 +643,181 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
 .visite-bulle p { margin: 0 0 .8rem; font-size: .92rem; line-height: 1.5; }
 .visite-etape { font-size: .72rem !important; font-weight: 700; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .04em; margin: 0 !important; }
 .visite-bulle .visite-actions .lien-discret { margin-right: auto; }
-.sans-animation .tiroir, .sans-animation .visite-trou, .sans-animation .visite-bulle { transition: none; }
+.sans-animation .visite-trou, .sans-animation .visite-bulle { transition: none; }
 
 /* ---------- Téléphone ---------- */
 @media (max-width: 640px) {
-  /* Rail → barre d'onglets en bas, icône seule ; « Améliorer » garde son nom court. */
-  .rail {
-    top: auto; bottom: 0; left: 0; right: 0; width: auto;
-    height: calc(64px + env(safe-area-inset-bottom));
-    flex-direction: row; align-items: center; justify-content: space-around; gap: 0;
-    padding: 0 4px env(safe-area-inset-bottom);
-    box-shadow: 0 -3px 12px rgba(17, 17, 86, .12); overflow: visible; z-index: 46;
+  .panneau.gauche, .panneau.droite, .fenetre {
+    left: 0 !important; right: 0 !important; top: calc(var(--entete-h) + 10px) !important; bottom: 0 !important; width: auto !important; height: auto !important;
+    border-radius: 22px 22px 0 0 !important; border: 0 !important; padding-bottom: env(safe-area-inset-bottom); min-width: 0;
   }
-  .rail-item { min-height: 0; width: min(46px, 12.5vw); height: 46px; padding: 0; border-radius: 14px; }
-  .rail-item .nom { display: none; }
-  .rail-item .compteur { top: 1px; right: 0; }
-  .rail-item.ameliorer { margin: 0; min-height: 0; border-radius: 14px; }
-  .rail-item.ameliorer[aria-expanded="true"] { border-radius: 14px; }
-  .tiroir, .fenetre {
-    left: 0 !important; right: 0; top: calc(var(--entete-h) + 10px) !important; bottom: 0; width: auto !important; height: auto !important;
-    border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); min-width: 0;
-  }
-  .tiroir { z-index: 47; transform: translateY(104%); }
-  .tiroir.ouvert { transform: none; z-index: 48; }
+  .panneau.gauche, .panneau.droite { z-index: 48; }
   .fenetre { z-index: 49 !important; box-shadow: 0 -8px 30px rgba(17, 17, 86, .3); }
   .fenetre .panneau-tete { cursor: default; touch-action: auto; }
   .dock { left: 8px; right: 8px; bottom: calc(72px + env(safe-area-inset-bottom)); justify-content: flex-start; }
   .puce-ouvrir { max-width: 200px; }
   .visite-offre { right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+
+/* ==========================================================================
+   v6 : languettes de gauche (retour à la v4), languettes verticales à droite, sismographe
+   ========================================================================== */
+.languettes {
+  position: fixed; z-index: 30; top: var(--entete-h); bottom: 0;
+  width: var(--rail-l);
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  pointer-events: none;
+}
+.languettes.gauche { left: env(safe-area-inset-left); }
+.languettes.droite { right: env(safe-area-inset-right); width: 48px; align-items: flex-end; gap: 14px; }
+.languette, .panneau { --accent: var(--marine); --sur-accent: #fff; }
+.languette {
+  pointer-events: auto; position: relative;
+  display: flex; align-items: center; gap: .6rem;
+  height: 52px; width: var(--rail-l); flex: 0 0 auto;
+  padding: 0 0 0 12px;
+  background: var(--accent); color: var(--sur-accent);
+  border: 0; border-radius: 0 16px 16px 0;
+  box-shadow: 0 4px 14px rgba(17, 17, 86, .25);
+  cursor: pointer; overflow: hidden; white-space: nowrap;
+  transition: width 260ms var(--courbe), background-color var(--duree), box-shadow var(--duree);
+}
+.languette svg { flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.languette .nom { opacity: 0; transform: translateX(-6px); transition: opacity var(--duree), transform 260ms var(--courbe); font-family: var(--police-titre); font-size: .9rem; font-weight: 600; padding-right: 16px; }
+.languette.attend { visibility: hidden; }
+.languette .compteur {
+  position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 8px; background: var(--jaune); color: var(--marine); font-size: .65rem; font-weight: 800; line-height: 16px; text-align: center;
+}
+.languette.accent-rose .compteur, .languette.accent-orange .compteur { background: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .languettes.gauche .languette:not([aria-expanded="true"]):hover, .languettes.gauche .languette:not([aria-expanded="true"]):focus-visible { width: 170px; }
+  .languettes.gauche .languette:hover .nom, .languettes.gauche .languette:focus-visible .nom { opacity: 1; transform: none; }
+}
+
+/* Languettes de droite : verticales, nom toujours affiché. */
+.languette.verticale {
+  width: 46px; height: auto; min-height: 150px; padding: 14px 0 12px;
+  flex-direction: column; justify-content: flex-start; gap: .55rem;
+  border-radius: 16px 0 0 16px;
+}
+.languette.verticale .nom { opacity: 1; transform: none; padding: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: .82rem; letter-spacing: .01em; }
+.languette.verticale:hover { box-shadow: 0 6px 20px rgba(17, 17, 86, .35); }
+.languette.verticale.accent-jaune:hover { background: #ffe14d; }
+/* Bouton du sismographe : dégradé léger et animé, à la manière des boutons « IA ». */
+.sismo-bouton {
+  --accent: var(--marine);
+  background: linear-gradient(160deg, #111156 0%, #282F69 28%, #6b2a8f 52%, #FF0451 78%, #FF7B03 100%);
+  background-size: 100% 320%;
+  animation: sismo-degrade 7s ease-in-out infinite alternate;
+  color: #fff;
+}
+.sismo-bouton::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, .28) 50%, transparent 100%);
+  background-size: 100% 220%; animation: sismo-reflet 3.6s ease-in-out infinite; mix-blend-mode: soft-light;
+}
+@keyframes sismo-degrade { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
+@keyframes sismo-reflet { 0% { background-position: 50% 120%; } 100% { background-position: 50% -120%; } }
+.sans-animation .sismo-bouton, .sans-animation .sismo-bouton::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sismo-bouton, .sismo-bouton::after { animation: none; } }
+
+/* Panneaux de réglage : ils sortent de leur languette, dans sa couleur, et couvrent la bande. */
+.panneau.gauche, .panneau.droite {
+  position: fixed; z-index: 40;
+  top: calc(var(--entete-h) + 14px); bottom: calc(10px + env(safe-area-inset-bottom));
+  box-shadow: var(--ombre); border: 3px solid var(--accent);
+}
+.panneau.gauche { width: calc(var(--panneau-l) + var(--rail-l)); left: env(safe-area-inset-left); border-left: 0; border-radius: 0 var(--rayon-fort) var(--rayon) 0; }
+.panneau.droite { width: calc(var(--panneau-l) + 48px); right: env(safe-area-inset-right); border-right: 0; border-radius: var(--rayon-fort) 0 0 var(--rayon); }
+.panneau.gauche .panneau-tete { padding-left: calc(var(--rail-l) + 1rem); }
+
+/* ---------- Sismographe ---------- */
+.sismographe {
+  position: fixed; inset: 0; z-index: 85;
+  display: flex; flex-direction: column;
+  background-color: #FBFAF6;
+  background-image:
+    linear-gradient(rgba(17, 17, 86, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 86, .05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--texte);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  animation: sismo-entree 260ms ease-out both;
+}
+@keyframes sismo-entree { from { opacity: 0; } }
+.sismo-tete { display: flex; align-items: center; gap: .8rem; padding: .9rem 1.4rem .4rem; }
+.sismo-tete > div { flex: 1; min-width: 0; }
+.sismo-tete h2 { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 1.5rem; color: var(--marine); outline: none; }
+.sismo-sous-titre { margin: .1rem 0 0; font-size: .85rem; color: var(--texte-doux); }
+.sismo-fermer { color: var(--marine); }
+.sismo-scene { position: relative; flex: 1; min-height: 0; margin: 0 .6rem; }
+.sismo-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sismo-axe { stroke: rgba(17, 17, 86, .25); stroke-width: 1; }
+.sismo-jour { stroke: rgba(17, 17, 86, .12); stroke-width: 1; stroke-dasharray: 2 4; }
+.sismo-date { font-size: 11px; fill: var(--texte-doux); font-family: var(--police); }
+.sismo-trace { fill: none; stroke: var(--marine); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sismo-bras { stroke: rgba(17, 17, 86, .55); stroke-width: 1.5; }
+.sismo-pointe { fill: var(--rose); stroke: #fff; stroke-width: 1.5; }
+.sismo-region rect { fill: color-mix(in srgb, var(--teinte) 7%, transparent); stroke: color-mix(in srgb, var(--teinte) 35%, transparent); stroke-width: 1; }
+.sismo-region-nom { font-family: var(--police-titre); font-weight: 700; font-size: 13px; fill: color-mix(in srgb, var(--teinte) 60%, #111156); }
+.sismo-vide { font-size: 12px; fill: var(--texte-doux); font-style: italic; }
+.sismo-niveau { fill: none; stroke: color-mix(in srgb, #111156 7%, transparent); stroke-width: 1; }
+.sismo-epi { cursor: pointer; outline: none; }
+.sismo-coeur, .sismo-onde, .sismo-replique { transform-box: fill-box; transform-origin: center; }
+.sismo-coeur { fill: var(--teinte); stroke: #fff; stroke-width: 2; }
+.sismo-onde { fill: none; stroke: var(--teinte); stroke-width: 1.2; stroke-opacity: .38; }
+.sismo-epi.surveille .sismo-coeur { stroke: var(--jaune); stroke-width: 3; }
+.sismo-epi.emergent .sismo-coeur, .sismo-epi.etabli .sismo-coeur { stroke: var(--rose); stroke-width: 3.5; }
+.sismo-epi.emergent .sismo-onde, .sismo-epi.etabli .sismo-onde { stroke: var(--rose); stroke-opacity: .45; }
+.sismo-nom { font-size: 11.5px; font-weight: 600; fill: var(--marine); paint-order: stroke; stroke: #FBFAF6; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.sismo-epi:hover .sismo-coeur, .sismo-epi:focus-visible .sismo-coeur { stroke: var(--marine); stroke-width: 3; }
+.sismo-epi:focus-visible .sismo-onde { stroke: var(--marine); stroke-opacity: .7; }
+.sismo-replique { fill: none; stroke: var(--teinte); stroke-width: 2; opacity: 0; }
+.sismo-carte.vue .sismo-replique { animation: sismo-replique 4.5s ease-out infinite backwards; }
+@keyframes sismo-replique { 0% { transform: scale(1); opacity: .55; } 60%, 100% { transform: scale(2.6); opacity: 0; } }
+.sans-animation .sismo-replique { animation: none !important; }
+.sismo-bulle {
+  position: absolute; z-index: 2; max-width: 300px; padding: .6rem .8rem; border-radius: 8px 8px 18px 8px;
+  background: var(--marine); color: #fff; box-shadow: var(--ombre); font-size: .8rem; line-height: 1.4; pointer-events: none;
+  display: grid; gap: .15rem;
+}
+.sismo-bulle strong { font-family: var(--police-titre); color: var(--jaune); }
+.sismo-detail {
+  position: absolute; z-index: 3; top: 8px; right: 8px; bottom: 60px; width: min(380px, calc(100% - 16px));
+  overflow-y: auto; padding: 1rem 1.1rem; border-radius: 12px 12px 28px 12px; background: #fff; box-shadow: var(--ombre);
+}
+.sismo-detail h3 { margin: .2rem 0 .3rem; font-family: var(--police-titre); color: var(--marine); outline: none; padding-right: 2rem; }
+.sismo-detail-champ { margin: 0; font-size: .75rem; font-weight: 700; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .03em; }
+.sismo-detail-fermer { position: absolute; top: 8px; right: 8px; color: var(--marine); }
+.sismo-legende { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0; padding: .5rem 1.4rem .9rem; list-style: none; font-size: .74rem; color: var(--texte-doux); }
+.sismo-legende li { display: flex; align-items: center; gap: .4rem; }
+.sismo-legende span { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; }
+.lg-epi { background: var(--cyan); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--cyan); }
+.lg-ondes { border: 1.5px solid var(--cyan); box-shadow: 0 0 0 3px #FBFAF6, 0 0 0 4.5px rgba(78, 179, 197, .5); }
+.lg-tendance { background: var(--vert); border: 3px solid var(--rose); }
+.lg-surveille { background: var(--vert); border: 3px solid var(--jaune); }
+.lg-replique { border: 2px solid var(--orange); opacity: .7; }
+body.sismo-ouvert .visite-offre { display: none; }
+
+@media (max-width: 640px) {
+  .languettes.gauche {
+    top: auto; bottom: 0; left: 0; right: 0; width: auto;
+    height: calc(64px + env(safe-area-inset-bottom));
+    flex-direction: row; justify-content: space-around; align-items: flex-end; gap: 0;
+    padding: 0 4px env(safe-area-inset-bottom);
+    background: #fff; box-shadow: 0 -3px 12px rgba(17, 17, 86, .12);
+    pointer-events: auto; z-index: 46;
+  }
+  .languettes.gauche .languette { width: min(52px, 15vw); height: 46px; padding: 0; justify-content: center; border-radius: 14px; margin-bottom: 9px; }
+  .languettes.gauche .languette .nom { display: none; }
+  .languettes.gauche .compteur { top: 3px; right: 6px; }
+  /* À droite : deux languettes compactes, au-dessus de la barre. */
+  .languettes.droite { top: auto; bottom: calc(84px + env(safe-area-inset-bottom)); width: 40px; gap: 8px; z-index: 45; }
+  .languette.verticale { width: 40px; min-height: 0; height: 44px; padding: 0; justify-content: center; border-radius: 14px 0 0 14px; }
+  .languette.verticale .nom { display: none; }
+  .dock { bottom: calc(72px + env(safe-area-inset-bottom)); right: 48px; }
+  .sismo-tete { padding: .7rem .9rem .2rem; }
+  .sismo-tete h2 { font-size: 1.2rem; }
+  .sismo-legende { padding: .4rem .9rem .7rem; font-size: .68rem; }
 }
