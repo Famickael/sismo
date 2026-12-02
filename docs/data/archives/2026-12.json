@@ -1,0 +1,2607 @@
+{
+ "signaux": [
+  {
+   "id": "96665726370e8d25",
+   "titre_fr": "Management toxique et précarité : ce que montre la série « Dead-End Job »",
+   "resume_fr": "Un enseignant-chercheur en gestion s'appuie sur une série de fiction pour illustrer la précarisation du travail et les dérives managériales. Le texte relève de l'essai culturel et ne décrit aucune pratique nouvelle ni aucune observation de terrain. Il peut servir de support de discussion en formation au management, sans apporter de preuve.",
+   "affirmation": "Une série sud-coréenne à succès offrirait un miroir des dérives actuelles du travail (contrats courts, plateformes, management toxique) et des enseignements sur le management.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Les critiques du management toxique et des emplois vides de sens sont déjà largement documentées, par exemple par les travaux sur les « bullshit jobs ».",
+   "importance": 29,
+   "fiabilite": 18,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Commentaire sur le management toxique, la précarité et le travail à la tâche à partir d'une série ; touche au travail et à la santé au travail, de façon marginale.",
+     "importance": 19,
+     "fiabilite": 18,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les critiques du management toxique et des emplois vides de sens sont déjà largement documentées, par exemple par les travaux sur les « bullshit jobs ».",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 1
+     },
+     "raison_importance": "Le sujet est large mais traité à partir d'une fiction, sans changement de pratique décrit.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Essai d'un universitaire dans un média spécialisé, fondé sur l'analyse d'une œuvre de fiction et non sur des observations."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’article interroge le pouvoir de l’employeur lorsque des travailleurs endettés dépendent de missions très courtes.",
+     "importance": 39,
+     "fiabilite": 34,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le récit illustre un rapport de dépendance sans permettre de dater ou de mesurer une évolution des pratiques de management.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "La dépendance aux missions courtes concerne plusieurs métiers, mais la fiction donne peu de repères sur les pratiques des petites entreprises.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Un universitaire signe cette analyse en presse spécialisée et identifie les scènes commentées, sans observation de travailleurs en situation réelle."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "socio_economie_travail",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "monde",
+   "pays": "Corée du Sud",
+   "sujet_cle": "management-toxique-precarite",
+   "sujet_libelle": "Management toxique et précarité du travail",
+   "origine": {
+    "titre": "Management toxique, précarité et bullshit jobs : le miroir glaçant de la série « Dead-End Job »",
+    "url": "https://theconversation.com/management-toxique-precarite-et-bullshit-jobs-le-miroir-glacant-de-la-serie-dead-end-job-297338",
+    "source_nom": "The Conversation France (économie, travail)",
+    "source_id": "conversation-fr-economie",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-01",
+    "auteurs": "Oihab Allal-Chérif, Business Professor, Neoma Business School",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 29, fiabilité 18, verdict deja_connu ; divergences : importance, fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "management-precarite-toxique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "34bb1ff7992d26a3",
+   "titre_fr": "Autriche : l'ÖGPB consacre ses financements 2027 à la solidarité et à la cohésion sociale",
+   "resume_fr": "L'organisme autrichien de soutien à l'éducation politique des adultes fixe la solidarité et la cohésion sociale comme thème prioritaire de ses financements de projets pour 2027. Cela concerne les structures d'éducation des adultes qui déposent des projets. Le texte annonce une orientation de financement, sans décrire les dispositifs attendus ni les résultats visés.",
+   "affirmation": "L'organisme autrichien ÖGPB oriente en 2027 son soutien aux projets d'éducation politique des adultes vers la solidarité et la cohésion sociale.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Ce n'est qu'un appel à projets : on ne peut pas juger de la nouveauté avant de voir les projets financés.",
+   "importance": 32,
+   "fiabilite": 18,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Priorité de financement de projets en éducation politique des adultes en Autriche.",
+     "importance": 32,
+     "fiabilite": 18,
+     "verdict": "a_instruire",
+     "verdict_raison": "Ce n'est qu'un appel à projets : on ne peut pas juger de la nouveauté avant de voir les projets financés.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Orientation de financement nationale mais circonscrite, sans effet décrit sur les pratiques, et peu transposable aux TPE.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Brève d'une plateforme professionnelle qui annonce un appel, sans observations."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le financement vise des projets autrichiens d’éducation civique destinés aux adultes.",
+     "importance": 32,
+     "fiabilite": 54,
+     "verdict": "a_instruire",
+     "verdict_raison": "La priorité de financement est explicite, mais les projets qui la traduiront en pratiques de formation restent à connaître.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "La priorité concerne un programme autrichien dont la portée et les applications dans les petites entreprises restent indéterminées.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La plateforme spécialisée identifie le financeur, l’année et le thème, mais l’extrait ne donne ni règlement ni comparaison avec les priorités antérieures."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "europe",
+   "pays": "Autriche",
+   "sujet_cle": "education-politique-adultes",
+   "sujet_libelle": "Éducation politique des adultes",
+   "origine": {
+    "titre": "Solidarität und gesellschaftlicher Zusammenhalt: ÖGPB-Projektförderung 2027",
+    "url": "https://erwachsenenbildung.at/aktuell/nachrichten/20998-solidaritaet-und-gesellschaftlicher-zusammenhalt-oegpb-projektfoerderung-2027.php",
+    "source_nom": "erwachsenenbildung.at (Autriche)",
+    "source_id": "erwachsenenbildung-at",
+    "type_source": "plateforme",
+    "langue": "de",
+    "date_pub": "2026-12-01",
+    "auteurs": "",
+    "domaine_editorial": "erwachsenenbildung.at"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 32, fiabilité 18, verdict a_instruire ; divergences : fiabilite"
+    }
+   ],
+   "sujet_id": "adultes-education-politique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "7acc82c3c82b597d",
+   "titre_fr": "Autriche : une rencontre Ö-Cert sur le rôle de la formation des adultes pour la démocratie",
+   "resume_fr": "La rencontre annuelle d'Ö-Cert, le label qualité autrichien de la formation des adultes, a porté sur la place de cette formation dans une société démocratique. Le texte rend compte de l'événement sans en détailler les conclusions. Aucun changement de pratique ni aucune donnée ne sont présentés.",
+   "affirmation": "Lors d'une rencontre réunissant 120 participants à Salzbourg, des acteurs autrichiens ont débattu de la contribution de la formation des adultes à la démocratie.",
+   "verdict": "deja_connu",
+   "verdict_raison": "La mission démocratique de la formation des adultes est un thème ancien, porté depuis longtemps par l'éducation populaire.",
+   "importance": 19,
+   "fiabilite": 18,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Rencontre professionnelle sur le rôle de la formation des adultes dans la démocratie.",
+     "importance": 19,
+     "fiabilite": 18,
+     "verdict": "deja_connu",
+     "verdict_raison": "La mission démocratique de la formation des adultes est un thème ancien, porté depuis longtemps par l'éducation populaire.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Simple compte rendu d'un événement, sans contenu sur les pratiques.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Brève d'une plateforme professionnelle, sans résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La rencontre porte directement sur la contribution de la formation des adultes à la vie démocratique.",
+     "importance": 19,
+     "fiabilite": 54,
+     "verdict": "a_instruire",
+     "verdict_raison": "La tenue du débat est documentée, mais son contenu ne permet pas d’identifier une pratique pédagogique nouvelle.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "La portée documentée se limite aux 120 participants de cette rencontre autrichienne, sans pratique décrite pour d’autres organismes.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La plateforme spécialisée donne une date, un lieu et un effectif, sans préciser comment la participation a été comptée."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Autriche",
+   "sujet_cle": "education-politique-adultes",
+   "sujet_libelle": "Éducation politique des adultes",
+   "origine": {
+    "titre": "Demokratie braucht Erwachsenenbildung: Ö-Cert-Enquete 2026",
+    "url": "https://erwachsenenbildung.at/aktuell/nachrichten/21003-demokratie-braucht-erwachsenenbildung-oe-cert-enquete-2026.php",
+    "source_nom": "erwachsenenbildung.at (Autriche)",
+    "source_id": "erwachsenenbildung-at",
+    "type_source": "plateforme",
+    "langue": "de",
+    "date_pub": "2026-12-01",
+    "auteurs": "",
+    "domaine_editorial": "erwachsenenbildung.at"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 19, fiabilité 18, verdict deja_connu ; divergences : fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "adultes-education-politique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "5d25f12c34d576bc",
+   "titre_fr": "La baisse des démissions traduirait une résignation des salariés plutôt que leur satisfaction",
+   "resume_fr": "Un professeur de gestion des ressources humaines observe que les départs à l'initiative des salariés ont baissé de plus de 20 % entre 2022 et début 2026, d'après les données publiques. Il rejette deux lectures, le gel des recrutements et une stabilisation après une période d'essais, et soutient que les salariés restent par résignation, faute de bonne adéquation avec leur emploi. Cela intéresse les RH, les managers et les conseillers en évolution professionnelle. Le texte reçu est tronqué et ne montre pas l'étude d'adéquation sur laquelle repose cette thèse.",
+   "affirmation": "La baisse de plus de 20 % des départs volontaires depuis 2022 refléterait une résignation des salariés, mal ajustés à leur emploi, plutôt qu'une stabilité choisie.",
+   "verdict": "a_instruire",
+   "verdict_raison": "L'idée d'une résignation est plausible mais pas démontrée dans le texte fourni : impossible de dire si c'est un apport nouveau.",
+   "importance": 61,
+   "fiabilite": 44,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur la mobilité des salariés, leur adéquation avec leur emploi et la résignation au travail.",
+     "importance": 63,
+     "fiabilite": 44,
+     "verdict": "a_instruire",
+     "verdict_raison": "L'idée d'une résignation est plausible mais pas démontrée dans le texte fourni : impossible de dire si c'est un apport nouveau.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Concerne l'ensemble des salariés en France et propose une lecture nouvelle d'un indicateur RH courant, sans décrire de changement de pratique.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Tribune d'un universitaire appuyée sur des statistiques de la Dares, mais la mesure de l'adéquation entre les personnes et leur emploi n'est pas décrite dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le signal concerne la mobilité volontaire des salariés et la façon dont les employeurs interprètent leur maintien en poste.",
+     "importance": 59,
+     "fiabilite": 44,
+     "verdict": "a_instruire",
+     "verdict_raison": "Pour savoir si les salariés restent par résignation, il manque dans l’extrait leurs motifs de maintien en poste et leur lien avec la baisse observée.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Le recul observé en France intéresse de nombreux employeurs, y compris les petites entreprises qui cherchent à comprendre pourquoi leurs salariés restent.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Un chercheur en gestion publie des taux datés en presse spécialisée, mais l’extrait ne donne ni l’échantillon ni les résultats reliant le maintien en poste à la résignation."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "organisation_travail",
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "turnover-resignation-salaries",
+   "sujet_libelle": "Baisse du turnover et résignation des salariés",
+   "origine": {
+    "titre": "Le faible turnover des entreprises traduit moins un équilibre qu’une résignation",
+    "url": "https://theconversation.com/le-faible-turnover-des-entreprises-traduit-moins-un-equilibre-quune-resignation-293615",
+    "source_nom": "The Conversation France (économie, travail)",
+    "source_id": "conversation-fr-economie",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-11-30",
+    "auteurs": "Jean Pralong, Professeur de Gestion des Ressources Humaines, EM Normandie",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 61, fiabilité 44, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "resignation-salaries-turnover",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "72c7701ddd78be79",
+   "titre_fr": "Entreprises « zombies » : restructurer les effectifs progressivement plutôt que brutalement",
+   "resume_fr": "Avec la hausse des défaillances en 2026, des chercheurs en finance s'intéressent aux entreprises dites « zombies », maintenues en vie notamment par le prêt garanti par l'État. Ils avancent qu'une restructuration progressive des ressources humaines favoriserait mieux le redressement qu'une réduction massive des effectifs. L'extrait ne présente ni les données ni la méthode qui étayent cette thèse. Les conséquences sur le travail des salariés et sur l'accompagnement des personnes licenciées ne sont pas décrites.",
+   "affirmation": "Dans les entreprises non viables, une réduction d'effectifs trop forte nuirait autant au redressement qu'une adaptation insuffisante, d'où l'intérêt d'une restructuration progressive.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Le texte ne montre pas sur quelles preuves repose l'avantage d'une restructuration progressive, donc sa nouveauté ne peut pas être jugée.",
+   "importance": 50,
+   "fiabilite": 28,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Traite de la restructuration des effectifs dans les entreprises en difficulté et de ses effets sur l'emploi, mais sous un angle surtout financier.",
+     "importance": 46,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le texte ne montre pas sur quelles preuves repose l'avantage d'une restructuration progressive, donc sa nouveauté ne peut pas être jugée.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le sujet est massif en France, mais l'angle financier ne dit presque rien des gestes de travail ni de l'accompagnement.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Tribune de chercheurs dont l'extrait ne décrit ni les données ni la méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le rythme des suppressions de postes est une décision de restructuration qui touche directement l’emploi des salariés.",
+     "importance": 54,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "Il manque des résultats distinguant l’effet du rythme des suppressions de postes de celui du nombre total de postes supprimés.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Les arbitrages sur l’emploi touchent les entreprises françaises en difficulté, mais une petite équipe dispose de peu de latitude pour échelonner les suppressions de postes.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Des universitaires écrivent dans la presse spécialisée, mais l’extrait ne décrit ni les entreprises comparées ni leurs résultats après restructuration."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "restructuration-effectifs-entreprises",
+   "sujet_libelle": "Restructuration des effectifs en entreprise",
+   "origine": {
+    "titre": "Entreprises zombies : et si la clé du redressement était de restructurer… progressivement ?",
+    "url": "https://theconversation.com/entreprises-zombies-et-si-la-cle-du-redressement-etait-de-restructurer-progressivement-292790",
+    "source_nom": "The Conversation France (économie, travail)",
+    "source_id": "conversation-fr-economie",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-11-30",
+    "auteurs": "Éric Séverin, Professeur des Universités Finance - Comptabilité, Université de Lille, David Veganzones, Associate professor, ESCE International Business School, Xavier Brédart, Associate Professor, Un",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 50, fiabilité 28, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "effectifs-entreprises-restructuration",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ae48072742410a0e",
+   "titre_fr": "Baisse des crédits de l'insertion par l'activité économique en 2027 : comment les structures s'adaptent",
+   "resume_fr": "Le projet de loi de finances pour 2027 réduit d'environ 80 millions d'euros les crédits de l'insertion par l'activité économique. Ce secteur accompagne 310 000 personnes, et la baisse pourrait supprimer 4 000 emplois en insertion et plus de 10 000 parcours. Une chercheuse du Cnam étudie la façon dont un atelier et chantier d'insertion d'Emmaüs Solidarité réorganise ses pratiques avec les ressources dont il dispose. L'extrait cite surtout l'entretien avec le directeur et ne décrit pas encore les pratiques concrètes.",
+   "affirmation": "Face à une baisse de 5,9 % des crédits de l'IAE prévue pour 2027, les structures d'insertion s'adapteraient par le « bricolage », comme le montre l'étude de cas d'un chantier d'insertion d'Emmaüs Solidarité.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Le « bricolage » des organisations est une notion connue, et l'extrait ne montre pas encore quelles pratiques nouvelles en sortent.",
+   "importance": 68,
+   "fiabilite": 44,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Concerne l'insertion par l'activité économique, son financement public et l'adaptation des structures qui accompagnent vers l'emploi.",
+     "importance": 65,
+     "fiabilite": 44,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le « bricolage » des organisations est une notion connue, et l'extrait ne montre pas encore quelles pratiques nouvelles en sortent.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La mesure touche directement des centaines de milliers de parcours d'insertion en France et oblige les structures à réorganiser leurs pratiques.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Étude de cas unique par une universitaire ; l'extrait repose surtout sur un entretien avec un dirigeant."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le financement des structures d’insertion conditionne le nombre d’emplois et de parcours accessibles aux personnes accompagnées.",
+     "importance": 71,
+     "fiabilite": 44,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le cas présenté permet d’examiner la réponse d’un chantier, mais son effet sur la continuité des parcours reste à établir.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 4,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La baisse proposée concerne un dispositif national et pourrait réduire l’accès aux parcours locaux, tandis que les possibilités d’adaptation dépendent des ressources de chaque chantier.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La chercheuse identifie le projet budgétaire, le chantier et le dirigeant interrogé, mais l’extrait ne donne ni le calcul des pertes projetées ni les résultats de l’adaptation."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif",
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "insertion-activite-economique-financement",
+   "sujet_libelle": "Financement de l'insertion par l'activité économique",
+   "origine": {
+    "titre": "Le projet de loi de finances pour 2027 sonne-t-il la fin de l’insertion par l’activité économique ?",
+    "url": "https://theconversation.com/le-projet-de-loi-de-finances-pour-2027-sonne-t-il-la-fin-de-linsertion-par-lactivite-economique-294903",
+    "source_nom": "The Conversation France (économie, travail)",
+    "source_id": "conversation-fr-economie",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-11-30",
+    "auteurs": "Fadia Bahri Korbi, Maître de conférences en sciences de gestion, Conservatoire national des arts et métiers (CNAM)",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 68, fiabilité 44, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "activite-economique-financement-insertion",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "b4d61c6090aba21e",
+   "titre_fr": "Les sociétés coopératives d'intérêt collectif ont 25 ans : gouvernance partagée et sens du travail",
+   "resume_fr": "Les sociétés coopératives d'intérêt collectif fêtent leurs 25 ans. Elles sont environ 1 500 et emploient 18 000 salariés, des chiffres en forte hausse. Leur gouvernance associe salariés, bénéficiaires et acteurs publics, ce qui peut conduire à un surengagement et à une perte de sens au travail. L'extrait s'appuie sur les données de la CGSCOP, sans décrire l'enquête sur le vécu des salariés.",
+   "affirmation": "La gouvernance multi-parties prenantes des Scic, qui emploient 18 000 salariés, peut entraîner surengagement et perte de sens au travail.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Les Scic existent depuis 2001 et les tensions de la gouvernance coopérative sont documentées de longue date.",
+   "importance": 58,
+   "fiabilite": 47,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur la gouvernance partagée des Scic et ses effets sur le travail, comme le surengagement et la perte de sens.",
+     "importance": 55,
+     "fiabilite": 44,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les Scic existent depuis 2001 et les tensions de la gouvernance coopérative sont documentées de longue date.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le modèle est français, il concerne de petites structures territoriales et pose la question du sens du travail, mais reste limité en nombre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Article de chercheuses qui s'appuie sur des statistiques professionnelles ; la méthode sur le sens du travail n'est pas visible."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La participation des salariés aux décisions soulève une question de surengagement et de sens au travail.",
+     "importance": 60,
+     "fiabilite": 50,
+     "verdict": "deja_connu",
+     "verdict_raison": "Ce partage des décisions existe en droit français depuis 2001 et s’inspire d’expériences italiennes et belges antérieures.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 4,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Dans plusieurs secteurs français, ce modèle ancien donne aux salariés un rôle dans les décisions, transposable là où les statuts et les pratiques permettent ce partage.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Les autrices citent une source professionnelle pour les effectifs et des repères législatifs pour la gouvernance, mais aucune observation de salariés à l’appui du risque évoqué."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "socio_economie_travail",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "gouvernance-cooperative-sens-travail",
+   "sujet_libelle": "Gouvernance coopérative et sens du travail",
+   "origine": {
+    "titre": "Vingt-cinq ans après sa création, la société coopérative d’intérêt collectif reste méconnue",
+    "url": "https://theconversation.com/vingt-cinq-ans-apres-sa-creation-la-societe-cooperative-dinteret-collectif-reste-meconnue-296861",
+    "source_nom": "The Conversation France (économie, travail)",
+    "source_id": "conversation-fr-economie",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-11-30",
+    "auteurs": "Mathilde Gouteux, Docteure en sciences de gestion, Aix-Marseille Université (AMU), Delphine Vallade, Maîtresse de conférence, Université Paul Valéry – Montpellier III, Nadine Richez-Battesti, Maître d",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 47, verdict deja_connu"
+    }
+   ],
+   "sujet_id": "cooperative-gouvernance-sens-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "edb4f964a6c45fbd",
+   "titre_fr": "Les détecteurs de textes écrits par IA reposent sur une conception dépassée de la collaboration humain-IA",
+   "resume_fr": "Un chercheur en sciences de l'éducation soutient qu'utiliser des détecteurs de texte IA pour évaluer un travail intellectuel repose sur une vision dépassée, centrée sur l'origine du texte. À partir d'une typologie en trois régimes d'usage (prothèse, orthèse, auxèse), il montre que des usages différents peuvent produire le même texte final. Des essais exploratoires avec un détecteur illustrent la sensibilité au contexte, sans valeur de test de performance. Il propose de documenter le processus intellectuel comme preuve complémentaire et trace un programme de recherche.",
+   "affirmation": "Les détecteurs de textes rédigés par IA ne peuvent pas identifier le mode de collaboration humain-IA à partir du seul texte final, et une documentation réflexive du processus devrait les compléter dans l'évaluation.",
+   "verdict": "a_instruire",
+   "verdict_raison": "La proposition de passer de la détection du texte à la documentation du processus est stimulante, mais elle reste une hypothèse sans mise à l'épreuve.",
+   "importance": 64,
+   "fiabilite": 55,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur l'évaluation du travail intellectuel à l'heure de l'IA générative, une question centrale pour la formation et la certification des adultes.",
+     "importance": 65,
+     "fiabilite": 50,
+     "verdict": "a_instruire",
+     "verdict_raison": "La proposition de passer de la détection du texte à la documentation du processus est stimulante, mais elle reste une hypothèse sans mise à l'épreuve.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "La question concerne toute évaluation en formation et en certification et déplace la preuve du produit vers le processus, mais reste conceptuelle.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Article théorique d'un universitaire déposé sur HAL ; les essais sont exploratoires et leurs limites sont explicitement reconnues."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le texte examine les preuves utilisables pour évaluer la contribution d’une personne à un travail intellectuel réalisé avec une IA.",
+     "importance": 64,
+     "fiabilite": 60,
+     "verdict": "a_instruire",
+     "verdict_raison": "La limite de la détection est explicitée, mais il reste à vérifier si documenter les choix aide effectivement un évaluateur à apprécier la contribution humaine.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 4
+     },
+     "raison_importance": "Demander aux auteurs de rendre compte de leurs choix modifierait l’évaluation de nombreuses tâches rédactionnelles et paraît accessible aux petites équipes, sans terrain national précisé.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’article de recherche déposé en archive ouverte expose l’argument logique et la portée exploratoire des essais, sans établir la performance du détecteur ni celle de la méthode proposée."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "travail_changement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education",
+    "ergonomie_design"
+   ],
+   "objet": [
+    "ia",
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "evaluation-travail-ia-generative",
+   "sujet_libelle": "Évaluer le travail intellectuel avec l'IA générative",
+   "origine": {
+    "titre": "Claiming to Detect AI-Written Texts: An Already Obsolete Conception of Working with LLMs? -Extended Bilingual Research Edition (L'Esprit d'Archimède, 2026, 16)",
+    "url": "https://hal.science/hal-05887229v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-11-30",
+    "auteurs": "Olivier Las Vergnas",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 64, fiabilité 55, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "evaluation-generative-ia-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "15f88725eb055f4d",
+   "titre_fr": "La stimulation du nerf médian améliore-t-elle la mesure de la charge mentale par EEG ? Étude pilote",
+   "resume_fr": "Des chercheurs ont testé si une stimulation du nerf médian, utilisée comme sonde cognitive, aide à estimer la charge mentale par électroencéphalographie (EEG) pendant une tâche de mémoire. Avec trois participants, les classifieurs n'obtiennent pas de meilleurs résultats sous stimulation, et aucun résultat ne résiste à la correction statistique. Les auteurs concluent qu'il faut d'autres analyses et un échantillon plus large. Il n'y a pas d'application au travail à court terme.",
+   "affirmation": "Sur 3 participants, ajouter une stimulation du nerf médian n'améliore pas de façon nette le décodage EEG de la charge de mémoire de travail.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Étude pilote sur trois personnes aux résultats non significatifs : impossible de dire si la méthode apporte quelque chose.",
+   "importance": 28,
+   "fiabilite": 63,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Recherche en neurosciences sur la mesure de la charge mentale, utile pour la santé au travail et l'ergonomie cognitive.",
+     "importance": 26,
+     "fiabilite": 60,
+     "verdict": "a_instruire",
+     "verdict_raison": "Étude pilote sur trois personnes aux résultats non significatifs : impossible de dire si la méthode apporte quelque chose.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 3,
+      "transferabilite": 0
+     },
+     "raison_importance": "Recherche de laboratoire très en amont, sans lien direct avec les pratiques de travail ou de formation.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Équipe de recherche publique ; l'échantillon minuscule ne permet pas de conclure, mais les limites sont exposées honnêtement."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le pilote teste une méthode de mesure de la charge mentale, pertinente pour l’ergonomie cognitive, avec une portée encore limitée au laboratoire.",
+     "importance": 31,
+     "fiabilite": 66,
+     "verdict": "a_instruire",
+     "verdict_raison": "La comparaison ne montre aucun gain constant et l’effectif reste trop faible pour conclure sur l’intérêt de la stimulation.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 3,
+      "proximite": 1,
+      "transferabilite": 1
+     },
+     "raison_importance": "La stimulation modifie un protocole de laboratoire dont le terrain géographique reste inconnu et dont l’équipement à 64 électrodes limite le transfert aux petites entreprises.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Les chercheurs décrivent la comparaison chez les mêmes participants, la validation par blocs et les limites statistiques, mais l’effectif de trois personnes limite fortement la généralisation."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "neuro_cognition"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "mesure-charge-mentale-eeg",
+   "sujet_libelle": "Mesure de la charge mentale par EEG",
+   "origine": {
+    "titre": "Exploring the Contribution of Median Nerve Stimulation to EEG-Based Mental Workload Decoding: A Pilot Study",
+    "url": "https://inria.hal.science/hal-05868913v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-11-30",
+    "auteurs": "Pierre-Baptiste Mathieu de Carvalho, Fabien Lotte, Sébastien Rimbert",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 28, fiabilité 63, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "charge-eeg-mentale-mesure",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "fc7918975e9fcdf1",
+   "titre_fr": "Royaume-Uni : le taux de jeunes NEET reste à 12,7 % et le Learning and Work Institute appelle à élargir l'accompagnement",
+   "resume_fr": "Un institut britannique spécialisé commente les derniers chiffres officiels sur les jeunes ni en emploi, ni en études, ni en formation. Le taux baisse légèrement mais reste loin de l'objectif de 5 % fixé par la revue Milburn. L'institut demande d'ouvrir l'accompagnement vers l'emploi à tous les jeunes, de développer les aides à l'embauche et de créer davantage de places de formation. Il s'agit d'une prise de position, sans analyse nouvelle.",
+   "affirmation": "D'après les derniers chiffres de l'ONS, 12,7 % des jeunes sont NEET au Royaume-Uni, et l'institut estime qu'il faut ouvrir l'accompagnement vers l'emploi à tous les jeunes, et pas seulement aux allocataires, pour passer sous les 10 %.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Ce texte commente un chiffre et reprend des leviers de politique d'emploi connus depuis longtemps ; il ne propose aucune pratique nouvelle.",
+   "importance": 50,
+   "fiabilite": 39,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Politique d'emploi et d'insertion des jeunes adultes NEET au Royaume-Uni.",
+     "importance": 42,
+     "fiabilite": 34,
+     "verdict": "deja_connu",
+     "verdict_raison": "Ce texte commente un chiffre et reprend des leviers de politique d'emploi connus depuis longtemps ; il ne propose aucune pratique nouvelle.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le sujet concerne beaucoup de jeunes, mais le texte se limite à une réaction chiffrée et à des recommandations générales.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Commentaire d'une organisation reconnue sur une statistique officielle, sans démonstration propre."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’ouverture de l’aide à l’emploi aux jeunes non allocataires concerne directement l’insertion des jeunes adultes.",
+     "importance": 58,
+     "fiabilite": 44,
+     "verdict": "a_instruire",
+     "verdict_raison": "Il manque des résultats sur les jeunes que le service pourrait atteindre en ouvrant ses portes aux non-allocataires.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’élargissement proposé modifierait l’accès à un service national, mais sa mise en œuvre dépend du financement public et des règles d’éligibilité.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut rapporte une statistique publique identifiable, mais le taux agrégé ne mesure pas l’effet d’une ouverture de l’accompagnement."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Royaume-Uni",
+   "sujet_cle": "jeunes-neet-politiques-emploi",
+   "sujet_libelle": "Jeunes NEET et politiques d'insertion",
+   "origine": {
+    "titre": "Responding to the latest NEET data, November 2026",
+    "url": "https://learningandwork.org.uk/responding-to-the-latest-neet-data-november-2026/",
+    "source_nom": "Learning and Work Institute",
+    "source_id": "learning-work",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-11-26",
+    "auteurs": "Lucy Vigar",
+    "domaine_editorial": "org.uk"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 50, fiabilité 39, verdict deja_connu ; divergences : importance, verdict"
+    }
+   ],
+   "sujet_id": "emploi-jeunes-neet-politiques",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "3a0b44706a45da91",
+   "titre_fr": "Autriche : le centre VISTA reçoit le prix d'État de l'éducation des adultes pour sa médiation scientifique",
+   "resume_fr": "Un centre autrichien de médiation scientifique reçoit le prix d'État de l'éducation des adultes dans la catégorie « formation scientifique ». Ses activités cherchent à relier la recherche fondamentale aux questions et aux expériences des visiteurs adultes. Le texte ne décrit ni la méthode ni les effets observés.",
+   "affirmation": "Le centre VISTA, récompensé par le prix d'État autrichien 2026, propose une éducation scientifique pour adultes qui relie la recherche fondamentale aux questions et aux expériences des visiteurs.",
+   "verdict": "effet_annonce",
+   "verdict_raison": "Le texte annonce une récompense sans dire ce qui change concrètement dans la pratique ni sur quelle preuve repose ce prix.",
+   "importance": 40,
+   "fiabilite": 23,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Prix d'État autrichien de l'éducation des adultes, décerné à un dispositif de médiation scientifique pour adultes.",
+     "importance": 33,
+     "fiabilite": 18,
+     "verdict": "effet_annonce",
+     "verdict_raison": "Le texte annonce une récompense sans dire ce qui change concrètement dans la pratique ni sur quelle preuve repose ce prix.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Dispositif local de culture scientifique, peu décrit et éloigné des entreprises de proximité.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Annonce brève d'un prix, sans aucune description de méthode ni de résultat."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le signal décrit une démarche de médiation scientifique reconnue dans le champ de l’éducation des adultes.",
+     "importance": 46,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le prix reconnaît la démarche du centre, mais le texte ne permet de juger ni son originalité pédagogique ni ses effets.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Partir des questions des participants est praticable en formation de proximité, mais l’exemple se limite à un centre et détaille peu l’animation.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La plateforme spécialisée identifie le prix et le centre lauréat, sans décrire de séance ni de résultat auprès des visiteurs."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Autriche",
+   "sujet_cle": "mediation-scientifique-adultes",
+   "sujet_libelle": "Médiation scientifique pour adultes",
+   "origine": {
+    "titre": "Wenn Wissenschaft zum Gespräch wird: Das VISTA Science Experience Center",
+    "url": "https://erwachsenenbildung.at/aktuell/nachrichten/20999-wenn-wissenschaft-zum-gespraech-wird-das-vista-science-experience-center.php",
+    "source_nom": "erwachsenenbildung.at (Autriche)",
+    "source_id": "erwachsenenbildung-at",
+    "type_source": "plateforme",
+    "langue": "de",
+    "date_pub": "2026-11-26",
+    "auteurs": "",
+    "domaine_editorial": "erwachsenenbildung.at"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 40, fiabilité 23, verdict effet_annonce ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "adultes-mediation-scientifique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "78661bd0ed15e677",
+   "titre_fr": "Jeunes NEET : la garantie proposée par la revue Milburn reprend le New Deal des années 1990, avec des effets incertains",
+   "resume_fr": "Deux chercheurs de l'Université de Westminster comparent la garantie jeunes proposée par la revue Milburn au New Deal for Young People des années 1990, qui combinait accompagnement, choix entre plusieurs options et sanctions. S'appuyant sur leurs évaluations de ce programme, ils jugent que les résultats annoncés ne sont pas étayés par les faits. Ils insistent sur le manque d'emplois et sur le coût élevé de la réforme. L'article éclaire ce qu'une politique d'insertion peut raisonnablement produire.",
+   "affirmation": "Des chercheurs spécialistes de l'évaluation estiment que la garantie jeunes proposée par la revue Milburn ressemble au New Deal for Young People des années 1990 et que les données d'évaluation ne permettent pas de promettre 440 000 emplois supplémentaires d'ici 2036.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Les auteurs montrent que la réforme proposée reprend en grande partie un programme déjà mis en place et évalué dans les années 1990.",
+   "importance": 52,
+   "fiabilite": 57,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Évaluation des politiques d'insertion des jeunes adultes NEET au Royaume-Uni.",
+     "importance": 48,
+     "fiabilite": 54,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les auteurs montrent que la réforme proposée reprend en grande partie un programme déjà mis en place et évalué dans les années 1990.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le sujet concerne un million de jeunes, et le texte éclaire de façon utile, par l'évaluation passée, une réforme d'une ampleur nationale.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Les auteurs sont des chercheurs qui s'appuient sur leurs évaluations antérieures, mais l'extrait ne détaille pas les données utilisées."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La garantie envisagée combine accompagnement, formation et accès à un emploi rémunéré pour des jeunes, dont des adultes.",
+     "importance": 57,
+     "fiabilite": 60,
+     "verdict": "deja_connu",
+     "verdict_raison": "Dès les années 1990, le New Deal for Young People associait un accompagnement à des options de formation ou d’emploi subventionné pour les chômeurs de 18 à 24 ans.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "La garantie vise un public nombreux et organise plusieurs voies vers l’emploi, mais elle reprend un précédent national et dépend de places financées.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Les chercheurs détaillent les composantes communes aux deux programmes, mais l’extrait ne chiffre pas les effets des évaluations antérieures."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Royaume-Uni",
+   "sujet_cle": "jeunes-neet-politiques-emploi",
+   "sujet_libelle": "Jeunes NEET et politiques d'insertion",
+   "origine": {
+    "titre": "Solving the Neet crisis may come with a price tag the government can’t afford",
+    "url": "https://theconversation.com/solving-the-neet-crisis-may-come-with-a-price-tag-the-government-cant-afford-297332",
+    "source_nom": "The Conversation UK (éducation)",
+    "source_id": "conversation-uk",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-11-25",
+    "auteurs": "Peter Urwin, Director, Centre for Employment Research, University of Westminster, Richard Dorsett, Professor of Economic Evaluation, University of Westminster",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 52, fiabilité 57, verdict deja_connu"
+    }
+   ],
+   "sujet_id": "emploi-jeunes-neet-politiques",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "7ce385037afbed86",
+   "titre_fr": "La pédagogie chaordique : faire émerger l'ordre du désordre en formation",
+   "resume_fr": "Cette tribune présente la pédagogie chaordique, qui cherche à articuler structure et désordre dans l'apprentissage. L'auteur suggère que ses enjeux sont collectifs autant qu'individuels. Le texte disponible ne décrit ni dispositif ni observation.",
+   "affirmation": "Le texte avance que la pédagogie dite chaordique, qui articule ordre et chaos, a des enjeux qui dépassent l'apprentissage individuel.",
+   "verdict": "a_instruire",
+   "verdict_raison": "L'extrait est trop court pour dire en quoi cette approche se distingue des pédagogies de la complexité déjà connues.",
+   "importance": 14,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Réflexion sur des approches pédagogiques en formation, publiée par un spécialiste de la formation des adultes.",
+     "importance": 27,
+     "fiabilite": 18,
+     "verdict": "a_instruire",
+     "verdict_raison": "L'extrait est trop court pour dire en quoi cette approche se distingue des pédagogies de la complexité déjà connues.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 1
+     },
+     "raison_importance": "Réflexion conceptuelle peu développée dans l'extrait, sans application décrite.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Tribune de réflexion dans la presse spécialisée, sans observation."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "L’extrait évoque une pédagogie générale sans identifier de public adulte ni d’application en formation professionnelle.",
+     "importance": 0,
+     "fiabilite": 0,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’extrait ne décrit aucune mise en pratique auprès d’adultes.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le rattachement à la formation des adultes reste indéterminé.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Signal hors périmètre, non évalué."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "pedagogie-chaordique",
+   "sujet_libelle": "Pédagogie chaordique",
+   "origine": {
+    "titre": "Le chaordisme, l'art de faire émerger l'ordre du désordre",
+    "url": "https://cursus.edu/fr/37088/le-chaordisme-lart-de-faire-emerger-lordre-du-desordre",
+    "source_nom": "Thot Cursus",
+    "source_id": "thot-cursus",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-11-24",
+    "auteurs": "Denis Cristol",
+    "domaine_editorial": "cursus.edu"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 14, fiabilité 0, verdict a_instruire ; divergences : pertinence, importance, fiabilite"
+    }
+   ],
+   "sujet_id": "chaordique-pedagogie",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "e30beb2931e93bbd",
+   "titre_fr": "Ce qui fonctionne pour accompagner la reconversion à l'échelle locale : revue rapide des preuves",
+   "resume_fr": "Le Learning and Work Institute publie une revue rapide des preuves sur les programmes locaux de reconversion menés dans les pays de l'OCDE, pour les personnes âgées de 16 ans à l'âge de la retraite, en emploi ou non. Le rapport repère les caractéristiques efficaces des programmes, le rôle du contexte local et des publics, ainsi que les conditions de mise en œuvre. Il évalue la solidité des preuves pour chaque élément et s'adresse aux acteurs locaux comme aux décideurs. L'extrait ne donne pas encore les conclusions détaillées.",
+   "affirmation": "Une revue rapide des évaluations de programmes locaux de reconversion dans les pays de l'OCDE repère les caractéristiques de conception et de mise en œuvre associées à leur efficacité, et note la solidité des preuves pour chacune.",
+   "verdict": "amelioration",
+   "verdict_raison": "Le rapport n'invente pas de pratique nouvelle, mais il rassemble et hiérarchise les preuves disponibles, ce qui aide à mieux concevoir les programmes de reconversion.",
+   "importance": 54,
+   "fiabilite": 57,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Synthèse de preuves sur les programmes locaux de reconversion professionnelle des adultes.",
+     "importance": 62,
+     "fiabilite": 60,
+     "verdict": "amelioration",
+     "verdict_raison": "Le rapport n'invente pas de pratique nouvelle, mais il rassemble et hiérarchise les preuves disponibles, ce qui aide à mieux concevoir les programmes de reconversion.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le sujet touche toute la population active, et les recommandations opérationnelles peuvent servir aux territoires et aux branches.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La méthode de revue est annoncée et la solidité des preuves est notée, mais l'extrait ne présente pas les résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La revue porte sur la conception locale de formations de reconversion pour des personnes en emploi ou hors emploi.",
+     "importance": 46,
+     "fiabilite": 54,
+     "verdict": "a_instruire",
+     "verdict_raison": "Pour identifier un progrès concret, il faudrait connaître les modalités associées à de meilleurs résultats et les contextes dans lesquels elles fonctionnent.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "Les acteurs de branches et de territoires peuvent mobiliser cette approche pour concevoir des formations, même si les modalités à reprendre restent peu détaillées.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut précise la population, le périmètre OCDE et le type de synthèse, mais l’extrait omet les critères de sélection et les résultats des études."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Royaume-Uni",
+   "sujet_cle": "reconversion-professionnelle-territoriale",
+   "sujet_libelle": "Reconversion professionnelle à l'échelle locale",
+   "origine": {
+    "titre": "What works in supporting people to retrain at the local level",
+    "url": "https://learningandwork.org.uk/what-works-in-supporting-people-to-retrain-at-the-local-level/",
+    "source_nom": "Learning and Work Institute",
+    "source_id": "learning-work",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-11-24",
+    "auteurs": "Megan Bryan",
+    "domaine_editorial": "org.uk"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 54, fiabilité 57, verdict amelioration ; divergences : importance, verdict"
+    }
+   ],
+   "sujet_id": "professionnelle-reconversion-territoriale",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "29f1fafe19cdf8e6",
+   "titre_fr": "Décrochage, césure, réorientation : les pauses deviennent une étape de l'entrée dans la vie adulte",
+   "resume_fr": "Une sociologue rapproche des situations habituellement étudiées séparément : décrochage universitaire, année de césure, départ d'un premier emploi, reprise d'études. Ses enquêtes montrent un même geste, suspendre sa trajectoire pour la repenser, qui devient une étape ordinaire de la jeunesse. Ces pauses sont plus ou moins valorisées selon les ressources familiales et économiques des jeunes. Pour les acteurs de l'orientation et de l'insertion, cela invite à considérer les parcours non linéaires comme normaux plutôt que comme des échecs.",
+   "affirmation": "À partir d'enquêtes qualitatives auprès de jeunes en pause dans leurs études ou leur premier emploi, l'autrice soutient que suspendre son parcours devient une étape à part entière de l'entrée dans l'âge adulte, valorisée différemment selon les ressources sociales.",
+   "verdict": "amelioration",
+   "verdict_raison": "L'idée de parcours non linéaires est connue, mais regrouper toutes ces pauses en une seule étape de vie offre une lecture plus fine aux conseillers et aux professionnels de l'insertion.",
+   "importance": 59,
+   "fiabilite": 54,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur les transitions vers l'emploi, les réorientations et les ruptures professionnelles des jeunes adultes.",
+     "importance": 56,
+     "fiabilite": 54,
+     "verdict": "amelioration",
+     "verdict_raison": "L'idée de parcours non linéaires est connue, mais regrouper toutes ces pauses en une seule étape de vie offre une lecture plus fine aux conseillers et aux professionnels de l'insertion.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Cette lecture renouvelle la manière d'interpréter les transitions des jeunes en France et sert l'orientation, mais elle ne propose pas de pratique précise.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Les enquêtes qualitatives d'une chercheuse soutiennent la thèse, mais leur protocole est peu détaillé dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les enquêtes relient les interruptions d’études aux bifurcations du premier emploi et à l’orientation professionnelle des jeunes adultes.",
+     "importance": 62,
+     "fiabilite": 54,
+     "verdict": "a_instruire",
+     "verdict_raison": "Les enquêtes éclairent le sens des pauses, mais leur effet sur les pratiques d’orientation reste à étudier.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cette lecture des interruptions peut aider les accompagnateurs à comprendre une rupture en début de parcours, notamment en alternance, même si aucune pratique de conseil n’est testée.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La sociologue s’appuie sur deux enquêtes et illustre les parcours, mais l’extrait ne précise ni les effectifs ni le recrutement ni la méthode d’analyse."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "parcours-non-lineaires-jeunes-adultes",
+   "sujet_libelle": "Pauses et bifurcations dans les parcours des jeunes",
+   "origine": {
+    "titre": "Décrochage, césure, réorientation : ces « pauses » qui redéfinissent l’entrée dans l’âge adulte",
+    "url": "https://theconversation.com/decrochage-cesure-reorientation-ces-pauses-qui-redefinissent-lentree-dans-lage-adulte-293058",
+    "source_nom": "The Conversation France (éducation)",
+    "source_id": "conversation-fr-education",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-11-23",
+    "auteurs": "Sandra Gaviria, Professeure de sociologie, Université Le Havre Normandie",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 59, fiabilité 54, verdict amelioration ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "adultes-jeunes-lineaires-non-parcours",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ab836bcb4719bb01",
+   "titre_fr": "Organiser le dialogue professionnel sur la qualité du travail pour transformer l'organisation : une recherche-intervention",
+   "resume_fr": "Un ergonome rend compte d'une recherche-intervention de deux ans dans une collectivité territoriale, où un dispositif de dialogue professionnel sur la qualité du travail a été conçu puis expérimenté. Le dispositif a permis aux collectifs de terrain et à la ligne hiérarchique d'agir ensemble sur la qualité du travail et sur ses conséquences au-delà de l'organisation. L'auteur relie cette démarche à la santé, à l'efficacité et à la soutenabilité du travail, qu'il réunit sous l'idée d'une écologie du travail. Le résumé ne présente pas de résultats chiffrés.",
+   "affirmation": "Une recherche-intervention de deux ans dans une collectivité territoriale montre qu'organiser méthodiquement le dialogue professionnel sur le travail bien fait permet aux agents de terrain et à la hiérarchie de dépasser ensemble les frontières de l'organisation pour agir sur la qualité du travail et ses effets.",
+   "verdict": "amelioration",
+   "verdict_raison": "Le dialogue sur le travail bien fait est une démarche déjà connue en clinique du travail et en ergonomie ; ce texte l'étend à l'organisation entière et à ses effets au-delà de ses frontières.",
+   "importance": 69,
+   "fiabilite": 58,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Recherche-intervention en ergonomie sur le dialogue professionnel, la qualité du travail et la santé dans une organisation.",
+     "importance": 69,
+     "fiabilite": 58,
+     "verdict": "amelioration",
+     "verdict_raison": "Le dialogue sur le travail bien fait est une démarche déjà connue en clinique du travail et en ergonomie ; ce texte l'étend à l'organisation entière et à ses effets au-delà de ses frontières.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 4,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La démarche transforme les rôles entre agents de terrain et hiérarchie sur un terrain français, et elle peut être transposée à d'autres organisations.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La recherche-intervention de deux ans est adaptée pour établir des changements d'organisation, mais le résumé ne donne ni le protocole ni les résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La recherche-intervention étudie comment des équipes de terrain et leur hiérarchie peuvent agir ensemble sur la qualité du travail.",
+     "importance": 69,
+     "fiabilite": 58,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’expérimentation est décrite, mais il manque un exemple montrant ce que les agents et l’encadrement ont effectivement pu décider ou modifier ensemble.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 4,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Associer agents et encadrement aux décisions sur le travail peut modifier leurs rôles, mais le transfert depuis une seule collectivité dépend des marges de décision locales.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le dépôt de recherche identifie l’auteur, le terrain et les deux années d’intervention, mais le résumé ne précise ni les observations recueillies ni les changements obtenus."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "ergonomie_design",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "dialogue-professionnel-qualite-travail",
+   "sujet_libelle": "Dialogue professionnel sur la qualité du travail",
+   "origine": {
+    "titre": "Transformer l'organisation par et pour le dialogue professionnel sur la qualité du travail : un moyen de développer une écologie du travail ?",
+    "url": "https://shs.hal.science/halshs-05877578v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "2026-11-23",
+    "auteurs": "Damien Cromer",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 69, fiabilité 58, verdict amelioration ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "dialogue-professionnel-qualite-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "11af13662040f070",
+   "titre_fr": "Alternance : faciliter les transitions entre centre de formation et entreprise, une revue de travaux",
+   "resume_fr": "Les auteurs font la synthèse des recherches sur une difficulté connue de l'alternance : relier ce qui s'apprend en centre de formation et ce qui s'apprend au travail. Une première partie explique cette difficulté par des écarts de logique didactique et d'identité entre l'école et l'entreprise. Une seconde partie recense des concepts et des dispositifs d'ingénierie pensés pour faciliter le passage d'un lieu à l'autre. C'est une revue de littérature, sans données nouvelles, utile aux formateurs, tuteurs et concepteurs de parcours en alternance.",
+   "affirmation": "Les difficultés d'articulation entre apprentissages en centre de formation et en situation de travail tiennent à des écarts didactiques et identitaires entre institutions, et des concepts et ingénieries existent pour favoriser des apprentissages plus intégratifs.",
+   "verdict": "deja_connu",
+   "verdict_raison": "La difficulté d'articuler école et entreprise dans l'alternance est documentée depuis les premiers travaux sur le sujet, et l'article synthétise ces travaux sans proposer de dispositif inédit.",
+   "importance": 62,
+   "fiabilite": 56,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Synthèse de recherches sur l'articulation entre centre de formation et lieu de travail dans l'alternance, cœur de la formation professionnelle des adultes.",
+     "importance": 69,
+     "fiabilite": 54,
+     "verdict": "deja_connu",
+     "verdict_raison": "La difficulté d'articuler école et entreprise dans l'alternance est documentée depuis les premiers travaux sur le sujet, et l'article synthétise ces travaux sans proposer de dispositif inédit.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "L'alternance concerne un très grand nombre d'apprentis et d'entreprises de proximité, et la revue outille directement l'ingénierie des parcours, sans apporter de pratique nouvelle.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Revue de travaux de chercheurs en didactique déposée sur une archive ouverte, dont le résumé ne précise ni la méthode de sélection des études ni le support de publication."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La revue traite d’une difficulté pédagogique propre à l’alternance, celle de mobiliser en entreprise les acquis du centre de formation et réciproquement.",
+     "importance": 56,
+     "fiabilite": 58,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les premières recherches sur l’alternance décrivaient déjà la difficulté de relier les deux lieux de formation, et la revue rassemble les réponses pédagogiques étudiées depuis.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 4
+     },
+     "raison_importance": "L’articulation entre centre et entreprise concerne de nombreuses formations et leurs tuteurs, y compris en TPE, mais la difficulté est ancienne et le terrain des travaux recensés reste indéterminé.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Les chercheurs signent une synthèse déposée en archive ouverte dont l’extrait expose les axes d’analyse sans détailler la sélection des travaux ni les résultats par dispositif."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "alternance-integration-savoirs",
+   "sujet_libelle": "Articulation des savoirs dans l'alternance",
+   "origine": {
+    "titre": "Faciliter les transitions et l'intégration des savoirs dans les formations en alternance : une revue de travaux",
+    "url": "https://ube.hal.science/hal-05869920v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "Laurent Veillard, Jean-François Métral, Océane Vilches, Lucile Vadcard",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 62, fiabilité 56, verdict deja_connu"
+    }
+   ],
+   "sujet_id": "alternance-integration-savoirs",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "fdc1c6bb678ea3b3",
+   "titre_fr": "Modes d'exercice des médecins généralistes diplômés à Nantes en 2019, trois ans après l'internat",
+   "resume_fr": "Une thèse décrit ce que sont devenus les médecins généralistes diplômés à Nantes en 2019, environ trois ans après la fin de leur internat. Un questionnaire, auquel 94 % de la promotion a répondu, montre que près de sept sur dix exercent en cabinet, mais qu'un quart seulement s'est installé en libéral, plus de la moitié restant remplaçants. Le résultat éclaire les choix de début de carrière dans un métier en tension. Il s'agit d'une description sur une seule promotion, sans explication des choix.",
+   "affirmation": "Trois ans après l'internat, la majorité des jeunes généralistes nantais exercent en cabinet, mais surtout comme remplaçants plutôt qu'en installation libérale, d'après un questionnaire déclaratif.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Le recul de l'installation libérale chez les jeunes généralistes au profit du remplacement est une tendance déjà largement documentée, que l'étude confirme localement.",
+   "importance": 40,
+   "fiabilite": 56,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Étude de l'insertion professionnelle et des modes d'exercice de jeunes médecins généralistes trois ans après leur diplôme.",
+     "importance": 35,
+     "fiabilite": 56,
+     "verdict": "deja_connu",
+     "verdict_raison": "Le recul de l'installation libérale chez les jeunes généralistes au profit du remplacement est une tendance déjà largement documentée, que l'étude confirme localement.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 1
+     },
+     "raison_importance": "Sujet d'insertion utile pour un métier en tension, mais limité à une promotion locale et sans lien direct avec les pratiques de formation ou d'accompagnement.",
+     "notes_fiabilite": {
+      "provenance": 2,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Thèse d'exercice avec un questionnaire descriptif à fort taux de réponse, mais déclaratif et limité à une seule promotion."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête décrit l’entrée dans la vie professionnelle de médecins généralistes après leur internat.",
+     "importance": 45,
+     "fiabilite": 74,
+     "verdict": "a_instruire",
+     "verdict_raison": "La répartition des statuts renseigne sur cette promotion, mais il faudrait un autre point de comparaison pour savoir si l’entrée dans le métier évolue.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le statut d’exercice distingue plusieurs formes d’entrée dans le métier, mais les chiffres concernent une seule promotion française et des statuts propres au secteur médical.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Ce travail universitaire signé précise la cohorte, le recrutement et la participation, avec des résultats déclaratifs recueillis à une seule date auprès des personnes recontactables."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "organisation_travail",
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "insertion-jeunes-medecins",
+   "sujet_libelle": "Insertion professionnelle des jeunes médecins généralistes",
+   "origine": {
+    "titre": "Devenir professionnel des internes de médecine générale diplômés à Nantes en 2019",
+    "url": "https://dumas.ccsd.cnrs.fr/dumas-05882734v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "Tiphanie Kerdreux",
+    "domaine_editorial": "cnrs.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 40, fiabilité 56, verdict deja_connu ; divergences : fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "insertion-jeunes-medecins",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "676dab0d142e2deb",
+   "titre_fr": "Leadership participatif, incertitude et besoins psychologiques chez les conseillers de Pôle emploi",
+   "resume_fr": "L'étude interroge 108 conseillers de Pôle emploi sur le style de leur encadrement, sur leurs incertitudes (rôle flou, besoin de clarté) et sur leur bien-être au travail. Seul le leadership participatif est associé positivement aux émotions et à la satisfaction des besoins psychologiques. Ce lien s'expliquerait par la capacité de ce style de management à réduire l'incertitude que créent les changements d'organisation. La preuve repose sur un questionnaire à un seul moment, qui montre des associations mais pas une causalité.",
+   "affirmation": "Chez 108 conseillers de Pôle emploi, seul le leadership participatif est associé à de meilleures émotions et à la satisfaction des besoins psychologiques, un lien qui passe par la réduction de l'incertitude liée aux changements.",
+   "verdict": "amelioration",
+   "verdict_raison": "Les bienfaits du management participatif sont connus, mais l'étude précise par quel mécanisme ils agissent, la réduction de l'incertitude, ce qui affine la compréhension sans changer la pratique.",
+   "importance": 64,
+   "fiabilite": 64,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Étude du management et de la santé psychologique au travail de conseillers en insertion pendant des changements organisationnels.",
+     "importance": 66,
+     "fiabilite": 64,
+     "verdict": "amelioration",
+     "verdict_raison": "Les bienfaits du management participatif sont connus, mais l'étude précise par quel mécanisme ils agissent, la réduction de l'incertitude, ce qui affine la compréhension sans changer la pratique.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le résultat éclaire concrètement le rôle de l'encadrement pendant les réorganisations dans le service public de l'emploi, avec un mécanisme transposable à d'autres collectifs.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Équipe de recherche en psychologie sociale avec modèle de médiation, mais échantillon modeste et données transversales déclaratives qui ne prouvent pas la causalité."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude examine le lien entre le management, l’incertitude sur le rôle et le vécu psychologique de conseillers en situation de changement.",
+     "importance": 62,
+     "fiabilite": 64,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le lien observé suggère une explication au vécu des conseillers, mais l’étude ne suit pas une équipe qui aurait modifié ses pratiques de management.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La participation des salariés aux décisions intéresse aussi les petites équipes en changement, même si les gestes d’encadrement étudiés dans ce service public français restent peu détaillés.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’équipe de recherche indique l’effectif, les perceptions recueillies et le résultat de médiation, mais l’extrait ne chiffre pas les associations et les mesures reposent sur les déclarations des conseillers."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement",
+    "accompagnement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "leadership-participatif-incertitude",
+   "sujet_libelle": "Leadership participatif et incertitude au travail",
+   "origine": {
+    "titre": "L’impact du leadership participatif sur la réduction de l’incertitude et la satisfaction des besoins psychologiques des conseillers de Pôle Emploi",
+    "url": "https://hal.science/hal-05878263v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "A. Clain, Pierre de Oliveira, B. Minondo-Kaghad, E. Salès-Wuillemin",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 64, fiabilité 64, verdict amelioration ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "incertitude-leadership-participatif",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "79a9e370298ee62f",
+   "titre_fr": "L'arrivée des plateformes de livraison de repas associée à une baisse de la délinquance en France",
+   "resume_fr": "Des économistes ont comparé les territoires où les plateformes de livraison de repas se sont implantées à des territoires similaires sans ces plateformes. Les infractions enregistrées y baissent de près de 5 %, et les nouvelles condamnations reculent d'environ 13 % chez les anciens condamnés autorisés à exercer ce métier ; six nouveaux livreurs sur dix étaient sans emploi juste avant. Les auteurs proposent d'intégrer la prévention de la délinquance dans l'évaluation des politiques d'accès à l'emploi. Ils reconnaissent ne pas suivre les parcours individuels ni pouvoir conclure à une insertion durable.",
+   "affirmation": "L'implantation d'Uber Eats et Deliveroo est associée à une baisse de 4,7 % des infractions enregistrées par rapport à des territoires comparables, et à environ 13 % de récidive en moins chez les anciens condamnés pouvant devenir livreurs, sans preuve d'insertion durable.",
+   "verdict": "amelioration",
+   "verdict_raison": "L'étude apporte une preuve nouvelle et chiffrée qu'un emploi facile d'accès réduit la délinquance, ce qui élargit la manière d'évaluer les politiques d'emploi sans changer les pratiques d'insertion elles-mêmes.",
+   "importance": 64,
+   "fiabilite": 77,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Évalue les effets sociaux de l'accès à un emploi de livreur sur plateforme pour des personnes sans emploi, dont d'anciens condamnés.",
+     "importance": 63,
+     "fiabilite": 80,
+     "verdict": "amelioration",
+     "verdict_raison": "L'étude apporte une preuve nouvelle et chiffrée qu'un emploi facile d'accès réduit la délinquance, ce qui élargit la manière d'évaluer les politiques d'emploi sans changer les pratiques d'insertion elles-mêmes.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 4,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Résultat national inédit sur les effets sociaux d'un emploi très accessible, utile aux politiques d'insertion, mais qui ne décrit ni accompagnement ni qualité de l'emploi.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Équipe de chercheurs en économie avec comparaison entre territoires et données de condamnations, limites explicitement discutées, même si l'attribution au seul emploi reste indirecte."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le déploiement des plateformes ouvre une activité rémunérée à des personnes auparavant sans emploi et permet d’étudier un effet possible de cet accès au travail.",
+     "importance": 65,
+     "fiabilite": 74,
+     "verdict": "a_instruire",
+     "verdict_raison": "La comparaison documente un effet territorial à prendre en compte, mais le devenir des livreurs reste inconnu et ne permet pas de qualifier un progrès dans les pratiques d’insertion.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’accès rapide à un revenu concerne les politiques françaises d’insertion, mais les conditions d’entrée dans la livraison sur plateforme limitent le transfert à d’autres employeurs.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’équipe de recherche chiffre les écarts territoriaux et explicite les limites du suivi individuel, tandis que le choix des territoires comparés et la précision des estimations restent à documenter."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "organisation_travail",
+    "outil_numerique"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "emploi-plateformes-delinquance",
+   "sujet_libelle": "Emploi sur plateformes et prévention de la délinquance",
+   "origine": {
+    "titre": "Livraison de repas et baisse de la délinquance en France",
+    "url": "https://sciencespo.hal.science/hal-05872715v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "Hugo Allouard, Grazia Cecere, José De Sousa, Olivier Marie, Inès Picard",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 64, fiabilité 77, verdict amelioration ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "delinquance-emploi-plateformes",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "507eb9c1b66e7048",
+   "titre_fr": "Un cursus en ligne de danse iranienne pour adultes débutants : protocole et premier test",
+   "resume_fr": "Des chercheurs décrivent un programme de huit semaines pour enseigner à distance une danse traditionnelle iranienne à des adultes débutants, conçu pendant la pandémie. Ils l'ont testé auprès de 21 participants, comparés à 17 personnes sans cours, à l'aide d'un examen final et de questionnaires hebdomadaires. Les premiers résultats montrent que la transmission d'un geste corporel et d'un engagement collectif reste possible en ligne. L'échantillon est petit et le cadre relève du loisir, ce qui limite le transfert à la formation professionnelle des gestes.",
+   "affirmation": "Un cursus de 16 cours de danse iranienne en visioconférence permettrait à des adultes débutants d'acquérir une technique, de s'engager et de recevoir un savoir culturel, d'après un petit essai avec 21 participants et 17 témoins.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Il s'agit surtout d'un protocole accompagné d'un test de faisabilité, trop limité pour dire si l'enseignement à distance de gestes corporels fait mieux que les pratiques existantes.",
+   "importance": 42,
+   "fiabilite": 66,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur la transmission en ligne d'un savoir-faire corporel à des adultes débutants, question transposable à la formation à distance des gestes.",
+     "importance": 33,
+     "fiabilite": 64,
+     "verdict": "a_instruire",
+     "verdict_raison": "Il s'agit surtout d'un protocole accompagné d'un test de faisabilité, trop limité pour dire si l'enseignement à distance de gestes corporels fait mieux que les pratiques existantes.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 1
+     },
+     "raison_importance": "Intérêt indirect pour la formation à distance des gestes, mais terrain de loisir et petit échantillon, loin des besoins des entreprises de proximité.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 2,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Revue à comité de lecture avec un protocole détaillé et un groupe témoin, mais un essai de faisabilité sur un petit nombre de participants."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’intervention porte explicitement sur l’apprentissage d’une technique corporelle à distance par des adultes débutants.",
+     "importance": 50,
+     "fiabilite": 68,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le cours a été mis en œuvre, mais les résultats fournis ne permettent pas de juger les gestes acquis et le groupe témoin ne renseigne pas sur l’écart avec un cours en présence.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’adaptation à distance modifie la transmission de gestes à des débutants, mais le terrain géographique reste inconnu et le transfert de la danse aux gestes professionnels demanderait une adaptation.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’article de revue décrit les effectifs, les séances et les mesures d’un essai de faisabilité, mais le mode d’affectation aux groupes et les résultats détaillés manquent dans l’extrait."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif",
+    "outil_numerique"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "transmission-gestes-distance",
+   "sujet_libelle": "Transmission à distance des savoir-faire corporels",
+   "origine": {
+    "titre": "A protocol and proof-of-principle for an online Iranian dance curriculum for adult beginners",
+    "url": "https://www.frontiersin.org/articles/10.3389/feduc.2026.1832844",
+    "source_nom": "Frontiers in Education",
+    "source_id": "frontiers-education",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-02",
+    "auteurs": "Shahrzad Khorsandi, Elias Wald-Fuhrmann, Aysu Akbaba, Fredrik Ullén, Eva-Madeleine Schmidt, Julia F. Christensen",
+    "domaine_editorial": "frontiersin.org"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 66, verdict a_instruire ; divergences : importance"
+    }
+   ],
+   "sujet_id": "distance-gestes-transmission",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "70fa139e15659589",
+   "titre_fr": "Vidéo courte et microapprentissage en anglais langue seconde : revue bibliométrique",
+   "resume_fr": "Les auteurs cartographient 80 publications parues entre 2004 et 2026 sur l'apprentissage de l'anglais par vidéos courtes de type TikTok. La production vient majoritairement d'Asie (Malaisie, Hong Kong, Chine, Indonésie) et se concentre sur la prononciation et le vocabulaire. Les plans qualitatifs et expérimentaux représentent environ deux tiers du corpus. L'étude décrit l'état de la recherche sans mesurer d'effet sur l'apprentissage, et le transfert à la formation professionnelle des adultes n'est pas abordé.",
+   "affirmation": "Une analyse bibliométrique de 80 publications indexées dans Scopus montre que la recherche sur le microapprentissage par vidéo courte en anglais vient surtout d'Asie et porte sur la prononciation et le vocabulaire, au détriment de l'écrit et de la lecture.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Le microapprentissage est documenté depuis longtemps ; l'étude dresse l'état de la recherche sans proposer de pratique nouvelle.",
+   "importance": 17,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Pertinence limitée : le microapprentissage par vidéo courte est un format de formation utilisé aussi auprès des adultes, mais le corpus étudié porte sur l'apprentissage des langues en général, sans cibler les adultes en formation.",
+     "importance": 34,
+     "fiabilite": 64,
+     "verdict": "deja_connu",
+     "verdict_raison": "Le microapprentissage est documenté depuis longtemps ; l'étude dresse l'état de la recherche sans proposer de pratique nouvelle.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "Simple cartographie de la recherche, sans changement de pratique décrit et sans lien direct avec la formation professionnelle.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Revue scientifique et méthode bibliométrique outillée, adaptée à un état des lieux mais basée sur un corpus restreint à une seule base de données."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "La revue porte sur l’apprentissage de l’anglais sans identifier de public en formation continue ni de transfert aux adultes.",
+     "importance": 0,
+     "fiabilite": 0,
+     "verdict": "a_instruire",
+     "verdict_raison": "La cartographie décrit les thèmes étudiés sans établir de progrès pédagogique chez des adultes en formation.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Public adulte en formation non identifié.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Signal non noté car hors périmètre."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "outil_numerique"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "microlearning-video-courte",
+   "sujet_libelle": "Microapprentissage par vidéo courte",
+   "origine": {
+    "titre": "Short-form video and microlearning in English language education: A bibliometric and science mapping review",
+    "url": "https://doi.org/10.33902/jpsp.202646584",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-02",
+    "auteurs": "Thi My Linh Tran, Huy Hoang Doan",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 17, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "courte-microlearning-video",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ce975d6babf9f032",
+   "titre_fr": "Politique handicap pour les personnels d'une université française : un environnement capacitant ?",
+   "resume_fr": "L'étude s'appuie sur l'approche par les capabilités pour analyser comment une université française permet à ses personnels de déclarer leur handicap et de participer à sa politique handicap. Une analyse thématique de données primaires et secondaires fait ressortir des facteurs favorables (ambassadeurs handicap visibles) et des freins (manque de temps). Elle montre que les personnels gagnent en capacité d'engager une démarche de reconnaissance de la qualité de travailleur handicapé (RQTH) ou de participer à des actions comme le DuoDay. Il s'agit d'une étude de cas unique, sans comparaison.",
+   "affirmation": "Dans une université française, des facteurs comme la visibilité d'ambassadeurs handicap favorisent la déclaration du handicap et l'engagement des personnels dans la politique handicap, tandis que le manque de temps les freine ; le constat repose sur une étude qualitative.",
+   "verdict": "deja_connu",
+   "verdict_raison": "L'environnement capacitant (notion étudiée de longue date en ergonomie) et des dispositifs comme le DuoDay ou les référents handicap existent déjà ; l'étude les documente dans un nouveau terrain sans proposer de pratique nouvelle.",
+   "importance": 58,
+   "fiabilite": 73,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur l'inclusion des agents en situation de handicap dans une organisation de travail française et sur leur pouvoir d'agir.",
+     "importance": 55,
+     "fiabilite": 68,
+     "verdict": "deja_connu",
+     "verdict_raison": "L'environnement capacitant (notion étudiée de longue date en ergonomie) et des dispositifs comme le DuoDay ou les référents handicap existent déjà ; l'étude les documente dans un nouveau terrain sans proposer de pratique nouvelle.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le terrain est français et l'étude décrit les leviers de la déclaration du handicap, mais elle se limite à une grande organisation publique, ce qui rend le transfert aux TPE délicat.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Revue à comité de lecture et méthode qualitative adaptée à l'identification des facteurs, mais un seul cas étudié et des détails d'échantillon absents du résumé."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’université est étudiée comme employeur, à travers les conditions qui permettent à ses personnels de déclarer un handicap et de participer à la politique de l’établissement.",
+     "importance": 62,
+     "fiabilite": 78,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’étude explique ce qui facilite une démarche, mais ne permet pas de savoir si davantage de personnels l’engagent depuis la mise en place des relais.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le terrain français éclaire un enjeu commun à plusieurs employeurs, et une petite structure peut identifier un interlocuteur et dégager du temps même si elle dispose de moins de relais.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’article de revue scientifique croise deux types de sources pour comprendre les démarches dans un établissement, mais l’extrait ne précise ni les effectifs ni les modalités de sélection."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "handicap-environnement-capacitant",
+   "sujet_libelle": "Handicap au travail et environnement capacitant",
+   "origine": {
+    "titre": "L’université : vers un environnement capacitant ? Une étude réalisée à travers le prisme de la politique handicap à destination des personnels",
+    "url": "https://doi.org/10.3917/gmp.pr1.0027",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "2026-12-02",
+    "auteurs": "Warda Azaghouagh-El Fardi, Véronique Achmet",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 73, verdict deja_connu ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "capacitant-environnement-handicap",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "c1333ff95b02bf77",
+   "titre_fr": "Récits et construction de sens chez les managers allemands pendant la pandémie",
+   "resume_fr": "L'étude analyse la manière dont des managers allemands ont donné sens à la pandémie, à partir d'un questionnaire en ligne et d'une analyse des récits. Elle identifie sept récits types, du statu quo à l'action jugée impossible en passant par le leadership audacieux, chacun lié à une perception différente de la capacité d'agir. Les auteurs soulignent l'intérêt d'une construction de sens proactive et collective et du repérage des signaux faibles pour la conduite du changement. Les résultats sont descriptifs et n'évaluent aucune intervention.",
+   "affirmation": "Un questionnaire auprès de 209 managers allemands fait ressortir sept récits types de la crise sanitaire, associés à des façons différentes de percevoir leur marge de manœuvre et d'agir dans l'incertitude.",
+   "verdict": "deja_connu",
+   "verdict_raison": "La construction de sens des managers en situation de crise est étudiée depuis les travaux de Weick dans les années 1990 ; cette typologie précise le constat sans changer les pratiques.",
+   "importance": 56,
+   "fiabilite": 73,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur la manière dont les managers donnent sens à une crise et sur leur capacité perçue à conduire le changement dans l'organisation.",
+     "importance": 49,
+     "fiabilite": 68,
+     "verdict": "deja_connu",
+     "verdict_raison": "La construction de sens des managers en situation de crise est étudiée depuis les travaux de Weick dans les années 1990 ; cette typologie précise le constat sans changer les pratiques.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le sujet concerne l'ensemble des managers confrontés à l'incertitude, mais l'étude donne peu d'indications sur les gestes concrets à adopter.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Revue à comité de lecture et grille d'analyse adaptée à l'établissement d'une typologie, mais l'échantillon est déclaratif, recueilli en ligne et sans suivi des pratiques réelles."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude examine comment des managers interprètent une crise, évaluent leur marge de manœuvre et envisagent des actions individuelles ou collectives.",
+     "importance": 62,
+     "fiabilite": 78,
+     "verdict": "a_instruire",
+     "verdict_raison": "Les sept récits décrivent des façons de réagir à la crise, mais leur utilisation pour améliorer une décision collective reste à évaluer.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "La décision en situation d’incertitude concerne des encadrants de nombreux secteurs, mais l’usage de ces sept récits en petite entreprise reste à éprouver hors du contexte pandémique allemand.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’article de revue scientifique précise l’effectif, le mode de recueil et les sept récits issus de l’analyse, mais l’extrait détaille peu le recrutement et le classement des réponses."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "sensemaking-managers-crise",
+   "sujet_libelle": "Construction de sens des managers en crise",
+   "origine": {
+    "titre": "Innovation amidst Turmoil, Part 2: Narratives and Sensemaking among German Managers during the Pandemic",
+    "url": "https://doi.org/10.3917/e.jie.pr2.0208",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-02",
+    "auteurs": "Veronica Hector, Michael P. Schlaile, Lukas Bäuerle, Jonathan Friedrich, Jana Zscheischler, Luis Peters",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 56, fiabilité 73, verdict deja_connu ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "crise-managers-sensemaking",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "054c2c5364a51301",
+   "titre_fr": "Culture d'adoption de l'IA générative en organisation : revue bibliométrique et programme de recherche (2022-2026)",
+   "resume_fr": "Les auteures ont cartographié 69 articles publiés entre 2022 et 2026 sur l'adoption de l'IA générative dans les organisations. Le champ croît très vite, mais il reste dominé par les modèles d'acceptation technologique, avec des méthodes homogènes. Les références classiques sur la culture organisationnelle et les travaux d'éthique de l'IA y sont peu présents. Elles proposent un cadre qui relie la vision des dirigeants, la littératie IA, la confiance, la sécurité psychologique et le climat éthique, mais ce cadre n'a pas été testé empiriquement.",
+   "affirmation": "Une revue bibliométrique de 69 articles montre que la recherche sur l'adoption de l'IA générative au travail reste centrée sur l'acceptation technologique et néglige la culture organisationnelle et l'éthique. Elle propose un cadre intégratif allant de la vision des dirigeants à la sécurité psychologique.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Ce texte dresse un état des lieux de la recherche et propose un cadre qui n'a pas été vérifié sur le terrain : on ne peut donc pas encore dire s'il change les pratiques.",
+   "importance": 45,
+   "fiabilite": 75,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Porte sur la culture d'adoption de l'IA générative dans les organisations, donc sur le travail et le changement en entreprise.",
+     "importance": 46,
+     "fiabilite": 70,
+     "verdict": "a_instruire",
+     "verdict_raison": "Ce texte dresse un état des lieux de la recherche et propose un cadre qui n'a pas été vérifié sur le terrain : on ne peut donc pas encore dire s'il change les pratiques.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le sujet concerne beaucoup d'organisations, mais il s'agit d'une synthèse de littérature sans terrain, dont le cadre proposé reste théorique et peu opérationnel pour les petites entreprises.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Le protocole est explicite (Scopus, PRISMA, outils bibliométriques), mais le corpus est limité à une seule base et la revue Scientometrica est peu établie."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La revue examine la place de la culture d’entreprise dans les recherches sur l’adoption de l’IA générative au travail.",
+     "importance": 44,
+     "fiabilite": 80,
+     "verdict": "a_instruire",
+     "verdict_raison": "La revue repère un angle peu étudié, mais il reste à établir si agir sur la confiance ou sur le climat d’équipe change les usages professionnels de l’IA.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "La question concerne de nombreux collectifs de travail, mais cette synthèse internationale fournit surtout des hypothèses et décrit peu de gestes transposables en TPE.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "La publication scientifique précise la date de recherche, la sélection dans Scopus et les analyses de citations, dont la portée dépend du corpus retenu."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "ia",
+    "organisation_travail"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "culture-adoption-ia-generative",
+   "sujet_libelle": "Culture organisationnelle et adoption de l'IA générative",
+   "origine": {
+    "titre": "Generative AI adoption culture in organizations: A bibliometric review and research agenda (2022–2026)",
+    "url": "https://doi.org/10.5267/j.ijdns.2026.18",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-02",
+    "auteurs": "Rini Fatmawati, Amelia Salsabila Khairunnisa",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 45, fiabilité 75, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "adoption-culture-generative-ia",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "241dac5475702451",
+   "titre_fr": "Gouvernance de l'IA : le rôle des cadres intermédiaires entre politique et pratique",
+   "resume_fr": "Une étude de cas documentaire suit, de 2024 à 2026, la construction de la gouvernance de l'IA générative dans une université publique émiratie. Elle met en évidence un niveau intermédiaire, où des responsables interprètent les principes généraux, produisent des consignes adaptées et font circuler les savoirs locaux. La gouvernance intègre peu à peu la formation du personnel, la refonte de l'évaluation et des outils d'aide à la décision. L'étude repose sur un seul cas, analysé à partir de documents, sans mesure des effets.",
+   "affirmation": "Dans une université des Émirats arabes unis, les responsables académiques intermédiaires adaptent la politique d'IA générative à leur contexte. La gouvernance y passe d'une logique de conformité à une logique de développement des compétences du personnel.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Le rôle de traduction que jouent les cadres intermédiaires dans la conduite du changement est documenté depuis longtemps dans la sociologie des organisations : il est ici appliqué à l'IA.",
+   "importance": 46,
+   "fiabilite": 54,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Étudie comment des cadres intermédiaires traduisent une politique d'IA en accompagnement et en développement des compétences du personnel : cela relève de la conduite du changement et de la formation des adultes au travail, même si le terrain est universitaire.",
+     "importance": 43,
+     "fiabilite": 54,
+     "verdict": "deja_connu",
+     "verdict_raison": "Le rôle de traduction que jouent les cadres intermédiaires dans la conduite du changement est documenté depuis longtemps dans la sociologie des organisations : il est ici appliqué à l'IA.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 1,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le texte décrit bien un changement de rôle pour les cadres intermédiaires, mais sur un terrain universitaire étranger, difficile à transposer aux petites entreprises françaises.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La revue est à comité de lecture, mais il s'agit d'un cas unique, analysé à partir de documents par une auteure probablement impliquée dans le dispositif, sans évaluation des effets."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le cas universitaire porte explicitement sur le développement professionnel des enseignants et sur le rôle de leurs responsables dans l’accompagnement des usages de l’IA.",
+     "importance": 50,
+     "fiabilite": 78,
+     "verdict": "amelioration",
+     "verdict_raison": "Les enseignants disposent désormais de consignes adaptées à leurs tâches et d’actions de formation pour appliquer les principes généraux de l’université.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le cas décrit un élargissement du rôle des responsables dans un établissement, transposable surtout aux organisations qui disposent d’un encadrement intermédiaire.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’étude en revue scientifique suit des documents sur trois années, ce qui convient à l’analyse des responsabilités formelles, mais l’extrait détaille peu la sélection des pièces."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement",
+    "formation_adultes"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "socio_economie_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "ia",
+    "organisation_travail"
+   ],
+   "zone": "monde",
+   "pays": "Émirats arabes unis",
+   "sujet_cle": "management-intermediaire-gouvernance-ia",
+   "sujet_libelle": "Rôle des cadres intermédiaires dans la gouvernance de l'IA",
+   "origine": {
+    "titre": "The missing middle of AI governance: leadership between policy and practice",
+    "url": "https://www.frontiersin.org/articles/10.3389/feduc.2026.2015813",
+    "source_nom": "Frontiers in Education",
+    "source_id": "frontiers-education",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-01",
+    "auteurs": "Anna Tarabasz",
+    "domaine_editorial": "frontiersin.org"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 46, fiabilité 54, verdict deja_connu ; divergences : fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "gouvernance-ia-intermediaire-management",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  }
+ ]
+}

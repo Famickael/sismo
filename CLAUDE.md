@@ -92,7 +92,7 @@ Importance au moins 70, fiabilité au moins 70, méthode au moins 3 sur 5, verdi
 
 1. Lecture 1, Claude Sonnet (Anthropic) : traduit, résume, classe, note les sous-critères, propose le verdict et la clé de sujet.
 2. Lecture 2, Codex (OpenAI) : relit chaque signal à partir du même texte, sans voir les notes de la lecture 1, puis note de son côté.
-3. Consolidation par le script : moyenne des deux lectures quand l'écart est d'au plus 15 points ; sinon, signal marqué « lectures divergentes » sur la mesure concernée (importance moyenne, fiabilité la plus basse retenue), et les deux avis restent visibles. Pertinence : un signal est gardé si au moins une lecture le juge pertinent, avec la mention « pertinence discutée » en cas de désaccord. Verdict : en cas de désaccord, le plus prudent l'emporte (ordre : effet d'annonce, déjà connu, à instruire, amélioration, rupture). Si une lecture manque, le signal est publié avec la mention « une seule lecture ».
+3. Consolidation par le script : moyenne des deux lectures quand l'écart est d'au plus 15 points ; sinon, signal marqué « lectures divergentes » sur la mesure concernée (importance moyenne, fiabilité la plus basse retenue), et les deux avis restent visibles. Pertinence : un signal est gardé si au moins une lecture le juge pertinent, avec la mention « pertinence discutée » en cas de désaccord. Verdict : « à instruire » veut dire « impossible de trancher » ; si une seule lecture tranche, son verdict est retenu ; si les deux tranchent différemment, le plus prudent l'emporte (ordre : effet d'annonce, déjà connu, amélioration, rupture). La divergence reste signalée. Si une lecture manque, le signal est publié avec la mention « une seule lecture ».
 
 ### Historique
 

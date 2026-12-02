@@ -1,0 +1,51 @@
+{
+ "champ": {
+  "formation_adultes": {
+   "libelle": "Formation des adultes",
+   "couleur": "#4EB3C5"
+  },
+  "accompagnement": {
+   "libelle": "Accompagnement et orientation",
+   "couleur": "#569148"
+  },
+  "travail_changement": {
+   "libelle": "Travail et changement en entreprise",
+   "couleur": "#FF7B03"
+  },
+  "emploi_insertion": {
+   "libelle": "Emploi et insertion",
+   "couleur": "#FF0451"
+  }
+ },
+ "domaine": {
+  "neuro_cognition": "Neurosciences et cognition",
+  "psycho_sociale_travail": "Psychologie sociale et du travail",
+  "sciences_education": "Sciences de l'éducation",
+  "socio_economie_travail": "Sociologie et économie du travail",
+  "ergonomie_design": "Ergonomie et design",
+  "politiques_droit": "Politiques publiques et droit"
+ },
+ "objet": {
+  "ia": "Intelligence artificielle",
+  "immersion_simulation": "Immersion et simulation",
+  "jeu": "Jeu",
+  "donnees_mesure": "Données et mesure",
+  "outil_numerique": "Plateforme et outil numérique",
+  "methode_dispositif": "Méthode ou dispositif",
+  "organisation_travail": "Organisation du travail",
+  "reglementation_financement": "Réglementation ou financement"
+ },
+ "verdict": {
+  "rupture": "Rupture",
+  "amelioration": "Amélioration",
+  "deja_connu": "Déjà connu",
+  "effet_annonce": "Effet d'annonce",
+  "a_instruire": "À instruire"
+ },
+ "zone": {
+  "france": "France",
+  "europe": "Europe",
+  "canada": "Canada",
+  "monde": "Reste du monde"
+ }
+}

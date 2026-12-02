@@ -81,7 +81,11 @@ def test_pertinence_discutee_et_non_pertinent():
 
 
 def test_verdict_le_plus_prudent():
-    s = c.fusionner(brut(), lecture(verdict="rupture"), lecture(verdict="a_instruire"), "2026-12-02")
+    s = c.fusionner(brut(), lecture(verdict="rupture"), lecture(verdict="amelioration"), "2026-12-02")
+    assert s["verdict"] == "amelioration" and "verdict" in s["divergences"]
+    s = c.fusionner(brut(), lecture(verdict="amelioration"), lecture(verdict="a_instruire"), "2026-12-02")
+    assert s["verdict"] == "amelioration"
+    s = c.fusionner(brut(), lecture(verdict="a_instruire"), lecture(verdict="a_instruire"), "2026-12-02")
     assert s["verdict"] == "a_instruire"
     s = c.fusionner(brut(), lecture(verdict="deja_connu"), lecture(verdict="a_instruire"), "2026-12-02")
     assert s["verdict"] == "deja_connu"

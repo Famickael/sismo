@@ -1,0 +1,223 @@
+{
+ "maj": "2026-12-02T07:24:57+00:00",
+ "date": "2026-12-02",
+ "premier_jour": "2026-12-02",
+ "jours_recolte": [
+  "2026-12-02"
+ ],
+ "recolte": {
+  "elements": 54,
+  "navigateur": false,
+  "sources_ok": 14,
+  "sources": 35,
+  "journal": [
+   {
+    "source": "centre-inffo",
+    "statut": "echec",
+    "erreur": "HTTPSConnectionPool(host='www.centre-inffo.fr', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.centre-inffo.fr', port=443) at 0x1073d8590>, '"
+   },
+   {
+    "source": "conversation-fr-education",
+    "statut": "ok",
+    "n": 14,
+    "lus": 24
+   },
+   {
+    "source": "conversation-fr-economie",
+    "statut": "ok",
+    "n": 15,
+    "lus": 24
+   },
+   {
+    "source": "thot-cursus",
+    "statut": "ok",
+    "n": 7,
+    "lus": 24
+   },
+   {
+    "source": "conversation-ca",
+    "statut": "ok",
+    "n": 7,
+    "lus": 24
+   },
+   {
+    "source": "learning-work",
+    "statut": "ok",
+    "n": 10,
+    "lus": 10
+   },
+   {
+    "source": "conversation-uk",
+    "statut": "ok",
+    "n": 13,
+    "lus": 24
+   },
+   {
+    "source": "edsurge",
+    "statut": "ok",
+    "n": 12,
+    "lus": 24
+   },
+   {
+    "source": "npj-scilearn",
+    "statut": "ok",
+    "n": 2,
+    "lus": 8
+   },
+   {
+    "source": "frontiers-education",
+    "statut": "ok",
+    "n": 6,
+    "lus": 20
+   },
+   {
+    "source": "cjsae-rceea",
+    "statut": "ok",
+    "n": 8,
+    "lus": 8
+   },
+   {
+    "source": "rela",
+    "statut": "ok",
+    "n": 24,
+    "lus": 24
+   },
+   {
+    "source": "erwachsenenbildung-at",
+    "statut": "ok",
+    "n": 20,
+    "lus": 20
+   },
+   {
+    "source": "openalex",
+    "statut": "ok",
+    "n": 88,
+    "lus": 88
+   },
+   {
+    "source": "hal",
+    "statut": "ok",
+    "n": 20,
+    "lus": 20
+   },
+   {
+    "source": "arxiv",
+    "statut": "echec",
+    "erreur": "403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=cat%3Acs.CY+AND+abs%3Alearning&sortBy=submittedDate&sortOrder=descending&max_results=6"
+   },
+   {
+    "source": "centre-inffo",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "cereq",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "dares",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "anact",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "strategie",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "injep",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "icea",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "fsc-ccf",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "cedefop",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "eurofound",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "epale",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "oecd-education",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "die-bonn",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "bibb",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "nvl",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "cipd",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "inapp",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "oci",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   },
+   {
+    "source": "iwh",
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
+   }
+  ]
+ },
+ "lectures": {
+  "l1": {
+   "lecteur": "Claude (Anthropic)",
+   "modele": "claude-sonnet-5-5",
+   "lus": 54,
+   "anomalies": []
+  },
+  "l2": {
+   "lecteur": "Codex (OpenAI)",
+   "modele": "codex gpt-6.2-astra",
+   "lus": 54,
+   "anomalies": []
+  }
+ },
+ "nouveaux": 26,
+ "ecartes": 28,
+ "injections_suspectees": [],
+ "total_affiches": 26
+}

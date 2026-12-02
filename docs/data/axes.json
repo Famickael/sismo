@@ -1,0 +1,30 @@
+{
+ "revise_le": "2026-12-02",
+ "axes": {
+  "emploi-jeunes-neet-politiques": {
+   "libelle": "Jeunes NEET et politiques d'insertion",
+   "statut": "surveille",
+   "cree_le": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "fc7918975e9fcdf1",
+      "78661bd0ed15e677"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  }
+ }
+}

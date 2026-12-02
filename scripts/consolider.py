@@ -32,7 +32,7 @@ FENETRE_ECHO = 30
 ECART_DIVERGENCE = 15
 POIDS_IMPORTANCE = {"ampleur": 15, "profondeur": 30, "nouveaute": 20, "proximite": 15, "transferabilite": 20}
 POIDS_FIABILITE = {"provenance": 20, "methode": 50, "transparence": 30}
-PRUDENCE = ["effet_annonce", "deja_connu", "a_instruire", "amelioration", "rupture"]
+PRUDENCE = ["effet_annonce", "deja_connu", "amelioration", "rupture"]
 LONGUEURS = {"titre_fr": 160, "resume_fr": 900, "affirmation": 400, "raison_pertinence": 300, "verdict_raison": 400,
              "pays": 60, "sujet_cle": 80, "sujet_libelle": 80}
 MOTS_VIDES = {"de", "la", "le", "les", "des", "du", "et", "en", "pour", "a", "au", "aux", "un", "une", "the", "of", "and", "in", "for", "on"}
@@ -117,7 +117,10 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         divergences.append("fiabilite")
         fiabilite = min(fia.values())
     verdicts = {f"l{i}": x["verdict"] for i, x in ((1, l1), (2, l2)) if x}
-    verdict = min(verdicts.values(), key=PRUDENCE.index)
+    # « À instruire » signifie « impossible de trancher » : si une lecture tranche, son verdict est retenu ;
+    # si les deux tranchent différemment, le plus prudent l'emporte. La divergence reste signalée.
+    tranches = [v for v in verdicts.values() if v != "a_instruire"]
+    verdict = min(tranches, key=PRUDENCE.index) if tranches else "a_instruire"
     if len(set(verdicts.values())) > 1:
         divergences.append("verdict")
     methode = min(x["fiabilite"]["methode"] for x in lectures)
