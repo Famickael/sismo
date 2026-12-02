@@ -29,59 +29,70 @@ Chaque signal est décrit sur trois dimensions indépendantes. Un domaine ou un 
 
 Les axes sont les thèmes transversaux qui ressortent des signaux (par exemple « dette cognitive et IA », « AFEST en TPE »). Chaque signal porte une clé de sujet (`sujet_cle`) proposée par la lecture et rapprochée par le script.
 
-Règles de stabilité des axes (`scripts/axes.py`) :
-- Les axes sont révisés une fois par semaine (le lundi), jamais chaque jour.
-- Un sujet devient un axe émergent quand il réunit au moins 5 signaux issus d'au moins 3 sources indépendantes sur 30 jours glissants.
-- Un axe émergent devient établi après 4 semaines au-dessus du seuil.
-- Un axe qui reste sous le seuil pendant 90 jours est archivé, pas effacé.
-- Chaque création, promotion ou archivage est inscrit dans l'historique des axes, avec les signaux qui l'ont déclenché.
+Règles de stabilité des axes (`scripts/axes.py`), révisées le 2 décembre 2026 après le second avis de Codex (`docs-avis/avis-codex.md`) :
+
+| Décision | Règle |
+|---|---|
+| À surveiller | Une pépite, ou 2 origines indépendantes en 30 jours, ou 3 origines en 90 jours (thèmes lents). File de lecture, sans promotion automatique. |
+| Axe émergent | Au moins 5 signaux distincts issus d'au moins 3 origines indépendantes sur 30 jours glissants, constaté à la révision du lundi. |
+| Axe établi | Au seuil 4 lundis consécutifs, avec des contributions nouvelles dans au moins 2 semaines distinctes après la première révision (une vague unique ne suffit pas). |
+| Archivé | 90 jours continus sous le seuil. Une lacune de récolte de plus de 3 jours dans la période suspend la décision. Un axe archivé est réactivé s'il repasse le seuil. |
+
+- Les axes ne sont révisés que le lundi, jamais chaque jour.
+- Une origine indépendante est un domaine éditorial (par exemple `theconversation.com` compte une fois pour toutes ses éditions). OpenAlex, HAL et arXiv sont des voies de découverte : c'est le site de la publication qui compte.
+- Chaque décision est inscrite dans l'historique de l'axe avec sa date, sa règle et les signaux en cause.
 
 ## 3. Les scores
 
-Trois mesures séparées, à ne jamais confondre :
+Trois mesures séparées, à ne jamais confondre. Elles portent sur une affirmation précise (ce qui change, pour qui, par rapport à quelle pratique, sur quelle preuve), pas sur le sujet en général.
 
 | Mesure | Ce qu'elle mesure | Effet à l'écran |
 |---|---|---|
-| **Importance** (0 à 100) | L'enjeu du sujet : ampleur, profondeur du changement, nouveauté réelle, proximité, transférabilité aux petites entreprises | Taille et rang du carreau |
-| **Fiabilité** (0 à 100) | La qualité de la preuve dans la ou les sources : type de source, méthode, transparence | Trame du carreau (hachures quand elle est faible) |
-| **Écho** (nombre) | Le nombre de sources indépendantes qui parlent du même sujet sur 30 jours | Points sur le carreau |
+| **Importance** (0 à 100) | L'enjeu : ampleur, profondeur du changement, nouveauté réelle, proximité du terrain étudié, transférabilité aux entreprises de proximité | Taille et rang du carreau |
+| **Fiabilité** (0 à 100) | La qualité de la preuve : provenance, adéquation de la méthode, transparence | Trame du carreau (hachures quand elle est faible) |
+| **Écho** (nombre) | Le nombre d'origines indépendantes qui traitent le même sujet sur 30 jours | Points sur le carreau |
 
-Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité.
+Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité, et l'accord des deux lectures IA sur un même texte n'est pas une corroboration.
 
-**Pépite** : importance au moins 70, fiabilité au moins 60, écho d'au plus 2 sources. Badge jaune et filtre dédié.
-
-### Importance : sous-critères (0 à 5 chacun, notés par la lecture)
+### Importance (sous-critères notés de 0 à 5)
 
 | Sous-critère | Poids |
 |---|---|
-| Ampleur : nombre de personnes, de métiers ou d'entreprises concernés | 20 |
-| Profondeur : ce que cela change dans les gestes, les rôles, l'organisation, la relation | 30 |
-| Nouveauté réelle : rupture, ou version neuve d'une pratique connue | 25 |
-| Proximité : France, Europe et Canada au plus haut, reste du monde plus bas | 15 |
-| Transférabilité aux entreprises de proximité (TPE, alternance, branches) | 10 |
+| Ampleur | 15 |
+| Profondeur : gestes, rôles, organisation, relation | 30 |
+| Nouveauté réelle | 20 |
+| Proximité du terrain étudié (France 5, Europe et Canada 4, reste du monde 1 à 2) | 15 |
+| Transférabilité aux entreprises de proximité (TPE, alternance, branches) | 20 |
 
-Importance = somme(sous-critère / 5 × poids).
+Codex proposait 10 pour la proximité et 25 pour la transférabilité ; la proximité est gardée à 15 à la demande du propriétaire (les sources européennes et canadiennes comptent davantage).
 
-### Fiabilité : sous-critères (0 à 5 chacun)
+### Fiabilité (sous-critères notés de 0 à 5)
 
 | Sous-critère | Poids |
 |---|---|
-| Nature de la source (revue à comité de lecture, institution publique, centre de recherche, presse spécialisée, presse généraliste, organisation professionnelle, entreprise ou communiqué commercial) | 40 |
-| Méthode décrite (méta-analyse ou essai contrôlé, étude quantitative, étude qualitative, évaluation de dispositif, retour d'expérience, annonce) | 40 |
-| Transparence (date, auteurs, données ou méthode accessibles) | 20 |
+| Provenance et responsabilité éditoriale | 20 |
+| Adéquation de la méthode à l'affirmation | 50 |
+| Transparence (protocole, contexte, résultats, limites) | 30 |
+
+Score = somme(note / 5 × poids).
+
+### Pépite
+
+Importance au moins 70, fiabilité au moins 70, méthode au moins 3 sur 5, verdict « rupture » ou « amélioration », écho de 1 ou 2 origines. Libellé : « peu relayé dans les sources suivies », avec la date du calcul. Pendant les 30 premiers jours de Sismo, l'écho est marqué provisoire.
 
 ### Verdict d'innovation (un seul, avec une phrase de justification)
 
-- `rupture` : change la manière de faire, pas seulement l'outil ;
-- `amelioration` : progrès réel sur une pratique existante ;
-- `deja_connu` : présenté comme neuf, mais connu et documenté depuis longtemps ;
-- `effet_annonce` : promesse sans description de ce qui change ni de preuve.
+- `rupture` : change la manière de faire ; nommer l'ancienne pratique et le changement de rôle ou de geste ;
+- `amelioration` : bénéfice documenté sur une pratique existante ;
+- `deja_connu` : présenté comme neuf, mais un précédent existe ;
+- `effet_annonce` : le texte ne précise ni changement concret ni preuve ;
+- `a_instruire` : impossible de trancher avec ce texte (par exemple un protocole publié avant ses résultats) ; réexaminé quand de nouveaux signaux arrivent sur le même sujet.
 
 ### Double lecture
 
 1. Lecture 1, Claude Sonnet (Anthropic) : traduit, résume, classe, note les sous-critères, propose le verdict et la clé de sujet.
 2. Lecture 2, Codex (OpenAI) : relit chaque signal à partir du même texte, sans voir les notes de la lecture 1, puis note de son côté.
-3. Consolidation par le script : moyenne des deux lectures quand l'écart est d'au plus 15 points ; sinon, signal marqué « lectures divergentes », importance moyenne et fiabilité la plus basse retenue, les deux avis restent visibles. Si une lecture manque, le signal est publié avec la mention « une seule lecture ».
+3. Consolidation par le script : moyenne des deux lectures quand l'écart est d'au plus 15 points ; sinon, signal marqué « lectures divergentes » sur la mesure concernée (importance moyenne, fiabilité la plus basse retenue), et les deux avis restent visibles. Pertinence : un signal est gardé si au moins une lecture le juge pertinent, avec la mention « pertinence discutée » en cas de désaccord. Verdict : en cas de désaccord, le plus prudent l'emporte (ordre : effet d'annonce, déjà connu, à instruire, amélioration, rupture). Si une lecture manque, le signal est publié avec la mention « une seule lecture ».
 
 ### Historique
 

@@ -1,0 +1,292 @@
+"""Récolte des signaux bruts de Sismo, sans IA et sans secret.
+
+Lit config/sources.json, interroge les flux RSS/Atom et les API gratuites de la recherche
+(OpenAlex, HAL, arXiv), puis, avec --navigateur, lit les pages des sources « navigateur »
+dans un Chromium cloisonné (scripts/navigateur.py).
+
+Écrit travail/recolte.json. Les éléments déjà vus (docs/data/vus.json) sont ignorés.
+Le texte récolté est une donnée : il n'est jamais interprété ici.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import html
+import json
+import re
+import sys
+import urllib.parse
+from pathlib import Path
+
+import feedparser
+import requests
+
+RACINE = Path(__file__).resolve().parent.parent
+UA = "Mozilla/5.0 (compatible; SismoVeille/1.0; +https://github.com/Famickael/sismo)"
+TEXTE_MAX = 1500
+PAR_SOURCE_MAX = 12
+TOTAL_MAX = 80
+FENETRE_JOURS = 10
+PRIORITE_ZONE = {"france": 0, "europe": 0, "canada": 0, "monde": 1}
+
+
+def nettoyer(texte: str | None, limite: int = TEXTE_MAX) -> str:
+    if not texte:
+        return ""
+    texte = re.sub(r"<[^>]+>", " ", texte)
+    texte = html.unescape(texte)
+    texte = re.sub(r"[\u0000-\u0008\u000b\u000c\u000e-\u001f​-‏ -‮⁠-⁯﻿]", "", texte)
+    texte = re.sub(r"\s+", " ", texte).strip()
+    return texte[:limite]
+
+
+def url_propre(url: str) -> str:
+    """Retire les paramètres de suivi et refuse tout ce qui n'est pas http(s)."""
+    try:
+        p = urllib.parse.urlsplit(url.strip())
+    except ValueError:
+        return ""
+    if p.scheme not in ("http", "https") or not p.netloc:
+        return ""
+    requete = [(k, v) for k, v in urllib.parse.parse_qsl(p.query) if not k.lower().startswith(("utm_", "fbclid", "gclid", "xtor", "mc_"))]
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(requete), ""))
+
+
+def identifiant(url: str, titre: str) -> str:
+    return hashlib.sha1((url or titre).lower().encode()).hexdigest()[:16]
+
+
+def date_iso(valeur) -> str:
+    if not valeur:
+        return ""
+    if isinstance(valeur, tuple):  # struct_time de feedparser
+        try:
+            return dt.date(valeur[0], valeur[1], valeur[2]).isoformat()
+        except ValueError:
+            return ""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(valeur))
+    return m.group(0) if m else ""
+
+
+def element(source: dict, titre: str, url: str, texte: str, date_pub: str, auteurs: str = "", langue: str = "") -> dict | None:
+    url = url_propre(url)
+    titre = nettoyer(titre, 300)
+    if not url or not titre:
+        return None
+    return {
+        "id": identifiant(url, titre),
+        "source_id": source["id"],
+        "source_nom": source["nom"],
+        "zone": source["zone"],
+        "langue": langue or source.get("langue", ""),
+        "type_source": source["type"],
+        "titre": titre,
+        "url": url,
+        "date_pub": date_pub,
+        "auteurs": nettoyer(auteurs, 200),
+        "texte": nettoyer(texte),
+        "mode": source["mode"],
+    }
+
+
+def get(url: str, **kw) -> requests.Response:
+    r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "fr,en;q=0.8"}, timeout=25, **kw)
+    r.raise_for_status()
+    return r
+
+
+def lire_rss(source: dict) -> list[dict]:
+    flux = feedparser.parse(get(source["url"]).content)
+    if flux.bozo and not flux.entries:
+        raise ValueError(f"flux illisible : {flux.bozo_exception}")
+    sortie = []
+    for e in flux.entries[:PAR_SOURCE_MAX * 2]:
+        texte = e.get("summary") or ""
+        if e.get("content"):
+            texte = e["content"][0].get("value") or texte
+        date = date_iso(e.get("published_parsed") or e.get("updated_parsed"))
+        auteurs = ", ".join(a.get("name", "") for a in e.get("authors", []) if isinstance(a, dict))
+        it = element(source, e.get("title", ""), e.get("link", ""), texte, date, auteurs)
+        if it:
+            sortie.append(it)
+    return sortie
+
+
+def lire_openalex(source: dict, depuis: str) -> list[dict]:
+    sortie = []
+    for q in source["requetes"]:
+        r = get("https://api.openalex.org/works", params={
+            "search": q,
+            "filter": f"from_publication_date:{depuis},type:article|review|report",
+            "sort": "publication_date:desc",
+            "per-page": 6,
+        }).json()
+        for w in r.get("results", []):
+            inv = w.get("abstract_inverted_index") or {}
+            mots = sorted(((pos, mot) for mot, positions in inv.items() for pos in positions))
+            resume = " ".join(m for _, m in mots)
+            lieu = (w.get("primary_location") or {})
+            url = lieu.get("landing_page_url") or w.get("doi") or w.get("id", "")
+            revue = ((lieu.get("source") or {}).get("display_name") or "")
+            auteurs = ", ".join((a.get("author") or {}).get("display_name", "") for a in (w.get("authorships") or [])[:6])
+            texte = (f"Revue : {revue}. " if revue else "") + resume
+            it = element(source, w.get("title") or "", url, texte, date_iso(w.get("publication_date")), auteurs, w.get("language") or "")
+            if it and resume:
+                it["requete"] = q
+                sortie.append(it)
+    return sortie
+
+
+def lire_hal(source: dict) -> list[dict]:
+    sortie = []
+    for q in source["requetes"]:
+        r = get("https://api.archives-ouvertes.fr/search/", params={
+            "q": f'"{q}"',
+            "fq": "submittedDate_tdate:[NOW-15DAYS TO NOW]",
+            "fl": "title_s,abstract_s,uri_s,producedDate_s,submittedDate_s,authFullName_s,language_s,docType_s",
+            "rows": 6,
+            "sort": "submittedDate_tdate desc",
+            "wt": "json",
+        }).json()
+        for d in r.get("response", {}).get("docs", []):
+            titre = (d.get("title_s") or [""])[0]
+            resume = (d.get("abstract_s") or [""])[0]
+            langue = (d.get("language_s") or [""])[0]
+            it = element(source, titre, d.get("uri_s", ""), resume, date_iso(d.get("producedDate_s") or d.get("submittedDate_s")),
+                         ", ".join((d.get("authFullName_s") or [])[:6]), langue)
+            if it and resume:
+                it["requete"] = q
+                sortie.append(it)
+    return sortie
+
+
+def lire_arxiv(source: dict) -> list[dict]:
+    sortie = []
+    for q in source["requetes"]:
+        flux = feedparser.parse(get("https://export.arxiv.org/api/query", params={
+            "search_query": q, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": 6,
+        }).content)
+        for e in flux.entries:
+            auteurs = ", ".join(a.get("name", "") for a in e.get("authors", [])[:6])
+            it = element(source, e.get("title", ""), e.get("link", ""), e.get("summary", ""), date_iso(e.get("published_parsed")), auteurs, "en")
+            if it:
+                sortie.append(it)
+    return sortie
+
+
+def charger_filtre() -> dict:
+    regles = json.loads((RACINE / "config" / "mots_cles.json").read_text())
+    return {k: re.compile("|".join(v), re.I) for k, v in regles.items() if not k.startswith("_")}
+
+
+def pertinent(it: dict, filtre: dict) -> bool:
+    """Pré-filtre des sources généralistes : un motif « inclure », et pas un sujet scolaire sans motif fort."""
+    texte = it["titre"] + " " + it["texte"]
+    if not filtre["inclure"].search(texte):
+        return False
+    return not (filtre["exclure_seul"].search(texte) and not filtre["inclure_fort"].search(texte))
+
+
+def charger_vus() -> set[str]:
+    f = RACINE / "docs" / "data" / "vus.json"
+    if f.exists():
+        return set(json.loads(f.read_text()).get("ids", {}))
+    return set()
+
+
+def selectionner(elements: list[dict], vus: set[str], aujourd_hui: dt.date) -> list[dict]:
+    limite = (aujourd_hui - dt.timedelta(days=FENETRE_JOURS)).isoformat()
+    uniques, deja = [], set()
+    for it in elements:
+        if it["id"] in vus or it["id"] in deja or it["url"] in deja:
+            continue
+        if it["date_pub"] and it["date_pub"] < limite:
+            continue
+        if it["date_pub"] and it["date_pub"] > aujourd_hui.isoformat():
+            it["date_pub"] = aujourd_hui.isoformat()
+        deja.update((it["id"], it["url"]))
+        uniques.append(it)
+    # Plafond par source, puis priorité Europe et Canada, puis fraîcheur.
+    par_source: dict[str, int] = {}
+    retenus = []
+    for it in sorted(uniques, key=lambda x: x["date_pub"] or "0", reverse=True):
+        n = par_source.get(it["source_id"], 0)
+        if n < PAR_SOURCE_MAX:
+            par_source[it["source_id"]] = n + 1
+            retenus.append(it)
+    retenus.sort(key=lambda x: (PRIORITE_ZONE.get(x["zone"], 1), -(int((x["date_pub"] or "0000-00-00").replace("-", "")))))
+    return retenus[:TOTAL_MAX]
+
+
+def principal() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--navigateur", action="store_true", help="lire aussi les sources « navigateur » (Chromium cloisonné)")
+    ap.add_argument("--sortie", default=str(RACINE / "travail" / "recolte.json"))
+    args = ap.parse_args()
+
+    aujourd_hui = dt.date.today()
+    depuis = (aujourd_hui - dt.timedelta(days=FENETRE_JOURS)).isoformat()
+    sources = json.loads((RACINE / "config" / "sources.json").read_text())["sources"]
+    elements, journal = [], []
+    a_lire_navigateur = []
+    filtre = charger_filtre()
+
+    for s in sources:
+        try:
+            if s["mode"] == "rss":
+                lus = lire_rss(s)
+            elif s["mode"] == "openalex":
+                lus = lire_openalex(s, depuis)
+            elif s["mode"] == "hal":
+                lus = lire_hal(s)
+            elif s["mode"] == "arxiv":
+                lus = lire_arxiv(s)
+            elif s["mode"] == "navigateur":
+                a_lire_navigateur.append(s)
+                continue
+            else:
+                raise ValueError(f"mode inconnu : {s['mode']}")
+            n_lus = len(lus)
+            if s["mode"] == "rss" and s["type"] in ("recherche", "presse_specialisee", "presse") and not s.get("sans_filtre"):
+                lus = [it for it in lus if pertinent(it, filtre)]
+            elements += lus
+            journal.append({"source": s["id"], "statut": "ok", "n": len(lus), "lus": n_lus})
+        except Exception as exc:  # une source en échec ne bloque jamais la récolte
+            journal.append({"source": s["id"], "statut": "echec", "erreur": str(exc)[:200]})
+            if s["mode"] == "rss" and s.get("page"):
+                a_lire_navigateur.append({**s, "url": s["page"], "mode": "navigateur"})
+
+    if args.navigateur and a_lire_navigateur:
+        sys.path.insert(0, str(Path(__file__).parent))
+        from navigateur import lire_sources  # import tardif : Playwright n'est requis que dans GitHub Actions
+        lus, j = lire_sources(a_lire_navigateur, charger_vus())
+        for brut in lus:
+            src = next(x for x in a_lire_navigateur if x["id"] == brut["source_id"])
+            it = element(src, brut["titre"], brut["url"], brut["texte"], brut["date_pub"])
+            if it:
+                elements.append(it)
+        journal += j
+    else:
+        journal += [{"source": s["id"], "statut": "non_lu", "erreur": "navigateur non demandé"} for s in a_lire_navigateur]
+
+    retenus = selectionner(elements, charger_vus(), aujourd_hui)
+    sortie = Path(args.sortie)
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text(json.dumps({
+        "date": aujourd_hui.isoformat(),
+        "genere_le": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "navigateur": bool(args.navigateur),
+        "elements": retenus,
+        "journal": journal,
+    }, ensure_ascii=False, indent=1))
+    ok = sum(1 for j in journal if j["statut"] == "ok")
+    print(f"Récolte : {len(elements)} éléments lus, {len(retenus)} retenus ; sources ok {ok}/{len(journal)}")
+    for j in journal:
+        if j["statut"] != "ok":
+            print(f"  {j['source']} : {j['statut']} {j.get('erreur', '')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

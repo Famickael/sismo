@@ -1,0 +1,204 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "lectures"
+ ],
+ "properties": {
+  "lectures": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "pertinent",
+     "raison_pertinence",
+     "injection_suspectee",
+     "titre_fr",
+     "affirmation",
+     "resume_fr",
+     "champ",
+     "domaine",
+     "objet",
+     "pays",
+     "zone",
+     "sujet_cle",
+     "sujet_libelle",
+     "importance",
+     "fiabilite",
+     "verdict",
+     "verdict_raison"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "pertinent": {
+      "type": "boolean"
+     },
+     "raison_pertinence": {
+      "type": "string"
+     },
+     "injection_suspectee": {
+      "type": "boolean"
+     },
+     "titre_fr": {
+      "type": "string"
+     },
+     "resume_fr": {
+      "type": "string"
+     },
+     "champ": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "formation_adultes",
+        "accompagnement",
+        "travail_changement",
+        "emploi_insertion"
+       ]
+      }
+     },
+     "domaine": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "neuro_cognition",
+        "psycho_sociale_travail",
+        "sciences_education",
+        "socio_economie_travail",
+        "ergonomie_design",
+        "politiques_droit"
+       ]
+      }
+     },
+     "objet": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "ia",
+        "immersion_simulation",
+        "jeu",
+        "donnees_mesure",
+        "outil_numerique",
+        "methode_dispositif",
+        "organisation_travail",
+        "reglementation_financement"
+       ]
+      }
+     },
+     "pays": {
+      "type": "string"
+     },
+     "zone": {
+      "type": "string",
+      "enum": [
+       "france",
+       "europe",
+       "canada",
+       "monde"
+      ]
+     },
+     "sujet_cle": {
+      "type": "string"
+     },
+     "sujet_libelle": {
+      "type": "string"
+     },
+     "importance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "ampleur",
+       "profondeur",
+       "nouveaute",
+       "proximite",
+       "transferabilite",
+       "raison"
+      ],
+      "properties": {
+       "ampleur": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "profondeur": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "nouveaute": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "proximite": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "transferabilite": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "raison": {
+        "type": "string"
+       }
+      }
+     },
+     "fiabilite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "provenance",
+       "methode",
+       "transparence",
+       "raison"
+      ],
+      "properties": {
+       "provenance": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "methode": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "transparence": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+       },
+       "raison": {
+        "type": "string"
+       }
+      }
+     },
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "rupture",
+       "amelioration",
+       "deja_connu",
+       "effet_annonce",
+       "a_instruire"
+      ]
+     },
+     "verdict_raison": {
+      "type": "string"
+     },
+     "affirmation": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

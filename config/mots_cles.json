@@ -1,0 +1,18 @@
+{
+  "_commentaire": "Pré-filtre sans IA pour les sources généralistes (flux RSS des types recherche, presse_specialisee, presse). Un élément est gardé s'il contient au moins un motif « inclure » et aucun motif « exclure_seul » sans motif « inclure » fort. Motifs : expressions régulières, insensibles à la casse, toutes langues.",
+  "inclure": [
+    "adult", "andragog", "lifelong", "life-long", "workplace", "employee", "employer", "workforce", "employ", "unemploy", "job seeker", "career", "vocational", "apprentic", "upskill", "reskill", "on-the-job", "onboarding", "coaching", "mentor", "counsel", "guidance", "organi[sz]ational change", "change management", "well-being at work", "burnout", "occupational", "labou?r market", "human resources", "manager",
+    "formation professionnelle", "formation des adultes", "formation continue", "alternance", "apprenti", "salari", "emploi", "chômage", "demandeur", "travail", "entreprise", "compétence", "reconversion", "accompagnement", "orientation professionnelle", "insertion", "tutorat", "tuteur", "afest", "qualiopi", "vae", "management", "conduite du changement", "qvct", "risques psychosociaux",
+    "erwachsenenbildung", "weiterbildung", "berufsbildung", "ausbildung", "arbeitsmarkt", "beschäftig",
+    "formación profesional", "aprendizaje permanente", "empleo", "trabajador",
+    "formazione professionale", "apprendimento permanente", "lavorator", "occupazione",
+    "volwassenenonderwijs", "levenslang leren", "voksenuddannelse", "vuxenutbildning", "aikuiskoulutus",
+    "cognitive load", "charge cognitive", "metacogn", "métacogn", "neuroscience", "neuroscien", "self-efficacy", "efficacité personnelle", "motivation", "attention", "working memory", "mémoire de travail", "generative ai", "ia générative", "intelligence artificielle", "artificial intelligence", "virtual reality", "réalité virtuelle", "simulation", "serious game", "jeu sérieux", "microlearning", "micro-credential", "microcertification", "badge"
+  ],
+  "exclure_seul": [
+    "\\bchild", "\\bkid", "kindergarten", "preschool", "primary school", "elementary", "high school", "secondary school", "k-12", "pupil", "\\bélève", "maternelle", "école primaire", "collège", "lycée", "parenting", "adolescent", "undergraduate"
+  ],
+  "inclure_fort": [
+    "adult", "andragog", "workplace", "employee", "vocational", "apprentic", "career", "formation des adultes", "formation professionnelle", "salari", "emploi", "travail", "entreprise", "reconversion", "accompagnement", "erwachsenenbildung", "weiterbildung", "berufsbildung"
+  ]
+}

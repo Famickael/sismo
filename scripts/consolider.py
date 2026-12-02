@@ -1,0 +1,304 @@
+"""Consolidation des deux lectures et publication des données de Sismo. Aucune IA ici.
+
+Entrées : travail/recolte.json, travail/lecture1.json (Claude), travail/lecture2.json (Codex, facultatif),
+données publiées précédentes (docs/data/).
+Sorties : docs/data/signaux.json, docs/data/axes.json (le lundi, ou s'il n'existe pas), docs/data/etat.json,
+docs/data/vus.json, docs/data/archives/AAAA-MM.json.
+
+Le script ne fait confiance à aucune lecture : chaque réponse est revalidée (format, listes fermées,
+bornes, longueurs) ; les liens viennent toujours de la récolte, jamais d'une lecture.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+import unicodedata
+import urllib.parse
+from pathlib import Path
+
+import jsonschema
+
+sys.path.insert(0, str(Path(__file__).parent))
+import axes as module_axes  # noqa: E402
+
+RACINE = Path(__file__).resolve().parent.parent
+DONNEES = RACINE / "docs" / "data"
+TRAVAIL = RACINE / "travail"
+FENETRE_AFFICHAGE = 90
+FENETRE_ECHO = 30
+ECART_DIVERGENCE = 15
+POIDS_IMPORTANCE = {"ampleur": 15, "profondeur": 30, "nouveaute": 20, "proximite": 15, "transferabilite": 20}
+POIDS_FIABILITE = {"provenance": 20, "methode": 50, "transparence": 30}
+PRUDENCE = ["effet_annonce", "deja_connu", "a_instruire", "amelioration", "rupture"]
+LONGUEURS = {"titre_fr": 160, "resume_fr": 900, "affirmation": 400, "raison_pertinence": 300, "verdict_raison": 400,
+             "pays": 60, "sujet_cle": 80, "sujet_libelle": 80}
+MOTS_VIDES = {"de", "la", "le", "les", "des", "du", "et", "en", "pour", "a", "au", "aux", "un", "une", "the", "of", "and", "in", "for", "on"}
+
+
+def lire_json(chemin: Path, defaut):
+    try:
+        return json.loads(chemin.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return defaut
+
+
+def ecrire_json(chemin: Path, donnees) -> None:
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n")
+
+
+def propre(texte: str, limite: int) -> str:
+    texte = re.sub(r"[\u0000-\u001f​-‏ -‮⁠-⁯﻿<>]", " ", str(texte))
+    return re.sub(r"\s+", " ", texte).strip()[:limite]
+
+
+def score(notes: dict, poids: dict) -> int:
+    return round(sum(max(0, min(5, int(notes.get(k, 0)))) / 5 * p for k, p in poids.items()))
+
+
+def domaine_editorial(url: str) -> str:
+    hote = (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
+    parties = hote.split(".")
+    if len(parties) > 2 and parties[-2] in ("gouv", "europa", "qc", "co", "ac", "gc"):
+        return ".".join(parties[-3:])
+    return ".".join(parties[-2:])
+
+
+def jetons(cle: str) -> set[str]:
+    cle = unicodedata.normalize("NFKD", cle.lower()).encode("ascii", "ignore").decode()
+    return {m for m in re.split(r"[^a-z0-9]+", cle) if m and m not in MOTS_VIDES}
+
+
+def valider_lectures(fichier: Path, schema_item: dict, ids_recolte: set[str], taxo: dict) -> tuple[dict, str, list]:
+    """Rend {id: lecture valide}, le modèle déclaré et les anomalies."""
+    brut = lire_json(fichier, {})
+    valides, anomalies = {}, []
+    for lec in brut.get("lectures", []):
+        try:
+            jsonschema.validate(lec, schema_item)
+        except jsonschema.ValidationError as exc:
+            anomalies.append({"id": str(lec.get("id", "?"))[:20], "anomalie": f"format : {exc.message[:120]}"})
+            continue
+        if lec["id"] not in ids_recolte:
+            anomalies.append({"id": lec["id"][:20], "anomalie": "identifiant absent de la récolte"})
+            continue
+        for k, n in LONGUEURS.items():
+            lec[k] = propre(lec[k], n)
+        for k in ("raison",):
+            lec["importance"][k] = propre(lec["importance"][k], 400)
+            lec["fiabilite"][k] = propre(lec["fiabilite"][k], 400)
+        for dim in ("champ", "domaine", "objet"):
+            lec[dim] = [v for v in dict.fromkeys(lec[dim]) if v in taxo[dim]][:3]
+        valides[lec["id"]] = lec
+    return valides, propre(brut.get("modele", ""), 80), anomalies + [{"anomalie": e.get("erreur", "")[:200]} for e in brut.get("erreurs", [])]
+
+
+def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) -> dict | None:
+    lectures = [x for x in (l1, l2) if x]
+    if not lectures or any(x["injection_suspectee"] for x in lectures):
+        return None
+    if not any(x["pertinent"] for x in lectures):
+        return None
+    base = next(x for x in lectures if x["pertinent"])
+    divergences = []
+    if len(lectures) == 2 and l1["pertinent"] != l2["pertinent"]:
+        divergences.append("pertinence")
+
+    imp = {f"l{i}": score(x["importance"], POIDS_IMPORTANCE) for i, x in ((1, l1), (2, l2)) if x}
+    fia = {f"l{i}": score(x["fiabilite"], POIDS_FIABILITE) for i, x in ((1, l1), (2, l2)) if x}
+    importance = round(sum(imp.values()) / len(imp))
+    fiabilite = round(sum(fia.values()) / len(fia))
+    if len(imp) == 2 and abs(imp["l1"] - imp["l2"]) > ECART_DIVERGENCE:
+        divergences.append("importance")
+    if len(fia) == 2 and abs(fia["l1"] - fia["l2"]) > ECART_DIVERGENCE:
+        divergences.append("fiabilite")
+        fiabilite = min(fia.values())
+    verdicts = {f"l{i}": x["verdict"] for i, x in ((1, l1), (2, l2)) if x}
+    verdict = min(verdicts.values(), key=PRUDENCE.index)
+    if len(set(verdicts.values())) > 1:
+        divergences.append("verdict")
+    methode = min(x["fiabilite"]["methode"] for x in lectures)
+
+    def dims(nom):
+        return list(dict.fromkeys(v for x in lectures for v in x[nom]))[:3]
+
+    champs = dims("champ") or ["formation_adultes"]
+    return {
+        "id": brut["id"],
+        "titre_fr": base["titre_fr"] or propre(brut["titre"], 160),
+        "resume_fr": base["resume_fr"],
+        "affirmation": base["affirmation"],
+        "verdict": verdict,
+        "verdict_raison": next(x["verdict_raison"] for x in lectures if x["verdict"] == verdict),
+        "importance": importance,
+        "fiabilite": fiabilite,
+        "methode": methode,
+        "lectures": {
+            f"l{i}": {
+                "pertinent": x["pertinent"], "raison_pertinence": x["raison_pertinence"],
+                "importance": imp[f"l{i}"], "fiabilite": fia[f"l{i}"], "verdict": x["verdict"],
+                "verdict_raison": x["verdict_raison"],
+                "notes_importance": {k: x["importance"][k] for k in POIDS_IMPORTANCE},
+                "raison_importance": x["importance"]["raison"],
+                "notes_fiabilite": {k: x["fiabilite"][k] for k in POIDS_FIABILITE},
+                "raison_fiabilite": x["fiabilite"]["raison"],
+            } for i, x in ((1, l1), (2, l2)) if x
+        },
+        "nb_lectures": len(lectures),
+        "divergences": divergences,
+        "champ": champs, "champ_principal": champs[0], "domaine": dims("domaine"), "objet": dims("objet"),
+        "zone": base["zone"], "pays": base["pays"],
+        "sujet_cle": base["sujet_cle"] or brut["id"], "sujet_libelle": base["sujet_libelle"] or base["titre_fr"][:60],
+        "origine": {
+            "titre": propre(brut["titre"], 300), "url": brut["url"], "source_nom": brut["source_nom"],
+            "source_id": brut["source_id"], "type_source": brut["type_source"], "langue": brut["langue"],
+            "date_pub": brut["date_pub"], "auteurs": propre(brut.get("auteurs", ""), 200),
+            "domaine_editorial": domaine_editorial(brut["url"]),
+        },
+        "date_detection": aujourd_hui,
+        "historique": [{"date": aujourd_hui, "evenement": "detection",
+                        "detail": f"Lu par {len(lectures)} lecture(s) : importance {importance}, fiabilité {fiabilite}, verdict {verdict}"
+                                  + (f" ; divergences : {', '.join(divergences)}" if divergences else "")}],
+    }
+
+
+def rattacher_sujets(signaux: list[dict], sujets: dict, aujourd_hui: str) -> None:
+    """Rapproche chaque nouveau signal d'un sujet existant (mots communs) ou crée un sujet."""
+    for s in signaux:
+        if s.get("sujet_id"):
+            continue
+        j = jetons(s["sujet_cle"])
+        meilleur, proximite = None, 0.0
+        for sid, suj in sujets.items():
+            for cle in suj["cles"]:
+                jc = jetons(cle)
+                if j and jc:
+                    p = len(j & jc) / len(j | jc)
+                    if p > proximite:
+                        meilleur, proximite = sid, p
+        if meilleur and proximite >= 0.5:
+            sid = meilleur
+            if s["sujet_cle"] not in sujets[sid]["cles"]:
+                sujets[sid]["cles"].append(s["sujet_cle"])
+        else:
+            sid = "-".join(sorted(j))[:60] or s["id"]
+            while sid in sujets and sujets[sid]["libelle"] != s["sujet_libelle"]:
+                sid += "-b"
+            sujets.setdefault(sid, {"libelle": s["sujet_libelle"], "cles": [s["sujet_cle"]], "cree_le": aujourd_hui})
+        s["sujet_id"] = sid
+
+
+def calculer_echo(signaux: list[dict], sujets: dict, aujourd_hui: str, premier_jour: str) -> None:
+    jour = dt.date.fromisoformat(aujourd_hui)
+    limite = (jour - dt.timedelta(days=FENETRE_ECHO)).isoformat()
+    origines: dict[str, set] = {}
+    for s in signaux:
+        if s["date_detection"] >= limite:
+            origines.setdefault(s["sujet_id"], set()).add(s["origine"]["domaine_editorial"])
+    provisoire = (jour - dt.date.fromisoformat(premier_jour)).days < FENETRE_ECHO
+    for s in signaux:
+        echo = len(origines.get(s["sujet_id"], set())) or 1
+        pepite = (s["importance"] >= 70 and s["fiabilite"] >= 70 and s["methode"] >= 3
+                  and s["verdict"] in ("rupture", "amelioration") and echo <= 2)
+        if "echo" in s and (echo != s["echo"] or pepite != s["pepite"]):
+            morceaux = []
+            if echo != s["echo"]:
+                morceaux.append(f"écho {s['echo']} → {echo}")
+            if pepite != s["pepite"]:
+                morceaux.append("devient une pépite" if pepite else "n'est plus une pépite")
+            s["historique"].append({"date": aujourd_hui, "evenement": "recalcul", "detail": " ; ".join(morceaux)})
+        s["echo"], s["pepite"], s["echo_provisoire"] = echo, pepite, provisoire
+    for sid, suj in sujets.items():
+        suj["origines_30j"] = sorted(origines.get(sid, set()))
+
+
+def principal() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--reviser-axes", action="store_true", help="forcer la révision des axes")
+    args = ap.parse_args()
+    aujourd_hui = args.date
+
+    taxo = lire_json(RACINE / "config" / "taxonomie.json", {})
+    schema_item = lire_json(RACINE / "config" / "schema_lecture.json", {})["properties"]["lectures"]["items"]
+    recolte = lire_json(TRAVAIL / "recolte.json", {"elements": [], "journal": []})
+    bruts = {e["id"]: e for e in recolte["elements"]}
+    l1, modele1, anomalies1 = valider_lectures(TRAVAIL / "lecture1.json", schema_item, set(bruts), taxo)
+    l2, modele2, anomalies2 = valider_lectures(TRAVAIL / "lecture2.json", schema_item, set(bruts), taxo)
+
+    publie = lire_json(DONNEES / "signaux.json", {"signaux": [], "sujets": {}})
+    etat = lire_json(DONNEES / "etat.json", {})
+    vus = lire_json(DONNEES / "vus.json", {"ids": {}})
+    premier_jour = etat.get("premier_jour", aujourd_hui)
+
+    nouveaux, ecartes, injections = [], 0, []
+    for i, brut in bruts.items():
+        if i not in l1 and i not in l2:
+            continue  # non lu : il sera reproposé à la prochaine récolte
+        vus["ids"][i] = aujourd_hui
+        if any(x.get("injection_suspectee") for x in (l1.get(i), l2.get(i)) if x):
+            injections.append({"source": brut["source_nom"], "url": brut["url"]})
+        s = fusionner(brut, l1.get(i), l2.get(i), aujourd_hui)
+        if s:
+            nouveaux.append(s)
+        else:
+            ecartes += 1
+
+    limite = (dt.date.fromisoformat(aujourd_hui) - dt.timedelta(days=FENETRE_AFFICHAGE)).isoformat()
+    anciens = [s for s in publie["signaux"] if s["date_detection"] >= limite and s["id"] not in {n["id"] for n in nouveaux}]
+    signaux = anciens + nouveaux
+    sujets = publie.get("sujets", {})
+    rattacher_sujets(signaux, sujets, aujourd_hui)
+    calculer_echo(signaux, sujets, aujourd_hui, premier_jour)
+
+    jours = sorted(set(etat.get("jours_recolte", [])) | ({aujourd_hui} if bruts else set()))[-200:]
+    axes = lire_json(DONNEES / "axes.json", {"axes": {}, "revise_le": None})
+    if args.reviser_axes or dt.date.fromisoformat(aujourd_hui).weekday() == 0 or not axes.get("revise_le"):
+        axes = module_axes.reviser(axes, signaux, sujets, aujourd_hui, jours)
+    actifs = {a: v for a, v in axes["axes"].items() if v["statut"] in ("emergent", "etabli")}
+    for s in signaux:
+        s["axe"] = s["sujet_id"] if s["sujet_id"] in actifs else ""
+
+    signaux.sort(key=lambda s: (-s["importance"], -s["fiabilite"], s["id"]))
+    utilises = {s["sujet_id"] for s in signaux} | set(axes["axes"])
+    sujets = {k: v for k, v in sujets.items() if k in utilises}
+    ecrire_json(DONNEES / "signaux.json", {"date": aujourd_hui, "signaux": signaux, "sujets": sujets})
+    ecrire_json(DONNEES / "axes.json", axes)
+    ecrire_json(DONNEES / "taxonomie.json", taxo)
+
+    archive = DONNEES / "archives" / f"{aujourd_hui[:7]}.json"
+    deja = lire_json(archive, {"signaux": []})
+    ids = {s["id"] for s in deja["signaux"]}
+    deja["signaux"] += [s for s in nouveaux if s["id"] not in ids]
+    ecrire_json(archive, deja)
+
+    limite_vus = (dt.date.fromisoformat(aujourd_hui) - dt.timedelta(days=180)).isoformat()
+    vus["ids"] = {k: v for k, v in vus["ids"].items() if v >= limite_vus}
+    ecrire_json(DONNEES / "vus.json", vus)
+
+    journal = recolte.get("journal", [])
+    ecrire_json(DONNEES / "etat.json", {
+        "maj": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "date": aujourd_hui,
+        "premier_jour": premier_jour,
+        "jours_recolte": jours,
+        "recolte": {"elements": len(bruts), "navigateur": recolte.get("navigateur", False),
+                    "sources_ok": sum(1 for j in journal if j["statut"] == "ok"), "sources": len(journal),
+                    "journal": journal},
+        "lectures": {
+            "l1": {"lecteur": "Claude (Anthropic)", "modele": modele1, "lus": len(l1), "anomalies": anomalies1[:20]},
+            "l2": {"lecteur": "Codex (OpenAI)", "modele": modele2, "lus": len(l2), "anomalies": anomalies2[:20]},
+        },
+        "nouveaux": len(nouveaux), "ecartes": ecartes, "injections_suspectees": injections[:20],
+        "total_affiches": len(signaux),
+    })
+    print(f"Consolidation : {len(nouveaux)} nouveaux signaux, {ecartes} écartés, {len(injections)} injection(s) suspectée(s), "
+          f"{len(signaux)} affichés, {len(actifs)} axe(s) actif(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

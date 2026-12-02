@@ -1,0 +1,41 @@
+# Récolte quotidienne des signaux bruts, sans IA et sans secret.
+# Exécuteur standard ubuntu-latest : gratuit et illimité sur un dépôt public (pas d'exécuteur « larger »).
+# La machine est jetable : créée pour la passe, détruite à la fin. Le navigateur cloisonné y tourne,
+# jamais sur un ordinateur personnel. Les textes passent au Mac mini par un artefact gardé 3 jours.
+name: Récolte
+
+on:
+  schedule:
+    - cron: "23 4 * * *"   # vers 5 h 23 à Paris en hiver, 6 h 23 en été
+  workflow_dispatch:
+
+permissions:
+  contents: read            # aucun droit d'écriture sur le dépôt
+
+concurrency:
+  group: recolte
+  cancel-in-progress: false
+
+jobs:
+  recolte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Dépendances et Chromium
+        run: |
+          pip install -r requirements.txt playwright==1.65.3
+          python -m playwright install --with-deps chromium
+      - name: Récolte (flux, API de la recherche, navigateur cloisonné)
+        run: python scripts/recolte.py --navigateur
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recolte
+          path: travail/recolte.json
+          retention-days: 3

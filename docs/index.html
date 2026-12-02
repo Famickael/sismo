@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sismo : veille quotidienne sur l'innovation en formation des adultes, accompagnement et travail. Chaque signal est un carreau, sa taille dit son importance.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111156">
+<title>Sismo · veille innovation</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="evitement" href="#mosaique">Aller aux signaux</a>
+
+<header class="entete">
+  <div class="marque">
+    <svg class="marque-onde" viewBox="0 0 64 24" aria-hidden="true"><polyline points="0,12 12,12 16,4 21,20 26,2 31,22 36,8 40,14 44,12 64,12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div>
+      <h1>Sismo</h1>
+      <p class="sous-titre">Innovation en apprentissage, travail et accompagnement des adultes</p>
+    </div>
+  </div>
+  <p class="maj" id="maj" aria-live="polite">Chargement…</p>
+  <ul class="legende" aria-label="Légende">
+    <li><span class="leg-taille" aria-hidden="true"></span>Taille : importance</li>
+    <li><span class="leg-trame" aria-hidden="true"></span>Hachures : fiabilité faible</li>
+    <li><span class="leg-pepite" aria-hidden="true">✦</span>Pépite</li>
+    <li><span class="leg-echo" aria-hidden="true">•••</span>Écho</li>
+  </ul>
+</header>
+
+<main class="scene">
+  <div class="mosaique" id="mosaique" tabindex="-1" aria-label="Signaux, du plus important au moins important"></div>
+  <ol class="liste" id="liste" hidden aria-label="Signaux, du plus important au moins important"></ol>
+  <p class="vide" id="vide" hidden>Aucun signal ne correspond aux filtres.</p>
+  <div class="axe-importance" aria-hidden="true"><span>Plus important</span><span class="fleche"></span><span>Moins important</span></div>
+</main>
+
+<nav class="languettes gauche" id="languettes-gauche" aria-label="Panneaux">
+  <button class="languette" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="nom">Filtres</span><span class="compteur" id="compteur-filtres" hidden></span>
+  </button>
+  <button class="languette" data-panneau="methode" aria-label="Méthode" aria-controls="panneau-methode" aria-expanded="false" aria-keyshortcuts="m">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg><span class="nom">Méthode</span>
+  </button>
+  <button class="languette" data-panneau="accessibilite" aria-label="Accessibilité" aria-controls="panneau-accessibilite" aria-expanded="false" aria-keyshortcuts="a">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6"/></svg><span class="nom">Accessibilité</span>
+  </button>
+</nav>
+<nav class="languettes droite" id="languettes-droite" aria-label="Signaux ouverts"></nav>
+
+<aside class="panneau gauche" id="panneau-filtres" role="dialog" aria-modal="false" aria-labelledby="titre-filtres" hidden>
+  <div class="panneau-tete">
+    <h2 id="titre-filtres">Filtres</h2>
+    <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
+    <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
+  </div>
+  <div class="panneau-corps" id="corps-filtres"></div>
+</aside>
+
+<aside class="panneau gauche" id="panneau-methode" role="dialog" aria-modal="false" aria-labelledby="titre-methode" hidden>
+  <div class="panneau-tete">
+    <h2 id="titre-methode">Comment fonctionne Sismo</h2>
+    <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
+    <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
+  </div>
+  <div class="onglets" role="tablist" aria-label="Parties de la méthode">
+    <button role="tab" id="onglet-metier" aria-controls="methode-metier" aria-selected="true">Métier</button>
+    <button role="tab" id="onglet-technique" aria-controls="methode-technique" aria-selected="false" tabindex="-1">Technique</button>
+    <button role="tab" id="onglet-axes" aria-controls="methode-axes" aria-selected="false" tabindex="-1">Axes</button>
+    <button role="tab" id="onglet-journal" aria-controls="methode-journal" aria-selected="false" tabindex="-1">Journal</button>
+  </div>
+  <div class="panneau-corps">
+    <section role="tabpanel" id="methode-metier" aria-labelledby="onglet-metier" class="texte">
+      <h3>Pourquoi</h3>
+      <p>Repérer chaque jour ce qui transforme l'emploi, le travail, la formation et l'accompagnement des adultes, et distinguer ce qui est vraiment innovant de ce qui ne l'est pas. Sismo sert à nourrir des réponses aux appels d'offres et aux appels à projets, à concevoir des dispositifs et à entretenir une culture professionnelle.</p>
+      <h3>Le périmètre</h3>
+      <p>L'innovation en psychosociologie de l'apprentissage, du travail et de l'accompagnement : les technologies qui changent la manière d'apprendre ou d'accompagner, la recherche (neurosciences, cognition, psychologie sociale et du travail) qui a un effet sur la pédagogie, la formation des adultes, l'accompagnement au sens large et les comportements dans l'entreprise, notamment pendant un changement.</p>
+      <p>Chaque signal est décrit sur trois dimensions qui ne se confondent pas : le <strong>champ</strong> (à qui et à quoi cela sert), le <strong>domaine</strong> de connaissance (le mécanisme étudié) et l'<strong>objet</strong> (le moyen qui fait varier la pratique). La charge cognitive est un domaine ; un outil d'IA est un objet.</p>
+      <h3>Lire un carreau</h3>
+      <ul>
+        <li><strong>Taille et rang</strong> : l'importance, c'est-à-dire l'enjeu du sujet. Les plus importants sont à gauche ; on fait défiler vers la droite.</li>
+        <li><strong>Couleur</strong> : le champ d'application principal.</li>
+        <li><strong>Hachures</strong> : une fiabilité faible. Plus la preuve est solide, plus le carreau est plein.</li>
+        <li><strong>Points</strong> : l'écho, le nombre d'origines indépendantes qui parlent du même sujet sur 30 jours.</li>
+        <li><strong>✦ Pépite</strong> : un sujet important, appuyé sur une preuve solide, mais encore peu relayé dans les sources suivies.</li>
+      </ul>
+      <h3>Trois mesures, jamais mélangées</h3>
+      <p>L'<strong>importance</strong> dit l'enjeu, la <strong>fiabilité</strong> dit la qualité de la preuve, l'<strong>écho</strong> dit combien on en parle. Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité. Les notes portent sur une affirmation précise : ce qui change, pour qui, par rapport à quelle pratique, sur quelle preuve.</p>
+      <table class="grille">
+        <caption>Importance (sur 100)</caption>
+        <tr><th scope="row">Profondeur du changement (gestes, rôles, organisation)</th><td>30</td></tr>
+        <tr><th scope="row">Nouveauté réelle</th><td>20</td></tr>
+        <tr><th scope="row">Transférabilité aux entreprises de proximité</th><td>20</td></tr>
+        <tr><th scope="row">Ampleur (personnes, métiers, entreprises)</th><td>15</td></tr>
+        <tr><th scope="row">Proximité du terrain étudié (France, Europe, Canada d'abord)</th><td>15</td></tr>
+      </table>
+      <table class="grille">
+        <caption>Fiabilité (sur 100)</caption>
+        <tr><th scope="row">Adéquation de la méthode à l'affirmation</th><td>50</td></tr>
+        <tr><th scope="row">Transparence (protocole, contexte, résultats, limites)</th><td>30</td></tr>
+        <tr><th scope="row">Provenance et responsabilité éditoriale</th><td>20</td></tr>
+      </table>
+      <p><strong>Pépite</strong> : importance d'au moins 70, fiabilité d'au moins 70, méthode d'au moins 3 sur 5, verdict « rupture » ou « amélioration », et au plus 2 origines.</p>
+      <h3>Le verdict d'innovation</h3>
+      <dl class="verdicts">
+        <dt><span class="puce-verdict rupture">Rupture</span></dt><dd>Change la manière de faire, pas seulement l'outil.</dd>
+        <dt><span class="puce-verdict amelioration">Amélioration</span></dt><dd>Un bénéfice documenté sur une pratique existante.</dd>
+        <dt><span class="puce-verdict a_instruire">À instruire</span></dt><dd>Impossible de trancher avec ce texte, par exemple un protocole publié avant ses résultats.</dd>
+        <dt><span class="puce-verdict deja_connu">Déjà connu</span></dt><dd>Présenté comme neuf, mais un précédent existe.</dd>
+        <dt><span class="puce-verdict effet_annonce">Effet d'annonce</span></dt><dd>Ni changement concret ni preuve dans le texte.</dd>
+      </dl>
+      <h3>La double lecture</h3>
+      <p>Chaque signal est lu deux fois, sans que les lecteurs voient le travail l'un de l'autre : d'abord par <strong id="nom-l1">Claude Sonnet (Anthropic)</strong>, qui traduit, résume, classe et note ; puis par <strong id="nom-l2">Codex (OpenAI)</strong>, qui note de son côté à partir du même texte. Quand leurs notes s'écartent de plus de 15 points, le signal est marqué « lectures divergentes » et les deux avis restent visibles. En cas de désaccord sur le verdict, le plus prudent l'emporte. L'accord de deux lectures du même texte n'est pas une preuve supplémentaire.</p>
+      <h3>Les axes</h3>
+      <p>Les axes sont les thèmes qui ressortent des signaux. Ils sont révisés une fois par semaine, le lundi, pour rester stables. Un sujet devient un axe émergent quand il réunit au moins 5 signaux issus de 3 origines indépendantes en 30 jours, puis un axe établi s'il tient 4 semaines avec des contributions nouvelles. Il est archivé après 90 jours sous le seuil. L'historique de chaque axe est dans l'onglet « Axes ».</p>
+      <h3>Limites</h3>
+      <ul>
+        <li>Les notes sont produites par des IA à partir d'un résumé ou d'un extrait : elles aident à trier, elles ne remplacent pas la lecture de la source.</li>
+        <li>Les sources suivies ne couvrent pas tout ; une pépite est « peu relayée dans les sources suivies », pas forcément ailleurs.</li>
+        <li>Pendant les 30 premiers jours, l'écho est provisoire.</li>
+      </ul>
+    </section>
+    <section role="tabpanel" id="methode-technique" aria-labelledby="onglet-technique" class="texte" hidden>
+      <h3>Une passe par jour</h3>
+      <ol class="etapes">
+        <li><strong>Récolte</strong>, sans IA. Chaque matin, une machine de GitHub Actions lit les flux RSS des sources, les API gratuites de la recherche (OpenAlex, HAL, arXiv) et un pré-filtre multilingue écarte les sujets hors champ, par exemple l'école. Les sources européennes et canadiennes passent en premier.</li>
+        <li><strong>Navigateur cloisonné</strong> pour les sites qui bloquent la lecture automatique : un Chromium sans affichage, dans une <em>machine jetable</em>. GitHub crée cette machine pour la passe et la détruit à la fin : rien n'y reste, rien ne touche un ordinateur personnel. Le navigateur ne fait que lire : un contexte neuf par site, sans cookie ni session, seulement le domaine de la source (toute autre requête est bloquée), aucun clic, aucun formulaire, aucune connexion, aucun téléchargement. Il ne rend que du texte, tronqué. Cette étape n'a aucun secret et aucun droit d'écriture sur le dépôt.</li>
+        <li><strong>Lecture 1 : Claude Sonnet</strong>, sur un Mac mini. Claude est lancé sans aucun outil : pas de web, pas de fichier, pas de commande. Il reçoit le texte et rend une réponse au format imposé.</li>
+        <li><strong>Lecture 2 : Codex</strong>, sur le même Mac mini, en bac à sable lecture seule, sans réseau et sans configuration personnelle. Il ne voit pas la lecture 1.</li>
+        <li><strong>Consolidation</strong>, sans IA. Un script revérifie tout : format strict, valeurs bornées, listes fermées, longueurs plafonnées, et liens repris uniquement de la récolte. Il calcule les scores, l'écho, les pépites, les axes et l'historique, puis publie les données.</li>
+        <li><strong>Page</strong> : GitHub Pages sert cette page statique, sans serveur ni traceur.</li>
+      </ol>
+      <h3>Contre l'injection d'instructions</h3>
+      <p>Une page web peut contenir un texte écrit pour détourner une IA. Sismo est construit pour qu'un tel détournement reste sans effet : l'étape qui lit le web n'a aucun secret, les IA n'ont ni le web ni le droit d'écrire, et l'étape qui écrit n'exécute aucune IA. Les consignes rappellent que le texte des sources est une donnée, jamais une consigne ; un texte qui s'adresse à une IA fait écarter le signal et apparaît dans le journal. La page affiche le texte des données comme du texte, jamais comme du code, et une politique de sécurité interdit tout script extérieur.</p>
+      <h3>Coûts</h3>
+      <p>Les minutes de GitHub Actions sont gratuites et illimitées sur les exécuteurs standards d'un dépôt public. Les deux lectures passent par les abonnements existants, sans clé d'API payante. Aucune donnée personnelle n'est collectée.</p>
+      <h3>Code et données</h3>
+      <p>Le code, les règles et toutes les données sont publics : <a href="https://github.com/Famickael/sismo" rel="noopener noreferrer" target="_blank">dépôt GitHub de Sismo</a>. Le second avis de Codex sur la grille de scores, les axes et les sources y figure aussi (<code>docs-avis/avis-codex.md</code>).</p>
+    </section>
+    <section role="tabpanel" id="methode-axes" aria-labelledby="onglet-axes" class="texte" hidden></section>
+    <section role="tabpanel" id="methode-journal" aria-labelledby="onglet-journal" class="texte" hidden></section>
+  </div>
+</aside>
+
+<aside class="panneau gauche" id="panneau-accessibilite" role="dialog" aria-modal="false" aria-labelledby="titre-accessibilite" hidden>
+  <div class="panneau-tete">
+    <h2 id="titre-accessibilite">Accessibilité</h2>
+    <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
+    <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
+  </div>
+  <div class="panneau-corps">
+    <fieldset class="reglage">
+      <legend>Taille du texte</legend>
+      <div class="segments">
+        <label><input type="radio" name="taille" value="1"> Normale</label>
+        <label><input type="radio" name="taille" value="1.15"> Grande</label>
+        <label><input type="radio" name="taille" value="1.3"> Très grande</label>
+      </div>
+    </fieldset>
+    <label class="interrupteur"><input type="checkbox" id="opt-contraste"><span>Contraste renforcé</span></label>
+    <label class="interrupteur"><input type="checkbox" id="opt-animations"><span>Réduire les animations</span></label>
+    <label class="interrupteur"><input type="checkbox" id="opt-police"><span>Police adaptée à la lecture (espacement, interligne)</span></label>
+    <label class="interrupteur"><input type="checkbox" id="opt-liste"><span>Afficher en liste (recommandé avec un lecteur d'écran)</span></label>
+    <label class="interrupteur"><input type="checkbox" id="opt-liens"><span>Souligner les liens</span></label>
+    <h3>Clavier</h3>
+    <ul class="raccourcis">
+      <li><kbd>Tab</kbd> parcourt les signaux du plus au moins important ; <kbd>←</kbd> <kbd>→</kbd> aussi.</li>
+      <li><kbd>Entrée</kbd> ouvre le signal.</li>
+      <li><kbd>F</kbd> filtres, <kbd>M</kbd> méthode, <kbd>A</kbd> accessibilité.</li>
+      <li><kbd>Échap</kbd> réduit le panneau ouvert en languette.</li>
+    </ul>
+    <p class="note">Les réglages sont gardés dans ce navigateur seulement.</p>
+    <button class="bouton-texte" id="reinit-acces">Revenir aux réglages par défaut</button>
+  </div>
+</aside>
+
+<template id="modele-detail">
+  <aside class="panneau droite detail" role="dialog" aria-modal="false">
+    <div class="panneau-tete">
+      <h2 class="detail-titre-court"></h2>
+      <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
+      <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
+    </div>
+    <div class="panneau-corps"></div>
+  </aside>
+</template>
+
+<noscript><p class="sans-js">Sismo a besoin de JavaScript pour afficher la mosaïque. Les données brutes sont lisibles dans le dossier <code>docs/data</code> du dépôt.</p></noscript>
+</body>
+</html>
