@@ -1,0 +1,42 @@
+{
+  "_commentaire": "Sources de Sismo. zone : france, europe, canada, monde. type : institution, recherche, presse_specialisee, presse, organisation_pro, plateforme. mode : rss (flux), openalex, hal, arxiv, navigateur (page lue par le Chromium cloisonné dans GitHub Actions). Une source en échec est signalée dans le journal de récolte, jamais bloquante.",
+  "sources": [
+    {"id": "centre-inffo", "nom": "Centre Inffo", "zone": "france", "langue": "fr", "type": "institution", "mode": "rss", "url": "https://www.centre-inffo.fr/feed"},
+    {"id": "cereq", "nom": "Céreq", "zone": "france", "langue": "fr", "type": "institution", "mode": "navigateur", "url": "https://www.cereq.fr/publications"},
+    {"id": "dares", "nom": "Dares", "zone": "france", "langue": "fr", "type": "institution", "mode": "navigateur", "url": "https://dares.travail-emploi.gouv.fr/publications"},
+    {"id": "anact", "nom": "Anact", "zone": "france", "langue": "fr", "type": "institution", "mode": "navigateur", "url": "https://www.anact.fr/actualites"},
+    {"id": "strategie", "nom": "Haut-commissariat à la Stratégie et au Plan", "zone": "france", "langue": "fr", "type": "institution", "mode": "navigateur", "url": "https://www.strategie-plan.gouv.fr/publications"},
+    {"id": "injep", "nom": "INJEP", "zone": "france", "langue": "fr", "type": "institution", "mode": "navigateur", "url": "https://injep.fr/publications/"},
+    {"id": "conversation-fr-education", "nom": "The Conversation France (éducation)", "zone": "france", "langue": "fr", "type": "presse_specialisee", "mode": "rss", "url": "https://theconversation.com/fr/education/articles.atom"},
+    {"id": "conversation-fr-economie", "nom": "The Conversation France (économie, travail)", "zone": "france", "langue": "fr", "type": "presse_specialisee", "mode": "rss", "url": "https://theconversation.com/fr/economie/articles.atom"},
+    {"id": "thot-cursus", "nom": "Thot Cursus", "zone": "canada", "langue": "fr", "type": "presse_specialisee", "mode": "rss", "url": "https://cursus.edu/fr/rss"},
+    {"id": "ctreq-rire", "nom": "CTREQ, Réseau d'information pour la réussite éducative", "zone": "canada", "langue": "fr", "type": "institution", "mode": "rss", "url": "https://www.ctreq.qc.ca/feed/"},
+    {"id": "icea", "nom": "ICÉA, Institut de coopération pour l'éducation des adultes", "zone": "canada", "langue": "fr", "type": "organisation_pro", "mode": "rss", "url": "https://icea.qc.ca/fr/rss.xml"},
+    {"id": "fsc-ccf", "nom": "Future Skills Centre / Centre des Compétences futures", "zone": "canada", "langue": "en", "type": "institution", "mode": "navigateur", "url": "https://fsc-ccf.ca/research/"},
+    {"id": "conversation-ca", "nom": "The Conversation Canada (éducation)", "zone": "canada", "langue": "en", "type": "presse_specialisee", "mode": "rss", "url": "https://theconversation.com/ca/education/articles.atom"},
+    {"id": "cedefop", "nom": "Cedefop", "zone": "europe", "langue": "en", "type": "institution", "mode": "navigateur", "url": "https://www.cedefop.europa.eu/en/news"},
+    {"id": "eurofound", "nom": "Eurofound", "zone": "europe", "langue": "en", "type": "institution", "mode": "navigateur", "url": "https://www.eurofound.europa.eu/en/news"},
+    {"id": "epale", "nom": "EPALE, plateforme européenne pour l'éducation des adultes", "zone": "europe", "langue": "multi", "type": "plateforme", "mode": "navigateur", "url": "https://epale.ec.europa.eu/fr/blog"},
+    {"id": "oecd-education", "nom": "OCDE, éducation et compétences", "zone": "europe", "langue": "en", "type": "institution", "mode": "navigateur", "url": "https://www.oecd.org/en/topics/education.html"},
+    {"id": "die-bonn", "nom": "DIE, Institut allemand pour l'éducation des adultes", "zone": "europe", "langue": "de", "type": "recherche", "mode": "navigateur", "url": "https://www.die-bonn.de/institut/presse/pressemitteilungen.aspx"},
+    {"id": "bibb", "nom": "BIBB, Institut fédéral allemand de la formation professionnelle", "zone": "europe", "langue": "de", "type": "institution", "mode": "navigateur", "url": "https://www.bibb.de/de/pressemitteilungen.php"},
+    {"id": "nvl", "nom": "NVL, réseau nordique pour l'éducation des adultes", "zone": "europe", "langue": "multi", "type": "organisation_pro", "mode": "navigateur", "url": "https://nvl.org/"},
+    {"id": "learning-work", "nom": "Learning and Work Institute", "zone": "europe", "langue": "en", "type": "organisation_pro", "mode": "rss", "url": "https://learningandwork.org.uk/feed/"},
+    {"id": "cipd", "nom": "CIPD (ressources humaines, Royaume-Uni)", "zone": "europe", "langue": "en", "type": "organisation_pro", "mode": "navigateur", "url": "https://www.cipd.org/uk/knowledge/"},
+    {"id": "inapp", "nom": "INAPP, Institut national d'analyse des politiques publiques (Italie)", "zone": "europe", "langue": "it", "type": "institution", "mode": "navigateur", "url": "https://www.inapp.gov.it/news"},
+    {"id": "conversation-uk", "nom": "The Conversation UK (éducation)", "zone": "europe", "langue": "en", "type": "presse_specialisee", "mode": "rss", "url": "https://theconversation.com/uk/education/articles.atom"},
+    {"id": "edsurge", "nom": "EdSurge", "zone": "monde", "langue": "en", "type": "presse_specialisee", "mode": "rss", "url": "https://www.edsurge.com/articles_rss"},
+    {"id": "elearning-industry", "nom": "eLearning Industry", "zone": "monde", "langue": "en", "type": "presse_specialisee", "mode": "rss", "url": "https://elearningindustry.com/feed"},
+    {"id": "npj-scilearn", "nom": "npj Science of Learning", "zone": "monde", "langue": "en", "type": "recherche", "mode": "rss", "url": "https://www.nature.com/npjscilearn.rss"},
+    {"id": "frontiers-education", "nom": "Frontiers in Education", "zone": "europe", "langue": "en", "type": "recherche", "mode": "rss", "url": "https://www.frontiersin.org/journals/education/rss"},
+    {"id": "openalex", "nom": "OpenAlex (publications scientifiques)", "zone": "monde", "langue": "multi", "type": "recherche", "mode": "openalex", "requetes": [
+      "adult learning", "workplace learning", "vocational education training", "career guidance counselling", "organizational change employees", "cognitive load instruction", "neuroscience learning adults", "self-efficacy unemployed", "apprenticeship small firms", "generative AI learning workplace", "formation des adultes", "accompagnement professionnel"
+    ]},
+    {"id": "hal", "nom": "HAL (archive ouverte française)", "zone": "france", "langue": "fr", "type": "recherche", "mode": "hal", "requetes": [
+      "formation des adultes", "andragogie", "accompagnement professionnel", "orientation professionnelle", "conduite du changement", "apprentissage en situation de travail", "charge cognitive", "psychologie du travail", "insertion professionnelle"
+    ]},
+    {"id": "arxiv", "nom": "arXiv (informatique et société, interaction humain-machine)", "zone": "monde", "langue": "en", "type": "recherche", "mode": "arxiv", "requetes": [
+      "cat:cs.CY AND abs:learning", "cat:cs.HC AND abs:education", "cat:cs.CY AND abs:workforce"
+    ]}
+  ]
+}
