@@ -14,6 +14,7 @@ import axes  # noqa: E402
 import consolider as c  # noqa: E402
 import recolte as r  # noqa: E402
 import synthese as sy  # noqa: E402
+import propositions as pr  # noqa: E402
 
 TAXO = json.loads((RACINE / "config" / "taxonomie.json").read_text())
 SCHEMA = json.loads((RACINE / "config" / "schema_lecture.json").read_text())["properties"]["lectures"]["items"]
@@ -24,14 +25,14 @@ def brut(i="a1", url="https://www.exemple.fr/article", source="exemple"):
             "titre": "Titre original", "url": url, "date_pub": "2026-12-01", "auteurs": "", "texte": "Texte", "mode": "rss"}
 
 
-def lecture(i="a1", imp=4, fia=4, verdict="amelioration", pertinent=True, injection=False, sujet="afest-tpe"):
+def lecture(i="a1", imp=4, fia=4, verdict="amelioration", pertinent=True, injection=False, sujet="afest-tpe", nature="innovation"):
     return {"id": i, "pertinent": pertinent, "raison_pertinence": "ok", "injection_suspectee": injection,
             "titre_fr": "Titre", "resume_fr": "Résumé.", "affirmation": "Affirmation.",
             "champ": ["formation_adultes"], "domaine": ["sciences_education"], "objet": ["methode_dispositif"],
             "pays": "France", "zone": "france", "sujet_cle": sujet, "sujet_libelle": "AFEST en TPE",
             "importance": {k: imp for k in c.POIDS_IMPORTANCE} | {"raison": "r"},
             "fiabilite": {k: fia for k in c.POIDS_FIABILITE} | {"raison": "r"},
-            "verdict": verdict, "verdict_raison": "v"}
+            "nature": nature, "verdict": verdict, "verdict_raison": "v"}
 
 
 def test_poids_font_100():
@@ -90,6 +91,24 @@ def test_verdict_le_plus_prudent():
     assert s["verdict"] == "a_instruire"
     s = c.fusionner(brut(), lecture(verdict="deja_connu"), lecture(verdict="a_instruire"), "2026-12-02")
     assert s["verdict"] == "deja_connu"
+
+
+def test_nature_hors_innovation_rend_le_verdict_sans_objet():
+    s = c.fusionner(brut(), lecture(nature="connaissance", verdict="sans_objet"), lecture(nature="connaissance", verdict="sans_objet"), "2026-12-02")
+    assert s["nature"] == "connaissance" and s["verdict"] == "sans_objet" and "verdict" not in s["divergences"]
+    # Désaccord : la qualification prudente l'emporte, et le verdict de la lecture « innovation » est ignoré.
+    s = c.fusionner(brut(), lecture(nature="innovation", verdict="rupture"), lecture(nature="connaissance", verdict="sans_objet"), "2026-12-02")
+    assert s["nature"] == "connaissance" and s["verdict"] == "sans_objet" and "nature" in s["divergences"]
+    # Deux innovations : règle habituelle du verdict.
+    s = c.fusionner(brut(), lecture(verdict="rupture"), lecture(verdict="amelioration"), "2026-12-02")
+    assert s["nature"] == "innovation" and s["verdict"] == "amelioration"
+
+
+def test_schema_exige_la_nature():
+    lec = lecture()
+    del lec["nature"]
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(lec, SCHEMA)
 
 
 def test_une_seule_lecture():
@@ -218,3 +237,40 @@ def test_synthese_ne_garde_que_les_signaux_innovants_recents():
     ]
     g = sy.themes(sigs, taxo, dt.date(2026, 12, 2))
     assert [s["id"] for s in g["formation_adultes"]] == ["1"]
+
+
+def test_proposition_adresse_et_deja_suivi():
+    assert pr.adresse_proposee("### Adresse du site\n\nhttps://www.Exemple.org/blog?utm=1.\n") == "https://www.exemple.org/blog"
+    for mauvais in ("http://localhost/x", "http://127.0.0.1/", "javascript:alert(1)", "ftp://exemple.org", "rien"):
+        assert pr.adresse_proposee(mauvais) == ""
+    suivis = pr.domaines_suivis([{"nom": "Céreq", "url": "https://www.cereq.fr/rss"}, {"nom": "HAL", "requetes": []}])
+    assert pr.deja_suivi("cereq.fr", suivis) == "Céreq" and pr.deja_suivi("blog.cereq.fr", suivis) == "Céreq"
+    assert pr.deja_suivi("autre.fr", suivis) == ""
+
+
+def test_proposition_decisions():
+    sources = [{"id": "exemple", "nom": "Exemple"}]
+    props = [
+        {"issue": 1, "deja_suivi": "Céreq"},
+        {"issue": 2, "erreur": "site illisible (Timeout)"},
+        {"issue": 3, "domaine": "exemple.org", "url": "https://exemple.org/", "flux": "https://exemple.org/feed"},
+        {"issue": 4, "domaine": "pub.com", "url": "https://pub.com/", "flux": "https://pub.com/feed"},
+        {"issue": 5, "domaine": "labo.eu", "url": "https://labo.eu/", "flux": ""},
+        {"issue": 6, "domaine": "attente.fr", "url": "https://attente.fr/", "flux": "https://attente.fr/rss"},
+    ]
+    avis = {
+        3: {"pertinent": True, "raison": "Revue sur la formation <b>des adultes</b> https://x.y @quelquun", "nom": "Revue Exemple", "zone": "europe", "langue": "EN", "type": "recherche"},
+        4: {"pertinent": False, "raison": "Site commercial.", "nom": "Pub", "zone": "monde", "langue": "en", "type": "presse"},
+        5: {"pertinent": True, "raison": "Laboratoire du travail.", "nom": "Labo", "zone": "europe", "langue": "en", "type": "recherche"},
+    }
+    actions = {a["issue"]: a for a in pr.decider(props, avis, sources, "2026-12-03")}
+    assert actions[1]["fermer"] and "déjà suivi" in actions[1]["message"]
+    assert not actions[2]["fermer"] and actions[2]["etiquette"] == pr.A_LA_MAIN
+    assert actions[3]["fermer"] and "ajouté" in actions[3]["message"]
+    assert "http" not in actions[3]["message"] and "@" not in actions[3]["message"] and "<" not in actions[3]["message"]
+    assert actions[4]["fermer"] and "périmètre" in actions[4]["message"]
+    assert not actions[5]["fermer"] and actions[5]["etiquette"] == pr.A_LA_MAIN
+    assert 6 not in actions  # pas d'avis : réessai plus tard
+    ajout = sources[-1]
+    assert ajout["id"] == "exemple-2" and ajout["mode"] == "rss" and ajout["url"] == "https://exemple.org/feed"
+    assert ajout["langue"] == "en" and ajout["proposee"] == {"issue": 3, "le": "2026-12-03"}

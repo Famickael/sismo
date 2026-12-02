@@ -6,8 +6,8 @@
    "titre_fr": "Près de la moitié des travailleurs handicapés cachent l'impact de leur état de santé au travail",
    "resume_fr": "L'étude distingue ne pas révéler et cacher activement l'impact d'une condition de santé. Cacher est fréquent et associé à des perturbations d'emploi. Les facteurs vont au-delà de l'existence de dispositifs de soutien : culture perçue, objectifs personnels, stabilité du contrat. Les liens sont des associations.",
    "affirmation": "Même après avoir révélé leur condition, près de la moitié des travailleurs handicapés cachent ses effets sur le travail, ce qui est lié à plus de problèmes de productivité, selon la culture perçue et la stabilité d'emploi.",
-   "verdict": "amelioration",
-   "verdict_raison": "Il distingue deux comportements souvent confondus et mesure leur fréquence.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Ce signal invite à ne pas s'arrêter à la déclaration du handicap : l'accompagnement doit aussi rendre possible l'expression des effets concrets sur le travail, ce qui dépend de la culture perçue et de la stabilité du contrat.",
    "importance": 68,
    "fiabilite": 61,
    "methode": 3,
@@ -58,9 +58,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "travail_changement",
     "emploi_insertion",
@@ -94,13 +92,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 68, fiabilité 61, verdict amelioration ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « amelioration » devient sans objet"
     }
    ],
    "sujet_id": "dissimulation-handicap-sante-travail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "edb4f964a6c45fbd",
@@ -195,21 +199,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 68, fiabilité 59, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "detection-ia-textes",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "ae48072742410a0e",
    "titre_fr": "Baisse des crédits de l'IAE en 2027 et bricolage organisationnel",
    "resume_fr": "Le projet de loi de finances 2027 réduirait de 80 millions d'euros les crédits de l'IAE, soit environ 4 000 emplois et 10 000 parcours en moins. L'autrice étudie un cas, un atelier et chantier d'insertion, et son adaptation par ressources disponibles. La preuve est une étude de cas avec entretien.",
    "affirmation": "Face à une baisse de 5,9 % des crédits, les structures d'insertion s'adaptent par du bricolage, illustré par un chantier d'insertion d'Emmaüs Solidarité.",
-   "verdict": "deja_connu",
-   "verdict_raison": "L'adaptation par bricolage face aux contraintes budgétaires est un concept établi, appliqué ici à un cas.",
+   "verdict": "sans_objet",
+   "verdict_raison": "La baisse annoncée des crédits de l'IAE (environ 10 000 parcours en moins) oblige à anticiper des parcours plus contraints et des structures qui s'adaptent avec les moyens disponibles.",
    "importance": 68,
    "fiabilite": 49,
    "methode": 2,
@@ -260,9 +270,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion",
     "accompagnement"
@@ -297,13 +305,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 68, fiabilité 49, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "activite-economique-financement-insertion",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "ab836bcb4719bb01",
@@ -396,21 +410,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 64, fiabilité 58, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "dialogue-professionnel-qualite-travail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "5d25f12c34d576bc",
    "titre_fr": "Baisse du turnover : résignation des salariés plus qu'équilibre ?",
    "resume_fr": "Un chercheur en GRH observe que les départs à l'initiative des salariés sont passés de 6,01 % en 2022 à 4,7 % début 2026. Il écarte les lectures du gel des recrutements ou du test and learn post-Covid et avance une lecture par la résignation. Cela concerne les managers et conseillers en évolution professionnelle. La preuve repose sur des statistiques publiques et une interprétation d'auteur, dans un texte de vulgarisation.",
    "affirmation": "La baisse de 20 % des démissions depuis 2022 traduirait une résignation des salariés plutôt qu'un bien-être, d'après l'analyse de l'alignement personne-emploi.",
-   "verdict": "a_instruire",
-   "verdict_raison": "L'interprétation en résignation est une hypothèse que l'extrait ne permet pas de vérifier.",
+   "verdict": "sans_objet",
+   "verdict_raison": "La baisse des démissions peut cacher des salariés qui restent sans adhérer à leur poste : les conseillers en évolution professionnelle et les managers doivent repérer ces situations de résignation.",
    "importance": 64,
    "fiabilite": 44,
    "methode": 2,
@@ -495,13 +515,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 64, fiabilité 44, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "resignation-salaries-turnover",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "6cf7806ab73983fc",
@@ -594,21 +620,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 63, fiabilité 43, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "ia-sante-securite-travail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "79a9e370298ee62f",
    "titre_fr": "Livraison de repas et baisse de la délinquance en France",
    "resume_fr": "L'étude compare les territoires où les plateformes de livraison se sont implantées à des territoires témoins. Elle estime une baisse de 4,7 % des infractions, et six nouveaux livreurs sur dix étaient sans emploi. Elle invite à intégrer la délinquance dans l'évaluation des politiques d'accès à l'emploi. Elle ne suit pas les trajectoires individuelles et ne conclut pas à une insertion durable.",
    "affirmation": "Le déploiement d'Uber Eats et Deliveroo en France est associé à une baisse de 4,7 % des infractions enregistrées et d'environ 13 % des nouvelles condamnations chez les personnes déjà condamnées éligibles.",
-   "verdict": "amelioration",
-   "verdict_raison": "Elle apporte une preuve comparative d'un effet social de l'accès à l'emploi, sans changer les pratiques d'insertion.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il fournit un argument pour intégrer les effets sociaux, dont la baisse de la délinquance, dans l'évaluation des dispositifs d'accès rapide à l'emploi, sans garantie d'insertion durable.",
    "importance": 62,
    "fiabilite": 74,
    "methode": 4,
@@ -659,9 +691,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion"
    ],
@@ -694,21 +724,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 62, fiabilité 74, verdict amelioration ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « amelioration » devient sans objet"
     }
    ],
    "sujet_id": "delinquance-emploi-plateformes",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "72c7701ddd78be79",
    "titre_fr": "Entreprises zombies : restructurer progressivement les effectifs",
    "resume_fr": "Les auteurs traitent des entreprises dites zombies, nombreuses avec des défaillances record en 2026. Ils soutiennent qu'ajuster les effectifs trop brutalement est contre-productif. L'extrait ne précise ni méthode ni données.",
    "affirmation": "Une réduction trop forte des effectifs peut nuire autant qu'une adaptation insuffisante ; une restructuration progressive serait préférable.",
-   "verdict": "a_instruire",
-   "verdict_raison": "L'extrait ne montre pas la preuve du bénéfice d'une restructuration progressive.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Avec des défaillances d'entreprises record, l'accompagnement des restructurations doit prévoir des ajustements d'effectifs progressifs plutôt que brutaux, même si ce point de vue n'est pas étayé.",
    "importance": 62,
    "fiabilite": 28,
    "methode": 1,
@@ -794,21 +830,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 62, fiabilité 28, verdict a_instruire ; divergences : fiabilite"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "effectifs-entreprises-restructuration",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "e30beb2931e93bbd",
    "titre_fr": "Ce qui marche pour soutenir la reconversion au niveau local : revue rapide de preuves",
    "resume_fr": "Rapport fondé sur une revue rapide de preuves de programmes locaux de reconversion dans les pays de l'OCDE, pour les 16 ans à l'âge de la retraite. Il examine les caractéristiques efficaces, l'effet du contexte local et des publics, et classe la solidité des preuves. Il propose des recommandations et des études de cas pour les décideurs locaux.",
    "affirmation": "Une revue rapide de preuves de programmes locaux dans l'OCDE identifie les caractéristiques efficaces de la reconversion et la solidité des preuves de chacune.",
-   "verdict": "amelioration",
-   "verdict_raison": "Elle rassemble et classe les preuves sur les programmes de reconversion, ce qui aide à concevoir des dispositifs sans changer la pratique.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il donne aux concepteurs de dispositifs locaux de reconversion une liste de caractéristiques efficaces, classées selon la solidité des preuves.",
    "importance": 61,
    "fiabilite": 64,
    "methode": 3,
@@ -859,9 +901,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "formation_adultes",
     "emploi_insertion",
@@ -897,21 +937,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 61, fiabilité 64, verdict amelioration ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « amelioration » devient sans objet"
     }
    ],
    "sujet_id": "locale-preuves-reconversion",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "22c8f3b4e9862ccc",
    "titre_fr": "Immigrants dans les métiers qualifiés : certification et demande d'emploi selon les régions",
    "resume_fr": "L'analyse de données sur les immigrants économiques montre un faible taux de certification dans les métiers, avec de fortes différences régionales. Au Québec, 37 % des certifiés le sont dans le métier visé, contre 83 % dans les Prairies et en Colombie-Britannique. Les intentions ne suivent pas la demande de main-d'œuvre. Cela interroge l'orientation et l'accompagnement des immigrants vers les métiers en pénurie.",
    "affirmation": "Parmi les immigrants économiques arrivés en 2013-2020 visant un métier qualifié, 10 % au plus obtiennent une certification en quatre ans, et le choix d'un métier en tension n'augmente pas cette probabilité.",
-   "verdict": "a_instruire",
-   "verdict_raison": "C'est un constat de données, pas une pratique nouvelle ; l'apport reste à établir.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Le faible taux de certification, qui ne suit pas la demande, montre que l'orientation des immigrants vers les métiers en tension demande un accompagnement actif vers la certification.",
    "importance": 60,
    "fiabilite": 74,
    "methode": 4,
@@ -996,21 +1042,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 60, fiabilité 74, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "certification-immigrants-metiers-qualifies",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "11af13662040f070",
    "titre_fr": "Transitions et intégration des savoirs en alternance : revue de travaux",
    "resume_fr": "Cette synthèse recense les recherches sur la difficulté d'articuler les apprentissages en centre de formation et en entreprise. Elle explique cette difficulté par les différences entre institutions formatives et productives. Elle présente ensuite des concepts et ingénieries facilitant les transitions. Il s'agit d'une revue de la littérature, sans donnée nouvelle.",
    "affirmation": "L'articulation entre centre de formation et lieu de travail reste difficile à cause de différences didactiques et identitaires, et des ingénieries existent pour des apprentissages plus intégratifs.",
-   "verdict": "deja_connu",
-   "verdict_raison": "La difficulté d'articuler centre de formation et entreprise est pointée depuis les premières recherches sur l'alternance.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il fournit des concepts et des pistes d'ingénierie pour concevoir des alternances qui relient mieux les apprentissages du centre de formation et de l'entreprise.",
    "importance": 60,
    "fiabilite": 61,
    "methode": 3,
@@ -1093,21 +1145,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 60, fiabilité 61, verdict deja_connu"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "alternance-integration-savoirs",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "df3c93401f230d4a",
    "titre_fr": "BIBB : IA, numérique et qualifications dans la formation professionnelle",
    "resume_fr": "La page recense des actualités du BIBB : renforcement de la recherche sur l'IA et le transfert vers la pratique, forums en ligne sur l'IA au travail et portail d'information sur l'évolution des métiers et compétences. Une étude sur le panel de qualification montre que l'influence des stéréotypes d'âge dépend des pénuries de main-d'œuvre et du degré de numérisation des entreprises. Les détails méthodologiques ne sont pas fournis ici.",
    "affirmation": "Le BIBB renforce sa recherche sur l'IA, lance un portail sur les métiers et compétences et publie une étude sur l'effet des stéréotypes d'âge sur le recrutement et la formation continue.",
-   "verdict": "a_instruire",
-   "verdict_raison": "La page annonce des études et un portail sans en décrire le contenu, impossible de trancher sur leur nouveauté.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Le poids des stéréotypes d'âge dans le recrutement et l'accès à la formation continue varie avec les pénuries et la numérisation, ce qui aide à cibler les actions auprès des employeurs.",
    "importance": 60,
    "fiabilite": 53,
    "methode": 2,
@@ -1195,21 +1253,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 60, fiabilité 53, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "formation-ia-professionnelle-qualifications",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "b4d61c6090aba21e",
    "titre_fr": "Les Scic, 25 ans après : gouvernance partagée et sens au travail",
    "resume_fr": "Les Scic comptent environ 1 500 structures et 18 000 salariés, en hausse. Les auteures soulignent que la gouvernance partagée expose les salariés à un risque de surengagement. Les chiffres viennent de la CGSCOP et l'analyse de travaux de recherche.",
    "affirmation": "Les Scic, en croissance, offrent une gouvernance multi-parties prenantes qui peut causer surengagement et perte de sens au travail.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Les Scic existent depuis 2001 et leurs tensions de gouvernance sont documentées.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Dans les structures à gouvernance partagée, l'accompagnement doit prévenir le surengagement et la perte de sens chez les salariés.",
    "importance": 60,
    "fiabilite": 44,
    "methode": 2,
@@ -1295,21 +1359,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 60, fiabilité 44, verdict deja_connu ; divergences : fiabilite"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "cooperative-gouvernance-sens-travail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "676dab0d142e2deb",
    "titre_fr": "Leadership participatif, incertitude et besoins psychologiques des conseillers de Pôle Emploi",
    "resume_fr": "Une enquête auprès de 108 conseillers de Pôle Emploi relie perception du leadership, incertitude, émotions et besoins psychologiques. Seul le leadership participatif est associé positivement au bien-être au travail. Cet effet passe par une baisse de l'incertitude en période de changement. Le devis est corrélationnel par questionnaire, ce qui limite toute conclusion causale.",
    "affirmation": "Chez 108 conseillers de Pôle Emploi, seul le leadership participatif est lié à un meilleur fonctionnement psychologique, via la réduction de l'incertitude liée aux changements organisationnels.",
-   "verdict": "deja_connu",
-   "verdict_raison": "L'effet protecteur du management participatif en période de changement est déjà bien documenté ; l'apport est un terrain précis.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il appuie le choix d'un management participatif pour réduire l'incertitude des conseillers en emploi lors des réorganisations.",
    "importance": 59,
    "fiabilite": 64,
    "methode": 3,
@@ -1360,9 +1430,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "travail_changement",
     "emploi_insertion"
@@ -1395,21 +1463,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 59, fiabilité 64, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "incertitude-leadership-participatif",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "35e0b2646ad3103b",
    "titre_fr": "Hausse des méfaits liés aux opioïdes chez les travailleurs blessés, forte en usinage, construction et vente",
    "resume_fr": "Une étude suit sur deux décennies les méfaits des opioïdes chez des travailleurs ontariens ayant déjà eu une blessure professionnelle. Les hausses sont plus marquées en usinage et construction, mais aussi en vente et travail administratif. Les hommes sont plus touchés. La preuve est observationnelle sur données administratives.",
    "affirmation": "Entre 2006 et 2022, les passages aux urgences pour surdose (+12 % par an) et troubles liés aux opioïdes (+8 % par an) ont augmenté chez les travailleurs ontariens déjà blessés, surtout dans certains métiers.",
-   "verdict": "amelioration",
-   "verdict_raison": "Il documente par métier une tendance mal connue chez les travailleurs blessés.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale des métiers prioritaires où intégrer la prévention des risques liés aux opioïdes dans l'accompagnement au retour au travail après une blessure.",
    "importance": 58,
    "fiabilite": 74,
    "methode": 4,
@@ -1460,9 +1534,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "travail_changement"
    ],
@@ -1494,21 +1566,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 74, verdict amelioration ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « amelioration » devient sans objet"
     }
    ],
    "sujet_id": "blesses-opioides-travailleurs",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "ce975d6babf9f032",
    "titre_fr": "Politique handicap pour les personnels d'une université française : un environnement capacitant ?",
    "resume_fr": "L'étude s'appuie sur l'approche par les capabilités pour analyser comment une université française permet à ses personnels de déclarer leur handicap et de participer à sa politique handicap. Une analyse thématique de données primaires et secondaires fait ressortir des facteurs favorables (ambassadeurs handicap visibles) et des freins (manque de temps). Elle montre que les personnels gagnent en capacité d'engager une démarche de reconnaissance de la qualité de travailleur handicapé (RQTH) ou de participer à des actions comme le DuoDay. Il s'agit d'une étude de cas unique, sans comparaison.",
    "affirmation": "Dans une université française, des facteurs comme la visibilité d'ambassadeurs handicap favorisent la déclaration du handicap et l'engagement des personnels dans la politique handicap, tandis que le manque de temps les freine ; le constat repose sur une étude qualitative.",
-   "verdict": "deja_connu",
-   "verdict_raison": "L'environnement capacitant (notion étudiée de longue date en ergonomie) et des dispositifs comme le DuoDay ou les référents handicap existent déjà ; l'étude les documente dans un nouveau terrain sans proposer de pratique nouvelle.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il montre que des référents handicap visibles et du temps dégagé favorisent la déclaration du handicap et l'engagement des personnels dans la politique handicap d'un employeur.",
    "importance": 58,
    "fiabilite": 73,
    "methode": 3,
@@ -1559,9 +1637,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "travail_changement",
     "emploi_insertion"
@@ -1596,13 +1672,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 73, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "capacitant-environnement-handicap",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "5ba5e39b7edee971",
@@ -1695,21 +1777,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 43, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "entreprises-petites-sante-securite",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "e642efcd44587838",
    "titre_fr": "Une étude sur le vieillissement et la santé des préposés aux services de soutien à la personne",
    "resume_fr": "Une bourse de jeune chercheuse finance une étude sur la santé des préposés à domicile au fil de l'âge. Elle part des risques psychosociaux du métier et vise des solutions co-conçues pour la rétention. Aucun résultat n'est encore disponible.",
    "affirmation": "Une chercheuse va co-concevoir des solutions de travail pour maintenir en poste les préposés vieillissants du soin à domicile.",
-   "verdict": "a_instruire",
-   "verdict_raison": "L'étude commence : aucun résultat ne permet de juger.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Le maintien en poste des aides à domicile vieillissants devient un objet de recherche ; il faut suivre ce projet, qui n'a encore aucun résultat.",
    "importance": 58,
    "fiabilite": 33,
    "methode": 0,
@@ -1795,13 +1883,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 33, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "aides-domicile-soignants-vieillissement",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "5be009039a38bae9",
@@ -1897,13 +1991,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 10, verdict deja_connu ; divergences : fiabilite"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "acces-apprentissage-metiers-precoce",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "93363773f84b7dd7",
@@ -1994,21 +2094,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 56, fiabilité 74, verdict amelioration"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "mesure-psychosociaux-risques",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "c1333ff95b02bf77",
    "titre_fr": "Récits et construction de sens chez les managers allemands pendant la pandémie",
    "resume_fr": "L'étude analyse la manière dont des managers allemands ont donné sens à la pandémie, à partir d'un questionnaire en ligne et d'une analyse des récits. Elle identifie sept récits types, du statu quo à l'action jugée impossible en passant par le leadership audacieux, chacun lié à une perception différente de la capacité d'agir. Les auteurs soulignent l'intérêt d'une construction de sens proactive et collective et du repérage des signaux faibles pour la conduite du changement. Les résultats sont descriptifs et n'évaluent aucune intervention.",
    "affirmation": "Un questionnaire auprès de 209 managers allemands fait ressortir sept récits types de la crise sanitaire, associés à des façons différentes de percevoir leur marge de manœuvre et d'agir dans l'incertitude.",
-   "verdict": "deja_connu",
-   "verdict_raison": "La construction de sens des managers en situation de crise est étudiée depuis les travaux de Weick dans les années 1990 ; cette typologie précise le constat sans changer les pratiques.",
+   "verdict": "sans_objet",
+   "verdict_raison": "La typologie des récits de crise aide les accompagnateurs du changement à repérer la façon dont les managers perçoivent leur capacité d'agir et à encourager une construction de sens collective.",
    "importance": 56,
    "fiabilite": 73,
    "methode": 3,
@@ -2059,9 +2165,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "travail_changement"
    ],
@@ -2093,13 +2197,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 56, fiabilité 73, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "crise-managers-sensemaking",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "6a95ee40773d63d1",
@@ -2192,21 +2302,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 56, fiabilité 61, verdict amelioration"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "donnees-evaluation-immigrants-programmes",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "29f1fafe19cdf8e6",
    "titre_fr": "Décrochage, césure, réorientation : les pauses comme étape de l'entrée dans l'âge adulte",
    "resume_fr": "Une sociologue propose de regarder ensemble le décrochage, la césure, la réorientation et la rupture professionnelle, d'ordinaire étudiés séparément. Elle soutient que suspendre sa trajectoire pour la repenser devient une étape normale de la jeunesse. Ces pauses seraient inégalement valorisées selon les ressources familiales et économiques. La preuve repose sur des enquêtes qualitatives menées séparément, présentées ici de façon synthétique.",
    "affirmation": "Les pauses dans les études ou le premier emploi forment un même geste, devenu étape à part entière de la jeunesse, inégalement valorisée selon les ressources familiales, d'après des enquêtes qualitatives de l'autrice.",
-   "verdict": "amelioration",
-   "verdict_raison": "Elle réunit sous un même regard des situations étudiées séparément, mais ne propose pas de pratique nouvelle.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il invite à accompagner le décrochage, la césure et la réorientation comme des étapes normales de la jeunesse, en tenant compte des inégalités de ressources familiales.",
    "importance": 56,
    "fiabilite": 54,
    "methode": 3,
@@ -2257,9 +2373,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion",
     "accompagnement"
@@ -2290,21 +2404,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 56, fiabilité 54, verdict amelioration ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « amelioration » devient sans objet"
     }
    ],
    "sujet_id": "adultes-jeunes-lineaires-non-parcours",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "9499cb32c11654a4",
    "titre_fr": "BIBB : transitions vers la formation et l'emploi, études récentes sur les chances d'accès à l'apprentissage",
    "resume_fr": "Cette page liste des contributions récentes sur le passage de l'école à l'apprentissage en Allemagne. Elle signale une étude sur l'effet de la région, de la concurrence locale et du changement technologique sur les jeunes peu diplômés, et une étude BIBB/IAB sur les raccourcissements de durée de l'apprentissage. Elle évoque aussi l'accompagnement par la planification personnelle de l'avenir et l'hébergement des jeunes. Seuls des résumés très courts sont visibles, sans méthode ni chiffres.",
    "affirmation": "Le BIBB publie des études montrant que le lieu de résidence pèse sur l'accès à l'apprentissage et que raccourcir la formation duale peut être financièrement avantageux pour entreprises et apprentis.",
-   "verdict": "deja_connu",
-   "verdict_raison": "L’étude examine les conséquences financières d’un aménagement que les entreprises et les apprentis utilisent déjà couramment en Allemagne.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Le lieu de résidence pèse sur l'accès à l'apprentissage et le raccourcissement de la formation peut être intéressant financièrement : deux points à prendre en compte pour concevoir les parcours.",
    "importance": 54,
    "fiabilite": 45,
    "methode": 2,
@@ -2355,9 +2475,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion",
     "formation_adultes"
@@ -2392,21 +2510,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 54, fiabilité 45, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "allemagne-apprentissage-jeunes-transitions",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "78661bd0ed15e677",
    "titre_fr": "Crise des NEET : la garantie proposée par Milburn est-elle finançable et efficace ?",
    "resume_fr": "Des chercheurs spécialistes de l'emploi comparent la garantie proposée au New Deal pour les jeunes de 1990. Ils jugent le diagnostic juste, avec un manque d'emplois, mais doutent que les résultats annoncés soient atteints au vu des évaluations passées. Le coût pourrait être hors de portée du gouvernement.",
    "affirmation": "La garantie jeunes du rapport Milburn, proche du New Deal des années 1990, n'a pas de preuve suffisante pour atteindre 440 000 emplois de plus d'ici 2036.",
-   "verdict": "deja_connu",
-   "verdict_raison": "La garantie proposée reprend le New Deal pour les jeunes des années 1990, déjà évalué.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il nuance les attentes envers une garantie d'emploi pour les jeunes britanniques, en rappelant les résultats modestes du New Deal et un coût élevé.",
    "importance": 51,
    "fiabilite": 57,
    "methode": 3,
@@ -2492,21 +2616,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 51, fiabilité 57, verdict deja_connu"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "jeunes-neet-royaume-uni",
    "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "f2ae9c76da0bb703",
    "titre_fr": "Institut allemand : alphabétisation et formation de base des adultes",
    "resume_fr": "Page de présentation d'un institut de recherche sur le soutien aux adultes ayant des difficultés de lecture, d'écriture et de calcul. Un centre de compétences vise à relier les offres, renforcer les transitions et réduire les abandons. Aucune preuve ni résultat n'est donné.",
    "affirmation": "Le DIE mène des recherches et propose des outils pour l'alphabétisation des adultes, avec un centre de compétences sur les parcours et la coopération régionale.",
-   "verdict": "a_instruire",
-   "verdict_raison": "Le texte présente un programme sans résultats permettant de juger sa nouveauté.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale un acteur allemand ressource pour l'alphabétisation des adultes, qui travaille sur la continuité des parcours et la coopération régionale.",
    "importance": 51,
    "fiabilite": 28,
    "methode": 0,
@@ -2592,21 +2722,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 51, fiabilité 28, verdict a_instruire ; divergences : importance"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "adultes-alphabetisation-parcours",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "a0d6d154f7970e09",
    "titre_fr": "Pendant la pandémie, meilleur retour au travail pour les cas de COVID-19 que pour les autres atteintes",
    "resume_fr": "Une étude compare le retour au travail de cas de COVID-19 professionnelle et d'autres atteintes indemnisées. Les premiers reviennent plus souvent à 18 mois. Seuls deux facteurs expliquent en partie l'écart, les facteurs habituels pesant peu dans ce contexte exceptionnel.",
    "affirmation": "Les travailleurs indemnisés pour COVID-19 avaient 18 mois plus tard de meilleurs taux de retour au travail, la santé perçue et le désaccord avec l'assureur expliquant en partie l'écart.",
-   "verdict": "amelioration",
-   "verdict_raison": "Il montre que les déterminants habituels du retour au travail valent peu dans ce contexte.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il rappelle que les facteurs habituels du retour au travail peuvent mal prédire les situations exceptionnelles ; la santé perçue et les relations avec l'assureur restent à surveiller.",
    "importance": 50,
    "fiabilite": 71,
    "methode": 4,
@@ -2657,9 +2793,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion",
     "travail_changement",
@@ -2694,21 +2828,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 50, fiabilité 71, verdict amelioration ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « amelioration » devient sans objet"
     }
    ],
    "sujet_id": "covid-indemnisation-retour-travail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "788a71ddf1422c8e",
    "titre_fr": "Stratégie d'évaluation et d'apprentissage du Centre des compétences futures",
    "resume_fr": "Page de méthode décrivant comment le centre évalue ses projets d'expérimentation en compétences. Elle distingue évaluation et recherche et intègre diverses visions de la valeur d'une intervention. Elle ne présente ni résultat ni nouveauté d'usage.",
    "affirmation": "Le centre fonde l'innovation sur l'évaluation systématique de ce qui fonctionne, en tenant compte des contextes et des savoirs communautaires.",
-   "verdict": "deja_connu",
-   "verdict_raison": "L'évaluation de programmes est une pratique établie.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il présente un cadre d'évaluation qui tient compte des contextes et des savoirs des communautés, utile pour concevoir l'évaluation de projets expérimentaux de développement des compétences.",
    "importance": 48,
    "fiabilite": 51,
    "methode": 2,
@@ -2760,8 +2900,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "importance",
-    "verdict"
+    "importance"
    ],
    "champ": [
     "formation_adultes",
@@ -2796,21 +2935,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 48, fiabilité 51, verdict deja_connu ; divergences : importance, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "competences-evaluation-innovation",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "fc7918975e9fcdf1",
    "titre_fr": "Taux de NEET au Royaume-Uni : 12,7 %, réaction du Learning and Work Institute",
    "resume_fr": "Réaction d'un institut à la dernière statistique officielle sur les jeunes ni en emploi, ni en études, ni en formation. Le taux est bien au-dessus de l'objectif de 5 % et des meilleurs pays de l'OCDE. L'institut recommande d'ouvrir l'accompagnement à tous les jeunes, d'étendre les aides à l'embauche et de créer des places. C'est un avis d'expert, sans analyse détaillée.",
    "affirmation": "Le taux de NEET britannique recule légèrement à 12,7 %, et il faudrait ouvrir l'aide à l'emploi à tous les jeunes et créer des places de formation pour passer sous 10 %.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Les recommandations (garantie jeunes, aides à l'embauche) reprennent des dispositifs connus.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Le taux de NEET britannique reste élevé (12,7 %), ce qui situe l'ampleur des besoins d'accompagnement des jeunes.",
    "importance": 48,
    "fiabilite": 36,
    "methode": 1,
@@ -2862,8 +3007,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "importance",
-    "verdict"
+    "importance"
    ],
    "champ": [
     "emploi_insertion",
@@ -2899,21 +3043,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 48, fiabilité 36, verdict deja_connu ; divergences : importance, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "jeunes-neet-royaume-uni",
    "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "241dac5475702451",
    "titre_fr": "Gouvernance de l'IA : le rôle des cadres intermédiaires entre politique et pratique",
    "resume_fr": "Une étude de cas documentaire suit, de 2024 à 2026, la construction de la gouvernance de l'IA générative dans une université publique émiratie. Elle met en évidence un niveau intermédiaire, où des responsables interprètent les principes généraux, produisent des consignes adaptées et font circuler les savoirs locaux. La gouvernance intègre peu à peu la formation du personnel, la refonte de l'évaluation et des outils d'aide à la décision. L'étude repose sur un seul cas, analysé à partir de documents, sans mesure des effets.",
    "affirmation": "Dans une université des Émirats arabes unis, les responsables académiques intermédiaires adaptent la politique d'IA générative à leur contexte. La gouvernance y passe d'une logique de conformité à une logique de développement des compétences du personnel.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Le rôle de traduction que jouent les cadres intermédiaires dans la conduite du changement est documenté depuis longtemps dans la sociologie des organisations : il est ici appliqué à l'IA.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il montre que les cadres intermédiaires jouent un rôle clé pour traduire une politique d'IA en consignes adaptées et en formation du personnel.",
    "importance": 46,
    "fiabilite": 54,
    "methode": 2,
@@ -2965,8 +3115,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "travail_changement",
@@ -3002,21 +3151,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 46, fiabilité 54, verdict deja_connu ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "gouvernance-ia-intermediaire-management",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "054c2c5364a51301",
    "titre_fr": "Culture d'adoption de l'IA générative en organisation : revue bibliométrique et programme de recherche (2022-2026)",
    "resume_fr": "Les auteures ont cartographié 69 articles publiés entre 2022 et 2026 sur l'adoption de l'IA générative dans les organisations. Le champ croît très vite, mais il reste dominé par les modèles d'acceptation technologique, avec des méthodes homogènes. Les références classiques sur la culture organisationnelle et les travaux d'éthique de l'IA y sont peu présents. Elles proposent un cadre qui relie la vision des dirigeants, la littératie IA, la confiance, la sécurité psychologique et le climat éthique, mais ce cadre n'a pas été testé empiriquement.",
    "affirmation": "Une revue bibliométrique de 69 articles montre que la recherche sur l'adoption de l'IA générative au travail reste centrée sur l'acceptation technologique et néglige la culture organisationnelle et l'éthique. Elle propose un cadre intégratif allant de la vision des dirigeants à la sécurité psychologique.",
-   "verdict": "a_instruire",
-   "verdict_raison": "Ce texte dresse un état des lieux de la recherche et propose un cadre qui n'a pas été vérifié sur le terrain : on ne peut donc pas encore dire s'il change les pratiques.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il invite à ne pas réduire l'adoption de l'IA générative à son acceptation par les utilisateurs : culture, confiance, sécurité psychologique et éthique sont à travailler.",
    "importance": 45,
    "fiabilite": 75,
    "methode": 3,
@@ -3100,21 +3255,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 45, fiabilité 75, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "adoption-culture-generative-ia",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "24f8aaaf0bd9f98b",
    "titre_fr": "Statistique allemande commune sur la formation continue publique",
    "resume_fr": "La page décrit une base statistique agrégée issue d'associations coopérantes de formation continue. Elle couvre structures, financement, personnel et offre. Aucun résultat chiffré n'est présenté ici, mais l'outil sert au pilotage et à la comparaison.",
    "affirmation": "Un dispositif statistique commun fournit des données comparables sur établissements, offres, personnel, finances et participants de la formation continue financée publiquement.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Cette statistique de branche existe de longue date, la page ne signale pas de changement.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale une source de données comparables sur la formation continue publique en Allemagne, utile pour le pilotage et les comparaisons.",
    "importance": 44,
    "fiabilite": 51,
    "methode": 2,
@@ -3165,9 +3326,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "formation_adultes"
    ],
@@ -3200,21 +3359,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 44, fiabilité 51, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "continue-formation-publique-statistique",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "93e5de4c573128a4",
    "titre_fr": "Forum national sur les compétences : quatre axes pour mobiliser la main-d'œuvre canadienne",
    "resume_fr": "Communiqué sur un forum de deux jours réunissant politiques, entreprises, syndicats et acteurs de la formation. Il évoque l'exposition plus précoce aux métiers et la remise en cause de formations longues préalables. Aucune preuve ni mesure n'est présentée.",
    "affirmation": "Le forum conclut à quatre changements pour répondre à la demande de talents, dont un accès plus précoce des jeunes aux métiers.",
-   "verdict": "effet_annonce",
-   "verdict_raison": "Il annonce des orientations sans changement concret ni preuve.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il fait état d'un consensus canadien en faveur d'une découverte plus précoce des métiers par les jeunes, sans preuve à l'appui.",
    "importance": 44,
    "fiabilite": 26,
    "methode": 0,
@@ -3265,9 +3430,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion",
     "formation_adultes",
@@ -3300,21 +3463,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 44, fiabilité 26, verdict effet_annonce ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « effet_annonce » devient sans objet"
     }
    ],
    "sujet_id": "canada-competences-forum-main-oeuvre",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "3abdcb46b458aabf",
    "titre_fr": "BIBB : statistiques de l'apprentissage, apprentis étrangers et rémunération minimale",
    "resume_fr": "La page présente des données statistiques sur l'apprentissage dual allemand : hausse des diplômés étrangers, mise à jour du système de données DAZUBI pour 2025 et nouveau tableau de bord. Elle indique aussi que la rémunération minimale des apprentis augmente de 5,6 % en 2027 mais ne concerne que très peu de contrats. La base est la statistique officielle de la formation professionnelle.",
    "affirmation": "Les données du BIBB indiquent qu'environ 33 200 personnes sans nationalité allemande ont achevé un apprentissage dual en 2025 (près de 12 % de plus) et que peu de contrats s'alignent sur la rémunération minimale, qui passera à 764 euros en 2027.",
-   "verdict": "a_instruire",
-   "verdict_raison": "Ce sont des mises à jour statistiques de routine, sans pratique nouvelle à évaluer.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Le nombre d'apprentis étrangers diplômés augmente en Allemagne et la rémunération minimale ne concerne que peu de contrats : deux repères pour situer l'apprentissage dual.",
    "importance": 42,
    "fiabilite": 84,
    "methode": 4,
@@ -3399,13 +3568,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 84, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "allemagne-apprentissage-dual-statistiques",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "507eb9c1b66e7048",
@@ -3499,21 +3674,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 66, verdict a_instruire ; divergences : importance"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "distance-gestes-transmission",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "65cab5a560439626",
    "titre_fr": "Céreq : présentation des travaux sur métiers, entreprises et compétences",
    "resume_fr": "Page de présentation des analyses sectorielles et des observations du travail du Céreq. Elle s'appuie sur les enquêtes Générations et Defis et des enquêtes ad hoc. Elle évoque les transitions numérique et écologique, sans résultat précis.",
    "affirmation": "Le Céreq analyse les métiers, les secteurs et les pratiques des entreprises en matière de compétences, à partir d'enquêtes, d'analyses de terrain et de prospective.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Ce sont des programmes d'observation établis du Céreq, présentés sans élément nouveau.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il indique où trouver les données du Céreq sur les métiers, les secteurs et les compétences pour appuyer la conception de formations.",
    "importance": 42,
    "fiabilite": 65,
    "methode": 2,
@@ -3597,21 +3778,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 65, verdict deja_connu"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "cereq-competences-entreprises-metiers",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "612c2312e7f6e744",
    "titre_fr": "Enquête canadienne sur l'emploi et les compétences : vague 8 (2025)",
    "resume_fr": "Page de présentation d'une enquête pluriannuelle menée par l'Environics Institute avec le Future Skills Centre. La huitième vague, réalisée en mars-avril 2025, porte sur 5 603 adultes. Elle documente les inquiétudes face aux tensions commerciales, aux technologies, la perception de la formation aux métiers et l'équité au travail. Les résultats détaillés ne figurent pas dans l'extrait.",
    "affirmation": "La huitième vague d'une enquête auprès de 5 603 Canadiens suit la confiance économique, la formation aux compétences et les attitudes envers l'équité au travail.",
-   "verdict": "deja_connu",
-   "verdict_raison": "C'est une enquête d'opinion répétée depuis 2020, sans nouvelle pratique.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale une source régulière sur la perception de la formation et de l'équité au travail au Canada.",
    "importance": 42,
    "fiabilite": 61,
    "methode": 3,
@@ -3662,9 +3849,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "travail_changement",
     "formation_adultes",
@@ -3698,21 +3883,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 61, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "canada-competences-emploi-enquete",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "36568a6c963f6dbc",
    "titre_fr": "Céreq : présentation des travaux sur les parcours de formation et professionnels",
    "resume_fr": "Page de présentation thématique du Céreq. Elle décrit ses sources, les enquêtes Générations et Defis, et ses entretiens et observations. Aucun résultat nouveau n'est présenté.",
    "affirmation": "Le Céreq étudie les parcours de formation et professionnels grâce aux enquêtes Générations et Defis, dans un contexte de porosité croissante entre emploi et formation.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Elle décrit des dispositifs d'enquête installés de longue date, sans rien de neuf.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il rappelle les sources du Céreq (Générations, Defis) pour analyser les parcours entre formation et emploi.",
    "importance": 38,
    "fiabilite": 65,
    "methode": 2,
@@ -3796,21 +3987,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 65, verdict deja_connu"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "cereq-formation-parcours-professionnels",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "2bb3a36765b22a3d",
    "titre_fr": "Branche industrie et services nautiques : profil des entreprises et de l'emploi",
    "resume_fr": "La fiche présente les activités de la branche (construction, maintenance, services aux plaisanciers) et ses chiffres clés par taille et région. Elle sert de repère pour les enjeux d'emploi, de compétences et d'alternance. Elle ne décrit aucun changement ni évaluation.",
    "affirmation": "La fiche décrit la branche nautique, composée surtout de TPE et PME du littoral, avec 2 646 entreprises.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Les fiches de branche sont des états des lieux réguliers, sans innovation.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il fournit des chiffres de cadrage sur une branche faite surtout de TPE et PME du littoral, utiles pour concevoir des actions d'emploi et d'alternance.",
    "importance": 38,
    "fiabilite": 54,
    "methode": 2,
@@ -3861,9 +4058,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion",
     "formation_adultes"
@@ -3896,21 +4091,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 54, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branches-industrie-observatoire",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "2a00cd0f0e7679c6",
    "titre_fr": "Recherche sur la coopération direction-planification et le recrutement de publics en formation des adultes",
    "resume_fr": "La page présente un groupe de jeunes chercheurs travaillant sur l'organisation des établissements de formation des adultes. Le thème est la façon dont plusieurs acteurs coordonnent l'accès des publics aux formations. Aucun résultat ni méthode n'est donné.",
    "affirmation": "Un département du DIE étudie la coopération entre personnel de direction et de planification et la mobilisation des participants comme tâche de coordination multi-niveaux.",
-   "verdict": "a_instruire",
-   "verdict_raison": "Un programme de recherche est annoncé sans résultats, on ne peut pas juger de sa nouveauté.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale un travail de recherche à suivre sur la coordination entre plusieurs acteurs pour faire venir les publics en formation des adultes.",
    "importance": 38,
    "fiabilite": 22,
    "methode": 0,
@@ -3995,21 +4196,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 22, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "adultes-formation-participants-recrutement",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "814e14e85dd5c0be",
    "titre_fr": "Billet : les compétences au cœur des grands investissements canadiens",
    "resume_fr": "Billet de blog d'un centre de recherche qui plaide pour la montée en compétences à toute étape de la carrière. Il s'appuie sur un forum national et évoque des pénuries de talents. Aucune donnée ni dispositif concret n'apparaît dans l'extrait.",
    "affirmation": "Le Canada doit organiser un système permettant de se former et se requalifier à tout moment pour répondre aux investissements.",
-   "verdict": "effet_annonce",
-   "verdict_raison": "Il énonce un souhait de système de formation sans changement concret ni preuve.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il illustre un plaidoyer canadien pour un système de formation tout au long de la carrière, lié aux grands investissements.",
    "importance": 38,
    "fiabilite": 10,
    "methode": 0,
@@ -4094,21 +4301,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 10, verdict effet_annonce"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « effet_annonce » devient sans objet"
     }
    ],
    "sujet_id": "canada-competences-continue-formation",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "7370433a88882706",
    "titre_fr": "Branche plasturgie : profil des entreprises et enjeux",
    "resume_fr": "La fiche présente la branche, ses secteurs clients et ses effectifs par taille d'entreprise. Elle signale l'enjeu du coût des matières et de la transition durable. Aucune évaluation ni mesure d'effet sur les compétences n'apparaît dans l'extrait.",
    "affirmation": "La fiche décrit la plasturgie, composée de 3 321 entreprises surtout petites, et ses enjeux d'approvisionnement et de transformation durable.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Une fiche de branche décrit l'existant, sans proposer de nouvelle pratique.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il situe une branche de petites entreprises confrontée au coût des matières et à la transition durable, des enjeux à intégrer dans les besoins en compétences.",
    "importance": 36,
    "fiabilite": 46,
    "methode": 2,
@@ -4159,9 +4372,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "emploi_insertion"
    ],
@@ -4193,21 +4404,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 36, fiabilité 46, verdict deja_connu ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branches-industrie-observatoire",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "e2d5972c9daf0462",
    "titre_fr": "Branche de l'industrie pharmaceutique : profil et chiffres clés",
    "resume_fr": "La fiche présente le cycle du médicament, la montée des médicaments biologiques et le niveau de qualification des salariés. Elle fournit des chiffres sur les entreprises. Elle n'évalue aucune pratique de formation ou d'emploi.",
    "affirmation": "La fiche décrit la branche pharmaceutique (1 624 entreprises), des normes strictes et un haut niveau de qualification.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Simple état des lieux d'une branche, sans nouveauté.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il donne le cadre d'une branche très qualifiée et soumise à des normes strictes, utile pour calibrer l'offre de formation.",
    "importance": 36,
    "fiabilite": 28,
    "methode": 1,
@@ -4259,8 +4476,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "emploi_insertion",
@@ -4295,13 +4511,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 36, fiabilité 28, verdict deja_connu ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branches-industrie-observatoire",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "3a0b44706a45da91",
@@ -4392,21 +4614,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 36, fiabilité 23, verdict a_instruire"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "adultes-mediation-scientifique",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "fdc1c6bb678ea3b3",
    "titre_fr": "Devenir professionnel des médecins généralistes diplômés à Nantes en 2019",
    "resume_fr": "Une enquête par questionnaire décrit l'exercice des généralistes d'une promotion nantaise trois ans après l'internat, avec 94,2 % de participation. La majorité exerce en cabinet, surtout en remplacement, et une minorité s'est installée. L'étude est descriptive, sur une seule promotion et en déclaratif.",
    "affirmation": "Trois ans après l'internat, environ 70 % des diplômés nantais de 2019 exercent en cabinet, surtout comme remplaçants (56,5 %) plutôt qu'installés (26,1 %).",
-   "verdict": "deja_connu",
-   "verdict_raison": "Les enquêtes de devenir des jeunes médecins existent depuis longtemps, celle-ci en est une déclinaison locale.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Les jeunes généralistes choisissent surtout le remplacement plutôt que l'installation : un élément à prendre en compte pour accompagner leur entrée dans le métier.",
    "importance": 35,
    "fiabilite": 60,
    "methode": 3,
@@ -4458,8 +4686,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "emploi_insertion"
@@ -4492,21 +4719,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 35, fiabilité 60, verdict deja_connu ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "devenir-generalistes-medecins-professionnel",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "7007e70e11c435c1",
    "titre_fr": "Réseau DIALOG : transfert entre recherche et pratique en éducation des adultes",
    "resume_fr": "Page de présentation d'un réseau de transfert de connaissances de l'institut allemand. Il organise des rencontres annuelles ouvertes. Aucun contenu, résultat ni preuve n'est décrit.",
    "affirmation": "Un réseau organise chaque année des événements d'échange entre recherche et pratique en éducation des adultes.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Les rencontres recherche-pratique sont un format courant.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale un lieu d'échange régulier entre recherche et pratique en éducation des adultes.",
    "importance": 34,
    "fiabilite": 22,
    "methode": 0,
@@ -4558,8 +4791,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "formation_adultes"
@@ -4592,21 +4824,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 34, fiabilité 22, verdict deja_connu ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "adultes-pratique-recherche-transfert",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "476dee9152a8a19a",
    "titre_fr": "Branche recyclage et réemploi : profil et chiffres clés",
    "resume_fr": "La fiche présente les filières de recyclage et leur rôle dans l'économie circulaire. Elle donne la répartition des entreprises par taille et région, et cite des enjeux de réglementation. Elle ne documente aucun changement de pratique.",
    "affirmation": "La fiche décrit la branche du recyclage (2 212 entreprises, 12 filières) et ses enjeux réglementaires et sociétaux.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Description de branche habituelle, sans innovation.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il situe une branche liée à l'économie circulaire et soumise à de fortes contraintes réglementaires, utile pour anticiper ses besoins en compétences.",
    "importance": 32,
    "fiabilite": 28,
    "methode": 1,
@@ -4658,8 +4896,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "emploi_insertion",
@@ -4695,21 +4932,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 32, fiabilité 28, verdict deja_connu ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branches-industrie-observatoire",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "87dc6db695e242d3",
    "titre_fr": "Céreq : travaux sur les politiques publiques de formation et d'orientation",
    "resume_fr": "Il s'agit d'une page de présentation thématique du Céreq. Elle décrit l'observation de la mise en œuvre des politiques publiques de formation, d'orientation et de certification. Elle liste des publications, dont une sur l'adaptation de l'offre de formation aux métiers de demain. Aucun résultat ni méthode n'est détaillé.",
    "affirmation": "Le Céreq présente ses missions d'observation des politiques de formation, d'orientation et de certification, sans résultat précis.",
-   "verdict": "effet_annonce",
-   "verdict_raison": "La page présente des missions et une liste de publications, sans changement concret ni preuve.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale des ressources du Céreq sur la mise en œuvre des politiques de formation, d'orientation et de certification.",
    "importance": 32,
    "fiabilite": 27,
    "methode": 0,
@@ -4760,9 +5003,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "formation_adultes",
     "accompagnement"
@@ -4796,21 +5037,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 32, fiabilité 27, verdict effet_annonce ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « effet_annonce » devient sans objet"
     }
    ],
    "sujet_id": "formation-orientation-politiques",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "34bb1ff7992d26a3",
    "titre_fr": "Autriche : priorité 2027 de l'aide aux projets d'éducation politique des adultes",
    "resume_fr": "L'organisme autrichien d'éducation politique des adultes oriente son financement de projets 2027 vers la solidarité et la cohésion sociale. Le texte ne décrit ni les modalités, ni les publics, ni les effets attendus. Le lien avec le travail ou l'emploi est faible.",
    "affirmation": "L'ÖGPB consacre sa priorité de financement 2027 à la solidarité et à la cohésion sociale dans l'éducation politique des adultes.",
-   "verdict": "effet_annonce",
-   "verdict_raison": "Le texte annonce une thématique de financement sans changement concret ni preuve.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il indique une orientation des financements autrichiens vers la cohésion sociale ; le lien avec l'emploi est faible.",
    "importance": 28,
    "fiabilite": 18,
    "methode": 0,
@@ -4862,8 +5109,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "formation_adultes"
@@ -4896,21 +5142,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 28, fiabilité 18, verdict effet_annonce ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « effet_annonce » devient sans objet"
     }
    ],
    "sujet_id": "adultes-education-politique",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "59314c742d1fec43",
    "titre_fr": "Le DIE encourage la publication en libre accès en formation des adultes",
    "resume_fr": "L'institut allemand présente sa politique de libre accès et son magazine thématique destiné à relier recherche et pratique. Rien n'est évalué ni chiffré. L'intérêt est limité à l'accessibilité des connaissances pour les professionnels de la formation.",
    "affirmation": "Le DIE encourage ses chercheurs à publier en libre accès selon sa politique interne, sans effet mesuré.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Le libre accès est une pratique de publication scientifique largement établie.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale des publications en libre accès de la recherche allemande, que les professionnels de la formation peuvent consulter.",
    "importance": 26,
    "fiabilite": 28,
    "methode": 0,
@@ -4962,8 +5214,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "formation_adultes"
@@ -4995,13 +5246,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 26, fiabilité 28, verdict deja_connu ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "acces-adultes-formation-libre-recherche",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "2db60e48db8031ed",
@@ -5097,21 +5354,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 26, fiabilité 5, verdict deja_connu ; divergences : pertinence, importance, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "classe-ia-inversee",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "0be820f89a4594ed",
    "titre_fr": "Revue allemande de recherche sur la formation continue : numéro sur le suivi statistique et la politique",
    "resume_fr": "Il s'agit d'une page de présentation de la revue de référence de la recherche sur la formation des adultes dans l'espace germanophone. Elle annonce un numéro thématique sur le suivi statistique de l'éducation et la place de la formation continue dans la politique publique. Aucun résultat ni méthode n'est décrit.",
    "affirmation": "La revue présente un numéro consacré au reporting éducatif et à la place de la formation continue dans la politique et le débat public, sans résultat précis.",
-   "verdict": "effet_annonce",
-   "verdict_raison": "La page présente une revue et un thème sans rien établir de nouveau.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale un numéro de revue à consulter sur le suivi statistique de la formation continue et sa place dans les politiques publiques.",
    "importance": 22,
    "fiabilite": 27,
    "methode": 0,
@@ -5162,9 +5425,7 @@
     }
    },
    "nb_lectures": 2,
-   "divergences": [
-    "verdict"
-   ],
+   "divergences": [],
    "champ": [
     "formation_adultes"
    ],
@@ -5197,21 +5458,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 22, fiabilité 27, verdict effet_annonce ; divergences : verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « effet_annonce » devient sans objet"
     }
    ],
    "sujet_id": "allemagne-continue-formation-recherche",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "96665726370e8d25",
    "titre_fr": "La précarité des missions à la journée vue à travers une fiction sud-coréenne",
    "resume_fr": "L’auteur analyse une série sud-coréenne dont le protagoniste, au chômage et endetté, accepte des missions d’une journée. Il rapproche cette situation fictive du travail à la tâche et de l’affaiblissement des protections collectives. Les chiffres cités mesurent l’audience de la série, tandis que l’analyse des conditions de travail repose sur le récit.",
    "affirmation": "L’auteur voit dans les missions à la journée proposées au protagoniste une représentation de la précarité associée aux contrats courts et au recul des protections collectives.",
-   "verdict": "a_instruire",
-   "verdict_raison": "Hors périmètre, non instruit.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il illustre, à travers une fiction, la manière dont la précarité des missions courtes est représentée dans le débat public.",
    "importance": 20,
    "fiabilite": 0,
    "methode": 0,
@@ -5299,21 +5566,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 20, fiabilité 0, verdict a_instruire ; divergences : pertinence, importance, fiabilite"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "precarite-tache-travail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "517a1f25225e4782",
    "titre_fr": "Branche de la métallurgie : présentation et chiffres clés des entreprises",
    "resume_fr": "Fiche de présentation de la branche métallurgie par un observatoire des compétences. Elle décrit les activités, la diversité des entreprises et des chiffres clés (nombre d'entreprises, tailles, alternance). Il s'agit d'une donnée de cadrage, sans nouveauté ni analyse d'effet.",
    "affirmation": "La page décrit la branche métallurgie (44 254 entreprises, répartition par taille) sans proposer de changement de pratique.",
-   "verdict": "deja_connu",
-   "verdict_raison": "C'est une présentation statistique de branche, de type habituel, sans pratique nouvelle.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Ce signal fournit des chiffres de cadrage sur la branche métallurgie (44 254 entreprises, répartition par taille, place de l'alternance) : ils aident à adapter les parcours de formation et l'accompagnement à un tissu d'entreprises varié.",
    "importance": 18,
    "fiabilite": 0,
    "methode": 0,
@@ -5367,8 +5640,7 @@
    "divergences": [
     "pertinence",
     "importance",
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "emploi_insertion"
@@ -5399,13 +5671,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 18, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branche-metallurgie-portrait",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "7ce385037afbed86",
@@ -5498,21 +5776,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 18, fiabilité 0, verdict a_instruire ; divergences : pertinence, importance, fiabilite"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : innovation"
     }
    ],
    "sujet_id": "chaordique-pedagogie",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "innovation"
   },
   {
    "id": "7acc82c3c82b597d",
    "titre_fr": "Autriche : rencontre Ö-Cert 2026 sur l'éducation des adultes et la démocratie",
    "resume_fr": "Compte rendu très court d'une rencontre autrichienne autour du label qualité Ö-Cert, réunissant 120 personnes. Le thème porte sur la place de l'éducation des adultes dans la démocratie. Aucun résultat, outil ou pratique nouvelle n'est décrit.",
    "affirmation": "120 participants ont discuté à Salzburg du rôle de l'éducation des adultes pour une société démocratique.",
-   "verdict": "effet_annonce",
-   "verdict_raison": "Le texte relate un événement sans changement concret ni preuve.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il montre que le rôle démocratique de l'éducation des adultes est un sujet du débat professionnel en Autriche.",
    "importance": 17,
    "fiabilite": 18,
    "methode": 0,
@@ -5564,8 +5848,7 @@
    },
    "nb_lectures": 2,
    "divergences": [
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "formation_adultes"
@@ -5596,21 +5879,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 17, fiabilité 18, verdict effet_annonce ; divergences : fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « effet_annonce » devient sans objet"
     }
    ],
    "sujet_id": "adultes-autriche-democratie-education",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "15f88725eb055f4d",
    "titre_fr": "Charge mentale mesurée par EEG : aucun gain établi avec la stimulation du nerf médian",
    "resume_fr": "Trois participants ont réalisé des tâches de mémoire de difficulté variable pendant un enregistrement de leur activité cérébrale, avec et sans stimulation du nerf médian. Pour chacun, la méthode fondée sur la puissance des ondes cérébrales distinguait moins bien les deux niveaux extrêmes sous stimulation. Une autre méthode d’analyse ne montrait aucun bénéfice constant. Aucun résultat de classification ne restait statistiquement significatif après prise en compte des tests multiples.",
    "affirmation": "Chez trois participants, ajouter une stimulation du nerf médian à l’EEG n’a apporté aucun gain constant pour distinguer une tâche de mémoire peu exigeante d’une tâche plus difficile.",
-   "verdict": "a_instruire",
-   "verdict_raison": "Non pertinent pour le périmètre, aucun verdict d'innovation n'est établi.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il invite à la prudence face aux mesures neurophysiologiques de la charge mentale : la stimulation testée n'apporte aucun gain établi.",
    "importance": 17,
    "fiabilite": 0,
    "methode": 0,
@@ -5698,21 +5987,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 17, fiabilité 0, verdict a_instruire ; divergences : pertinence, importance, fiabilite"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « a_instruire » devient sans objet"
     }
    ],
    "sujet_id": "charge-eeg-mentale-mesure",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "70fa139e15659589",
    "titre_fr": "Vidéo courte et microapprentissage en anglais langue seconde : revue bibliométrique",
    "resume_fr": "Les auteurs cartographient 80 publications parues entre 2004 et 2026 sur l'apprentissage de l'anglais par vidéos courtes de type TikTok. La production vient majoritairement d'Asie (Malaisie, Hong Kong, Chine, Indonésie) et se concentre sur la prononciation et le vocabulaire. Les plans qualitatifs et expérimentaux représentent environ deux tiers du corpus. L'étude décrit l'état de la recherche sans mesurer d'effet sur l'apprentissage, et le transfert à la formation professionnelle des adultes n'est pas abordé.",
    "affirmation": "Une analyse bibliométrique de 80 publications indexées dans Scopus montre que la recherche sur le microapprentissage par vidéo courte en anglais vient surtout d'Asie et porte sur la prononciation et le vocabulaire, au détriment de l'écrit et de la lecture.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Le microapprentissage est documenté depuis longtemps ; l'étude dresse l'état de la recherche sans proposer de pratique nouvelle.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il montre que les preuves sur le microapprentissage par vidéo courte portent surtout sur l'oral et le vocabulaire, ce qui limite leur transfert à la formation des adultes et à l'écrit.",
    "importance": 17,
    "fiabilite": 0,
    "methode": 0,
@@ -5766,8 +6061,7 @@
    "divergences": [
     "pertinence",
     "importance",
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "formation_adultes"
@@ -5800,21 +6094,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 17, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : connaissance ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "courte-microlearning-video",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "connaissance"
   },
   {
    "id": "703461d9655c4083",
    "titre_fr": "Branche industrie papier carton : profil et chiffres clés",
    "resume_fr": "La fiche présente les six secteurs de la branche et son ancrage dans l'économie circulaire. Elle donne la structure des entreprises. Aucune observation sur les métiers ou la formation n'est visible dans l'extrait.",
    "affirmation": "La fiche décrit la branche papier carton (1 220 entreprises, 21 milliards d'euros de chiffre d'affaires), surtout PME et ETI.",
-   "verdict": "deja_connu",
-   "verdict_raison": "Fiche descriptive classique, sans pratique nouvelle.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il donne des chiffres de cadrage sur une branche composée de PME et d'ETI, liée à l'économie circulaire.",
    "importance": 16,
    "fiabilite": 0,
    "methode": 0,
@@ -5868,8 +6168,7 @@
    "divergences": [
     "pertinence",
     "importance",
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "emploi_insertion"
@@ -5902,21 +6201,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 16, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branches-industrie-observatoire",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "ba955c796f5acbb4",
    "titre_fr": "Branche fabrication et commerce de produits pharmaceutiques, parapharmaceutiques et vétérinaires",
    "resume_fr": "La fiche délimite les activités de la branche, du diagnostic in vitro aux produits vétérinaires. Elle propose des chiffres de cadrage et des enjeux. Elle ne contient pas de changement évalué.",
    "affirmation": "La fiche décrit le périmètre d'activité de la branche FC2PV (dispositifs médicaux, diagnostic, produits vétérinaires).",
-   "verdict": "deja_connu",
-   "verdict_raison": "Description de branche classique, sans nouveauté.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il délimite le périmètre d'activité d'une branche, ce qui aide à cibler les actions de formation correspondantes.",
    "importance": 16,
    "fiabilite": 0,
    "methode": 0,
@@ -5970,8 +6275,7 @@
    "divergences": [
     "pertinence",
     "importance",
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "emploi_insertion"
@@ -6004,21 +6308,27 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 16, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branches-industrie-observatoire",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   },
   {
    "id": "d4a145e230ce664e",
    "titre_fr": "Branche cristal, verre et vitrail : présentation et chiffres clés",
    "resume_fr": "Fiche de présentation d'une petite branche artisanale et industrielle. Elle décrit les activités, la taille des entreprises et annonce des enjeux d'emploi et de compétences. Aucune évaluation ni nouveauté n'est établie dans l'extrait.",
    "affirmation": "La page décrit la branche (386 entreprises, savoir-faire verriers) et ses enjeux sans proposer de changement de pratique.",
-   "verdict": "deja_connu",
-   "verdict_raison": "C'est une fiche de cadrage classique de branche, sans pratique nouvelle.",
+   "verdict": "sans_objet",
+   "verdict_raison": "Il situe une petite branche aux savoir-faire verriers rares, dont la transmission est un enjeu.",
    "importance": 15,
    "fiabilite": 0,
    "methode": 0,
@@ -6072,8 +6382,7 @@
    "divergences": [
     "pertinence",
     "importance",
-    "fiabilite",
-    "verdict"
+    "fiabilite"
    ],
    "champ": [
     "emploi_insertion"
@@ -6104,13 +6413,19 @@
      "date": "2026-12-02",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : importance 15, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    },
+    {
+     "date": "2026-12-02",
+     "evenement": "requalification",
+     "detail": "Nature attribuée après coup (une lecture) : contexte ; le verdict « deja_connu » devient sans objet"
     }
    ],
    "sujet_id": "branche-portrait-verre-vitrail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "",
+   "nature": "contexte"
   }
  ],
  "sujets": {

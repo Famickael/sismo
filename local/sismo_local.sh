@@ -8,7 +8,8 @@
 #    récolte ici par flux et API seulement, jamais avec le navigateur.
 # 2. Lecture 1 : Claude (jeton d'abonnement lu dans le trousseau, environnement vidé, aucun outil).
 # 3. Lecture 2 : Codex (connexion ChatGPT existante, bac à sable lecture seule, sans réseau, sans MCP).
-# 4. Consolidation par script, puis commit des seules données publiées (docs/data).
+# 4. Consolidation par script, synthèse, sites proposés, puis commit des données publiées (docs/data)
+#    et de la liste des sources (config/sources.json).
 #
 # Variables utiles à la main : SISMO_FORCER=oui (ignore « déjà fait »), SISMO_ESSAI=oui (ni commit ni push).
 # Trousseau : service « sismo » (sinon « veille-x »), compte CLAUDE_CODE_OAUTH_TOKEN.
@@ -78,9 +79,12 @@ principal() {
 
   # 5. Synthèse des sujets innovants par thématique (Claude, sans outil) ; en cas d'échec on garde la précédente.
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/synthese.py || echo "Synthèse en échec : la précédente est gardée."
+
+  # 6. Sites proposés par les lecteurs : avis de Claude (sans outil), ajout éventuel à config/sources.json, réponse au ticket.
+  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/propositions.py traiter || echo "Propositions en échec : réessai à la prochaine passe."
   unset JETON
   if [ "${SISMO_ESSAI:-non}" = "oui" ]; then echo "Essai : ni commit ni push."; return 0; fi
-  git add docs/data
+  git add docs/data config/sources.json
   if ! git diff --cached --quiet; then
     git -c user.name="sismo" -c user.email="sismo@users.noreply.github.com" commit -q -m "Passe du $DATE"
     local i; for i in 1 2 3 4; do

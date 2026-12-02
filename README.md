@@ -4,7 +4,7 @@ Veille quotidienne sur l'innovation en psychosociologie de l'apprentissage, du t
 
 **Page** : https://famickael.github.io/sismo/
 
-Le cahier des charges complet est dans [CLAUDE.md](CLAUDE.md). La page elle-même explique la méthode (languette « Méthode », parties Métier et Technique).
+Le cahier des charges complet est dans [CLAUDE.md](CLAUDE.md). La page elle-même explique son fonctionnement (rail de gauche, « Fonctionnement » : principe, calculs, sources) et propose une visite guidée.
 
 ## Comment ça marche
 
@@ -15,6 +15,7 @@ Le cahier des charges complet est dans [CLAUDE.md](CLAUDE.md). La page elle-mêm
 | Lecture 2 | Mac mini | Codex note de son côté, en bac à sable lecture seule, sans réseau. |
 | Consolidation | Mac mini | Un script revérifie tout, calcule importance, fiabilité, écho, pépites, axes et historique, puis publie `docs/data/`. |
 | Synthèse | Mac mini | Claude rédige une synthèse par thématique des signaux innovants des 30 derniers jours (`docs/data/syntheses.json`), revalidée par le script. |
+| Sites proposés | GitHub Actions puis Mac mini | Le bouton « Améliorer la détection » ouvre un ticket ; la page proposée est lue sans secret, Claude juge sa pertinence, un site pertinent avec un flux est ajouté à `config/sources.json` et le ticket reçoit une réponse. |
 | Page | GitHub Pages | Page statique qui lit `docs/data/`. |
 
 Si la récolte GitHub manque, le Mac mini récolte lui-même (sans navigateur). Si le Mac mini ne publie rien, la page garde les données de la veille et affiche sa date.

@@ -34,8 +34,13 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Récolte (flux, API de la recherche, navigateur cloisonné)
         run: python scripts/recolte.py --navigateur
+      - name: Sites proposés par les lecteurs (API publique, sans jeton ; texte des pages seulement)
+        run: python scripts/propositions.py recolter || echo "Propositions non récoltées."
       - uses: actions/upload-artifact@v4
         with:
           name: recolte
-          path: travail/recolte.json
+          path: |
+            travail/recolte.json
+            travail/propositions.json
+          if-no-files-found: warn
           retention-days: 3

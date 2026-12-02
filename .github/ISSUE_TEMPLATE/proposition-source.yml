@@ -1,0 +1,18 @@
+name: Proposer un site à suivre
+description: Suggérer une source pour la veille Sismo. Elle sera vérifiée automatiquement à la prochaine passe.
+title: "Proposition de site"
+labels: ["proposition-source"]
+body:
+  - type: input
+    id: adresse
+    attributes:
+      label: Adresse du site
+      description: L'adresse de la page d'accueil, d'une rubrique ou du flux RSS.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: pourquoi
+    attributes:
+      label: Pourquoi le suivre ? (facultatif)
+      description: Ce texte est lu par l'équipe, pas par la vérification automatique.

@@ -27,6 +27,7 @@
      "sujet_libelle",
      "importance",
      "fiabilite",
+     "nature",
      "verdict",
      "verdict_raison"
     ],
@@ -188,7 +189,8 @@
        "amelioration",
        "deja_connu",
        "effet_annonce",
-       "a_instruire"
+       "a_instruire",
+       "sans_objet"
       ]
      },
      "verdict_raison": {
@@ -196,6 +198,14 @@
      },
      "affirmation": {
       "type": "string"
+     },
+     "nature": {
+      "type": "string",
+      "enum": [
+       "innovation",
+       "connaissance",
+       "contexte"
+      ]
      }
     }
    }
