@@ -211,7 +211,7 @@ def calculer_echo(signaux: list[dict], sujets: dict, aujourd_hui: str, premier_j
     limite = (jour - dt.timedelta(days=FENETRE_ECHO)).isoformat()
     origines: dict[str, set] = {}
     for s in signaux:
-        if s["date_detection"] >= limite:
+        if module_axes.date_signal(s) >= limite:
             origines.setdefault(s["sujet_id"], set()).add(s["origine"]["domaine_editorial"])
     provisoire = (jour - dt.date.fromisoformat(premier_jour)).days < FENETRE_ECHO
     for s in signaux:

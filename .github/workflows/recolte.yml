@@ -8,6 +8,16 @@ on:
   schedule:
     - cron: "23 4 * * *"   # vers 5 h 23 à Paris en hiver, 6 h 23 en été
   workflow_dispatch:
+    inputs:
+      fenetre:
+        description: "Jours de publication pris en compte (rattrapage de nuit : 60)"
+        default: "10"
+      par_source:
+        description: "Éléments retenus par source au plus"
+        default: "12"
+      total:
+        description: "Éléments retenus au total"
+        default: "80"
 
 permissions:
   contents: read            # aucun droit d'écriture sur le dépôt
@@ -33,7 +43,13 @@ jobs:
           pip install -r requirements.txt playwright==1.65.3
           python -m playwright install --with-deps chromium
       - name: Récolte (flux, API de la recherche, navigateur cloisonné)
-        run: python scripts/recolte.py --navigateur
+        env:
+          FENETRE: ${{ inputs.fenetre || '10' }}
+          PAR_SOURCE: ${{ inputs.par_source || '12' }}
+          TOTAL: ${{ inputs.total || '80' }}
+        run: |
+          case "$FENETRE$PAR_SOURCE$TOTAL" in *[!0-9]*) echo "Paramètres non numériques"; exit 1;; esac
+          python scripts/recolte.py --navigateur --fenetre "$FENETRE" --par-source "$PAR_SOURCE" --total "$TOTAL" 
       - name: Sites proposés par les lecteurs (API publique, sans jeton ; texte des pages seulement)
         run: python scripts/propositions.py recolter || echo "Propositions non récoltées."
       - uses: actions/upload-artifact@v4

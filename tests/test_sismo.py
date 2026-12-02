@@ -274,3 +274,13 @@ def test_proposition_decisions():
     ajout = sources[-1]
     assert ajout["id"] == "exemple-2" and ajout["mode"] == "rss" and ajout["url"] == "https://exemple.org/feed"
     assert ajout["langue"] == "en" and ajout["proposee"] == {"issue": 3, "le": "2026-12-03"}
+
+
+def test_date_signal_prend_la_publication_si_plausible():
+    import axes
+    s = {"date_detection": "2026-12-03", "origine": {"date_pub": "2026-10-20"}}
+    assert axes.date_signal(s) == "2026-10-20"
+    s["origine"]["date_pub"] = "2027-01-01"  # postérieure à la détection : on garde la détection
+    assert axes.date_signal(s) == "2026-12-03"
+    s["origine"]["date_pub"] = ""
+    assert axes.date_signal(s) == "2026-12-03"

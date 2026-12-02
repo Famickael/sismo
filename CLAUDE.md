@@ -41,6 +41,7 @@ Règles de stabilité des axes (`scripts/axes.py`), révisées le 2 décembre 20
 - Les axes ne sont révisés que le lundi, jamais chaque jour.
 - Une origine indépendante est un domaine éditorial (par exemple `theconversation.com` compte une fois pour toutes ses éditions). OpenAlex, HAL et arXiv sont des voies de découverte : c'est le site de la publication qui compte.
 - Chaque décision est inscrite dans l'historique de l'axe avec sa date, sa règle et les signaux en cause.
+- Les fenêtres de 30 et 90 jours (écho, axes) se comptent sur la date de publication du signal quand elle est connue et antérieure à sa détection, sinon sur sa détection : un rattrapage ne doit pas faire croire que tout est paru le même jour.
 
 ## 3. Les scores
 
@@ -121,6 +122,8 @@ Chaque signal garde l'historique de ses notes (date, lecture, valeurs, raison), 
 | Sites proposés : avis et réponse (`scripts/propositions.py traiter`) | Mac mini | Claude, même cloisonnement que la lecture 1 ; il ne reçoit que le texte des pages, jamais le texte libre du ticket | Jeton Claude ; `gh` pour répondre au ticket |
 | Synthèse par thématique (`scripts/synthese.py`) | Mac mini, après la consolidation | Claude Sonnet, même cloisonnement que la lecture 1 ; réponse revalidée (identifiants limités à la thématique, longueurs plafonnées) | Jeton Claude seulement |
 | Page | GitHub Pages, dossier `docs/` | Aucune | Aucun |
+
+Veille de nuit (`local/sismo_nuit.sh`, lancée à la main) : récolte élargie dans GitHub Actions (par défaut 60 jours, 300 éléments), puis la même chaîne cloisonnée que la passe du jour. Si les crédits sont épuisés avant 3 h, les lectures attendent 3 h 05 (remise à zéro) une fois ; les signaux non lus sont reproposés ensuite. Les éléments déjà lus (`vus.json`) ne sont jamais relus.
 
 Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et API lui-même, sans navigateur. Si le Mac mini ne publie rien, la page garde les données précédentes et affiche la date de mise à jour.
 
