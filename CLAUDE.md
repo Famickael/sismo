@@ -49,8 +49,8 @@ Trois mesures séparées, à ne jamais confondre. Elles portent sur une affirmat
 | Mesure | Ce qu'elle mesure | Effet à l'écran |
 |---|---|---|
 | **Importance** (0 à 100) | L'enjeu : ampleur, profondeur du changement, nouveauté réelle, proximité du terrain étudié, transférabilité aux entreprises de proximité | Taille et rang du carreau |
-| **Fiabilité** (0 à 100) | La qualité de la preuve : provenance, adéquation de la méthode, transparence | Trame du carreau (hachures quand elle est faible) |
-| **Écho** (nombre) | Le nombre d'origines indépendantes qui traitent le même sujet sur 30 jours | Points sur le carreau |
+| **Fiabilité** (0 à 100) | La qualité de la preuve : provenance, adéquation de la méthode, transparence | Jauge de cinq barres en bas du carreau |
+| **Écho** (nombre) | Le nombre d'origines indépendantes qui traitent le même sujet sur 30 jours | Onde et chiffre sur le carreau |
 
 Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité, et l'accord des deux lectures IA sur un même texte n'est pas une corroboration.
 
@@ -134,6 +134,8 @@ Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et 
 - Clic sur le signal d'origine : ouvre la source dans un nouvel onglet.
 - Méthode : une partie métier et une partie technique, l'historique des axes, les modèles utilisés.
 - Accessibilité : taille du texte, contraste renforcé, réduction des animations, police adaptée à la lecture, affichage en liste pour les lecteurs d'écran, navigation au clavier.
+- Style calé sur opcoep.fr (relevé le 2 décembre 2026, maquette Figma « Sismo — maquette v2 ») : cartes blanches à coins arrondis dont un coin plus marqué, ombre douce, blocs marine aux coins inférieurs arrondis, boutons pilule jaunes, étiquettes de couleur, quart d'anneau jaune pour les pépites. Titres en Montserrat si elle est installée (sinon Avenir Next ou équivalent), texte en Roboto ou police système ; aucune police téléchargée. Pas de hachures.
+- Animations : tout part de l'objet cliqué et y revient. Une languette se déplie en panneau et le panneau se replie dans sa languette ; l'onglet ouvert prend la couleur du panneau et s'y raccorde. Un carreau s'agrandit et glisse jusqu'au bord pour devenir le panneau (sa place reste marquée) ; fermé par la croix, le panneau revient à la place du carreau. Réduction des animations respectée.
 - Couleurs relevées sur opcoep.fr le 2 décembre 2026 : marine `#111156`, jaune `#FFD400`, rose `#FF0451`, cyan `#4EB3C5`, vert `#569148`, orange `#FF7B03`, bleu `#282F69`, gris anthracite `#353438`.
 - Responsive sur tous les téléphones, y compris pliables à deux écrans (segments d'affichage) ; zones réservées de l'écran respectées.
 
