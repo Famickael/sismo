@@ -17,19 +17,20 @@
 
 <header class="entete">
   <div class="marque">
-    <svg class="marque-onde" viewBox="0 0 64 24" aria-hidden="true"><polyline points="0,12 12,12 16,4 21,20 26,2 31,22 36,8 40,14 44,12 64,12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    <div>
-      <h1>Sismo</h1>
-      <p class="sous-titre">Innovation en apprentissage, travail et accompagnement des adultes</p>
-    </div>
+    <svg class="marque-onde" viewBox="0 0 40 22" aria-hidden="true"><path d="M1 11h7l3-8 5 16 4-12 3 6 3-2h13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <h1>sismo</h1>
   </div>
-  <p class="maj" id="maj" aria-live="polite">Chargement…</p>
+  <div class="titre-page">
+    <p class="titre-veille">Veille innovation</p>
+    <p class="sous-titre">Apprendre, travailler, accompagner : ce qui change vraiment</p>
+  </div>
   <ul class="legende" aria-label="Légende">
     <li><span class="leg-taille" aria-hidden="true"></span>Taille : importance</li>
-    <li><span class="leg-trame" aria-hidden="true"></span>Hachures : fiabilité faible</li>
-    <li><span class="leg-pepite" aria-hidden="true">✦</span>Pépite</li>
-    <li><span class="leg-echo" aria-hidden="true">•••</span>Écho</li>
+    <li><span class="c-jauge niveau-3" aria-hidden="true"><span class="plein"></span><span class="plein"></span><span class="plein"></span><span></span><span></span></span>Fiabilité</li>
+    <li><svg class="i-onde" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Écho</li>
+    <li><span class="leg-pepite" aria-hidden="true"></span>Pépite</li>
   </ul>
+  <p class="maj" id="maj" aria-live="polite">Chargement…</p>
 </header>
 
 <main class="scene">
@@ -83,10 +84,10 @@
       <h3>Lire un carreau</h3>
       <ul>
         <li><strong>Taille et rang</strong> : l'importance, c'est-à-dire l'enjeu du sujet. Les plus importants sont à gauche ; on fait défiler vers la droite.</li>
-        <li><strong>Couleur</strong> : le champ d'application principal.</li>
-        <li><strong>Hachures</strong> : une fiabilité faible. Plus la preuve est solide, plus le carreau est plein.</li>
-        <li><strong>Points</strong> : l'écho, le nombre d'origines indépendantes qui parlent du même sujet sur 30 jours.</li>
-        <li><strong>✦ Pépite</strong> : un sujet important, appuyé sur une preuve solide, mais encore peu relayé dans les sources suivies.</li>
+        <li><strong>Étiquette de couleur</strong> (en haut à gauche) : le champ d'application principal. À côté, le verdict d'innovation.</li>
+        <li><strong>Barres</strong> (en bas du carreau) : la fiabilité, en cinq crans. Plus la preuve est solide, plus il y a de barres pleines.</li>
+        <li><strong>Onde et chiffre</strong> : l'écho, le nombre d'origines indépendantes qui parlent du même sujet sur 30 jours.</li>
+        <li><strong>Pépite</strong> (anneau jaune dans le coin) : un sujet important, appuyé sur une preuve solide, mais encore peu relayé dans les sources suivies.</li>
       </ul>
       <h3>Trois mesures, jamais mélangées</h3>
       <p>L'<strong>importance</strong> dit l'enjeu, la <strong>fiabilité</strong> dit la qualité de la preuve, l'<strong>écho</strong> dit combien on en parle. Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité. Les notes portent sur une affirmation précise : ce qui change, pour qui, par rapport à quelle pratique, sur quelle preuve.</p>

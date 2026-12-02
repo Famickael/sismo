@@ -38,7 +38,11 @@ async function charger() {
     return;
   }
   const maj = etat.info.maj ? new Date(etat.info.maj) : null;
-  $('#maj').textContent = maj ? `Mis à jour le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} · ${etat.signaux.length} signaux` : `${etat.signaux.length} signaux`;
+  const n = `${etat.signaux.length} signaux`;
+  $('#maj').replaceChildren(
+    el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} · ${n}` : n }),
+    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · ${n}` : n }),
+  );
   const l1 = etat.info.lectures?.l1?.modele, l2 = etat.info.lectures?.l2?.modele;
   if (l1) $('#nom-l1').textContent = `Claude (Anthropic, modèle ${l1})`;
   if (l2) $('#nom-l2').textContent = `Codex (OpenAI, modèle ${l2.replace(/^codex\s*/, '')})`;
@@ -121,7 +125,7 @@ function construireFiltres() {
     i.addEventListener('change', () => { f[cle] = i.checked; appliquer(); });
     return el('label', { class: 'interrupteur' }, [i, el('span', { text: lib })]);
   };
-  c.append(inter('Pépites seulement ✦', 'pepites'), inter('Lectures divergentes seulement', 'divergences'));
+  c.append(inter('Pépites seulement', 'pepites'), inter('Lectures divergentes seulement', 'divergences'));
 
   const nb = (cle) => compter(cle);
   const ord = (obj, n) => Object.entries(obj).map(([k, v]) => [k, typeof v === 'string' ? v : v.libelle, n[k] || 0]).filter((x) => x[2]);
@@ -164,40 +168,69 @@ function appliquer() {
 }
 
 /* ---------------- Mosaïque ---------------- */
+const CHAMP_COURT = { formation_adultes: 'Formation', accompagnement: 'Accompagnement', travail_changement: 'Travail', emploi_insertion: 'Emploi' };
+const SVG = 'http://www.w3.org/2000/svg';
+function icone(d, cls) {
+  const s = document.createElementNS(SVG, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', cls);
+  const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', d); s.append(p);
+  return s;
+}
+const ONDE = 'M2 12h3l3-8 4 16 3-8h7';
+
+// Texte marine ou blanc selon la clarté de la couleur du champ (contraste suffisant sur l'étiquette).
+function texteSur(hex) {
+  const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  const L = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  return L > 0.18 ? '#111156' : '#FFFFFF';
+}
 function couleurs(s) {
   const c = etat.taxo.champ?.[s.champ_principal]?.couleur || '#4EB3C5';
-  return { teinte: c, claire: `color-mix(in srgb, ${c} 16%, white)`, trame: `color-mix(in srgb, ${c} 38%, transparent)` };
+  return { teinte: c, claire: `color-mix(in srgb, ${c} 16%, white)`, sur: texteSur(c) };
 }
 
-function carreau(s, rangee) {
+// Jauge de fiabilité : 5 barres croissantes, remplies selon la note (sur 100).
+function jauge(fiab) {
+  const n = Math.max(0, Math.min(5, Math.round(fiab / 20)));
+  const j = el('span', { class: `c-jauge niveau-${n}`, title: `Fiabilité ${fiab}/100` });
+  for (let i = 0; i < 5; i++) j.append(el('span', { class: i < n ? 'plein' : '' }));
+  return j;
+}
+
+function carreau(s) {
   const c = couleurs(s);
-  const fiab = s.fiabilite >= 70 ? 'fiab-forte' : s.fiabilite >= 40 ? 'fiab-moyenne' : 'fiab-faible';
   const verdict = etat.taxo.verdict?.[s.verdict] || s.verdict;
+  const champ = etat.taxo.champ?.[s.champ_principal]?.libelle || '';
   const b = el('button', {
-    type: 'button', class: `carreau ${fiab}`, 'data-id': s.id,
-    'aria-label': `${s.titre_fr}. Importance ${s.importance}, fiabilité ${s.fiabilite}, écho ${s.echo}. ${verdict}.${s.pepite ? ' Pépite.' : ''}`,
+    type: 'button', class: `carreau${s.pepite ? ' pepite' : ''}`, 'data-id': s.id,
+    'aria-label': `${s.titre_fr}. ${champ}. Importance ${s.importance}, fiabilité ${s.fiabilite}, écho ${s.echo}. ${verdict}.${s.pepite ? ' Pépite.' : ''}`,
   }, [
-    s.pepite ? el('span', { class: 'c-pepite', 'aria-hidden': 'true', title: 'Pépite', text: '✦' }) : null,
-    el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [el('span', { class: `puce-verdict ${s.verdict}`, text: verdict }), (s.divergences || []).length ? el('span', { class: 'puce-div', title: 'Lectures divergentes', text: '≠' }) : null]),
+    el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
+      el('span', { class: 'c-champ', text: CHAMP_COURT[s.champ_principal] || champ }),
+      el('span', { class: `puce-verdict ${s.verdict}`, text: verdict }),
+      (s.divergences || []).length ? el('span', { class: 'puce-div', title: 'Lectures divergentes', text: '≠' }) : null,
+      s.pepite ? el('span', { class: 'c-pepite', text: 'Pépite' }) : null,
+    ]),
     el('span', { class: 'c-titre', 'aria-hidden': 'true', text: s.titre_fr }),
     el('span', { class: 'c-resume', 'aria-hidden': 'true', text: s.resume_fr }),
     el('span', { class: 'c-bas', 'aria-hidden': 'true' }, [
-      el('span', { class: 'c-source', text: `${s.origine.source_nom} · ${s.pays || ''}` }),
-      el('span', { class: 'c-echo', title: `Écho : ${s.echo} origine(s)`, text: '•'.repeat(Math.min(s.echo, 5)) + (s.echo > 5 ? '+' : '') }),
+      el('span', { class: 'c-source', text: [s.origine.source_nom, s.pays].filter(Boolean).join(' · ') }),
+      jauge(s.fiabilite),
+      el('span', { class: 'c-echo', title: `Écho : ${s.echo} origine(s) indépendante(s)` }, [icone(ONDE, 'i-onde'), el('span', { text: String(s.echo) })]),
     ]),
   ]);
   b.style.setProperty('--teinte', c.teinte);
   b.style.setProperty('--teinte-claire', c.claire);
-  b.style.setProperty('--teinte-trame', c.trame);
+  b.style.setProperty('--sur-teinte', c.sur);
   b.title = s.titre_fr;
-  b.addEventListener('click', (e) => { e.stopPropagation(); ouvrirSignal(s.id); });
+  b.addEventListener('click', (e) => { e.stopPropagation(); ouvrirSignal(s.id, b); });
   return b;
 }
 
 // Mosaïque proportionnelle en bande horizontale : algorithme « squarified » à hauteur fixe.
 function disposer(valeurs, H, Lmax) {
   if (!valeurs.length) return { cases: [], largeur: 0 };
-  const GAP = 6;
+  const GAP = innerWidth <= 640 ? 8 : 14;
   // Aire divisée par deux chaque fois que l'importance baisse de 8 points : les écarts restent lisibles.
   // Échelle : les signaux les plus importants (une douzaine sur grand écran) remplissent le premier écran.
   const max = Math.max(...valeurs);
@@ -276,7 +309,7 @@ function ajusterTitres(racine) {
     const t = b.querySelector('.c-titre'), r = b.querySelector('.c-resume');
     const cs = getComputedStyle(b);
     const fixe = [...b.children]
-      .filter((x) => x !== t && x !== r && !x.classList.contains('c-pepite') && getComputedStyle(x).display !== 'none')
+      .filter((x) => x !== t && x !== r && getComputedStyle(x).display !== 'none')
       .reduce((h, x) => h + x.offsetHeight, 0);
     const gap = parseFloat(cs.rowGap) || 4;
     let reste = b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - fixe - gap * 3;
@@ -301,17 +334,73 @@ function marquerOuverts() {
 /* ---------------- Panneaux ---------------- */
 // Un seul panneau ouvert par côté. Ouvrir un panneau réduit l'autre du même côté en languette ;
 // la croix ferme pour de bon ; un clic à côté réduit (sauf panneau épinglé).
+// Chaque apparition part de l'objet cliqué (languette ou carreau) et chaque disparition y retourne :
+// une « doublure » prend la forme de l'objet de départ et se transforme jusqu'à celle d'arrivée.
 const panneaux = {
   ouvert: { gauche: null, droite: null },
   epingles: new Set(),
   signaux: [], // languettes de signaux, dans l'ordre d'arrivée
+  origine: {}, // id du panneau → id du carreau d'où il est parti
   dernierFocus: null,
 };
 const estTelephone = () => matchMedia('(max-width: 640px)').matches;
 const cotePanneau = (id) => (id.startsWith('signal-') ? 'droite' : 'gauche');
 const elPanneau = (id) => document.getElementById(`panneau-${id}`);
+const DUREE_MORPH = 380;
+const COURBE = 'cubic-bezier(.4, 0, .2, 1)';
+const sansAnimation = () => document.documentElement.classList.contains('sans-animation') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function ouvrirPanneau(id, { focus = true } = {}) {
+function visible(r) {
+  return r && r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+}
+
+// Transforme une doublure de la forme `de` (rectangle, couleur) à la forme `vers`.
+// tete : hauteur de la bande marine (la languette est toute marine, le panneau n'en a que l'en-tête).
+// contenu : copie du carreau, qui s'efface quand le carreau devient panneau (ou réapparaît au retour).
+function morph(de, vers, contenu = null) {
+  if (sansAnimation() || !visible(de.rect) || !visible(vers.rect)) return Promise.resolve();
+  const d = el('div', { class: 'doublure', 'aria-hidden': 'true' }, [el('div', { class: 'doublure-tete' })]);
+  if (contenu) {
+    const c = contenu.noeud.cloneNode(true);
+    c.removeAttribute('style'); c.removeAttribute('data-id'); c.removeAttribute('title');
+    c.classList.remove('ouvert', 'attend');
+    c.classList.add('doublure-carreau');
+    Object.assign(c.style, { width: `${contenu.noeud.offsetWidth}px`, height: `${contenu.noeud.offsetHeight}px` });
+    for (const k of ['--teinte', '--teinte-claire', '--sur-teinte']) c.style.setProperty(k, contenu.noeud.style.getPropertyValue(k));
+    d.append(c);
+    const vu = [{ opacity: 1 }, { opacity: 0, offset: 0.45 }, { opacity: 0 }];
+    c.animate(contenu.sens === 'entree' ? vu.reverse().map((k, i) => ({ ...k, offset: [0, 0.55, 1][i] })) : vu, { duration: DUREE_MORPH, fill: 'forwards' });
+  }
+  document.body.append(d);
+  const cadre = (f) => ({
+    left: `${f.rect.left}px`, top: `${f.rect.top}px`, width: `${f.rect.width}px`, height: `${f.rect.height}px`,
+    borderRadius: f.rayon, backgroundColor: f.fond, boxShadow: f.ombre || '0 10px 30px rgba(17,17,86,.22)',
+  });
+  const anim = d.animate([cadre(de), cadre(vers)], { duration: DUREE_MORPH, easing: COURBE, fill: 'forwards' });
+  d.firstChild.animate([
+    { height: `${de.tete}px`, backgroundColor: de.teinte || '#111156' },
+    { height: `${vers.tete}px`, backgroundColor: vers.teinte || '#111156' },
+  ], { duration: DUREE_MORPH, easing: COURBE, fill: 'forwards' });
+  return anim.finished.catch(() => {}).then(() => d.remove());
+}
+
+const RAYON_PANNEAU = { gauche: '0 28px 8px 0', droite: '28px 0 0 8px' };
+function formePanneau(p, cote) {
+  const r = p.getBoundingClientRect();
+  return { rect: r, rayon: RAYON_PANNEAU[cote], fond: '#FFFFFF', tete: p.querySelector('.panneau-tete').offsetHeight };
+}
+function formeLanguette(b, cote) {
+  const r = b.getBoundingClientRect();
+  // Couleur de repos de la languette (pas la valeur en cours de transition).
+  const fond = b.classList.contains('signal') ? '#282F69' : '#111156';
+  return { rect: r, rayon: cote === 'gauche' ? '0 16px 16px 0' : '16px 0 0 16px', fond, tete: r.height, teinte: fond, ombre: '0 4px 14px rgba(17,17,86,.25)' };
+}
+function formeCarreau(c) {
+  return { rect: c.getBoundingClientRect(), rayon: '8px 8px 28px 8px', fond: '#FFFFFF', tete: 0, ombre: '0 5px 10px rgba(0,0,0,.12)' };
+}
+const carreauDe = (id) => (id.startsWith('signal-') ? $(`.carreau[data-id="${CSS.escape(id.slice(7))}"]`) : null);
+
+function ouvrirPanneau(id, { focus = true, depuis = null } = {}) {
   const cote = cotePanneau(id);
   const actuel = panneaux.ouvert[cote];
   if (actuel === id) return;
@@ -320,34 +409,63 @@ function ouvrirPanneau(id, { focus = true } = {}) {
   if (estTelephone() && panneaux.ouvert[autre]) reduire(panneaux.ouvert[autre], { rendreFocus: false });
   const p = elPanneau(id);
   panneaux.dernierFocus = document.activeElement;
+  const lang = languetteDe(id);
+  const de = depuis?.classList.contains('carreau') ? formeCarreau(depuis) : lang ? formeLanguette(lang, cote) : null;
   p.hidden = false;
-  p.classList.remove('entre'); void p.offsetWidth; p.classList.add('entre');
   panneaux.ouvert[cote] = id;
   majLanguettes();
-  if (focus) (p.querySelector('.panneau-corps [autofocus]') || p.querySelector('h2')).focus?.({ preventScroll: true });
   marquerOuverts();
+  const jeton = (p._jeton = (p._jeton || 0) + 1);
+  p.classList.add('en-morph');
+  const contenu = depuis?.classList.contains('carreau') ? { noeud: depuis, sens: 'sortie' } : null;
+  morph(de || { rect: null }, formePanneau(p, cote), contenu).then(() => {
+    if (p._jeton !== jeton) return;
+    p.classList.remove('en-morph');
+    p.classList.remove('entre'); void p.offsetWidth; p.classList.add('entre');
+  });
+  if (focus) (p.querySelector('.panneau-corps [autofocus]') || p.querySelector('h2')).focus?.({ preventScroll: true });
 }
 
+// Réduire : le panneau se replie dans sa languette, sur le bord.
 function reduire(id, { rendreFocus = true } = {}) {
   const p = elPanneau(id);
   if (!p || p.hidden) return;
+  const cote = cotePanneau(id);
+  const de = formePanneau(p, cote);
   p.hidden = true;
-  panneaux.ouvert[cotePanneau(id)] = null;
+  p._jeton = (p._jeton || 0) + 1;
+  panneaux.ouvert[cote] = null;
   majLanguettes();
   marquerOuverts();
-  if (rendreFocus) languetteDe(id)?.focus();
+  const lang = languetteDe(id);
+  if (lang) {
+    lang.classList.add('attend');
+    morph(de, formeLanguette(lang, cote)).then(() => lang.classList.remove('attend'));
+  }
+  if (rendreFocus) lang?.focus();
 }
 
+// Fermer (croix) : un signal retourne à la place de son carreau ; un panneau de gauche rentre dans sa languette.
 function fermer(id) {
-  reduire(id, { rendreFocus: false });
+  const p = elPanneau(id);
+  const cote = cotePanneau(id);
   panneaux.epingles.delete(id);
-  if (id.startsWith('signal-')) {
+  if (!id.startsWith('signal-')) { reduire(id, { rendreFocus: false }); }
+  else {
+    const de = p && !p.hidden ? formePanneau(p, cote) : null;
+    if (panneaux.ouvert[cote] === id) panneaux.ouvert[cote] = null;
     panneaux.signaux = panneaux.signaux.filter((x) => x !== id);
-    elPanneau(id)?.remove();
+    p?.remove();
     majLanguettes();
+    marquerOuverts();
+    const c = carreauDe(id);
+    if (de && c) {
+      c.classList.add('attend');
+      morph(de, formeCarreau(c), { noeud: c, sens: 'entree' }).then(() => c.classList.remove('attend'));
+    }
   }
   const cible = panneaux.dernierFocus && document.contains(panneaux.dernierFocus) ? panneaux.dernierFocus : $('#mosaique');
-  cible.focus?.();
+  cible.focus?.({ preventScroll: true });
 }
 
 function languetteDe(id) {
@@ -364,19 +482,20 @@ function majLanguettes() {
     let b = $(`[data-panneau="${id}"]`, zone);
     if (!b) {
       const s = etat.signaux.find((x) => `signal-${x.id}` === id);
-      b = el('button', { class: 'languette signal arrivee', 'data-panneau': id, 'aria-controls': `panneau-${id}`, 'aria-label': `Signal : ${s?.titre_fr || ''}` }, [
+      b = el('button', { class: 'languette signal', 'data-panneau': id, 'aria-controls': `panneau-${id}`, 'aria-label': `Signal : ${s?.titre_fr || ''}` }, [
         el('span', { class: 'pastille', 'aria-hidden': 'true' }), el('span', { class: 'nom', text: s?.titre_fr || 'Signal' }),
         el('span', { class: 'lecteur', text: `Rouvrir : ${s?.titre_fr || 'signal'}` }),
       ]);
       b.firstChild.style.background = s ? couleurs(s).teinte : '#fff';
       b.title = s?.titre_fr || '';
-      b.addEventListener('click', (e) => { e.stopPropagation(); ouvrirPanneau(id); });
+      b.addEventListener('click', (e) => { e.stopPropagation(); panneaux.ouvert.droite === id ? reduire(id) : ouvrirPanneau(id, { depuis: b }); });
       zone.append(b);
     }
     b.setAttribute('aria-expanded', String(!reduit));
     presentes.delete(id);
   }
   presentes.forEach((id) => $(`[data-panneau="${id}"]`, zone)?.remove());
+  for (const z of $$('.languettes')) z.classList.toggle('jointe', !!$('[aria-expanded="true"]', z));
 }
 
 function initPanneau(p, id) {
@@ -393,7 +512,7 @@ function initPanneau(p, id) {
 }
 
 const MAX_SIGNAUX_OUVERTS = 8;
-function ouvrirSignal(sid) {
+function ouvrirSignal(sid, depuis = null) {
   const id = `signal-${sid}`;
   if (!elPanneau(id)) {
     const s = etat.signaux.find((x) => x.id === sid);
@@ -402,9 +521,12 @@ function ouvrirSignal(sid) {
     p.id = `panneau-${id}`;
     p.setAttribute('aria-labelledby', `${p.id}-titre`);
     const h = p.querySelector('h2');
-    h.id = `${p.id}-titre`; h.textContent = 'Signal'; h.tabIndex = -1;
-    p.style.setProperty('--teinte', couleurs(s).teinte);
-    p.style.setProperty('--teinte-claire', couleurs(s).claire);
+    h.id = `${p.id}-titre`; h.textContent = s.titre_fr; h.tabIndex = -1;
+    const c = couleurs(s);
+    p.style.setProperty('--teinte', c.teinte);
+    p.style.setProperty('--teinte-claire', c.claire);
+    p.style.setProperty('--sur-teinte', c.sur);
+    remplirTete(p, s);
     remplirDetail(p.querySelector('.panneau-corps'), s);
     p.hidden = true;
     document.body.append(p);
@@ -416,7 +538,22 @@ function ouvrirSignal(sid) {
       fermer(vieux);
     }
   }
-  ouvrirPanneau(id);
+  ouvrirPanneau(id, { depuis: depuis || languetteDe(id) });
+}
+
+// En-tête marine du détail : étiquettes, titre, provenance (comme sur la maquette).
+function remplirTete(p, s) {
+  const t = etat.taxo;
+  const tete = p.querySelector('.panneau-tete');
+  const champ = t.champ?.[s.champ_principal]?.libelle || '';
+  const etiquettes = el('div', { class: 'tete-etiquettes' }, [
+    el('span', { class: 'c-champ', text: champ }),
+    el('span', { class: `puce-verdict ${s.verdict}`, text: t.verdict?.[s.verdict] || s.verdict }),
+    s.pepite ? el('span', { class: 'c-pepite', text: 'Pépite' }) : null,
+  ]);
+  tete.prepend(etiquettes);
+  const meta = el('p', { class: 'tete-meta', text: [s.origine.source_nom, s.pays, `détecté le ${dateFr(s.date_detection)}`].filter(Boolean).join(' · ') });
+  tete.append(meta);
 }
 
 /* ---------------- Détail d'un signal ---------------- */
@@ -436,13 +573,8 @@ function remplirDetail(corps, s) {
   const champ = t.champ?.[s.champ_principal]?.libelle || '';
   const axe = s.axe && etat.axes[s.axe];
   ajouter(corps, 
-    el('div', { class: 'd-entete' }, [
-      el('span', { class: `puce-verdict ${s.verdict}`, text: verdict }),
-      s.pepite ? el('span', { class: 'puce-verdict a_instruire', text: '✦ Pépite' }) : null,
-      (s.divergences || []).length ? el('span', { class: 'puce-div', text: `≠ lectures divergentes (${s.divergences.map((d) => LIB_DIV[d] || d).join(', ')})` }) : null,
-    ]),
-    el('h3', { class: 'd-titre', text: s.titre_fr }),
-    el('p', { class: 'd-meta', text: [champ, s.pays, `détecté le ${dateFr(s.date_detection)}`, s.nb_lectures === 1 ? 'une seule lecture' : 'double lecture'].filter(Boolean).join(' · ') }),
+    (s.divergences || []).length ? el('p', { class: 'puce-div', text: `≠ Lectures divergentes (${s.divergences.map((d) => LIB_DIV[d] || d).join(', ')})` }) : null,
+    el('p', { class: 'd-meta', text: [champ, s.nb_lectures === 1 ? 'une seule lecture' : 'double lecture', `langue d'origine : ${langue(s.origine.langue)}`].filter(Boolean).join(' · ') }),
     el('div', { class: 'mesures' }, [
       mesure('Importance', s.importance, 'imp'),
       mesure('Fiabilité', s.fiabilite, 'fiab'),
@@ -608,7 +740,7 @@ function init() {
   $$('#languettes-gauche .languette').forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation();
     const id = b.dataset.panneau;
-    panneaux.ouvert.gauche === id ? reduire(id) : ouvrirPanneau(id);
+    panneaux.ouvert.gauche === id ? reduire(id) : ouvrirPanneau(id, { depuis: b });
   }));
   // Clic à côté : le panneau ouvert se réduit en languette, sauf s'il est épinglé.
   document.addEventListener('click', () => {
