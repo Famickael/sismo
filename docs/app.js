@@ -443,36 +443,58 @@ const formeCarreau = (c) => ({ rect: c.getBoundingClientRect(), rayon: '8px 8px 
 const carreauDe = (id) => $(`.carreau[data-id="${CSS.escape(id.slice(7))}"]`);
 const puceDe = (id) => $(`#dock [data-fenetre="${CSS.escape(id)}"] .puce-ouvrir`);
 
-// ----- Tiroirs -----
+// ----- Panneaux de réglage : ils sortent de leur languette et y rentrent -----
+const cotePanneau = (p) => (p.classList.contains('droite') ? 'droite' : 'gauche');
+const languetteDe = (id) => $(`.languettes [data-panneau="${id}"]`);
+const RAYON_PANNEAU = { gauche: '0 28px 8px 0', droite: '28px 0 0 8px' };
+function formePanneau(p) {
+  const cote = cotePanneau(p);
+  return { rect: p.getBoundingClientRect(), rayon: estTelephone() ? '24px 24px 0 0' : RAYON_PANNEAU[cote], fond: '#FFFFFF', tete: p.querySelector('.panneau-tete').offsetHeight, teinte: accent(p) };
+}
+function formeLanguette(b, cote) {
+  const r = b.getBoundingClientRect();
+  const fond = accent(b);
+  const rayon = estTelephone() && cote === 'gauche' ? '14px' : cote === 'gauche' ? '0 16px 16px 0' : '16px 0 0 16px';
+  return { rect: r, rayon, fond, tete: r.height, teinte: fond, ombre: '0 4px 14px rgba(17,17,86,.25)' };
+}
 function ouvrirTiroir(id) {
   if (ui.tiroir === id) return;
-  const precedent = ui.tiroir;
   const p = elPanneau(id);
   if (!p) return;
-  if (precedent) fermerTiroir({ rendreFocus: false });
+  if (ui.tiroir) fermerTiroir({ rendreFocus: false });
   else ui.dernierFocus = document.activeElement;
-  clearTimeout(p._cacher);
+  const lang = languetteDe(id);
   p.hidden = false;
-  void p.offsetWidth;
-  p.classList.add('ouvert');
   ui.tiroir = id;
   majRail();
+  const jeton = (p._jeton = (p._jeton || 0) + 1);
+  p.classList.add('en-morph');
+  morph(lang ? formeLanguette(lang, cotePanneau(p)) : { rect: null }, formePanneau(p)).then(() => {
+    if (p._jeton !== jeton) return;
+    p.classList.remove('en-morph');
+    p.classList.remove('entre'); void p.offsetWidth; p.classList.add('entre');
+  });
   p.querySelector('h2')?.focus({ preventScroll: true });
 }
 function fermerTiroir({ rendreFocus = true } = {}) {
   const id = ui.tiroir;
   if (!id) return;
   const p = elPanneau(id);
+  const de = formePanneau(p);
+  p.hidden = true;
+  p._jeton = (p._jeton || 0) + 1;
   ui.tiroir = null;
   majRail();
-  p.classList.remove('ouvert');
-  p._cacher = setTimeout(() => { if (!p.classList.contains('ouvert')) p.hidden = true; }, sansAnimation() ? 0 : 320);
-  if (rendreFocus) $(`#languettes-gauche [data-panneau="${id}"]`)?.focus();
+  const lang = languetteDe(id);
+  if (lang) {
+    lang.classList.add('attend');
+    morph(de, formeLanguette(lang, cotePanneau(p))).then(() => lang.classList.remove('attend'));
+    if (rendreFocus) lang.focus();
+  }
 }
 const basculerTiroir = (id) => (ui.tiroir === id ? fermerTiroir() : ouvrirTiroir(id));
 function majRail() {
-  $$('#languettes-gauche .rail-item').forEach((b) => b.setAttribute('aria-expanded', String(ui.tiroir === b.dataset.panneau)));
-  document.body.classList.toggle('tiroir-ouvert', !!ui.tiroir);
+  $$('.languettes [data-panneau]').forEach((b) => b.setAttribute('aria-expanded', String(ui.tiroir === b.dataset.panneau)));
 }
 function initTiroir(p, id) {
   p.querySelector('.fermer').addEventListener('click', () => fermerTiroir());
@@ -969,7 +991,8 @@ const ETAPES_VISITE = [
   { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic ouvre le signal dans une fenêtre : déplacez-la par sa barre de titre, réduisez-la dans le dock ou fermez-la pour qu\'elle retourne à sa place. Le lien en bas mène à la source.' },
   { cible: () => $('.axe-importance:not([hidden])'), titre: 'Faire défiler', texte: 'Les signaux vont du plus au moins important, de gauche à droite. Le curseur montre où vous êtes ; un clic sur la flèche y amène.' },
   { cible: () => $('#languettes-gauche'), titre: 'Les réglages', texte: 'Filtres, tendances (les sujets qui montent), synthèse par thématique, fonctionnement et calculs, journal de la dernière passe et accessibilité.' },
-  { cible: () => $('#languettes-gauche .ameliorer'), titre: 'Améliorer la détection', texte: 'Proposez un site à suivre : Sismo dit s\'il est déjà suivi, sinon il le vérifie et l\'ajoute à la veille s\'il est pertinent.' },
+  { cible: () => $('#lancer-sismographe'), titre: 'Le sismographe', texte: 'Il enregistre l\'activité du mois, puis dessine la carte des sujets du moment : chaque sujet est un épicentre, d\'autant plus fort qu\'il est important et repris. La carte est recalculée à chaque passe.' },
+  { cible: () => $('#languettes-droite [data-panneau="ameliorer"]'), titre: 'Améliorer la détection', texte: 'Proposez un site à suivre : Sismo dit s\'il est déjà suivi, sinon il le vérifie et l\'ajoute à la veille s\'il est pertinent.' },
 ];
 const visite = { i: 0, actifs: [] };
 function lireVisite() { try { return localStorage.getItem('sismo-visite') || ''; } catch { return ''; } }
@@ -1038,6 +1061,281 @@ function initVisite() {
   $$('.revoir-visite').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); addEventListener('resize', montrerEtape); lancerVisite(); }));
 }
 
+/* ---------------- Sismographe ---------------- */
+// Lancement : un stylet enregistre l'activité des 30 derniers jours (une salve par jour, d'autant plus ample que
+// les signaux du jour sont nombreux et importants), puis le tracé descend en frise et la carte des sujets apparaît :
+// chaque sujet est un épicentre placé dans la région de son champ, avec une onde par signal.
+const SISMO = { fenetre: 30, anims: [], raf: 0 };
+function svgEl(tag, attrs = {}, enfants = []) {
+  const n = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) n.setAttribute(k, v);
+  for (const e of enfants) n.append(e);
+  return n;
+}
+function aleaDe(texte) { let h = 2166136261; for (const c of texte) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+
+function donneesSismo() {
+  const fin = etat.info.date || etat.signaux.map((s) => s.date_detection).sort().at(-1);
+  const jours = [];
+  for (let i = SISMO.fenetre - 1; i >= 0; i--) jours.push(new Date(Date.parse(fin) - i * 864e5).toISOString().slice(0, 10));
+  const parJour = Object.fromEntries(jours.map((j) => [j, { n: 0, imp: 0 }]));
+  const groupes = new Map();
+  for (const s of etat.signaux) {
+    if (parJour[s.date_detection]) { parJour[s.date_detection].n += 1; parJour[s.date_detection].imp += s.importance; }
+    const cle = s.sujet_id || s.sujet_cle || s.id;
+    if (!groupes.has(cle)) groupes.set(cle, []);
+    groupes.get(cle).push(s);
+  }
+  const sujets = [...groupes].map(([cle, l]) => {
+    const champs = {};
+    for (const s of l) champs[s.champ_principal] = (champs[s.champ_principal] || 0) + 1;
+    const imp = l.reduce((a, s) => a + s.importance, 0) / l.length;
+    const origines = new Set(l.map((s) => s.origine.domaine_editorial)).size;
+    return {
+      cle, signaux: l.sort((a, b) => b.importance - a.importance),
+      libelle: etat.sujets?.[cle]?.libelle || l[0].sujet_libelle || l[0].titre_fr,
+      champ: Object.entries(champs).sort((a, b) => b[1] - a[1])[0][0],
+      imp: Math.round(imp), origines,
+      magnitude: imp / 100 * (1 + Math.log2(l.length)) + origines * 0.15,
+      statut: etat.axes?.[cle]?.statut || '',
+      nouveau: l.some((s) => s.date_detection === fin),
+      innovations: l.filter((s) => (s.nature || 'innovation') === 'innovation').length,
+    };
+  }).sort((a, b) => b.magnitude - a.magnitude);
+  return { fin, jours, parJour, sujets };
+}
+
+function placerSujets(sujets, regions) {
+  const places = [];
+  for (const reg of regions) {
+    const liste = sujets.filter((x) => x.champ === reg.cle);
+    const mags = sujets.map((x) => x.magnitude), min = Math.min(...mags), ecart = Math.max(1e-6, Math.max(...mags) - min);
+    const rMin = 4, rMax = Math.max(12, Math.min(reg.h, reg.w) * 0.12);
+    const deja = [];
+    liste.forEach((x) => {
+      // Échelle étalée entre le plus faible et le plus fort sujet : l'écart de magnitude se voit.
+      x.r = rMin + (rMax - rMin) * ((x.magnitude - min) / ecart) ** 0.9;
+      x.portee = x.r * (1 + Math.max(0, Math.min(3, x.signaux.length - 1)) * 0.5);
+      const alea = aleaDe(x.cle);
+      let ang = alea() * Math.PI * 2, rayon = 0, essai = 0, cx = reg.cx, cy = reg.cy;
+      while (essai++ < 400) {
+        cx = reg.cx + Math.cos(ang) * rayon * 1.25; cy = reg.cy + Math.sin(ang) * rayon * 0.8;
+        const dedans = cx - x.r > reg.x + 8 && cx + x.r < reg.x + reg.w - 8 && cy - x.r > reg.y + 30 && cy + x.r < reg.y + reg.h - 8;
+        if (dedans && deja.every((d) => Math.hypot(d.cx - cx, d.cy - cy) > d.portee + x.portee + 6)) break;
+        ang += 2.39996; rayon += 2.2;
+      }
+      x.cx = cx; x.cy = cy; deja.push(x); places.push(x);
+    });
+  }
+  return places;
+}
+
+function tracerSismo({ animer }) {
+  const svg = $('#sismo-svg'), scene = $('#sismo-scene');
+  SISMO.anims.forEach((a) => a.cancel()); SISMO.anims = []; cancelAnimationFrame(SISMO.raf);
+  const W = scene.clientWidth, H = scene.clientHeight;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.replaceChildren();
+  $('#sismo-detail').hidden = true; $('#sismo-bulle').hidden = true;
+  const d = donneesSismo();
+  $('#sismo-sous-titre').textContent = `Cartographie des tendances · ${d.sujets.length} sujets, ${etat.signaux.length} signaux · recalculée à la passe du ${dateFr(d.fin)}`;
+  const tels = estTelephone();
+
+  // --- Frise : le tracé du sismographe ---
+  const fx = 24, fw = W - 48;
+  const fy = animer ? H * 0.46 : H - 46, fa = animer ? Math.min(150, H * 0.22) : 26;
+  const maxJ = Math.max(1, ...d.jours.map((j) => d.parJour[j].imp));
+  const pas = fw / d.jours.length;
+  const pts = [];
+  d.jours.forEach((j, i) => {
+    const a = d.parJour[j].imp / maxJ, alea = aleaDe(j);
+    const n = 14;
+    for (let k = 0; k < n; k++) {
+      const t = k / n, x = fx + (i + t) * pas;
+      const enveloppe = Math.exp(-((t - 0.35) ** 2) / 0.03); // salve au milieu de la journée
+      const bruit = (alea() - 0.5) * 0.06;
+      const y = (Math.sin(t * Math.PI * 9) * a * enveloppe * 0.95 + bruit) * fa;
+      pts.push([x, y]);
+    }
+  });
+  pts.push([fx + fw, 0]);
+  const chemin = 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L');
+  const frise = svgEl('g', { class: 'sismo-frise', transform: `translate(0 ${fy})` });
+  const grille = svgEl('g', { class: 'sismo-grille', 'aria-hidden': 'true' });
+  d.jours.forEach((j, i) => {
+    if (i % 7 === 0 || i === d.jours.length - 1) {
+      const x = fx + i * pas;
+      grille.append(svgEl('line', { x1: x, x2: x, y1: -fa, y2: fa, class: 'sismo-jour' }));
+      if (i === d.jours.length - 1 && i % 7 !== 0 && i % 7 < 3) return; // pas de date collée à la précédente
+      const t = svgEl('text', { x: x + 3, y: fa + 14, class: 'sismo-date' }); t.textContent = dateCourte(j); grille.append(t);
+    }
+  });
+  grille.append(svgEl('line', { x1: fx, x2: fx + fw, y1: 0, y2: 0, class: 'sismo-axe' }));
+  const trace = svgEl('path', { d: chemin, class: 'sismo-trace' });
+  frise.append(grille, trace);
+  svg.append(frise);
+  $('#sismo-resume').textContent = `Activité des ${SISMO.fenetre} derniers jours, puis ${d.sujets.length} sujets répartis par champ d'application. Les plus forts : ${d.sujets.slice(0, 3).map((x) => x.libelle).join(' ; ')}.`;
+
+  // --- Carte des sujets ---
+  const champs = Object.keys(etat.taxo.champ || {});
+  const haut = 8, basCarte = H - 92;
+  const cols = tels ? 1 : 2, lignes = Math.ceil(champs.length / cols);
+  const rw = (W - 48 - (cols - 1) * 14) / cols, rh = (basCarte - haut - (lignes - 1) * 14) / lignes;
+  const regions = champs.map((cle, i) => {
+    const x = 24 + (i % cols) * (rw + 14), y = haut + Math.floor(i / cols) * (rh + 14);
+    return { cle, x, y, w: rw, h: rh, cx: x + rw / 2, cy: y + rh / 2 + 10 };
+  });
+  const carte = svgEl('g', { class: 'sismo-carte' });
+  for (const r of regions) {
+    const c = etat.taxo.champ[r.cle];
+    const g = svgEl('g', { class: 'sismo-region' });
+    const rect = svgEl('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 18 });
+    rect.style.setProperty('--teinte', c.couleur);
+    const t = svgEl('text', { x: r.x + 16, y: r.y + 24, class: 'sismo-region-nom' }); t.textContent = c.libelle;
+    t.style.setProperty('--teinte', c.couleur);
+    // Lignes de niveau décoratives autour du centre de la région.
+    if (d.sujets.some((x) => x.champ === r.cle)) {
+      for (let k = 1; k <= 3; k++) g.append(svgEl('ellipse', { cx: r.cx, cy: r.cy, rx: r.w * 0.16 * k, ry: r.h * 0.13 * k, class: 'sismo-niveau' }));
+    } else {
+      const v = svgEl('text', { x: r.cx, y: r.cy, class: 'sismo-vide', 'text-anchor': 'middle' }); v.textContent = `Aucun sujet sur ${SISMO.fenetre} jours`; g.append(v);
+    }
+    g.prepend(rect); g.append(t);
+    carte.append(g);
+  }
+  const places = placerSujets(d.sujets, regions);
+  const noms = svgEl('g', { class: 'sismo-noms', 'aria-hidden': 'true' });
+  places.forEach((x, rang) => {
+    const coul = etat.taxo.champ[x.champ]?.couleur || '#111156';
+    const g = svgEl('g', { class: `sismo-epi${x.statut ? ` ${x.statut}` : ''}${x.nouveau ? ' nouveau' : ''}`, tabindex: '0', role: 'button', 'aria-label': `${x.libelle} : ${x.signaux.length} signal(s), ${x.origines} source(s), importance moyenne ${x.imp}${x.statut ? `, ${libStatut(x.statut)}` : ''}${x.nouveau ? ', nouveau à la dernière passe' : ''}` });
+    g.style.setProperty('--teinte', coul);
+    const n = Math.max(0, Math.min(3, x.signaux.length - 1)); // une onde par signal au-delà du premier
+    const ondes = [];
+    for (let k = n; k >= 1; k--) ondes.push(svgEl('circle', { cx: x.cx, cy: x.cy, r: x.r * (1 + k * 0.5), class: 'sismo-onde' }));
+    const coeur = svgEl('circle', { cx: x.cx, cy: x.cy, r: x.r, class: 'sismo-coeur' });
+    g.append(...ondes, coeur);
+    if (x.nouveau) {
+      const rep = svgEl('circle', { cx: x.cx, cy: x.cy, r: x.r, class: 'sismo-replique' });
+      rep.style.animationDelay = `${(aleaDe(x.cle + 'r')() * 4).toFixed(2)}s`; // répliques désynchronisées
+      g.append(rep);
+    }
+    g.addEventListener('pointerenter', () => bulleSismo(x, g));
+    g.addEventListener('focus', () => bulleSismo(x, g));
+    g.addEventListener('pointerleave', () => { $('#sismo-bulle').hidden = true; });
+    g.addEventListener('blur', () => { $('#sismo-bulle').hidden = true; });
+    g.addEventListener('click', (e) => { e.stopPropagation(); detailSismo(x); });
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); detailSismo(x); } });
+    carte.append(g);
+    x.g = g; x.ondes = ondes; x.coeur = coeur; x.rang = rang;
+  });
+  // Noms : les sujets les plus forts d'abord, posés sous leur épicentre seulement s'ils ne chevauchent rien.
+  const boites = places.map((x) => ({ x1: x.cx - x.r, x2: x.cx + x.r, y1: x.cy - x.r, y2: x.cy + x.r }));
+  const libre = (b) => boites.every((o) => b.x2 < o.x1 || b.x1 > o.x2 || b.y2 < o.y1 || b.y1 > o.y2);
+  let poses = 0;
+  for (const x of [...places].sort((a, b) => b.magnitude - a.magnitude)) {
+    if (poses >= (tels ? 6 : 16) || x.r < 9) continue;
+    const txt = x.libelle.length > 30 ? `${x.libelle.slice(0, 28)}…` : x.libelle;
+    const lw = txt.length * 6.1, reg = regions.find((r) => r.cle === x.champ);
+    const cx = Math.max(reg.x + 8 + lw / 2, Math.min(x.cx, reg.x + reg.w - 8 - lw / 2));
+    const essais = [x.cy + x.portee + 13, x.cy - x.portee - 5].map((y) => ({ y, b: { x1: cx - lw / 2, x2: cx + lw / 2, y1: y - 11, y2: y + 3 } }));
+    const ok = essais.find(({ b }) => b.y2 < reg.y + reg.h - 4 && b.y1 > reg.y + 30 && libre(b));
+    if (!ok) continue;
+    const { y, b } = ok;
+    const t = svgEl('text', { x: cx, y, class: 'sismo-nom', 'text-anchor': 'middle' }); t.textContent = txt;
+    noms.append(t); boites.push(b); poses++;
+  }
+  carte.append(noms);
+  svg.append(carte);
+
+  if (!animer) { carte.classList.add('vue'); return; }
+
+  // --- Animation : enregistrement, puis la carte se lève ---
+  const L = trace.getTotalLength();
+  const DUREE = 2600;
+  trace.style.strokeDasharray = `${L}`;
+  const stylet = svgEl('g', { class: 'sismo-stylet' }, [svgEl('line', { x1: 0, y1: -fa - 40, x2: 0, y2: 0, class: 'sismo-bras' }), svgEl('circle', { cx: 0, cy: 0, r: 4.5, class: 'sismo-pointe' })]);
+  frise.append(stylet);
+  carte.style.opacity = '0';
+  const a1 = trace.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: DUREE, easing: 'linear', fill: 'forwards' });
+  SISMO.anims.push(a1);
+  const debut = performance.now();
+  const suivre = (t) => {
+    const k = Math.min(1, (t - debut) / DUREE), pt = trace.getPointAtLength(k * L);
+    stylet.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+    if (k < 1) SISMO.raf = requestAnimationFrame(suivre);
+  };
+  SISMO.raf = requestAnimationFrame(suivre);
+  a1.finished.then(() => {
+    stylet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+    const sy = 26 / fa, dy = (H - 46) - fy;
+    const a2 = frise.animate([{ transform: `translate(0px, ${fy}px) scale(1, 1)` }, { transform: `translate(0px, ${fy + dy}px) scale(1, ${sy})` }], { duration: 700, easing: COURBE, fill: 'forwards' });
+    SISMO.anims.push(a2);
+    const a3 = carte.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 250, fill: 'forwards' });
+    SISMO.anims.push(a3);
+    places.forEach((x) => {
+      const delai = 350 + x.rang * 28;
+      SISMO.anims.push(x.coeur.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 520, delay: delai, easing: 'ease-out', fill: 'backwards' }));
+      x.ondes.forEach((o, k) => SISMO.anims.push(o.animate([{ transform: 'scale(.2)', opacity: 0.9 }, { transform: 'scale(1)', opacity: 1 }], { duration: 900, delay: delai + 120 + k * 90, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' })));
+    });
+    SISMO.anims.push(noms.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 450 + places.length * 28, fill: 'backwards' }));
+    a3.finished.then(() => { carte.style.opacity = ''; carte.classList.add('vue'); }).catch(() => {});
+  }).catch(() => {});
+}
+const libStatut = (st) => ({ surveille: 'à surveiller', emergent: 'tendance émergente', etabli: 'tendance établie', archive: 'archivée' }[st] || '');
+function bulleSismo(x, g) {
+  const b = $('#sismo-bulle'), scene = $('#sismo-scene').getBoundingClientRect(), r = g.querySelector('.sismo-coeur').getBoundingClientRect();
+  b.replaceChildren(
+    el('strong', { text: x.libelle }),
+    el('span', { text: `${x.signaux.length} signal${x.signaux.length > 1 ? 's' : ''} · ${x.origines} source${x.origines > 1 ? 's' : ''} · importance moyenne ${x.imp}` }),
+    el('span', { text: [etat.taxo.champ[x.champ]?.libelle, libStatut(x.statut), x.nouveau ? 'nouveau à la dernière passe' : '', `${x.innovations} innovation${x.innovations > 1 ? 's' : ''}`].filter(Boolean).join(' · ') }),
+  );
+  b.hidden = false;
+  const bw = b.offsetWidth, bh = b.offsetHeight;
+  let left = r.left - scene.left + r.width / 2 - bw / 2, top = r.top - scene.top - bh - 12;
+  if (top < 4) top = r.bottom - scene.top + 12;
+  b.style.left = `${Math.max(8, Math.min(left, scene.width - bw - 8))}px`;
+  b.style.top = `${top}px`;
+}
+function detailSismo(x) {
+  const a = $('#sismo-detail');
+  a.replaceChildren(
+    el('button', { type: 'button', class: 'bouton-icone sismo-detail-fermer', title: 'Fermer', onclick: (e) => { e.stopPropagation(); a.hidden = true; } }, [icone('M6 6l12 12M18 6L6 18', 'i-croix'), el('span', { class: 'lecteur', text: 'Fermer' })]),
+    el('p', { class: 'sismo-detail-champ', text: [etat.taxo.champ[x.champ]?.libelle, libStatut(x.statut)].filter(Boolean).join(' · ') }),
+    el('h3', { text: x.libelle }),
+    el('p', { class: 'note', text: `${x.signaux.length} signal${x.signaux.length > 1 ? 's' : ''}, ${x.origines} source${x.origines > 1 ? 's' : ''} indépendante${x.origines > 1 ? 's' : ''}, importance moyenne ${x.imp}.` }),
+    el('ul', { class: 'meme-sujet' }, x.signaux.map((s) => el('li', {}, [el('button', { type: 'button', text: s.titre_fr, onclick: (e) => { e.stopPropagation(); fermerSismographe(); ouvrirSignal(s.id); } })]))),
+  );
+  a.hidden = false;
+  a.querySelector('h3').tabIndex = -1;
+  a.querySelector('h3').focus({ preventScroll: true });
+}
+function lancerSismographe() {
+  if (!etat.signaux.length) return;
+  fermerTiroir({ rendreFocus: false });
+  SISMO.retour = document.activeElement;
+  const o = $('#sismographe');
+  o.hidden = false;
+  document.body.classList.add('sismo-ouvert');
+  requestAnimationFrame(() => tracerSismo({ animer: !sansAnimation() }));
+  $('#sismo-titre').focus({ preventScroll: true });
+}
+function fermerSismographe() {
+  SISMO.anims.forEach((a) => a.cancel()); SISMO.anims = []; cancelAnimationFrame(SISMO.raf);
+  $('#sismographe').hidden = true;
+  document.body.classList.remove('sismo-ouvert');
+  SISMO.retour?.focus?.({ preventScroll: true });
+}
+function initSismographe() {
+  const o = $('#sismographe');
+  $('#sismo-fermer').addEventListener('click', fermerSismographe);
+  $('#sismo-rejouer').addEventListener('click', () => tracerSismo({ animer: !sansAnimation() }));
+  o.addEventListener('click', (e) => { e.stopPropagation(); if (!e.target.closest('.sismo-epi, .sismo-detail')) $('#sismo-detail').hidden = true; });
+  o.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.stopPropagation(); if (!$('#sismo-detail').hidden) $('#sismo-detail').hidden = true; else fermerSismographe(); }
+  });
+  let attente;
+  addEventListener('resize', () => { if (o.hidden) return; clearTimeout(attente); attente = setTimeout(() => tracerSismo({ animer: false }), 150); });
+}
+
 /* ---------------- Indicateur de défilement ---------------- */
 function majDefil() {
   const m = $('#mosaique'), d = $('#defil');
@@ -1054,17 +1352,20 @@ function init() {
   initOnglets();
   initVisite();
   for (const id of ['filtres', 'sujets', 'synthese', 'methode', 'journal', 'accessibilite', 'ameliorer']) initTiroir(elPanneau(id), id);
-  $$('#languettes-gauche .rail-item').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); basculerTiroir(b.dataset.panneau); }));
+  $$('.languettes [data-panneau]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); basculerTiroir(b.dataset.panneau); }));
+  $('#lancer-sismographe').addEventListener('click', (e) => { e.stopPropagation(); lancerSismographe(); });
+  initSismographe();
   $('#dock').addEventListener('click', (e) => e.stopPropagation());
   // Clic à côté : le tiroir de réglage se referme (les fenêtres restent, comme sur un bureau).
   document.addEventListener('click', () => fermerTiroir({ rendreFocus: false }));
   addEventListener('resize', () => $$('.fenetre:not([hidden])').forEach(appliquerPos));
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!$('#visite').hidden) return;
+    if (!$('#visite').hidden || !$('#sismographe').hidden) return;
     const k = e.key.toLowerCase();
     const raccourcis = { f: 'filtres', t: 'sujets', s: 'synthese', m: 'methode', j: 'journal', a: 'accessibilite' };
     if (raccourcis[k]) ouvrirTiroir(raccourcis[k]);
+    else if (k === 'g') lancerSismographe();
     else if (e.key === 'Escape') {
       if (ui.tiroir) fermerTiroir();
       else { const f = $('.fenetre.active:not([hidden])'); if (f) reduireFenetre(f.id.slice(8)); }
