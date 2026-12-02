@@ -1065,23 +1065,46 @@ function initVisite() {
 // Lancement : un stylet enregistre l'activité des 30 derniers jours (une salve par jour, d'autant plus ample que
 // les signaux du jour sont nombreux et importants), puis le tracé descend en frise et la carte des sujets apparaît :
 // chaque sujet est un épicentre placé dans la région de son champ, avec une onde par signal.
-const SISMO = { fenetre: 30, anims: [], raf: 0 };
+const SISMO = { fenetre: 60, anims: [], raf: 0, premices: null, base: [], timers: [] };
 function svgEl(tag, attrs = {}, enfants = []) {
   const n = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) n.setAttribute(k, v);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   for (const e of enfants) n.append(e);
   return n;
 }
 function aleaDe(texte) { let h = 2166136261; for (const c of texte) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+const isoMoins = (iso, j) => new Date(Date.parse(iso) - j * 864e5).toISOString().slice(0, 10);
+// Date qui place un signal dans le temps : sa publication si elle est plausible, sinon sa détection.
+const dateDe = (s) => { const p = s.origine?.date_pub || ''; return p.length === 10 && p <= s.date_detection ? p : s.date_detection; };
+const moyenne = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0);
+const POIDS_VERDICT = { rupture: 1, amelioration: 0.7, a_instruire: 0.5, deja_connu: 0.1, effet_annonce: 0 };
+const libTaxo = (dim, v) => { const t = etat.taxo[dim]?.[v]; return typeof t === 'string' ? t : t?.libelle || v; };
 
-function donneesSismo() {
+// Les filtres de la personne, en clair.
+function libellesFiltres() {
+  const f = etat.filtres, l = [];
+  for (const dim of ['champ', 'nature', 'verdict', 'domaine', 'objet', 'zone']) for (const v of f[dim]) l.push(libTaxo(dim, v));
+  for (const v of f.axe) l.push(`Tendance : ${etat.sujets[v]?.libelle || etat.axes[v]?.libelle || v}`);
+  for (const v of f.langue) l.push(`Langue : ${langue(v)}`);
+  if (f.texte) l.push(`« ${f.texte} »`);
+  if (f.pepites) l.push('Pépites');
+  if (f.divergences) l.push('Lectures divergentes');
+  if (f.impMin) l.push(`Importance au moins ${f.impMin}`);
+  if (f.fiabMin) l.push(`Fiabilité au moins ${f.fiabMin}`);
+  if (f.periode !== 90) l.push(`${f.periode} derniers jours`);
+  return l;
+}
+
+function donneesSismo(base) {
   const fin = etat.info.date || etat.signaux.map((s) => s.date_detection).sort().at(-1);
   const jours = [];
-  for (let i = SISMO.fenetre - 1; i >= 0; i--) jours.push(new Date(Date.parse(fin) - i * 864e5).toISOString().slice(0, 10));
+  for (let i = SISMO.fenetre - 1; i >= 0; i--) jours.push(isoMoins(fin, i));
+  const debut = jours[0], l14 = isoMoins(fin, 13), l30 = isoMoins(fin, 29);
   const parJour = Object.fromEntries(jours.map((j) => [j, { n: 0, imp: 0 }]));
   const groupes = new Map();
-  for (const s of etat.signaux) {
-    if (parJour[s.date_detection]) { parJour[s.date_detection].n += 1; parJour[s.date_detection].imp += s.importance; }
+  for (const s of base) {
+    const d = dateDe(s);
+    if (parJour[d]) { parJour[d].n += 1; parJour[d].imp += s.importance; }
     const cle = s.sujet_id || s.sujet_cle || s.id;
     if (!groupes.has(cle)) groupes.set(cle, []);
     groupes.get(cle).push(s);
@@ -1089,36 +1112,70 @@ function donneesSismo() {
   const sujets = [...groupes].map(([cle, l]) => {
     const champs = {};
     for (const s of l) champs[s.champ_principal] = (champs[s.champ_principal] || 0) + 1;
-    const imp = l.reduce((a, s) => a + s.importance, 0) / l.length;
+    const imp = moyenne(l.map((s) => s.importance));
     const origines = new Set(l.map((s) => s.origine.domaine_editorial)).size;
+    const notesNouv = l.flatMap((s) => Object.values(s.lectures || {}).map((x) => x?.notes_importance?.nouveaute)).filter((x) => typeof x === 'number');
+    const nouv = notesNouv.length ? moyenne(notesNouv) : imp / 20;
+    const qualite = moyenne(l.map((s) => { const n = s.nature || 'innovation'; return n === 'innovation' ? POIDS_VERDICT[s.verdict] ?? 0.3 : n === 'connaissance' ? 0.5 : 0.2; }));
+    const dates = l.map(dateDe);
+    const r14 = dates.filter((d) => d >= l14).length, dansFenetre = dates.filter((d) => d >= debut).length;
+    const s30 = l.filter((s) => dateDe(s) >= l30), o30 = new Set(s30.map((s) => s.origine.domaine_editorial)).size;
+    const elan = Math.min(1, (r14 + 0.5 * (l.length - r14)) / 3);
+    const diffusion = origines >= 3 ? 1 : origines === 2 ? 0.8 : 0.45;
+    const potentiel = Math.round(100 * (0.3 * imp / 100 + 0.2 * Math.min(5, nouv) / 5 + 0.15 * qualite + 0.2 * elan + 0.15 * diffusion));
+    const statut = etat.axes?.[cle]?.statut || '';
+    let trajectoire;
+    if (statut === 'emergent') trajectoire = 'Déjà tendance émergente : reste à tenir le seuil pour devenir établie.';
+    else if (statut === 'etabli') trajectoire = 'Tendance établie.';
+    else {
+      const manque = Math.max(0, 5 - s30.length), manqueO = Math.max(0, 3 - o30), rythme = dansFenetre / SISMO.fenetre;
+      if (!manque && !manqueO) trajectoire = 'Au seuil d\'une tendance émergente : la révision du lundi tranchera.';
+      else {
+        const j = rythme ? Math.ceil(Math.max(manque, manqueO * 1.5) / rythme) : Infinity;
+        trajectoire = j <= 120
+          ? `Au rythme observé (${dansFenetre} signa${dansFenetre > 1 ? 'ux' : 'l'} en ${SISMO.fenetre} jours), seuil d'une tendance émergente vers le ${dateFr(isoMoins(fin, -j))}.`
+          : `Rythme encore faible (${dansFenetre} signa${dansFenetre > 1 ? 'ux' : 'l'} en ${SISMO.fenetre} jours) : à guetter, sans échéance prévisible.`;
+      }
+    }
+    const pourquoi = [];
+    if (imp >= 62) pourquoi.push(`importance ${Math.round(imp)}`);
+    if (nouv >= 3.5) pourquoi.push('nouveauté marquée');
+    if (l.some((s) => s.verdict === 'rupture')) pourquoi.push('rupture');
+    else if (l.some((s) => s.verdict === 'amelioration')) pourquoi.push('amélioration documentée');
+    if (l.some((s) => s.pepite)) pourquoi.push('pépite');
+    if (r14) pourquoi.push(`${r14} signa${r14 > 1 ? 'ux' : 'l'} ces 14 jours`);
+    pourquoi.push(origines >= 2 ? `${origines} sources indépendantes` : 'une seule source : signal faible');
     return {
       cle, signaux: l.sort((a, b) => b.importance - a.importance),
       libelle: etat.sujets?.[cle]?.libelle || l[0].sujet_libelle || l[0].titre_fr,
       champ: Object.entries(champs).sort((a, b) => b[1] - a[1])[0][0],
-      imp: Math.round(imp), origines,
+      imp: Math.round(imp), origines, potentiel, trajectoire, pourquoi, statut,
+      niveau: potentiel >= 70 ? 'fort' : potentiel >= 55 ? 'moyen' : 'faible',
       magnitude: imp / 100 * (1 + Math.log2(l.length)) + origines * 0.15,
-      statut: etat.axes?.[cle]?.statut || '',
       nouveau: l.some((s) => s.date_detection === fin),
       innovations: l.filter((s) => (s.nature || 'innovation') === 'innovation').length,
     };
   }).sort((a, b) => b.magnitude - a.magnitude);
-  return { fin, jours, parJour, sujets };
+  const premices = sujets.filter((x) => x.statut !== 'etabli').sort((a, b) => b.potentiel - a.potentiel || b.imp - a.imp).slice(0, 5);
+  premices.forEach((x, i) => { x.rangPremice = i + 1; });
+  return { fin, jours, parJour, sujets, premices };
 }
 
 function placerSujets(sujets, regions) {
   const places = [];
+  const mags = sujets.map((x) => x.magnitude), min = Math.min(...mags), ecart = Math.max(1e-6, Math.max(...mags) - min);
   for (const reg of regions) {
     const liste = sujets.filter((x) => x.champ === reg.cle);
-    const mags = sujets.map((x) => x.magnitude), min = Math.min(...mags), ecart = Math.max(1e-6, Math.max(...mags) - min);
     const rMin = 4, rMax = Math.max(12, Math.min(reg.h, reg.w) * 0.12);
     const deja = [];
     liste.forEach((x) => {
       // Échelle étalée entre le plus faible et le plus fort sujet : l'écart de magnitude se voit.
       x.r = rMin + (rMax - rMin) * ((x.magnitude - min) / ecart) ** 0.9;
+      if (x.rangPremice) x.r = Math.max(x.r, 9);
       x.portee = x.r * (1 + Math.max(0, Math.min(3, x.signaux.length - 1)) * 0.5);
       const alea = aleaDe(x.cle);
       let ang = alea() * Math.PI * 2, rayon = 0, essai = 0, cx = reg.cx, cy = reg.cy;
-      while (essai++ < 400) {
+      while (essai++ < 500) {
         cx = reg.cx + Math.cos(ang) * rayon * 1.25; cy = reg.cy + Math.sin(ang) * rayon * 0.8;
         const dedans = cx - x.r > reg.x + 8 && cx + x.r < reg.x + reg.w - 8 && cy - x.r > reg.y + 30 && cy + x.r < reg.y + reg.h - 8;
         if (dedans && deja.every((d) => Math.hypot(d.cx - cx, d.cy - cy) > d.portee + x.portee + 6)) break;
@@ -1130,16 +1187,23 @@ function placerSujets(sujets, regions) {
   return places;
 }
 
+function etatSismo(texte) { const e = $('#sismo-etat'); e.textContent = texte; e.hidden = !texte; }
+function plusTard(f, ms) { SISMO.timers.push(setTimeout(f, ms)); }
+function arreterSismo() {
+  SISMO.anims.forEach((a) => a.cancel()); SISMO.anims = []; cancelAnimationFrame(SISMO.raf);
+  SISMO.timers.forEach(clearTimeout); SISMO.timers = [];
+}
+
 function tracerSismo({ animer }) {
   const svg = $('#sismo-svg'), scene = $('#sismo-scene');
-  SISMO.anims.forEach((a) => a.cancel()); SISMO.anims = []; cancelAnimationFrame(SISMO.raf);
+  arreterSismo();
   const W = scene.clientWidth, H = scene.clientHeight;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.replaceChildren();
   $('#sismo-detail').hidden = true; $('#sismo-bulle').hidden = true;
-  const d = donneesSismo();
-  $('#sismo-sous-titre').textContent = `Cartographie des tendances · ${d.sujets.length} sujets, ${etat.signaux.length} signaux · recalculée à la passe du ${dateFr(d.fin)}`;
-  const tels = estTelephone();
+  const d = donneesSismo(SISMO.base);
+  SISMO.donnees = d;
+  const tels = W < 560;
 
   // --- Frise : le tracé du sismographe ---
   const fx = 24, fw = W - 48;
@@ -1149,38 +1213,38 @@ function tracerSismo({ animer }) {
   const pts = [];
   d.jours.forEach((j, i) => {
     const a = d.parJour[j].imp / maxJ, alea = aleaDe(j);
-    const n = 14;
+    const n = 10;
     for (let k = 0; k < n; k++) {
       const t = k / n, x = fx + (i + t) * pas;
       const enveloppe = Math.exp(-((t - 0.35) ** 2) / 0.03); // salve au milieu de la journée
       const bruit = (alea() - 0.5) * 0.06;
-      const y = (Math.sin(t * Math.PI * 9) * a * enveloppe * 0.95 + bruit) * fa;
-      pts.push([x, y]);
+      pts.push([x, (Math.sin(t * Math.PI * 9) * a * enveloppe * 0.95 + bruit) * fa]);
     }
   });
   pts.push([fx + fw, 0]);
   const chemin = 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L');
   const frise = svgEl('g', { class: 'sismo-frise', transform: `translate(0 ${fy})` });
   const grille = svgEl('g', { class: 'sismo-grille', 'aria-hidden': 'true' });
+  let derniereDate = -1e9;
   d.jours.forEach((j, i) => {
-    if (i % 7 === 0 || i === d.jours.length - 1) {
-      const x = fx + i * pas;
-      grille.append(svgEl('line', { x1: x, x2: x, y1: -fa, y2: fa, class: 'sismo-jour' }));
-      if (i === d.jours.length - 1 && i % 7 !== 0 && i % 7 < 3) return; // pas de date collée à la précédente
-      const t = svgEl('text', { x: x + 3, y: fa + 14, class: 'sismo-date' }); t.textContent = dateCourte(j); grille.append(t);
-    }
+    if ((d.jours.length - 1 - i) % 14 !== 0) return; // une date toutes les deux semaines, la dernière comprise
+    const x = fx + i * pas;
+    grille.append(svgEl('line', { x1: x, x2: x, y1: -fa, y2: fa, class: 'sismo-jour' }));
+    if (x - derniereDate < 46) return;
+    const t = svgEl('text', { x: x + 3, y: fa + 14, class: 'sismo-date' }); t.textContent = dateCourte(j); grille.append(t);
+    derniereDate = x;
   });
   grille.append(svgEl('line', { x1: fx, x2: fx + fw, y1: 0, y2: 0, class: 'sismo-axe' }));
   const trace = svgEl('path', { d: chemin, class: 'sismo-trace' });
   frise.append(grille, trace);
   svg.append(frise);
-  $('#sismo-resume').textContent = `Activité des ${SISMO.fenetre} derniers jours, puis ${d.sujets.length} sujets répartis par champ d'application. Les plus forts : ${d.sujets.slice(0, 3).map((x) => x.libelle).join(' ; ')}.`;
+  $('#sismo-resume').textContent = `Activité de ${SISMO.base.length} signaux sur ${SISMO.fenetre} jours, ${d.sujets.length} sujets. Prémices : ${d.premices.map((x) => `${x.libelle} (potentiel ${x.potentiel})`).join(' ; ') || 'aucune'}.`;
 
-  // --- Carte des sujets ---
-  const champs = Object.keys(etat.taxo.champ || {});
+  // --- Carte des sujets : seulement les champs présents dans les filtres ---
+  const champs = Object.keys(etat.taxo.champ || {}).filter((c) => d.sujets.some((x) => x.champ === c));
   const haut = 8, basCarte = H - 92;
-  const cols = tels ? 1 : 2, lignes = Math.ceil(champs.length / cols);
-  const rw = (W - 48 - (cols - 1) * 14) / cols, rh = (basCarte - haut - (lignes - 1) * 14) / lignes;
+  const cols = tels || champs.length === 1 ? 1 : 2, lignes = Math.ceil(champs.length / cols);
+  const rw = (W - 48 - (cols - 1) * 14) / cols, rh = (basCarte - haut - (lignes - 1) * 14) / Math.max(1, lignes);
   const regions = champs.map((cle, i) => {
     const x = 24 + (i % cols) * (rw + 14), y = haut + Math.floor(i / cols) * (rh + 14);
     return { cle, x, y, w: rw, h: rh, cx: x + rw / 2, cy: y + rh / 2 + 10 };
@@ -1193,20 +1257,16 @@ function tracerSismo({ animer }) {
     rect.style.setProperty('--teinte', c.couleur);
     const t = svgEl('text', { x: r.x + 16, y: r.y + 24, class: 'sismo-region-nom' }); t.textContent = c.libelle;
     t.style.setProperty('--teinte', c.couleur);
-    // Lignes de niveau décoratives autour du centre de la région.
-    if (d.sujets.some((x) => x.champ === r.cle)) {
-      for (let k = 1; k <= 3; k++) g.append(svgEl('ellipse', { cx: r.cx, cy: r.cy, rx: r.w * 0.16 * k, ry: r.h * 0.13 * k, class: 'sismo-niveau' }));
-    } else {
-      const v = svgEl('text', { x: r.cx, y: r.cy, class: 'sismo-vide', 'text-anchor': 'middle' }); v.textContent = `Aucun sujet sur ${SISMO.fenetre} jours`; g.append(v);
-    }
-    g.prepend(rect); g.append(t);
+    g.append(rect);
+    for (let k = 1; k <= 3; k++) g.append(svgEl('ellipse', { cx: r.cx, cy: r.cy, rx: r.w * 0.16 * k, ry: r.h * 0.13 * k, class: 'sismo-niveau' }));
+    g.append(t);
     carte.append(g);
   }
   const places = placerSujets(d.sujets, regions);
   const noms = svgEl('g', { class: 'sismo-noms', 'aria-hidden': 'true' });
   places.forEach((x, rang) => {
     const coul = etat.taxo.champ[x.champ]?.couleur || '#111156';
-    const g = svgEl('g', { class: `sismo-epi${x.statut ? ` ${x.statut}` : ''}${x.nouveau ? ' nouveau' : ''}`, tabindex: '0', role: 'button', 'aria-label': `${x.libelle} : ${x.signaux.length} signal(s), ${x.origines} source(s), importance moyenne ${x.imp}${x.statut ? `, ${libStatut(x.statut)}` : ''}${x.nouveau ? ', nouveau à la dernière passe' : ''}` });
+    const g = svgEl('g', { class: `sismo-epi${x.statut ? ` ${x.statut}` : ''}${x.nouveau ? ' nouveau' : ''}${x.rangPremice ? ' premice' : ''}`, tabindex: '0', role: 'button', 'aria-label': `${x.libelle} : ${x.signaux.length} signaux, ${x.origines} source(s), importance moyenne ${x.imp}, potentiel ${x.potentiel}${x.rangPremice ? `, prémice numéro ${x.rangPremice}` : ''}${x.statut ? `, ${libStatut(x.statut)}` : ''}` });
     g.style.setProperty('--teinte', coul);
     const n = Math.max(0, Math.min(3, x.signaux.length - 1)); // une onde par signal au-delà du premier
     const ondes = [];
@@ -1218,6 +1278,12 @@ function tracerSismo({ animer }) {
       rep.style.animationDelay = `${(aleaDe(x.cle + 'r')() * 4).toFixed(2)}s`; // répliques désynchronisées
       g.append(rep);
     }
+    if (x.rangPremice) {
+      const rg = svgEl('g', { class: 'sismo-rang' });
+      rg.append(svgEl('circle', { cx: x.cx + x.r * 0.75, cy: x.cy - x.r * 0.75, r: 9 }));
+      const t = svgEl('text', { x: x.cx + x.r * 0.75, y: x.cy - x.r * 0.75 + 3.6, 'text-anchor': 'middle' }); t.textContent = String(x.rangPremice);
+      rg.append(t); g.append(rg); x.marque = rg;
+    }
     g.addEventListener('pointerenter', () => bulleSismo(x, g));
     g.addEventListener('focus', () => bulleSismo(x, g));
     g.addEventListener('pointerleave', () => { $('#sismo-bulle').hidden = true; });
@@ -1227,30 +1293,32 @@ function tracerSismo({ animer }) {
     carte.append(g);
     x.g = g; x.ondes = ondes; x.coeur = coeur; x.rang = rang;
   });
-  // Noms : les sujets les plus forts d'abord, posés sous leur épicentre seulement s'ils ne chevauchent rien.
+  // Noms : prémices d'abord, puis les sujets les plus forts, posés seulement s'ils ne chevauchent rien.
   const boites = places.map((x) => ({ x1: x.cx - x.r, x2: x.cx + x.r, y1: x.cy - x.r, y2: x.cy + x.r }));
   const libre = (b) => boites.every((o) => b.x2 < o.x1 || b.x1 > o.x2 || b.y2 < o.y1 || b.y1 > o.y2);
   let poses = 0;
-  for (const x of [...places].sort((a, b) => b.magnitude - a.magnitude)) {
-    if (poses >= (tels ? 6 : 16) || x.r < 9) continue;
+  const ordre = [...places].sort((a, b) => (a.rangPremice || 99) - (b.rangPremice || 99) || b.magnitude - a.magnitude);
+  for (const x of ordre) {
+    if (poses >= (tels ? 5 : 14) || (x.r < 9 && !x.rangPremice)) continue;
     const txt = x.libelle.length > 30 ? `${x.libelle.slice(0, 28)}…` : x.libelle;
     const lw = txt.length * 6.1, reg = regions.find((r) => r.cle === x.champ);
     const cx = Math.max(reg.x + 8 + lw / 2, Math.min(x.cx, reg.x + reg.w - 8 - lw / 2));
     const essais = [x.cy + x.portee + 13, x.cy - x.portee - 5].map((y) => ({ y, b: { x1: cx - lw / 2, x2: cx + lw / 2, y1: y - 11, y2: y + 3 } }));
     const ok = essais.find(({ b }) => b.y2 < reg.y + reg.h - 4 && b.y1 > reg.y + 30 && libre(b));
     if (!ok) continue;
-    const { y, b } = ok;
-    const t = svgEl('text', { x: cx, y, class: 'sismo-nom', 'text-anchor': 'middle' }); t.textContent = txt;
-    noms.append(t); boites.push(b); poses++;
+    const t = svgEl('text', { x: cx, y: ok.y, class: `sismo-nom${x.rangPremice ? ' fort' : ''}`, 'text-anchor': 'middle' }); t.textContent = txt;
+    noms.append(t); boites.push(ok.b); poses++;
   }
   carte.append(noms);
   svg.append(carte);
 
-  if (!animer) { carte.classList.add('vue'); return; }
+  if (!animer) { carte.classList.add('vue'); listePremices(d, false); etatSismo(''); return; }
 
-  // --- Animation : enregistrement, puis la carte se lève ---
+  // --- Animation : enregistrement, épicentres, puis prémices ---
+  $('#sismo-premices').replaceChildren(el('p', { class: 'sismo-attente', text: 'Prémices : calcul après l\'enregistrement…' }));
+  etatSismo(`Enregistrement de ${SISMO.base.length} signa${SISMO.base.length > 1 ? 'ux' : 'l'} sur ${SISMO.fenetre} jours…`);
   const L = trace.getTotalLength();
-  const DUREE = 2600;
+  const DUREE = 2800;
   trace.style.strokeDasharray = `${L}`;
   const stylet = svgEl('g', { class: 'sismo-stylet' }, [svgEl('line', { x1: 0, y1: -fa - 40, x2: 0, y2: 0, class: 'sismo-bras' }), svgEl('circle', { cx: 0, cy: 0, r: 4.5, class: 'sismo-pointe' })]);
   frise.append(stylet);
@@ -1265,28 +1333,69 @@ function tracerSismo({ animer }) {
   };
   SISMO.raf = requestAnimationFrame(suivre);
   a1.finished.then(() => {
+    etatSismo(`Repérage des épicentres : ${d.sujets.length} sujet${d.sujets.length > 1 ? 's' : ''}…`);
     stylet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
     const sy = 26 / fa, dy = (H - 46) - fy;
-    const a2 = frise.animate([{ transform: `translate(0px, ${fy}px) scale(1, 1)` }, { transform: `translate(0px, ${fy + dy}px) scale(1, ${sy})` }], { duration: 700, easing: COURBE, fill: 'forwards' });
-    SISMO.anims.push(a2);
+    SISMO.anims.push(frise.animate([{ transform: `translate(0px, ${fy}px) scale(1, 1)` }, { transform: `translate(0px, ${fy + dy}px) scale(1, ${sy})` }], { duration: 700, easing: COURBE, fill: 'forwards' }));
     const a3 = carte.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 250, fill: 'forwards' });
     SISMO.anims.push(a3);
+    const pasEpi = Math.min(28, 1400 / Math.max(1, places.length));
     places.forEach((x) => {
-      const delai = 350 + x.rang * 28;
+      const delai = 350 + x.rang * pasEpi;
       SISMO.anims.push(x.coeur.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 520, delay: delai, easing: 'ease-out', fill: 'backwards' }));
       x.ondes.forEach((o, k) => SISMO.anims.push(o.animate([{ transform: 'scale(.2)', opacity: 0.9 }, { transform: 'scale(1)', opacity: 1 }], { duration: 900, delay: delai + 120 + k * 90, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' })));
+      if (x.marque) x.marque.style.opacity = '0';
     });
-    SISMO.anims.push(noms.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 450 + places.length * 28, fill: 'backwards' }));
-    a3.finished.then(() => { carte.style.opacity = ''; carte.classList.add('vue'); }).catch(() => {});
+    const finEpi = 350 + places.length * pasEpi + 500;
+    SISMO.anims.push(noms.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: finEpi, fill: 'backwards' }));
+    plusTard(() => {
+      etatSismo(`Estimation des prémices parmi ${d.sujets.length} sujet${d.sujets.length > 1 ? 's' : ''}…`);
+      d.premices.forEach((x, i) => {
+        if (!x.marque) return;
+        x.marque.style.opacity = '';
+        SISMO.anims.push(x.marque.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, delay: i * 160, easing: 'ease-out', fill: 'backwards' }));
+      });
+    }, finEpi + 200);
+    plusTard(() => { listePremices(d, true); etatSismo(''); carte.classList.add('vue'); }, finEpi + 300 + d.premices.length * 160 + 400);
+    a3.finished.then(() => { carte.style.opacity = ''; }).catch(() => {});
   }).catch(() => {});
 }
+
+function listePremices(d, animer) {
+  const a = $('#sismo-premices'), P = SISMO.premices?.sujets || {};
+  const items = d.premices.map((x) => {
+    const p = P[x.cle];
+    const barre = el('span', { class: 'premice-barre' });
+    barre.style.width = `${x.potentiel}%`;
+    return el('li', {}, [el('button', { type: 'button', class: `premice ${x.niveau}`, onclick: (e) => { e.stopPropagation(); detailSismo(x); } }, [
+      el('span', { class: 'premice-rang', 'aria-hidden': 'true', text: String(x.rangPremice) }),
+      el('span', { class: 'premice-corps' }, [
+        el('strong', { class: 'premice-nom', text: x.libelle }),
+        el('span', { class: 'premice-meta', text: `${etat.taxo.champ[x.champ]?.libelle || ''} · ${x.signaux.length} signa${x.signaux.length > 1 ? 'ux' : 'l'} · ${x.origines} source${x.origines > 1 ? 's' : ''}` }),
+        el('span', { class: 'premice-jauge' }, [el('span', { class: 'premice-piste', 'aria-hidden': 'true' }, [barre]), el('span', { class: 'premice-score', text: `Potentiel ${x.potentiel}/100, ${x.niveau}` })]),
+        el('span', { class: 'premice-trajet', text: x.trajectoire }),
+        p?.annonce ? el('span', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: `Ce que cela pourrait annoncer${p.horizon && p.horizon !== 'incertain' ? ` · horizon ${p.horizon}` : ''}` }), p.annonce]) : null,
+        p?.confirmation ? el('span', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: 'À guetter pour confirmer' }), p.confirmation]) : null,
+        el('span', { class: 'premice-pourquoi' }, x.pourquoi.map((t) => el('span', { text: t }))),
+      ]),
+    ])]);
+  });
+  a.replaceChildren(
+    el('h3', { id: 'sismo-premices-titre', text: 'Prémices repérées' }),
+    el('p', { class: 'note', text: 'Sujets encore peu installés dont la force, la nouveauté et l\'élan laissent penser qu\'ils peuvent grandir.' }),
+    items.length ? el('ol', { class: 'premices' }, items) : el('p', { text: 'Aucune prémice avec ces filtres : élargissez-les pour comparer davantage de sujets.' }),
+    el('p', { class: 'note premices-avert', text: `Estimation, pas une certitude : potentiel calculé à partir des notes des lectures (détail dans Fonctionnement, onglet Calculs)${SISMO.premices?.date ? ` ; lecture prospective de Claude à la passe du ${dateFr(SISMO.premices.date)}` : ''}.` }),
+  );
+  if (animer && !sansAnimation()) a.querySelectorAll('.premices li').forEach((li, i) => SISMO.anims.push(li.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: i * 110, easing: 'ease-out', fill: 'backwards' })));
+}
+
 const libStatut = (st) => ({ surveille: 'à surveiller', emergent: 'tendance émergente', etabli: 'tendance établie', archive: 'archivée' }[st] || '');
 function bulleSismo(x, g) {
   const b = $('#sismo-bulle'), scene = $('#sismo-scene').getBoundingClientRect(), r = g.querySelector('.sismo-coeur').getBoundingClientRect();
   b.replaceChildren(
-    el('strong', { text: x.libelle }),
-    el('span', { text: `${x.signaux.length} signal${x.signaux.length > 1 ? 's' : ''} · ${x.origines} source${x.origines > 1 ? 's' : ''} · importance moyenne ${x.imp}` }),
-    el('span', { text: [etat.taxo.champ[x.champ]?.libelle, libStatut(x.statut), x.nouveau ? 'nouveau à la dernière passe' : '', `${x.innovations} innovation${x.innovations > 1 ? 's' : ''}`].filter(Boolean).join(' · ') }),
+    el('strong', { text: x.rangPremice ? `${x.rangPremice}. ${x.libelle}` : x.libelle }),
+    el('span', { text: `${x.signaux.length} signa${x.signaux.length > 1 ? 'ux' : 'l'} · ${x.origines} source${x.origines > 1 ? 's' : ''} · importance moyenne ${x.imp} · potentiel ${x.potentiel}` }),
+    el('span', { text: [etat.taxo.champ[x.champ]?.libelle, libStatut(x.statut), x.nouveau ? 'nouveau à la dernière passe' : ''].filter(Boolean).join(' · ') }),
   );
   b.hidden = false;
   const bw = b.offsetWidth, bh = b.offsetHeight;
@@ -1296,30 +1405,69 @@ function bulleSismo(x, g) {
   b.style.top = `${top}px`;
 }
 function detailSismo(x) {
-  const a = $('#sismo-detail');
+  const a = $('#sismo-detail'), p = SISMO.premices?.sujets?.[x.cle];
   a.replaceChildren(
     el('button', { type: 'button', class: 'bouton-icone sismo-detail-fermer', title: 'Fermer', onclick: (e) => { e.stopPropagation(); a.hidden = true; } }, [icone('M6 6l12 12M18 6L6 18', 'i-croix'), el('span', { class: 'lecteur', text: 'Fermer' })]),
-    el('p', { class: 'sismo-detail-champ', text: [etat.taxo.champ[x.champ]?.libelle, libStatut(x.statut)].filter(Boolean).join(' · ') }),
+    el('p', { class: 'sismo-detail-champ', text: [etat.taxo.champ[x.champ]?.libelle, libStatut(x.statut), x.rangPremice ? `prémice n° ${x.rangPremice}` : ''].filter(Boolean).join(' · ') }),
     el('h3', { text: x.libelle }),
-    el('p', { class: 'note', text: `${x.signaux.length} signal${x.signaux.length > 1 ? 's' : ''}, ${x.origines} source${x.origines > 1 ? 's' : ''} indépendante${x.origines > 1 ? 's' : ''}, importance moyenne ${x.imp}.` }),
+    el('p', { class: 'note', text: `${x.signaux.length} signa${x.signaux.length > 1 ? 'ux' : 'l'}, ${x.origines} source${x.origines > 1 ? 's' : ''} indépendante${x.origines > 1 ? 's' : ''}, importance moyenne ${x.imp}, potentiel ${x.potentiel}/100.` }),
+    el('p', { class: 'premice-trajet', text: x.trajectoire }),
+    p?.annonce ? el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: `Ce que cela pourrait annoncer (lecture de Claude)${p.horizon ? ` · horizon ${p.horizon}` : ''}` }), p.annonce]) : null,
+    p?.confirmation ? el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: 'À guetter pour confirmer' }), p.confirmation]) : null,
     el('ul', { class: 'meme-sujet' }, x.signaux.map((s) => el('li', {}, [el('button', { type: 'button', text: s.titre_fr, onclick: (e) => { e.stopPropagation(); fermerSismographe(); ouvrirSignal(s.id); } })]))),
   );
   a.hidden = false;
   a.querySelector('h3').tabIndex = -1;
   a.querySelector('h3').focus({ preventScroll: true });
 }
+
+async function chargerPremices() {
+  if (SISMO.premices) return;
+  try {
+    const r = await fetch(`data/premices.json?v=${Date.now().toString(36).slice(0, -3)}`);
+    SISMO.premices = r.ok ? await r.json() : {};
+  } catch { SISMO.premices = {}; }
+}
+const heureCourte = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+// 1. Annonce : la sismographie portera sur les filtres de la personne.
 function lancerSismographe() {
   if (!etat.signaux.length) return;
   fermerTiroir({ rendreFocus: false });
   SISMO.retour = document.activeElement;
-  const o = $('#sismographe');
-  o.hidden = false;
+  arreterSismo();
+  SISMO.base = filtrer();
+  const filtres = libellesFiltres(), n = SISMO.base.length;
+  const nbSujets = new Set(SISMO.base.map((s) => s.sujet_id || s.sujet_cle || s.id)).size;
+  $('#sismo-sous-titre').textContent = filtres.length ? `Sur vos filtres · ${n} signa${n > 1 ? 'ux' : 'l'}` : `Sur l'ensemble de la veille · ${n} signa${n > 1 ? 'ux' : 'l'}`;
+  $('#sismo-accueil-titre').textContent = filtres.length ? 'La sismographie va démarrer sur vos filtres' : 'La sismographie va démarrer sur toute la veille';
+  $('#sismo-filtres').replaceChildren(...(filtres.length ? filtres : ['Aucun filtre : tous les signaux des 90 derniers jours']).map((t) => el('li', { text: t })));
+  const assez = nbSujets >= 2;
+  $('#sismo-perimetre').textContent = assez
+    ? `${n} signa${n > 1 ? 'ux' : 'l'} et ${nbSujets} sujets seront enregistrés.`
+    : `Trop peu de matière avec ces filtres (${n} signa${n > 1 ? 'ux' : 'l'}, ${nbSujets} sujet). Élargissez-les pour que la sismographie compare des sujets.`;
+  $('#sismo-demarrer').disabled = !assez;
+  $('#sismo-accueil').hidden = false;
+  $('#sismo-resultat').hidden = true;
+  $('#sismo-legende').hidden = true;
+  $('#sismographe').hidden = false;
   document.body.classList.add('sismo-ouvert');
-  requestAnimationFrame(() => tracerSismo({ animer: !sansAnimation() }));
+  chargerPremices();
+  (assez ? $('#sismo-demarrer') : $('#sismo-modifier')).focus({ preventScroll: true });
+}
+// 2. Enregistrement puis résultat, propres à ce lancement.
+async function demarrerSismographie() {
+  await chargerPremices();
+  const filtres = libellesFiltres(), n = SISMO.base.length;
+  $('#sismo-sous-titre').textContent = `Sismographie du ${dateFr(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10))} à ${heureCourte()} · ${n} signa${n > 1 ? 'ux' : 'l'} · ${filtres.length ? `filtres : ${filtres.join(', ')}` : 'toute la veille'} · données de la passe du ${dateFr(etat.info.date)}`;
+  $('#sismo-accueil').hidden = true;
+  $('#sismo-resultat').hidden = false;
+  $('#sismo-legende').hidden = false;
   $('#sismo-titre').focus({ preventScroll: true });
+  requestAnimationFrame(() => tracerSismo({ animer: !sansAnimation() }));
 }
 function fermerSismographe() {
-  SISMO.anims.forEach((a) => a.cancel()); SISMO.anims = []; cancelAnimationFrame(SISMO.raf);
+  arreterSismo();
   $('#sismographe').hidden = true;
   document.body.classList.remove('sismo-ouvert');
   SISMO.retour?.focus?.({ preventScroll: true });
@@ -1327,13 +1475,14 @@ function fermerSismographe() {
 function initSismographe() {
   const o = $('#sismographe');
   $('#sismo-fermer').addEventListener('click', fermerSismographe);
-  $('#sismo-rejouer').addEventListener('click', () => tracerSismo({ animer: !sansAnimation() }));
-  o.addEventListener('click', (e) => { e.stopPropagation(); if (!e.target.closest('.sismo-epi, .sismo-detail')) $('#sismo-detail').hidden = true; });
+  $('#sismo-demarrer').addEventListener('click', demarrerSismographie);
+  $('#sismo-modifier').addEventListener('click', () => { fermerSismographe(); ouvrirTiroir('filtres'); });
+  o.addEventListener('click', (e) => { e.stopPropagation(); if (!e.target.closest('.sismo-epi, .sismo-detail, .premice')) $('#sismo-detail').hidden = true; });
   o.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.stopPropagation(); if (!$('#sismo-detail').hidden) $('#sismo-detail').hidden = true; else fermerSismographe(); }
   });
   let attente;
-  addEventListener('resize', () => { if (o.hidden) return; clearTimeout(attente); attente = setTimeout(() => tracerSismo({ animer: false }), 150); });
+  addEventListener('resize', () => { if (o.hidden || $('#sismo-resultat').hidden) return; clearTimeout(attente); attente = setTimeout(() => tracerSismo({ animer: false }), 150); });
 }
 
 /* ---------------- Indicateur de défilement ---------------- */

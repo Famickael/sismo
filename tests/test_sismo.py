@@ -284,3 +284,19 @@ def test_date_signal_prend_la_publication_si_plausible():
     assert axes.date_signal(s) == "2026-12-03"
     s["origine"]["date_pub"] = ""
     assert axes.date_signal(s) == "2026-12-03"
+
+
+def test_premices_candidats_et_validation():
+    import premices as pm
+    def sig(i, sid, imp, nature="innovation", verdict="rupture", dom="a.fr"):
+        return {"id": i, "sujet_id": sid, "importance": imp, "fiabilite": 60, "nature": nature, "verdict": verdict,
+                "titre_fr": i, "champ_principal": "formation_adultes", "date_detection": "2026-12-01",
+                "origine": {"domaine_editorial": dom, "date_pub": "2026-11-20"}}
+    signaux = [sig("a", "s1", 70), sig("b", "s2", 50), sig("c", "s3", 80), sig("d", "s4", 75, verdict="effet_annonce")]
+    c = pm.candidats(signaux, {}, {"s3": {"statut": "etabli"}}, __import__("datetime").date(2026, 12, 3))
+    assert set(c) == {"s1"}  # s2 trop faible, s3 déjà établi, s4 effet d'annonce
+    rep = {"premices": [{"sujet": "s1", "annonce": "<b>Peut</b> changer", "confirmation": "Une évaluation", "horizon": "6 à 18 mois"},
+                        {"sujet": "inconnu", "annonce": "x", "confirmation": "y", "horizon": "incertain"},
+                        {"sujet": "s1", "annonce": "doublon", "confirmation": "", "horizon": "incertain"}]}
+    v = pm.valider(rep, set(c))
+    assert v == {"s1": {"annonce": "bPeut/b changer", "confirmation": "Une évaluation", "horizon": "6 à 18 mois"}}

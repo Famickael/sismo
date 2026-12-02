@@ -751,7 +751,8 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
 .sismo-tete h2 { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 1.5rem; color: var(--marine); outline: none; }
 .sismo-sous-titre { margin: .1rem 0 0; font-size: .85rem; color: var(--texte-doux); }
 .sismo-fermer { color: var(--marine); }
-.sismo-scene { position: relative; flex: 1; min-height: 0; margin: 0 .6rem; }
+.sismo-resultat { position: relative; flex: 1; min-height: 0; display: flex; gap: .8rem; margin: 0 .8rem 0 .6rem; }
+.sismo-scene { position: relative; flex: 1; min-width: 0; min-height: 0; }
 .sismo-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sismo-axe { stroke: rgba(17, 17, 86, .25); stroke-width: 1; }
 .sismo-jour { stroke: rgba(17, 17, 86, .12); stroke-width: 1; stroke-dasharray: 2 4; }
@@ -784,11 +785,11 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
 }
 .sismo-bulle strong { font-family: var(--police-titre); color: var(--jaune); }
 .sismo-detail {
-  position: absolute; z-index: 3; top: 8px; right: 8px; bottom: 60px; width: min(380px, calc(100% - 16px));
+  position: absolute; z-index: 3; top: 0; right: 0; bottom: 8px; width: min(380px, calc(100% - 16px));
   overflow-y: auto; padding: 1rem 1.1rem; border-radius: 12px 12px 28px 12px; background: #fff; box-shadow: var(--ombre);
 }
 .sismo-detail h3 { margin: .2rem 0 .3rem; font-family: var(--police-titre); color: var(--marine); outline: none; padding-right: 2rem; }
-.sismo-detail-champ { margin: 0; font-size: .75rem; font-weight: 700; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .03em; }
+.sismo-detail-champ { margin: 0; padding-right: 2rem; font-size: .75rem; font-weight: 700; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .03em; }
 .sismo-detail-fermer { position: absolute; top: 8px; right: 8px; color: var(--marine); }
 .sismo-legende { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0; padding: .5rem 1.4rem .9rem; list-style: none; font-size: .74rem; color: var(--texte-doux); }
 .sismo-legende li { display: flex; align-items: center; gap: .4rem; }
@@ -819,5 +820,66 @@ body.sismo-ouvert .visite-offre { display: none; }
   .dock { bottom: calc(72px + env(safe-area-inset-bottom)); right: 48px; }
   .sismo-tete { padding: .7rem .9rem .2rem; }
   .sismo-tete h2 { font-size: 1.2rem; }
-  .sismo-legende { padding: .4rem .9rem .7rem; font-size: .68rem; }
+  .sismo-legende { display: none; }
+}
+
+/* ---------- Sismographe v7 : annonce des filtres, prémices ---------- */
+.sismo-accueil { flex: 1; min-height: 0; display: grid; place-items: center; padding: 1rem; overflow-y: auto; }
+.sismo-carton {
+  width: min(560px, 100%); padding: 1.6rem 1.8rem 1.5rem; background: #fff;
+  border-radius: 12px 12px 32px 12px; box-shadow: var(--ombre);
+}
+.sismo-surtitre { margin: 0 0 .3rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--rose); }
+.sismo-carton h3 { margin: 0 0 .9rem; font-family: var(--police-titre); font-size: 1.3rem; color: var(--marine); }
+.sismo-filtres { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
+.sismo-filtres li { padding: .3rem .7rem; border-radius: 999px; background: color-mix(in srgb, var(--marine) 8%, white); color: var(--marine); font-size: .82rem; font-weight: 600; }
+.sismo-perimetre { margin: 0 0 .5rem; font-weight: 600; color: var(--marine); }
+.sismo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1.1rem; }
+.bouton-jaune:disabled { opacity: .45; cursor: not-allowed; }
+.sismo-etat { position: absolute; top: 6px; left: 24px; margin: 0; display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600; color: var(--marine); pointer-events: none; }
+.sismo-etat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); animation: sismo-voyant 1.1s ease-in-out infinite alternate; }
+@keyframes sismo-voyant { from { opacity: .25; } to { opacity: 1; } }
+.sans-animation .sismo-etat::before { animation: none; }
+.sismo-premices {
+  flex: 0 0 360px; min-height: 0; overflow-y: auto; margin-bottom: 8px; padding: 1rem 1rem 1.1rem;
+  background: #fff; border-radius: 12px 12px 28px 12px; box-shadow: var(--ombre); overscroll-behavior: contain;
+}
+.sismo-premices h3 { margin: 0 0 .2rem; font-family: var(--police-titre); font-size: 1.05rem; color: var(--marine); }
+.sismo-premices > .note { margin: 0 0 .8rem; }
+.sismo-attente { color: var(--texte-doux); font-size: .85rem; font-style: italic; }
+.premices { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.premice {
+  width: 100%; display: grid; grid-template-columns: 28px 1fr; gap: .65rem; align-items: start;
+  padding: .7rem .75rem; text-align: left; font: inherit; color: var(--texte); cursor: pointer;
+  background: #fff; border: 1.5px solid var(--trait); border-radius: 10px 10px 20px 10px;
+  transition: border-color var(--duree), box-shadow var(--duree);
+}
+.premice:hover, .premice:focus-visible { border-color: var(--marine); box-shadow: 0 4px 14px rgba(17, 17, 86, .12); }
+.premice-rang { width: 26px; height: 26px; border-radius: 50%; background: var(--marine); color: var(--jaune); display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
+.premice-corps { display: grid; gap: .3rem; min-width: 0; }
+.premice-nom { font-family: var(--police-titre); color: var(--marine); font-size: .95rem; line-height: 1.25; }
+.premice-meta { font-size: .74rem; color: var(--texte-doux); }
+.premice-jauge { display: grid; gap: .2rem; }
+.premice-piste { display: block; height: 6px; border-radius: 3px; background: #E8E9F3; overflow: hidden; }
+.premice-barre { display: block; height: 100%; border-radius: 3px; background: var(--cyan); }
+.premice.moyen .premice-barre { background: var(--orange); }
+.premice.fort .premice-barre { background: var(--rose); }
+.premice-score { font-size: .74rem; font-weight: 700; color: var(--marine); }
+.premice-trajet { font-size: .8rem; line-height: 1.4; }
+.premice-annonce { display: block; font-size: .8rem; line-height: 1.4; }
+.premice-lib { display: block; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--texte-doux); }
+.premice-pourquoi { display: flex; flex-wrap: wrap; gap: .25rem; }
+.premice-pourquoi span { padding: .1rem .45rem; border-radius: 999px; background: #F1F2F8; font-size: .7rem; color: var(--anthracite); }
+.premices-avert { margin: .9rem 0 0; font-size: .74rem; }
+.sismo-detail .premice-trajet, .sismo-detail .premice-annonce { margin: .4rem 0; }
+.sismo-rang circle { fill: var(--marine); stroke: #fff; stroke-width: 2; }
+.sismo-rang text { fill: var(--jaune); font-size: 11px; font-weight: 800; font-family: var(--police); pointer-events: none; }
+.sismo-rang { transform-box: fill-box; transform-origin: center; }
+.sismo-nom.fort { font-weight: 800; }
+.sismo-legende .lg-rang { width: 16px; height: 16px; display: grid; place-items: center; background: var(--marine); color: var(--jaune); font-size: .6rem; font-weight: 800; }
+@media (max-width: 900px) {
+  .sismo-resultat { flex-direction: column; overflow-y: auto; margin: 0 .5rem; }
+  .sismo-scene { flex: 0 0 auto; height: min(62vh, 520px); }
+  .sismo-premices { flex: 0 0 auto; overflow: visible; }
+  .sismo-detail { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 75vh; border-radius: 22px 22px 0 0; z-index: 90; }
 }

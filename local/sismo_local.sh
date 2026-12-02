@@ -80,6 +80,9 @@ principal() {
   # 5. Synthèse des sujets innovants par thématique (Claude, sans outil) ; en cas d'échec on garde la précédente.
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/synthese.py || echo "Synthèse en échec : la précédente est gardée."
 
+  # 5 bis. Lecture prospective des prémices du sismographe (Claude, sans outil) ; en cas d'échec on garde la précédente.
+  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/premices.py || echo "Prémices en échec : les précédentes sont gardées."
+
   # 6. Sites proposés par les lecteurs : avis de Claude (sans outil), ajout éventuel à config/sources.json, réponse au ticket.
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/propositions.py traiter || echo "Propositions en échec : réessai à la prochaine passe."
   unset JETON
