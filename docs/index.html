@@ -44,6 +44,9 @@
   <button class="languette" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="nom">Filtres</span><span class="compteur" id="compteur-filtres" hidden></span>
   </button>
+  <button class="languette accent-rose" data-panneau="sujets" aria-label="Sujets émergents" aria-controls="panneau-sujets" aria-expanded="false" aria-keyshortcuts="s">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg><span class="nom">Sujets émergents</span><span class="compteur" id="compteur-sujets" hidden></span>
+  </button>
   <button class="languette" data-panneau="methode" aria-label="Méthode" aria-controls="panneau-methode" aria-expanded="false" aria-keyshortcuts="m">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg><span class="nom">Méthode</span>
   </button>
@@ -56,22 +59,27 @@
 <aside class="panneau gauche" id="panneau-filtres" role="dialog" aria-modal="false" aria-labelledby="titre-filtres" hidden>
   <div class="panneau-tete">
     <h2 id="titre-filtres">Filtres</h2>
-    <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
   </div>
   <div class="panneau-corps" id="corps-filtres"></div>
 </aside>
 
+<aside class="panneau gauche accent-rose" id="panneau-sujets" role="dialog" aria-modal="false" aria-labelledby="titre-sujets" hidden>
+  <div class="panneau-tete">
+    <h2 id="titre-sujets" tabindex="-1">Sujets émergents</h2>
+    <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
+  </div>
+  <div class="panneau-corps texte" id="corps-sujets"></div>
+</aside>
+
 <aside class="panneau gauche" id="panneau-methode" role="dialog" aria-modal="false" aria-labelledby="titre-methode" hidden>
   <div class="panneau-tete">
     <h2 id="titre-methode">Comment fonctionne Sismo</h2>
-    <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
   </div>
   <div class="onglets" role="tablist" aria-label="Parties de la méthode">
     <button role="tab" id="onglet-metier" aria-controls="methode-metier" aria-selected="true">Métier</button>
     <button role="tab" id="onglet-technique" aria-controls="methode-technique" aria-selected="false" tabindex="-1">Technique</button>
-    <button role="tab" id="onglet-axes" aria-controls="methode-axes" aria-selected="false" tabindex="-1">Axes</button>
     <button role="tab" id="onglet-journal" aria-controls="methode-journal" aria-selected="false" tabindex="-1">Journal</button>
   </div>
   <div class="panneau-corps">
@@ -117,7 +125,7 @@
       <h3>La double lecture</h3>
       <p>Chaque signal est lu deux fois, sans que les lecteurs voient le travail l'un de l'autre : d'abord par <strong id="nom-l1">Claude Sonnet (Anthropic)</strong>, qui traduit, résume, classe et note ; puis par <strong id="nom-l2">Codex (OpenAI)</strong>, qui note de son côté à partir du même texte. Quand leurs notes s'écartent de plus de 15 points, le signal est marqué « lectures divergentes » et les deux avis restent visibles. En cas de désaccord sur le verdict, une lecture qui tranche l'emporte sur une lecture « à instruire », et entre deux verdicts tranchés, le plus prudent l'emporte. L'accord de deux lectures du même texte n'est pas une preuve supplémentaire.</p>
       <h3>Les axes</h3>
-      <p>Les axes sont les thèmes qui ressortent des signaux. Ils sont révisés une fois par semaine, le lundi, pour rester stables. Un sujet devient un axe émergent quand il réunit au moins 5 signaux issus de 3 origines indépendantes en 30 jours, puis un axe établi s'il tient 4 semaines avec des contributions nouvelles. Il est archivé après 90 jours sous le seuil. L'historique de chaque axe est dans l'onglet « Axes ».</p>
+      <p>Les axes sont les thèmes qui ressortent des signaux. Ils sont révisés une fois par semaine, le lundi, pour rester stables. Un sujet devient un axe émergent quand il réunit au moins 5 signaux issus de 3 origines indépendantes en 30 jours, puis un axe établi s'il tient 4 semaines avec des contributions nouvelles. Il est archivé après 90 jours sous le seuil. L'historique de chaque axe est dans le panneau « Sujets émergents » (languette rose).</p>
       <h3>Limites</h3>
       <ul>
         <li>Les notes sont produites par des IA à partir d'un résumé ou d'un extrait : elles aident à trier, elles ne remplacent pas la lecture de la source.</li>
@@ -142,7 +150,6 @@
       <h3>Code et données</h3>
       <p>Le code, les règles et toutes les données sont publics : <a href="https://github.com/Famickael/sismo" rel="noopener noreferrer" target="_blank">dépôt GitHub de Sismo</a>. Le second avis de Codex sur la grille de scores, les axes et les sources y figure aussi (<code>docs-avis/avis-codex.md</code>).</p>
     </section>
-    <section role="tabpanel" id="methode-axes" aria-labelledby="onglet-axes" class="texte" hidden></section>
     <section role="tabpanel" id="methode-journal" aria-labelledby="onglet-journal" class="texte" hidden></section>
   </div>
 </aside>
@@ -150,7 +157,6 @@
 <aside class="panneau gauche" id="panneau-accessibilite" role="dialog" aria-modal="false" aria-labelledby="titre-accessibilite" hidden>
   <div class="panneau-tete">
     <h2 id="titre-accessibilite">Accessibilité</h2>
-    <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
   </div>
   <div class="panneau-corps">
@@ -171,7 +177,8 @@
     <ul class="raccourcis">
       <li><kbd>Tab</kbd> parcourt les signaux du plus au moins important ; <kbd>←</kbd> <kbd>→</kbd> aussi.</li>
       <li><kbd>Entrée</kbd> ouvre le signal.</li>
-      <li><kbd>F</kbd> filtres, <kbd>M</kbd> méthode, <kbd>A</kbd> accessibilité.</li>
+      <li><kbd>F</kbd> filtres, <kbd>S</kbd> sujets émergents, <kbd>M</kbd> méthode, <kbd>A</kbd> accessibilité.</li>
+      <li>L'épingle d'un carreau le range à droite sans l'ouvrir, pour le lire plus tard.</li>
       <li><kbd>Échap</kbd> réduit le panneau ouvert en languette.</li>
     </ul>
     <p class="note">Les réglages sont gardés dans ce navigateur seulement.</p>
@@ -183,7 +190,7 @@
   <aside class="panneau droite detail" role="dialog" aria-modal="false">
     <div class="panneau-tete">
       <h2 class="detail-titre-court"></h2>
-      <button class="bouton-icone epingle" aria-pressed="false" title="Garder ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Garder ouvert</span></button>
+      <button class="bouton-icone ranger" title="Ranger sur le côté (à lire plus tard)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg><span class="lecteur">Ranger sur le côté, à lire plus tard</span></button>
       <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
     </div>
     <div class="panneau-corps"></div>

@@ -128,8 +128,11 @@ Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et 
 
 ## 6. Interface
 
-- Une seule hauteur d'écran, défilement horizontal de gauche à droite : l'importance décroît vers la droite. Mosaïque proportionnelle (aire du carreau proportionnelle à l'importance).
-- Panneaux : Filtres, Méthode et Accessibilité à gauche ; détail des signaux à droite. Tous ont la même largeur. Ouvrir un panneau réduit le panneau ouvert du même côté en languette, sous les languettes précédentes, sauf s'il a été fermé par la croix. Un clic à côté réduit le panneau en languette ; une épingle le garde ouvert.
+- Sur ordinateur et tablette : une seule hauteur d'écran, défilement horizontal de gauche à droite : l'importance décroît vers la droite. Mosaïque proportionnelle (aire du carreau proportionnelle à l'importance).
+- Panneaux : Filtres, Sujets émergents (languette rose), Méthode et Accessibilité à gauche ; détail des signaux à droite. Tous ont la même largeur. Ouvrir un panneau réduit le panneau ouvert du même côté en languette, sous les languettes précédentes, sauf s'il a été fermé par la croix. Un clic à côté réduit le panneau en languette. L'onglet ouvert est blanc, cerné de la couleur de son panneau, et ouvert du côté du panneau.
+- Épingle « à lire plus tard » en haut à droite de chaque carreau : elle range le signal en languette à droite sans l'ouvrir ; un second clic le retire. Les carreaux ouverts ou rangés restent grisés ; celui du panneau affiché est en pointillé. Recliquer sur un carreau rejoue l'ouverture depuis le carreau.
+- Sujets émergents : sujets à surveiller et axes, progression vers le seuil (signaux et origines sur 30 jours), signaux du sujet, historique des décisions.
+- Téléphone : expérience propre. Fil vertical du plus important au moins important (trois tailles de carte), onglets en bas à portée du pouce (icône seule), panneaux en feuilles qui montent depuis la barre.
 - Languettes : nom au survol sur ordinateur, icône seule sur téléphone.
 - Clic sur le signal d'origine : ouvre la source dans un nouvel onglet.
 - Méthode : une partie métier et une partie technique, l'historique des axes, les modèles utilisés.

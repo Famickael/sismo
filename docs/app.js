@@ -227,6 +227,15 @@ function carreau(s) {
   return b;
 }
 
+const PUNAISE = 'M9 3h6l-1 6 4 4H6l4-4zM12 13v8';
+// Case de la mosaïque : le carreau et son épingle « à lire plus tard », qui le range à droite sans l'ouvrir.
+function caseCarreau(s) {
+  const b = carreau(s);
+  const ep = el('button', { type: 'button', class: 'c-ranger', 'aria-pressed': 'false', 'aria-label': `À lire plus tard : ${s.titre_fr}`, title: 'À lire plus tard : ranger sur le côté' }, [icone(PUNAISE, 'i-punaise')]);
+  ep.addEventListener('click', (e) => { e.stopPropagation(); basculerRangement(s.id, b); });
+  return el('div', { class: 'case', 'data-id': s.id }, [b, ep]);
+}
+
 // Mosaïque proportionnelle en bande horizontale : algorithme « squarified » à hauteur fixe.
 function disposer(valeurs, H, Lmax) {
   if (!valeurs.length) return { cases: [], largeur: 0 };
@@ -278,12 +287,19 @@ function classeTaille(w, h) {
 function dessiner() {
   const mos = $('#mosaique'), liste = $('#liste'), vide = $('#vide');
   const modeListe = document.documentElement.classList.contains('mode-liste');
+  const fil = !modeListe && estTelephone();
   vide.hidden = etat.visibles.length > 0;
-  mos.hidden = modeListe; liste.hidden = !modeListe;
-  $('.axe-importance').hidden = modeListe;
-  if (modeListe) {
-    liste.replaceChildren(...etat.visibles.map((s) => el('li', {}, [carreau(s)])));
-    $$('.carreau', liste).forEach((c) => c.classList.add('t-l'));
+  mos.hidden = modeListe || fil; liste.hidden = !(modeListe || fil);
+  liste.classList.toggle('fil', fil);
+  $('.axe-importance').hidden = modeListe || fil;
+  if (modeListe || fil) {
+    const items = etat.visibles.map((s, i) => {
+      const w = caseCarreau(s);
+      w.firstChild.classList.add(!fil ? 't-l' : i < 3 ? 'f-une' : i < 10 ? 'f-moyen' : 'f-compact');
+      return el('li', {}, [w]);
+    });
+    if (fil && items.length) items.unshift(el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: 'Les plus importants d\u2019abord' }));
+    liste.replaceChildren(...items);
     marquerOuverts();
     return;
   }
@@ -293,10 +309,11 @@ function dessiner() {
   const plan = el('div', { class: 'plan' });
   plan.style.width = `${Math.ceil(largeur)}px`;
   for (const c of cases) {
-    const b = carreau(etat.visibles[c.i]);
-    Object.assign(b.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` });
-    b.classList.add(classeTaille(c.w, c.h));
-    plan.append(b);
+    const w = caseCarreau(etat.visibles[c.i]);
+    Object.assign(w.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` });
+    w.firstChild.classList.add(classeTaille(c.w, c.h));
+    w.classList.add(classeTaille(c.w, c.h));
+    plan.append(w);
   }
   mos.replaceChildren(plan);
   ajusterTitres(plan);
@@ -327,8 +344,14 @@ function ajusterTitres(racine) {
 }
 
 function marquerOuverts() {
-  const ouvert = panneaux.ouvert.droite?.startsWith('signal-') ? panneaux.ouvert.droite.slice(7) : null;
-  $$('.carreau').forEach((c) => c.classList.toggle('ouvert', c.dataset.id === ouvert));
+  const courant = panneaux.ouvert.droite?.startsWith('signal-') ? panneaux.ouvert.droite.slice(7) : null;
+  const ouverts = new Set(panneaux.signaux.map((x) => x.slice(7)));
+  $$('.carreau').forEach((c) => {
+    c.classList.toggle('ouvert', ouverts.has(c.dataset.id));
+    c.classList.toggle('courant', c.dataset.id === courant);
+    const ep = c.parentElement?.querySelector('.c-ranger');
+    if (ep) { ep.setAttribute('aria-pressed', String(ouverts.has(c.dataset.id))); ep.title = ouverts.has(c.dataset.id) ? 'Retirer du côté' : 'À lire plus tard : ranger sur le côté'; }
+  });
 }
 
 /* ---------------- Panneaux ---------------- */
@@ -385,15 +408,17 @@ function morph(de, vers, contenu = null) {
 }
 
 const RAYON_PANNEAU = { gauche: '0 28px 8px 0', droite: '28px 0 0 8px' };
+const accent = (n) => (n.classList.contains('accent-rose') ? '#FF0451' : n.classList.contains('signal') ? '#282F69' : '#111156');
 function formePanneau(p, cote) {
   const r = p.getBoundingClientRect();
-  return { rect: r, rayon: RAYON_PANNEAU[cote], fond: '#FFFFFF', tete: p.querySelector('.panneau-tete').offsetHeight };
+  return { rect: r, rayon: estTelephone() ? '24px 24px 0 0' : RAYON_PANNEAU[cote], fond: '#FFFFFF', tete: p.querySelector('.panneau-tete').offsetHeight, teinte: accent(p) };
 }
 function formeLanguette(b, cote) {
   const r = b.getBoundingClientRect();
   // Couleur de repos de la languette (pas la valeur en cours de transition).
-  const fond = b.classList.contains('signal') ? '#282F69' : '#111156';
-  return { rect: r, rayon: cote === 'gauche' ? '0 16px 16px 0' : '16px 0 0 16px', fond, tete: r.height, teinte: fond, ombre: '0 4px 14px rgba(17,17,86,.25)' };
+  const fond = accent(b);
+  const rayon = estTelephone() && cote === 'gauche' ? '16px' : cote === 'gauche' ? '0 16px 16px 0' : '16px 0 0 16px';
+  return { rect: r, rayon, fond, tete: r.height, teinte: fond, ombre: '0 4px 14px rgba(17,17,86,.25)' };
 }
 function formeCarreau(c) {
   return { rect: c.getBoundingClientRect(), rayon: '8px 8px 28px 8px', fond: '#FFFFFF', tete: 0, ombre: '0 5px 10px rgba(0,0,0,.12)' };
@@ -402,8 +427,12 @@ const carreauDe = (id) => (id.startsWith('signal-') ? $(`.carreau[data-id="${CSS
 
 function ouvrirPanneau(id, { focus = true, depuis = null } = {}) {
   const cote = cotePanneau(id);
-  const actuel = panneaux.ouvert[cote];
-  if (actuel === id) return;
+  let actuel = panneaux.ouvert[cote];
+  if (actuel === id) {
+    if (!depuis?.classList.contains('carreau')) return;
+    elPanneau(id).hidden = true; // rejouer : le panneau repart du carreau
+    panneaux.ouvert[cote] = actuel = null;
+  }
   if (actuel) reduire(actuel, { rendreFocus: false });
   const autre = cote === 'gauche' ? 'droite' : 'gauche';
   if (estTelephone() && panneaux.ouvert[autre]) reduire(panneaux.ouvert[autre], { rendreFocus: false });
@@ -452,7 +481,8 @@ function fermer(id) {
   panneaux.epingles.delete(id);
   if (!id.startsWith('signal-')) { reduire(id, { rendreFocus: false }); }
   else {
-    const de = p && !p.hidden ? formePanneau(p, cote) : null;
+    const lang = languetteDe(id);
+    const de = p && !p.hidden ? formePanneau(p, cote) : lang ? formeLanguette(lang, cote) : null;
     if (panneaux.ouvert[cote] === id) panneaux.ouvert[cote] = null;
     panneaux.signaux = panneaux.signaux.filter((x) => x !== id);
     p?.remove();
@@ -500,23 +530,17 @@ function majLanguettes() {
 
 function initPanneau(p, id) {
   p.querySelector('.fermer').addEventListener('click', () => fermer(id));
-  const ep = p.querySelector('.epingle');
-  ep.addEventListener('click', () => {
-    const on = !panneaux.epingles.has(id);
-    on ? panneaux.epingles.add(id) : panneaux.epingles.delete(id);
-    ep.setAttribute('aria-pressed', String(on));
-    ep.title = on ? 'Ne plus garder ouvert' : 'Garder ouvert';
-  });
+  p.querySelector('.ranger')?.addEventListener('click', (e) => { e.stopPropagation(); reduire(id); });
   p.addEventListener('click', (e) => e.stopPropagation());
   p.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); reduire(id); } });
 }
 
 const MAX_SIGNAUX_OUVERTS = 8;
-function ouvrirSignal(sid, depuis = null) {
+function creerSignal(sid) {
   const id = `signal-${sid}`;
   if (!elPanneau(id)) {
     const s = etat.signaux.find((x) => x.id === sid);
-    if (!s) return;
+    if (!s) return null;
     const p = $('#modele-detail').content.firstElementChild.cloneNode(true);
     p.id = `panneau-${id}`;
     p.setAttribute('aria-labelledby', `${p.id}-titre`);
@@ -538,7 +562,26 @@ function ouvrirSignal(sid, depuis = null) {
       fermer(vieux);
     }
   }
-  ouvrirPanneau(id, { depuis: depuis || languetteDe(id) });
+  return id;
+}
+
+function ouvrirSignal(sid, depuis = null) {
+  const id = creerSignal(sid);
+  if (id) ouvrirPanneau(id, { depuis: depuis || languetteDe(id) });
+}
+
+// Épingle d'un carreau : le range à droite sans l'ouvrir (à lire plus tard) ; un second clic le retire.
+function basculerRangement(sid, carreauEl) {
+  const id = `signal-${sid}`;
+  if (panneaux.signaux.includes(id)) { fermer(id); return; }
+  creerSignal(sid);
+  majLanguettes();
+  marquerOuverts();
+  const lang = languetteDe(id);
+  if (lang && carreauEl) {
+    lang.classList.add('attend');
+    morph(formeCarreau(carreauEl), formeLanguette(lang, 'droite'), { noeud: carreauEl, sens: 'sortie' }).then(() => lang.classList.remove('attend'));
+  }
 }
 
 // En-tête marine du détail : étiquettes, titre, provenance (comme sur la maquette).
@@ -651,19 +694,40 @@ function remplirDetail(corps, s) {
 const libDecision = (d) => ({ surveille: 'à surveiller', emergent: 'axe émergent', etabli: 'axe établi', archive: 'archivé', reactive: 'réactivé', archivage_suspendu: 'archivage suspendu' }[d] || d);
 
 /* ---------------- Méthode : axes et journal ---------------- */
+// Panneau « Sujets émergents » : les thèmes qui ressortent des signaux, leur progression vers le seuil
+// d'un axe, les signaux qui les composent et l'historique de chaque décision.
+function progression(lib, val, seuil) {
+  const barre = el('span', { class: 'barre', 'aria-hidden': 'true' }, [el('span')]);
+  barre.firstChild.style.width = `${Math.min(100, (val / seuil) * 100)}%`;
+  return el('div', { class: `mesure${val >= seuil ? ' atteint' : ''}` }, [el('span', { text: lib }), barre, el('strong', { text: `${val}/${seuil}` })]);
+}
 function construireAxes() {
-  const c = $('#methode-axes');
-  c.replaceChildren(el('h3', { text: 'Axes et sujets à surveiller' }),
-    el('p', { text: `Dernière révision : ${etat.axesInfo?.revise_le ? dateFr(etat.axesInfo.revise_le) : 'aucune'}. Les axes sont révisés le lundi.` }));
+  const c = $('#corps-sujets');
   const ordre = { etabli: 0, emergent: 1, surveille: 2, archive: 3 };
-  const lib = { etabli: 'établi', emergent: 'émergent', surveille: 'à surveiller', archive: 'archivé' };
+  const lib = { etabli: 'axe établi', emergent: 'axe émergent', surveille: 'à surveiller', archive: 'archivé' };
   const liste = Object.entries(etat.axes).sort((a, b) => ordre[a[1].statut] - ordre[b[1].statut] || (b[1].n30 || 0) - (a[1].n30 || 0));
-  if (!liste.length) c.append(el('p', { class: 'note', text: 'Aucun axe pour l\'instant : il faut au moins 5 signaux de 3 origines indépendantes en 30 jours. Les sujets apparaissent d\'abord « à surveiller ».' }));
-  for (const [, a] of liste) {
-    c.append(el('div', { class: 'axe-carte' }, [
-      el('h4', {}, [`${a.libelle} `, el('span', { class: `statut ${a.statut}`, text: lib[a.statut] })]),
-      el('p', { class: 'note', text: `${a.n30 || 0} signaux et ${a.origines30 || 0} origines en 30 jours · ${a.origines90 || 0} origines en 90 jours · suivi depuis le ${dateFr(a.cree_le)}` }),
-      el('ol', { class: 'historique' }, a.historique.map((h) => el('li', {}, [el('time', { datetime: h.date, text: dateCourte(h.date) }), `${libDecision(h.decision)} : ${h.regle}`]))),
+  const actifs = liste.filter(([, a]) => a.statut !== 'archive').length;
+  const cpt = $('#compteur-sujets'); cpt.hidden = !actifs; cpt.textContent = actifs;
+  c.replaceChildren(
+    el('p', { class: 'intro-sujets', text: 'Les thèmes qui reviennent dans plusieurs sources indépendantes. Un sujet passe « à surveiller », puis devient un axe émergent (5 signaux de 3 origines en 30 jours), puis un axe établi s\'il tient 4 semaines.' }),
+    el('p', { class: 'note', text: `Dernière révision : ${etat.axesInfo?.revise_le ? dateFr(etat.axesInfo.revise_le) : 'aucune'}. Les sujets ne sont révisés que le lundi, pour rester stables.` }),
+  );
+  if (!liste.length) c.append(el('p', { class: 'note', text: 'Aucun sujet pour l\'instant.' }));
+  for (const [cle, a] of liste) {
+    const ids = new Set(a.historique.flatMap((h) => h.signaux || []));
+    const sigs = etat.signaux.filter((s) => s.axe === cle || ids.has(s.id)).sort((x, y) => y.importance - x.importance);
+    c.append(el('section', { class: `axe-carte ${a.statut}` }, [
+      el('div', { class: 'axe-haut' }, [el('span', { class: `statut ${a.statut}`, text: lib[a.statut] }), el('span', { class: 'note', text: `suivi depuis le ${dateFr(a.cree_le)}` })]),
+      el('h3', { text: a.libelle }),
+      el('div', { class: 'mesures' }, [
+        progression('Signaux (30 j)', a.n30 || 0, 5),
+        progression('Origines (30 j)', a.origines30 || 0, 3),
+      ]),
+      sigs.length ? el('ul', { class: 'meme-sujet' }, sigs.map((s) => el('li', {}, [el('button', { type: 'button', text: s.titre_fr, onclick: (e) => { e.stopPropagation(); ouvrirSignal(s.id); } })]))) : null,
+      el('details', { class: 'axe-historique' }, [
+        el('summary', { text: 'Historique des décisions' }),
+        el('ol', { class: 'historique' }, a.historique.map((h) => el('li', {}, [el('time', { datetime: h.date, text: dateCourte(h.date) }), `${libDecision(h.decision)} : ${h.regle}`]))),
+      ]),
     ]));
   }
 }
@@ -736,7 +800,7 @@ function initOnglets() {
 function init() {
   initAcces();
   initOnglets();
-  for (const id of ['filtres', 'methode', 'accessibilite']) initPanneau(elPanneau(id), id);
+  for (const id of ['filtres', 'sujets', 'methode', 'accessibilite']) initPanneau(elPanneau(id), id);
   $$('#languettes-gauche .languette').forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation();
     const id = b.dataset.panneau;
@@ -746,13 +810,14 @@ function init() {
   document.addEventListener('click', () => {
     for (const cote of ['gauche', 'droite']) {
       const id = panneaux.ouvert[cote];
-      if (id && !panneaux.epingles.has(id)) reduire(id, { rendreFocus: false });
+      if (id) reduire(id, { rendreFocus: false });
     }
   });
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === 'f') ouvrirPanneau('filtres');
+    else if (k === 's') ouvrirPanneau('sujets');
     else if (k === 'm') ouvrirPanneau('methode');
     else if (k === 'a') ouvrirPanneau('accessibilite');
     else if (e.key === 'Escape') { const id = panneaux.ouvert.droite || panneaux.ouvert.gauche; if (id) reduire(id); }
