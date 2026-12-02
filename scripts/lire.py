@@ -89,6 +89,25 @@ def lire_codex(texte: str, schema: str, dossier: Path) -> tuple[dict, str]:
     return json.loads(brut), f"codex {modele}".strip()
 
 
+LIMITE = re.compile(r"limit|quota|usage|rate|credit|crédit|429|overloaded", re.I)
+
+
+def attendre_credits() -> bool:
+    """Veille de nuit (SISMO_ATTENDRE_CREDIT=oui) : crédits épuisés avant 3 h → on attend 3 h 05, heure de remise à zéro.
+    Une seule attente par lancement ; après 3 h, on n'attend plus."""
+    if os.environ.get("SISMO_ATTENDRE_CREDIT") != "oui" or getattr(attendre_credits, "fait", False):
+        return False
+    maintenant = dt.datetime.now()
+    cible = maintenant.replace(hour=3, minute=5, second=0, microsecond=0)
+    if maintenant >= cible:
+        return False
+    attendre_credits.fait = True
+    print(f"  crédits épuisés : attente jusqu'à {cible:%H:%M}", flush=True)
+    import time
+    time.sleep((cible - maintenant).total_seconds())
+    return True
+
+
 def principal() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("lecteur", choices=["claude", "codex"])
@@ -97,17 +116,29 @@ def principal() -> int:
     args = ap.parse_args()
 
     elements = json.loads(Path(args.entree).read_text())["elements"]
+    vus_f = RACINE / "docs" / "data" / "vus.json"
+    vus = set(json.loads(vus_f.read_text()).get("ids", {})) if vus_f.exists() else set()
+    elements = [it for it in elements if it["id"] not in vus]  # déjà lus par une passe plus récente (veille de nuit)
     if args.max:
         elements = elements[: args.max]
     schema = (RACINE / "config" / "schema_lecture.json").read_text()
     lire = lire_claude if args.lecteur == "claude" else lire_codex
     lectures, erreurs, modeles = [], [], set()
 
+    limite_atteinte = 0
     for debut in range(0, len(elements), LOT):
         lot = elements[debut: debut + LOT]
+        if limite_atteinte >= 2:  # crédits épuisés : inutile d'insister, les signaux restants seront reproposés
+            erreurs.append({"lot": debut // LOT + 1, "erreur": "non tenté : crédits épuisés"})
+            continue
         with tempfile.TemporaryDirectory(prefix="sismo-") as d:
             try:
-                reponse, modele = lire(consigne(lot), schema, Path(d))
+                try:
+                    reponse, modele = lire(consigne(lot), schema, Path(d))
+                except Exception as exc:
+                    if not (LIMITE.search(str(exc)) and attendre_credits()):
+                        raise
+                    reponse, modele = lire(consigne(lot), schema, Path(d))
                 modeles.add(modele)
                 attendus = {it["id"] for it in lot}
                 recues = [x for x in reponse.get("lectures", []) if isinstance(x, dict) and x.get("id") in attendus]
@@ -115,6 +146,7 @@ def principal() -> int:
                 print(f"  lot {debut // LOT + 1} : {len(recues)}/{len(lot)} lectures ({modele})", flush=True)
             except Exception as exc:  # un lot en échec n'arrête pas les autres
                 erreurs.append({"lot": debut // LOT + 1, "erreur": str(exc)[:400]})
+                limite_atteinte = limite_atteinte + 1 if LIMITE.search(str(exc)) else 0
                 print(f"  lot {debut // LOT + 1} : échec {str(exc)[:200]}", flush=True)
 
     numero = "1" if args.lecteur == "claude" else "2"

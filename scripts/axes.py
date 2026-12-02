@@ -15,6 +15,14 @@ JOURS_AVANT_ARCHIVAGE = 90
 LACUNE_MAX = 3
 
 
+def date_signal(s: dict) -> str:
+    """Date qui place un signal dans le temps : sa publication si elle est connue et antérieure à la détection
+    (un rattrapage ne doit pas faire croire que tout est paru le même jour), sinon sa détection."""
+    pub = (s.get("origine") or {}).get("date_pub") or ""
+    det = s["date_detection"]
+    return pub if len(pub) == 10 and pub <= det else det
+
+
 def semaine(date: str) -> str:
     a, s, _ = dt.date.fromisoformat(date).isocalendar()
     return f"{a}-S{s:02d}"
@@ -39,9 +47,9 @@ def reviser(axes: dict, signaux: list[dict], sujets: dict, aujourd_hui: str, jou
 
     for sid in set(par_sujet) | set(tous):
         liste = par_sujet.get(sid, [])
-        s30 = [s for s in liste if s["date_detection"] >= l30]
+        s30 = [s for s in liste if date_signal(s) >= l30]
         o30 = {s["origine"]["domaine_editorial"] for s in s30}
-        o90 = {s["origine"]["domaine_editorial"] for s in liste if s["date_detection"] >= l90}
+        o90 = {s["origine"]["domaine_editorial"] for s in liste if date_signal(s) >= l90}
         au_seuil = len(s30) >= SEUIL_SIGNAUX and len(o30) >= SEUIL_ORIGINES
         a_surveiller = any(s.get("pepite") for s in s30) or len(o30) >= 2 or len(o90) >= 3
         ax = tous.get(sid)

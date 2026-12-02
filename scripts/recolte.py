@@ -5,6 +5,7 @@ Lit config/sources.json, interroge les flux RSS/Atom et les API gratuites de la 
 dans un Chromium cloisonné (scripts/navigateur.py).
 
 Écrit travail/recolte.json. Les éléments déjà vus (docs/data/vus.json) sont ignorés.
+Rattrapage (veille de nuit) : --fenetre, --par-source et --total élargissent la récolte, sans rien changer au cloisonnement.
 Le texte récolté est une donnée : il n'est jamais interprété ici.
 """
 from __future__ import annotations
@@ -28,6 +29,7 @@ TEXTE_MAX = 1500
 PAR_SOURCE_MAX = 12
 TOTAL_MAX = 80
 FENETRE_JOURS = 10
+PAR_REQUETE = 6  # résultats par requête des API de la recherche (élargi en rattrapage)
 PRIORITE_ZONE = {"france": 0, "europe": 0, "canada": 0, "monde": 1}
 
 
@@ -120,7 +122,7 @@ def lire_openalex(source: dict, depuis: str) -> list[dict]:
             "search": q,
             "filter": f"from_publication_date:{depuis},type:article|review|report",
             "sort": "publication_date:desc",
-            "per-page": 6,
+            "per-page": PAR_REQUETE,
         }).json()
         for w in r.get("results", []):
             inv = w.get("abstract_inverted_index") or {}
@@ -143,9 +145,9 @@ def lire_hal(source: dict) -> list[dict]:
     for q in source["requetes"]:
         r = get("https://api.archives-ouvertes.fr/search/", params={
             "q": f'"{q}"',
-            "fq": "submittedDate_tdate:[NOW-15DAYS TO NOW]",
+            "fq": f"submittedDate_tdate:[NOW-{FENETRE_JOURS + 5}DAYS TO NOW]",
             "fl": "title_s,abstract_s,uri_s,producedDate_s,submittedDate_s,authFullName_s,language_s,docType_s",
-            "rows": 6,
+            "rows": PAR_REQUETE,
             "sort": "submittedDate_tdate desc",
             "wt": "json",
         }).json()
@@ -165,7 +167,7 @@ def lire_arxiv(source: dict) -> list[dict]:
     sortie = []
     for q in source["requetes"]:
         flux = feedparser.parse(get("https://export.arxiv.org/api/query", params={
-            "search_query": q, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": 6,
+            "search_query": q, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": PAR_REQUETE,
         }).content)
         for e in flux.entries:
             auteurs = ", ".join(a.get("name", "") for a in e.get("authors", [])[:6])
@@ -220,10 +222,18 @@ def selectionner(elements: list[dict], vus: set[str], aujourd_hui: dt.date) -> l
 
 
 def principal() -> int:
+    global FENETRE_JOURS, PAR_SOURCE_MAX, TOTAL_MAX, PAR_REQUETE
     ap = argparse.ArgumentParser()
     ap.add_argument("--navigateur", action="store_true", help="lire aussi les sources « navigateur » (Chromium cloisonné)")
     ap.add_argument("--sortie", default=str(RACINE / "travail" / "recolte.json"))
+    ap.add_argument("--fenetre", type=int, default=FENETRE_JOURS, help="jours de publication pris en compte (rattrapage : 60)")
+    ap.add_argument("--par-source", type=int, default=PAR_SOURCE_MAX)
+    ap.add_argument("--total", type=int, default=TOTAL_MAX)
     args = ap.parse_args()
+    FENETRE_JOURS = max(1, min(args.fenetre, 120))
+    PAR_SOURCE_MAX = max(1, min(args.par_source, 60))
+    TOTAL_MAX = max(1, min(args.total, 400))
+    PAR_REQUETE = max(6, min(25, 6 * FENETRE_JOURS // 10))
 
     aujourd_hui = dt.date.today()
     depuis = (aujourd_hui - dt.timedelta(days=FENETRE_JOURS)).isoformat()
