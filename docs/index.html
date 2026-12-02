@@ -134,7 +134,7 @@
         <li><strong>Pépite</strong> (anneau jaune dans le coin) : important, fiable, mais encore peu relayé.</li>
         <li><strong>Épingle</strong> (en haut à droite) : range le signal dans le dock, en bas de l'écran, pour le lire plus tard.</li>
         <li><strong>Fenêtres</strong> : un signal ouvert est une fenêtre qu'on déplace par sa barre de titre, qu'on réduit dans le dock ou qu'on ferme.</li>
-        <li><strong>Sismographe</strong> (languette de droite) : la carte des sujets du moment, recalculée à chaque passe. Chaque sujet est un épicentre ; sa magnitude combine l'importance moyenne de ses signaux et leur nombre.</li>
+        <li><strong>Sismographe</strong> (languette de droite) : il annonce d'abord les filtres sur lesquels il va porter, enregistre l'activité de ces signaux sur 60 jours, dessine la carte des sujets, puis estime les prémices, ces sujets encore peu installés qui pourraient devenir importants. Chaque lancement est propre à vos filtres.</li>
       </ul>
       <h3>Innovation, éclairage, contexte</h3>
       <p>Tout ce qui est utile n'est pas une innovation. Chaque signal est d'abord qualifié :</p>
@@ -209,6 +209,16 @@
       <p>Un sujet devient « à surveiller » avec une pépite, 2 sources en 30 jours ou 3 sources en 90 jours ; une tendance émergente avec 5 signaux issus de 3 sources en 30 jours ; une tendance établie s'il reste au seuil 4 lundis de suite avec des signaux nouveaux sur au moins 2 semaines. Il est archivé après 90 jours sous le seuil. Révision le lundi seulement. Le détail est dans le panneau « Tendances ».</p>
       <h3>La taille des carreaux</h3>
       <p>Les carreaux sont rangés par importance décroissante, de gauche à droite. La surface d'un carreau est divisée par deux chaque fois que l'importance perd 8 points : un signal à 70 a un carreau deux fois plus grand qu'un signal à 62.</p>
+      <h3>Le sismographe et ses prémices</h3>
+      <p>Le sismographe porte sur les signaux retenus par vos filtres. Il place chaque signal à sa date de publication (sinon de détection) sur 60 jours, regroupe les signaux par sujet et estime, pour chaque sujet qui n'est pas déjà une tendance établie, un <strong>potentiel</strong> sur 100 :</p>
+      <ul>
+        <li>force, 30 % : importance moyenne ;</li>
+        <li>nouveauté, 20 % : note de nouveauté réelle donnée par les lectures ;</li>
+        <li>qualité de l'innovation, 15 % : rupture 1, amélioration 0,7, à instruire 0,5, déjà connu 0,1, effet d'annonce 0 ; éclairage 0,5 ; contexte 0,2 ;</li>
+        <li>élan, 20 % : signaux des 14 derniers jours, les plus anciens comptant pour moitié (plein à 3) ;</li>
+        <li>diffusion, 15 % : 3 sources indépendantes ou plus 1 ; 2 sources 0,8 ; une seule 0,45 (un signal faible garde sa chance).</li>
+      </ul>
+      <p>Les cinq meilleurs potentiels sont les prémices. La trajectoire indique, au rythme observé, quand le sujet pourrait atteindre le seuil d'une tendance émergente (5 signaux et 3 sources en 30 jours). Quand elle existe, une lecture prospective de Claude, rédigée à la dernière passe, dit ce que le sujet pourrait annoncer et ce qu'il faudrait guetter pour le confirmer. Ce sont des estimations, pas des certitudes.</p>
       <h3>La synthèse</h3>
       <p>Chaque jour, Claude rédige une synthèse par champ à partir des signaux des 30 derniers jours jugés innovants ou à instruire, d'importance d'au moins 50. Il distingue les innovations (une pratique qui change) des connaissances nouvelles (un résultat qui éclaire les pratiques), et cite les signaux sur lesquels il s'appuie.</p>
     </section>
@@ -304,18 +314,35 @@
       <h2 id="sismo-titre" tabindex="-1">Sismographe</h2>
       <p class="sismo-sous-titre" id="sismo-sous-titre"></p>
     </div>
-    <button type="button" class="bouton-texte" id="sismo-rejouer">Rejouer</button>
     <button type="button" class="bouton-icone sismo-fermer" id="sismo-fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer le sismographe</span></button>
   </header>
-  <div class="sismo-scene" id="sismo-scene">
-    <svg class="sismo-svg" id="sismo-svg" role="img" aria-labelledby="sismo-titre sismo-resume"></svg>
-    <div class="sismo-bulle" id="sismo-bulle" role="tooltip" hidden></div>
+  <div class="sismo-accueil" id="sismo-accueil">
+    <div class="sismo-carton">
+      <p class="sismo-surtitre">Sismographie personnalisée</p>
+      <h3 id="sismo-accueil-titre">La sismographie va démarrer sur vos filtres</h3>
+      <ul class="sismo-filtres" id="sismo-filtres" aria-label="Filtres retenus"></ul>
+      <p class="sismo-perimetre" id="sismo-perimetre"></p>
+      <p class="note">Le sismographe enregistre l'activité de ces signaux sur 60 jours, repère les épicentres, puis estime les prémices : les sujets encore peu installés qui pourraient devenir importants.</p>
+      <div class="sismo-actions">
+        <button type="button" class="bouton-jaune" id="sismo-demarrer">Démarrer la sismographie</button>
+        <button type="button" class="bouton-texte" id="sismo-modifier">Modifier les filtres</button>
+      </div>
+    </div>
+  </div>
+  <div class="sismo-resultat" id="sismo-resultat" hidden>
+    <div class="sismo-scene" id="sismo-scene">
+      <svg class="sismo-svg" id="sismo-svg" role="img" aria-labelledby="sismo-titre sismo-resume"></svg>
+      <div class="sismo-bulle" id="sismo-bulle" role="tooltip" hidden></div>
+      <p class="sismo-etat" id="sismo-etat" aria-live="polite"></p>
+    </div>
+    <aside class="sismo-premices" id="sismo-premices" aria-labelledby="sismo-premices-titre"></aside>
     <aside class="sismo-detail" id="sismo-detail" hidden></aside>
   </div>
   <p class="lecteur" id="sismo-resume"></p>
-  <ul class="sismo-legende" aria-label="Légende du sismographe">
-    <li><span class="lg-epi" aria-hidden="true"></span>Épicentre : un sujet ; taille = magnitude (importance moyenne et nombre de signaux)</li>
-    <li><span class="lg-ondes" aria-hidden="true"></span>Ondes : une par signal au-delà du premier (3 au plus)</li>
+  <ul class="sismo-legende" id="sismo-legende" aria-label="Légende du sismographe" hidden>
+    <li><span class="lg-epi" aria-hidden="true"></span>Épicentre : un sujet ; taille = magnitude (importance moyenne, nombre de signaux et de sources)</li>
+    <li><span class="lg-rang" aria-hidden="true">1</span>Prémice repérée, par rang de potentiel</li>
+    <li><span class="lg-ondes" aria-hidden="true"></span>Ondes : une par signal au-delà du premier</li>
     <li><span class="lg-tendance" aria-hidden="true"></span>Tendance émergente ou établie</li>
     <li><span class="lg-surveille" aria-hidden="true"></span>À surveiller</li>
     <li><span class="lg-replique" aria-hidden="true"></span>Réplique : nouveau à la dernière passe</li>
