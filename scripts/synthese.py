@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 FENETRE = 30  # jours
 PAR_THEME = 15
 VERDICTS = ("rupture", "amelioration", "a_instruire")
-CHAMPS_SIGNAL = ("id", "titre_fr", "affirmation", "resume_fr", "verdict", "verdict_raison", "importance", "fiabilite", "echo", "pays", "domaine", "objet")
+CHAMPS_SIGNAL = ("id", "nature", "titre_fr", "affirmation", "resume_fr", "verdict", "verdict_raison", "importance", "fiabilite", "echo", "pays", "domaine", "objet")
 
 SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["syntheses"],
@@ -54,7 +54,8 @@ def themes(signaux: list[dict], taxo: dict, aujourd_hui: dt.date) -> dict[str, l
     debut = (aujourd_hui - dt.timedelta(days=FENETRE)).isoformat()
     groupes: dict[str, list[dict]] = {}
     for s in signaux:
-        if s.get("date_detection", "") < debut or s.get("verdict") not in VERDICTS or s.get("importance", 0) < 50:
+        retenu = s.get("verdict") in VERDICTS or s.get("nature") == "connaissance"
+        if s.get("date_detection", "") < debut or not retenu or s.get("importance", 0) < 50:
             continue
         for ch in s.get("champ", []):
             if ch in taxo.get("champ", {}):

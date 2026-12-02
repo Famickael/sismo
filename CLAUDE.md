@@ -80,7 +80,11 @@ Score = somme(note / 5 × poids).
 
 Importance au moins 70, fiabilité au moins 70, méthode au moins 3 sur 5, verdict « rupture » ou « amélioration », écho de 1 ou 2 origines. Libellé : « peu relayé dans les sources suivies », avec la date du calcul. Pendant les 30 premiers jours de Sismo, l'écho est marqué provisoire.
 
-### Verdict d'innovation (un seul, avec une phrase de justification)
+### Nature du signal (décidée le 2 décembre 2026)
+
+Chaque lecture qualifie d'abord le signal : `innovation` (une pratique, un outil, un dispositif, une organisation ou une règle qui change la manière de faire), `connaissance` (un résultat de recherche qui éclaire les pratiques sans en proposer une nouvelle ; affiché « Éclairage ») ou `contexte` (budget, statistique, marché du travail, loi en débat). En cas de désaccord, la qualification la plus prudente l'emporte (connaissance, puis contexte, puis innovation) et la divergence « nature » est signalée. Hors innovation, le verdict est `sans_objet` et la phrase de justification dit ce que le signal éclaire. Seule une innovation peut être une pépite. Les signaux publiés avant cette règle ont été requalifiés une fois par une lecture Claude (`scripts/requalifier_nature.py`), ce qui est inscrit dans leur historique.
+
+### Verdict d'innovation (pour une innovation, avec une phrase de justification)
 
 - `rupture` : change la manière de faire ; nommer l'ancienne pratique et le changement de rôle ou de geste ;
 - `amelioration` : bénéfice documenté sur une pratique existante ;
@@ -113,6 +117,8 @@ Chaque signal garde l'historique de ses notes (date, lecture, valeurs, raison), 
 | Lecture 1 (Claude Sonnet) | Mac mini, launchd | Claude Code, abonnement (`CLAUDE_CODE_OAUTH_TOKEN` du trousseau) | Jeton Claude seulement |
 | Lecture 2 (Codex) | Mac mini | `codex exec`, connexion ChatGPT, sans clé d'API | Aucun transmis |
 | Consolidation, validation, publication des données | Mac mini | Aucune | Jeton GitHub (`gh auth token`) |
+| Sites proposés : lecture des pages (`scripts/propositions.py recolter`) | GitHub Actions, même étape que la récolte | Aucune | Aucun ; API publique des tickets, sans jeton |
+| Sites proposés : avis et réponse (`scripts/propositions.py traiter`) | Mac mini | Claude, même cloisonnement que la lecture 1 ; il ne reçoit que le texte des pages, jamais le texte libre du ticket | Jeton Claude ; `gh` pour répondre au ticket |
 | Synthèse par thématique (`scripts/synthese.py`) | Mac mini, après la consolidation | Claude Sonnet, même cloisonnement que la lecture 1 ; réponse revalidée (identifiants limités à la thématique, longueurs plafonnées) | Jeton Claude seulement |
 | Page | GitHub Pages, dossier `docs/` | Aucune | Aucun |
 
@@ -130,20 +136,23 @@ Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et 
 ## 6. Interface
 
 - Sur ordinateur et tablette : une seule hauteur d'écran, défilement horizontal de gauche à droite : l'importance décroît vers la droite. Mosaïque proportionnelle (aire du carreau proportionnelle à l'importance).
-- Languettes à gauche, chacune de sa couleur : Filtres (marine), Tendances (rose), Synthèse (orange), Fonctionnement (bleu), Journal (vert), Accessibilité (anthracite) ; détail des signaux à droite. Ouvrir un panneau réduit le panneau ouvert du même côté en languette, sauf s'il a été fermé par la croix. Un clic à côté réduit le panneau en languette. Le panneau s'ouvre dans la couleur de son onglet, part du bord de l'écran et recouvre la bande d'onglets : c'est l'onglet qui se déplie.
-- Épingle « à lire plus tard » en haut à droite de chaque carreau : elle range le signal en languette à droite sans l'ouvrir ; un second clic le retire. Les carreaux ouverts ou rangés restent grisés ; celui du panneau affiché est en pointillé. Recliquer sur un carreau rejoue l'ouverture depuis le carreau.
+- Rail de réglages fixe à gauche (nom sous chaque icône), chacun de sa couleur : Filtres (marine), Tendances (rose), Synthèse (orange), Fonctionnement (bleu), Journal (vert), Accessibilité (anthracite), et en bas « Améliorer la détection » (jaune, nom toujours affiché). Chaque élément ouvre un tiroir de sa couleur qui glisse depuis le rail ; l'élément actif prend la couleur et touche le tiroir. Un seul tiroir à la fois ; un clic à côté ou Échap le referme.
+- Signaux : de vraies fenêtres, comme sur un bureau. Une fenêtre part du carreau cliqué, se déplace par sa barre de titre (ou Alt + flèches), se réduit dans le dock en bas de l'écran et, fermée, retourne à la place du carreau. Plusieurs fenêtres peuvent être ouvertes (8 au plus) ; celle de devant a la barre marine.
+- Étiquettes des carreaux : un clic ne garde que les signaux qui portent l'étiquette (champ, verdict ou nature, pépite, divergence) et ajoute 1 au compteur des filtres ; un second clic retire le filtre.
+- Améliorer la détection : l'adresse proposée est comparée tout de suite aux sources suivies (`docs/data/sources.json`) ; sinon la proposition part en ticket GitHub (formulaire `proposition-source`). À la passe suivante, la page est lue dans GitHub Actions, Claude juge la pertinence, un site pertinent avec un flux est ajouté à `config/sources.json`, et le ticket reçoit une réponse. Sans flux ou illisible : étiquette `a-verifier-a-la-main`.
+- Visite guidée : proposée à la première ouverture (« Commencer », « Pas maintenant », « Ne plus proposer »), passable à tout moment, relançable depuis Fonctionnement et Accessibilité. Elle montre les éléments à l'écran un par un.
+- Épingle « à lire plus tard » en haut à droite de chaque carreau : elle range le signal dans le dock sans l'ouvrir ; un second clic le retire. Les carreaux ouverts ou rangés restent grisés ; celui de la fenêtre de devant est en pointillé. Recliquer sur un carreau rejoue l'ouverture depuis le carreau.
 - Tendances : échelle des notions (sujet, à surveiller, tendance émergente, tendance établie, archivée) avec définitions et nombres ; pour chaque sujet suivi, progression vers le seuil, signaux, historique des décisions. Dans l'interface, « axe » se dit « tendance ».
 - Synthèse : par champ d'application, ce qui est innovant sur 30 jours, chaque idée qualifiée d'innovation ou de connaissance nouvelle et renvoyant aux signaux cités.
-- Fonctionnement : Principe (but, périmètre, lecture d'un carreau, verdicts, limites), Calculs (formules, poids, exemple, double lecture, écho, pépite, tendances, taille des carreaux), Sources. Pas de détails techniques sans intérêt pour le lecteur.
+- Fonctionnement : Principe (but, périmètre, lecture d'un carreau, nature, verdicts, limites, vie privée), Calculs (formules, poids, exemple, double lecture, écho, pépite, tendances, taille des carreaux), Sources. Pas de détails techniques sans intérêt pour le lecteur.
 - Journal : la dernière passe (récolte, lectures, résultat, sources non lues).
 - Légende : une infobulle au survol et au clavier explique chaque mesure. Pas de barre de défilement native sur la mosaïque : l'axe d'importance sert d'indicateur et se clique.
-- Vie privée : aucun cookie ni mesure d'audience ; seuls les réglages d'accessibilité sont gardés en stockage local (exemptés de consentement), ce qui est dit dans le panneau Accessibilité.
-- Téléphone : expérience propre. Fil vertical du plus important au moins important (trois tailles de carte), onglets en bas à portée du pouce (icône seule), panneaux en feuilles qui montent depuis la barre et la recouvrent.
-- Languettes : nom au survol sur ordinateur, icône seule sur téléphone.
+- Vie privée : aucun cookie ni mesure d'audience ; seuls les réglages d'accessibilité sont gardés en stockage local (exemptés de consentement), ainsi que le choix sur la visite guidée ; c'est dit dans Fonctionnement.
+- Téléphone : expérience propre. Fil vertical du plus important au moins important (trois tailles de carte), onglets en bas à portée du pouce (icône seule), tiroirs et fenêtres en feuilles qui montent depuis la barre et la recouvrent, dock au-dessus de la barre.
 - Clic sur le signal d'origine : ouvre la source dans un nouvel onglet.
 - Accessibilité : taille du texte, contraste renforcé, réduction des animations, police adaptée à la lecture, affichage en liste pour les lecteurs d'écran, navigation au clavier.
 - Style calé sur opcoep.fr (relevé le 2 décembre 2026, maquette Figma « Sismo — maquette v2 ») : cartes blanches à coins arrondis dont un coin plus marqué, ombre douce, blocs marine aux coins inférieurs arrondis, boutons pilule jaunes, étiquettes de couleur, quart d'anneau jaune pour les pépites. Titres en Montserrat si elle est installée (sinon Avenir Next ou équivalent), texte en Roboto ou police système ; aucune police téléchargée. Pas de hachures.
-- Animations : tout part de l'objet cliqué et y revient. Une languette se déplie en panneau de sa couleur et le panneau se replie dans sa languette. Un carreau s'agrandit et glisse jusqu'au bord pour devenir le panneau (sa place reste marquée) ; fermé par la croix, le panneau revient à la place du carreau. Réduction des animations respectée.
+- Animations : tout part de l'objet cliqué et y revient. Un tiroir glisse depuis le rail. Un carreau s'agrandit pour devenir sa fenêtre (sa place reste marquée) ; réduite, la fenêtre file dans le dock ; fermée, elle revient à la place du carreau. Réduction des animations respectée.
 - Couleurs relevées sur opcoep.fr le 2 décembre 2026 : marine `#111156`, jaune `#FFD400`, rose `#FF0451`, cyan `#4EB3C5`, vert `#569148`, orange `#FF7B03`, bleu `#282F69`, gris anthracite `#353438`.
 - Responsive sur tous les téléphones, y compris pliables à deux écrans (segments d'affichage) ; zones réservées de l'écran respectées.
 

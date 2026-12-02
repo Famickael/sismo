@@ -52,7 +52,15 @@ Note de 0 à 5 :
 
 Un signal peut être très important et peu fiable, ou fiable et peu repris : note chaque mesure pour elle-même.
 
-### Verdict d'innovation
+### Nature du signal
+
+- `innovation` : une pratique, un outil, un dispositif, une organisation ou une règle qui change (ou prétend changer) la manière de former, d'accompagner ou de travailler ;
+- `connaissance` : un résultat de recherche ou d'étude qui éclaire les pratiques sans en proposer une nouvelle (par exemple : « la moitié des travailleurs handicapés cachent l'impact de leur état de santé ») ;
+- `contexte` : une donnée de situation (budget, statistique, marché du travail, loi en débat, calendrier) sans pratique nouvelle ni résultat de recherche.
+
+Le verdict d'innovation ne s'applique qu'à une `innovation`. Pour une `connaissance` ou un `contexte`, mets `verdict` à `sans_objet`, et utilise `verdict_raison` pour dire en une phrase ce que ce signal apporte à la conception ou à l'accompagnement (son éclairage). Ne qualifie jamais une connaissance d'innovation pour la valoriser : une connaissance importante a simplement une importance élevée.
+
+### Verdict d'innovation (pour une innovation seulement)
 
 - `rupture` : change la manière de faire, pas seulement l'outil ;
 - `amelioration` : progrès réel sur une pratique existante ;
@@ -62,7 +70,7 @@ Un signal peut être très important et peu fiable, ou fiable et peu repris : no
 
 Pour une rupture, nomme l'ancienne pratique et le changement de rôle ou de geste. Pour une amélioration, le bénéfice documenté. Pour « déjà connu », un précédent. Si la nouveauté ne peut pas être établie, choisis `a_instruire` plutôt que de deviner.
 
-`verdict_raison` : une phrase, compréhensible par un lecteur qui ne connaît pas le domaine, qui dit pourquoi c'est ou ce n'est pas innovant.
+`verdict_raison` : une phrase, compréhensible par un lecteur qui ne connaît pas le domaine, qui dit pourquoi c'est ou ce n'est pas innovant (ou, hors innovation, ce que le signal éclaire).
 
 ## Réponse
 

@@ -33,6 +33,8 @@ ECART_DIVERGENCE = 15
 POIDS_IMPORTANCE = {"ampleur": 15, "profondeur": 30, "nouveaute": 20, "proximite": 15, "transferabilite": 20}
 POIDS_FIABILITE = {"provenance": 20, "methode": 50, "transparence": 30}
 PRUDENCE = ["effet_annonce", "deja_connu", "amelioration", "rupture"]
+# Nature : en cas de désaccord, la qualification la plus prudente l'emporte (une innovation doit faire l'accord).
+PRUDENCE_NATURE = ["connaissance", "contexte", "innovation"]
 LONGUEURS = {"titre_fr": 160, "resume_fr": 900, "affirmation": 400, "raison_pertinence": 300, "verdict_raison": 400,
              "pays": 60, "sujet_cle": 80, "sujet_libelle": 80}
 MOTS_VIDES = {"de", "la", "le", "les", "des", "du", "et", "en", "pour", "a", "au", "aux", "un", "une", "the", "of", "and", "in", "for", "on"}
@@ -116,13 +118,21 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
     if len(fia) == 2 and abs(fia["l1"] - fia["l2"]) > ECART_DIVERGENCE:
         divergences.append("fiabilite")
         fiabilite = min(fia.values())
-    verdicts = {f"l{i}": x["verdict"] for i, x in ((1, l1), (2, l2)) if x}
-    # « À instruire » signifie « impossible de trancher » : si une lecture tranche, son verdict est retenu ;
-    # si les deux tranchent différemment, le plus prudent l'emporte. La divergence reste signalée.
-    tranches = [v for v in verdicts.values() if v != "a_instruire"]
-    verdict = min(tranches, key=PRUDENCE.index) if tranches else "a_instruire"
-    if len(set(verdicts.values())) > 1:
-        divergences.append("verdict")
+    natures = {x.get("nature", "innovation") for x in lectures}
+    nature = min(natures, key=PRUDENCE_NATURE.index)
+    if len(natures) > 1:
+        divergences.append("nature")
+    # Le verdict d'innovation ne vaut que pour une innovation : sinon il est « sans objet ».
+    verdicts = {f"l{i}": x["verdict"] for i, x in ((1, l1), (2, l2)) if x and x.get("nature", "innovation") == "innovation"}
+    if nature != "innovation":
+        verdict = "sans_objet"
+    else:
+        # « À instruire » signifie « impossible de trancher » : si une lecture tranche, son verdict est retenu ;
+        # si les deux tranchent différemment, le plus prudent l'emporte. La divergence reste signalée.
+        tranches = [v for v in verdicts.values() if v in PRUDENCE]
+        verdict = min(tranches, key=PRUDENCE.index) if tranches else "a_instruire"
+        if len(set(verdicts.values())) > 1:
+            divergences.append("verdict")
     methode = min(x["fiabilite"]["methode"] for x in lectures)
 
     def dims(nom):
@@ -134,15 +144,17 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         "titre_fr": base["titre_fr"] or propre(brut["titre"], 160),
         "resume_fr": base["resume_fr"],
         "affirmation": base["affirmation"],
+        "nature": nature,
         "verdict": verdict,
-        "verdict_raison": next(x["verdict_raison"] for x in lectures if x["verdict"] == verdict),
+        "verdict_raison": next((x["verdict_raison"] for x in lectures if x.get("nature", "innovation") == nature and (x["verdict"] == verdict or nature != "innovation")),
+                               lectures[0]["verdict_raison"]),
         "importance": importance,
         "fiabilite": fiabilite,
         "methode": methode,
         "lectures": {
             f"l{i}": {
                 "pertinent": x["pertinent"], "raison_pertinence": x["raison_pertinence"],
-                "importance": imp[f"l{i}"], "fiabilite": fia[f"l{i}"], "verdict": x["verdict"],
+                "importance": imp[f"l{i}"], "fiabilite": fia[f"l{i}"], "nature": x.get("nature", "innovation"), "verdict": x["verdict"],
                 "verdict_raison": x["verdict_raison"],
                 "notes_importance": {k: x["importance"][k] for k in POIDS_IMPORTANCE},
                 "raison_importance": x["importance"]["raison"],
@@ -163,7 +175,7 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         },
         "date_detection": aujourd_hui,
         "historique": [{"date": aujourd_hui, "evenement": "detection",
-                        "detail": f"Lu par {len(lectures)} lecture(s) : importance {importance}, fiabilité {fiabilite}, verdict {verdict}"
+                        "detail": f"Lu par {len(lectures)} lecture(s) : nature {nature}, importance {importance}, fiabilité {fiabilite}, verdict {verdict}"
                                   + (f" ; divergences : {', '.join(divergences)}" if divergences else "")}],
     }
 

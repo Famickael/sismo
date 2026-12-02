@@ -40,12 +40,18 @@
   "amelioration": "Amélioration",
   "deja_connu": "Déjà connu",
   "effet_annonce": "Effet d'annonce",
-  "a_instruire": "À instruire"
+  "a_instruire": "À instruire",
+  "sans_objet": "Sans objet"
  },
  "zone": {
   "france": "France",
   "europe": "Europe",
   "canada": "Canada",
   "monde": "Reste du monde"
+ },
+ "nature": {
+  "innovation": "Innovation",
+  "connaissance": "Éclairage",
+  "contexte": "Contexte"
  }
 }
