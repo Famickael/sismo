@@ -2602,6 +2602,3513 @@
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
+  },
+  {
+   "id": "9499cb32c11654a4",
+   "titre_fr": "BIBB : transitions vers la formation et l'emploi, études récentes sur les chances d'accès à l'apprentissage",
+   "resume_fr": "Cette page liste des contributions récentes sur le passage de l'école à l'apprentissage en Allemagne. Elle signale une étude sur l'effet de la région, de la concurrence locale et du changement technologique sur les jeunes peu diplômés, et une étude BIBB/IAB sur les raccourcissements de durée de l'apprentissage. Elle évoque aussi l'accompagnement par la planification personnelle de l'avenir et l'hébergement des jeunes. Seuls des résumés très courts sont visibles, sans méthode ni chiffres.",
+   "affirmation": "Le BIBB publie des études montrant que le lieu de résidence pèse sur l'accès à l'apprentissage et que raccourcir la formation duale peut être financièrement avantageux pour entreprises et apprentis.",
+   "verdict": "deja_connu",
+   "verdict_raison": "L’étude examine les conséquences financières d’un aménagement que les entreprises et les apprentis utilisent déjà couramment en Allemagne.",
+   "importance": 54,
+   "fiabilite": 45,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Page de veille de l'institut fédéral allemand sur les transitions des jeunes vers l'apprentissage et l'emploi (alternance, insertion).",
+     "importance": 53,
+     "fiabilite": 48,
+     "verdict": "a_instruire",
+     "verdict_raison": "Il s'agit d'une page d'index sans détail des études, donc on ne peut pas juger de leur apport.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Sujet touchant de nombreux jeunes en alternance, transposable à la France, mais seulement présenté en résumés.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Institut public de recherche, mais la page n'offre que des accroches sans protocole ni résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La rubrique traite notamment de la durée de l’alternance et de ses conséquences pour les apprentis et leurs employeurs.",
+     "importance": 55,
+     "fiabilite": 42,
+     "verdict": "deja_connu",
+     "verdict_raison": "L’étude examine les conséquences financières d’un aménagement que les entreprises et les apprentis utilisent déjà couramment en Allemagne.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Adapter la durée du contrat modifie le parcours de formation et son coût pour les entreprises formatrices, avec un transfert dépendant des règles nationales de l’alternance.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La notice identifie les deux instituts auteurs de l’étude, mais laisse inconnus les groupes comparés, le calcul du gain et les caractéristiques des apprentis concernés."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "formation_adultes"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "transitions-apprentissage-jeunes-allemagne",
+   "sujet_libelle": "Transitions vers l'apprentissage en Allemagne",
+   "origine": {
+    "titre": "BIBB / Übergänge in Ausbildung und Beruf",
+    "url": "https://www.bibb.de/de/44.php",
+    "source_nom": "BIBB, Institut fédéral allemand de la formation professionnelle",
+    "source_id": "bibb",
+    "type_source": "institution",
+    "langue": "de",
+    "date_pub": "2026-12-02",
+    "auteurs": "",
+    "domaine_editorial": "bibb.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 54, fiabilité 45, verdict deja_connu ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "allemagne-apprentissage-jeunes-transitions",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "df3c93401f230d4a",
+   "titre_fr": "BIBB : IA, numérique et qualifications dans la formation professionnelle",
+   "resume_fr": "La page recense des actualités du BIBB : renforcement de la recherche sur l'IA et le transfert vers la pratique, forums en ligne sur l'IA au travail et portail d'information sur l'évolution des métiers et compétences. Une étude sur le panel de qualification montre que l'influence des stéréotypes d'âge dépend des pénuries de main-d'œuvre et du degré de numérisation des entreprises. Les détails méthodologiques ne sont pas fournis ici.",
+   "affirmation": "Le BIBB renforce sa recherche sur l'IA, lance un portail sur les métiers et compétences et publie une étude sur l'effet des stéréotypes d'âge sur le recrutement et la formation continue.",
+   "verdict": "a_instruire",
+   "verdict_raison": "La page annonce des études et un portail sans en décrire le contenu, impossible de trancher sur leur nouveauté.",
+   "importance": 60,
+   "fiabilite": 53,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Page sur l'IA, le numérique et les qualifications en formation professionnelle et sur les métiers en mutation.",
+     "importance": 57,
+     "fiabilite": 48,
+     "verdict": "a_instruire",
+     "verdict_raison": "La page annonce des études et un portail sans en décrire le contenu, impossible de trancher sur leur nouveauté.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Thèmes larges (métiers en mutation, âge et formation continue) mais traités en simples annonces.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Source institutionnelle, mais les méthodes et résultats ne sont pas détaillés sur cette page."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude sur les stéréotypes d’âge porte directement sur les décisions de recrutement et sur l’accès des salariés à la formation continue.",
+     "importance": 62,
+     "fiabilite": 58,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’étude signale des différences entre entreprises, mais la notice ne permet pas de savoir quelle pratique de recrutement ou de formation pourrait en être améliorée.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le recrutement et le choix des salariés à former concernent aussi les petites entreprises, mais le sens des écarts observés reste à préciser pour éclairer leurs décisions.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le BIBB identifie le panel mobilisé et les décisions étudiées, sans préciser comment les stéréotypes sont mesurés ni donner la taille des écarts."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "ia",
+    "donnees_mesure",
+    "outil_numerique"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "ia-qualifications-formation-professionnelle",
+   "sujet_libelle": "IA et qualifications en formation professionnelle",
+   "origine": {
+    "titre": "BIBB / Technologie | Digitalisierung | Qualifikation",
+    "url": "https://www.bibb.de/de/47.php",
+    "source_nom": "BIBB, Institut fédéral allemand de la formation professionnelle",
+    "source_id": "bibb",
+    "type_source": "institution",
+    "langue": "de",
+    "date_pub": "2026-12-02",
+    "auteurs": "",
+    "domaine_editorial": "bibb.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 60, fiabilité 53, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "formation-ia-professionnelle-qualifications",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "3abdcb46b458aabf",
+   "titre_fr": "BIBB : statistiques de l'apprentissage, apprentis étrangers et rémunération minimale",
+   "resume_fr": "La page présente des données statistiques sur l'apprentissage dual allemand : hausse des diplômés étrangers, mise à jour du système de données DAZUBI pour 2025 et nouveau tableau de bord. Elle indique aussi que la rémunération minimale des apprentis augmente de 5,6 % en 2027 mais ne concerne que très peu de contrats. La base est la statistique officielle de la formation professionnelle.",
+   "affirmation": "Les données du BIBB indiquent qu'environ 33 200 personnes sans nationalité allemande ont achevé un apprentissage dual en 2025 (près de 12 % de plus) et que peu de contrats s'alignent sur la rémunération minimale, qui passera à 764 euros en 2027.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Ce sont des mises à jour statistiques de routine, sans pratique nouvelle à évaluer.",
+   "importance": 42,
+   "fiabilite": 84,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Statistiques sur l'apprentissage en Allemagne : apprentis étrangers, rémunération minimale, outil de données.",
+     "importance": 39,
+     "fiabilite": 84,
+     "verdict": "a_instruire",
+     "verdict_raison": "Ce sont des mises à jour statistiques de routine, sans pratique nouvelle à évaluer.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Données utiles pour comparer, mais régulières et propres au système allemand.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Statistique officielle publique avec données et outils accessibles."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les statistiques de fin d’apprentissage renseignent sur la qualification professionnelle des apprentis de nationalité étrangère.",
+     "importance": 46,
+     "fiabilite": 84,
+     "verdict": "a_instruire",
+     "verdict_raison": "La hausse du nombre de diplômés est chiffrée, mais son lien avec une éventuelle évolution des pratiques de formation reste inconnu.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cette évolution nationale intéresse les branches qui forment en alternance, mais les effectifs allemands renseignent peu sur les pratiques des entreprises françaises.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Le dénombrement officiel répond directement à la question des effectifs et précise la population, l’année et la variation annuelle, avec des séries disponibles par métier."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "reglementation_financement"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "statistiques-apprentissage-dual-allemagne",
+   "sujet_libelle": "Statistiques de l'apprentissage dual allemand",
+   "origine": {
+    "titre": "BIBB / Daten | Bildungsberichterstattung",
+    "url": "https://www.bibb.de/de/51.php",
+    "source_nom": "BIBB, Institut fédéral allemand de la formation professionnelle",
+    "source_id": "bibb",
+    "type_source": "institution",
+    "langue": "de",
+    "date_pub": "2026-12-02",
+    "auteurs": "",
+    "domaine_editorial": "bibb.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 84, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "allemagne-apprentissage-dual-statistiques",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "2db60e48db8031ed",
+   "titre_fr": "Classe inversée et IA : observer la démarche des apprenants",
+   "resume_fr": "Le texte avance que déléguer l'exercice à l'IA prive l'étudiant du travail cognitif. La classe inversée place les exercices en présence, où l'enseignant observe la démarche. Aucune donnée n'est visible dans l'extrait.",
+   "affirmation": "Avec la classe inversée, faire les exercices en présence permet d'observer la démarche des étudiants et limite la délégation du travail cognitif à l'IA.",
+   "verdict": "deja_connu",
+   "verdict_raison": "La classe inversée et l'observation en présence des exercices sont des pratiques anciennes.",
+   "importance": 26,
+   "fiabilite": 5,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Pédagogie et IA, avec étudiants adultes probables en enseignement supérieur ; transfert à la formation plausible.",
+     "importance": 53,
+     "fiabilite": 10,
+     "verdict": "deja_connu",
+     "verdict_raison": "La classe inversée et l'observation en présence des exercices sont des pratiques anciennes.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Idée transposable à la formation, mais public étudiant et sans preuve.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Texte d'une entreprise, extrait court, aucune observation."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "Le texte s’adresse aux enseignants d’étudiants, sans mention de reprise d’études, de formation continue ou d’insertion professionnelle.",
+     "importance": 0,
+     "fiabilite": 0,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le texte décrit une possibilité d’observation sans résultat sur les apprentissages.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Aucun transfert explicite vers la formation des adultes en activité ou en reconversion.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Signal hors périmètre."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "ia",
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "classe-inversee-ia",
+   "sujet_libelle": "Classe inversée face à l'IA",
+   "origine": {
+    "titre": "Classe inversée et IA : inverser les lieux ne suffit pas",
+    "url": "https://cursus.edu/fr/37121/classe-inversee-et-ia-inverser-les-lieux-ne-suffit-pas",
+    "source_nom": "Thot Cursus",
+    "source_id": "thot-cursus",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-11-30",
+    "auteurs": "ChallengeMe",
+    "domaine_editorial": "cursus.edu"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 26, fiabilité 5, verdict deja_connu ; divergences : pertinence, importance, verdict"
+    }
+   ],
+   "sujet_id": "classe-ia-inversee",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "36568a6c963f6dbc",
+   "titre_fr": "Céreq : présentation des travaux sur les parcours de formation et professionnels",
+   "resume_fr": "Page de présentation thématique du Céreq. Elle décrit ses sources, les enquêtes Générations et Defis, et ses entretiens et observations. Aucun résultat nouveau n'est présenté.",
+   "affirmation": "Le Céreq étudie les parcours de formation et professionnels grâce aux enquêtes Générations et Defis, dans un contexte de porosité croissante entre emploi et formation.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Elle décrit des dispositifs d'enquête installés de longue date, sans rien de neuf.",
+   "importance": 38,
+   "fiabilite": 65,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Page de présentation des travaux du Céreq sur parcours de formation et professionnels, formation continue.",
+     "importance": 32,
+     "fiabilite": 58,
+     "verdict": "deja_connu",
+     "verdict_raison": "Elle décrit des dispositifs d'enquête installés de longue date, sans rien de neuf.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Page de présentation sans résultat ni changement de pratique.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institution publique d'étude, mais la page décrit un programme sans preuve."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La page présente des dispositifs d’observation de l’insertion professionnelle des jeunes et de la formation continue des salariés.",
+     "importance": 44,
+     "fiabilite": 72,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les enquêtes Générations et Defis constituent les dispositifs déjà en place dont la page rappelle les usages.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’observation nationale couvre des publics et des secteurs nombreux, mais la page présente peu d’éléments directement mobilisables pour modifier une pratique en entreprise.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le Céreq décrit ses propres enquêtes et leurs populations respectives, mais cette page thématique donne peu de précisions sur leur mise en œuvre ou leurs résultats."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "parcours-formation-professionnels-cereq",
+   "sujet_libelle": "Parcours de formation et professionnels (Céreq)",
+   "origine": {
+    "titre": "Parcours de formation et parcours professionnels | Cereq",
+    "url": "https://www.cereq.fr/parcours-de-formation-et-parcours-professionnels",
+    "source_nom": "Céreq",
+    "source_id": "cereq",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cereq.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 65, verdict deja_connu"
+    }
+   ],
+   "sujet_id": "cereq-formation-parcours-professionnels",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "65cab5a560439626",
+   "titre_fr": "Céreq : présentation des travaux sur métiers, entreprises et compétences",
+   "resume_fr": "Page de présentation des analyses sectorielles et des observations du travail du Céreq. Elle s'appuie sur les enquêtes Générations et Defis et des enquêtes ad hoc. Elle évoque les transitions numérique et écologique, sans résultat précis.",
+   "affirmation": "Le Céreq analyse les métiers, les secteurs et les pratiques des entreprises en matière de compétences, à partir d'enquêtes, d'analyses de terrain et de prospective.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Ce sont des programmes d'observation établis du Céreq, présentés sans élément nouveau.",
+   "importance": 42,
+   "fiabilite": 65,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Page de présentation des travaux du Céreq sur métiers, compétences et pratiques des entreprises.",
+     "importance": 36,
+     "fiabilite": 58,
+     "verdict": "deja_connu",
+     "verdict_raison": "Ce sont des programmes d'observation établis du Céreq, présentés sans élément nouveau.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Page de présentation à portée large mais sans contenu nouveau.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institution publique, mais description générale sans protocole ni résultat."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les travaux présentés concernent l’évolution des métiers et l’identification des besoins en compétences des entreprises et des branches.",
+     "importance": 48,
+     "fiabilite": 72,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les analyses sectorielles du Céreq mobilisent déjà les enquêtes nationales et l’observation du travail que présente cette page.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’analyse par branche concerne aussi les petites entreprises, mais la page ne décrit aucun ajustement concret de poste ou de formation issu de ces travaux.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le Céreq identifie les enquêtes et les observations qu’il mobilise, tandis que les protocoles sectoriels, les résultats et les limites restent à consulter dans les études correspondantes."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "travail_changement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "metiers-competences-entreprises-cereq",
+   "sujet_libelle": "Métiers, entreprises et compétences (Céreq)",
+   "origine": {
+    "titre": "Métiers, entreprises et développement des compétences | Cereq",
+    "url": "https://www.cereq.fr/metiers-entreprises-et-developpement-des-competences",
+    "source_nom": "Céreq",
+    "source_id": "cereq",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cereq.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 65, verdict deja_connu"
+    }
+   ],
+   "sujet_id": "cereq-competences-entreprises-metiers",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "87dc6db695e242d3",
+   "titre_fr": "Céreq : travaux sur les politiques publiques de formation et d'orientation",
+   "resume_fr": "Il s'agit d'une page de présentation thématique du Céreq. Elle décrit l'observation de la mise en œuvre des politiques publiques de formation, d'orientation et de certification. Elle liste des publications, dont une sur l'adaptation de l'offre de formation aux métiers de demain. Aucun résultat ni méthode n'est détaillé.",
+   "affirmation": "Le Céreq présente ses missions d'observation des politiques de formation, d'orientation et de certification, sans résultat précis.",
+   "verdict": "effet_annonce",
+   "verdict_raison": "La page présente des missions et une liste de publications, sans changement concret ni preuve.",
+   "importance": 32,
+   "fiabilite": 27,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Page de présentation des travaux du Céreq sur les politiques de formation, d'orientation et de certification, qui concernent la formation des adultes.",
+     "importance": 32,
+     "fiabilite": 28,
+     "verdict": "effet_annonce",
+     "verdict_raison": "La page présente des missions et une liste de publications, sans changement concret ni preuve.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Page d'index sans contenu nouveau, sur un terrain français large.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Institution publique de recherche, mais simple page de présentation sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le Céreq étudie comment les professionnels de la formation et de l’orientation mettent en œuvre les politiques publiques sur le terrain.",
+     "importance": 31,
+     "fiabilite": 26,
+     "verdict": "a_instruire",
+     "verdict_raison": "Il faudrait connaître les adaptations effectivement observées dans les formations pour juger de leur nouveauté.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 1
+     },
+     "raison_importance": "Ces politiques concernent de nombreux acteurs en France, mais l’extrait ne décrit aucun changement de pratique qu’une petite entreprise pourrait reprendre.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Le Céreq présente directement son programme de recherche, mais la notice ne donne ni protocole d’enquête ni résultat sur les pratiques."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "politiques-formation-orientation",
+   "sujet_libelle": "Politiques publiques de formation et d'orientation",
+   "origine": {
+    "titre": "Politiques publiques de formation et d'orientation | Cereq",
+    "url": "https://www.cereq.fr/politiques-publiques-de-formation-et-dorientation",
+    "source_nom": "Céreq",
+    "source_id": "cereq",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cereq.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 32, fiabilité 27, verdict effet_annonce ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "formation-orientation-politiques",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "612c2312e7f6e744",
+   "titre_fr": "Enquête canadienne sur l'emploi et les compétences : vague 8 (2025)",
+   "resume_fr": "Page de présentation d'une enquête pluriannuelle menée par l'Environics Institute avec le Future Skills Centre. La huitième vague, réalisée en mars-avril 2025, porte sur 5 603 adultes. Elle documente les inquiétudes face aux tensions commerciales, aux technologies, la perception de la formation aux métiers et l'équité au travail. Les résultats détaillés ne figurent pas dans l'extrait.",
+   "affirmation": "La huitième vague d'une enquête auprès de 5 603 Canadiens suit la confiance économique, la formation aux compétences et les attitudes envers l'équité au travail.",
+   "verdict": "deja_connu",
+   "verdict_raison": "C'est une enquête d'opinion répétée depuis 2020, sans nouvelle pratique.",
+   "importance": 42,
+   "fiabilite": 61,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Enquête sur l'évolution du travail, les compétences et la formation des adultes au Canada.",
+     "importance": 42,
+     "fiabilite": 64,
+     "verdict": "deja_connu",
+     "verdict_raison": "C'est une enquête d'opinion répétée depuis 2020, sans nouvelle pratique.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Large échantillon canadien mais enquête d'opinion récurrente, sans changement de pratique décrit.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institut d'enquête reconnu et grand échantillon, mais extrait sans méthode détaillée ni résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête suit la formation professionnelle et les perceptions des adultes face aux évolutions du travail.",
+     "importance": 42,
+     "fiabilite": 58,
+     "verdict": "a_instruire",
+     "verdict_raison": "Les réponses comparables de deux vagues permettraient de mesurer le changement de perception annoncé.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Cette enquête nationale actualise un suivi engagé en 2020, mais son résultat sur les préférences éclaire peu les décisions de formation dans une petite entreprise.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le partenariat de recherche précise la population, l’effectif et les dates, mais l’extrait omet la formulation de la question, les pourcentages et la vague de comparaison."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement",
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "enquete-emploi-competences-canada",
+   "sujet_libelle": "Enquête canadienne sur l'emploi et les compétences",
+   "origine": {
+    "titre": "Future Skills Centre • Centre des Compétences futures",
+    "url": "https://fsc-ccf.ca/research/survey-on-employment-and-skills/",
+    "source_nom": "Future Skills Centre / Centre des Compétences futures",
+    "source_id": "fsc-ccf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "fsc-ccf.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 42, fiabilité 61, verdict deja_connu ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "canada-competences-emploi-enquete",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "22c8f3b4e9862ccc",
+   "titre_fr": "Immigrants dans les métiers qualifiés : certification et demande d'emploi selon les régions",
+   "resume_fr": "L'analyse de données sur les immigrants économiques montre un faible taux de certification dans les métiers, avec de fortes différences régionales. Au Québec, 37 % des certifiés le sont dans le métier visé, contre 83 % dans les Prairies et en Colombie-Britannique. Les intentions ne suivent pas la demande de main-d'œuvre. Cela interroge l'orientation et l'accompagnement des immigrants vers les métiers en pénurie.",
+   "affirmation": "Parmi les immigrants économiques arrivés en 2013-2020 visant un métier qualifié, 10 % au plus obtiennent une certification en quatre ans, et le choix d'un métier en tension n'augmente pas cette probabilité.",
+   "verdict": "a_instruire",
+   "verdict_raison": "C'est un constat de données, pas une pratique nouvelle ; l'apport reste à établir.",
+   "importance": 60,
+   "fiabilite": 74,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Insertion et certification d'immigrants dans les métiers qualifiés, métiers en mutation.",
+     "importance": 57,
+     "fiabilite": 74,
+     "verdict": "a_instruire",
+     "verdict_raison": "C'est un constat de données, pas une pratique nouvelle ; l'apport reste à établir.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Constat chiffré sur un levier de pénurie de main-d'œuvre, utile pour l'orientation, sans nouvelle pratique.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Données administratives par un centre de recherche, méthode non détaillée dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude relie les projets professionnels des personnes immigrées à la certification obtenue et à la demande de main-d’œuvre.",
+     "importance": 62,
+     "fiabilite": 74,
+     "verdict": "a_instruire",
+     "verdict_raison": "Les écarts régionaux sont documentés, mais l’étude ne teste aucune modification du parcours de certification.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’écart entre métier visé et certification obtenue concerne plusieurs branches artisanales, même si les règles de certification limitent la transposition des taux.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La publication de recherche précise la cohorte, le délai et les dénominateurs des comparaisons régionales, mais l’extrait ne donne ni effectifs ni définition de la forte demande."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "reglementation_financement"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "immigrants-certification-metiers-qualifies",
+   "sujet_libelle": "Immigrants et certification dans les métiers qualifiés",
+   "origine": {
+    "titre": "Immigrant Certification and Employment Demand—November 2026 Immigrant Certification and Employment Demand—November 2026 - Signal49 Research",
+    "url": "https://fsc-ccf.ca/research/immigrants-in-the-skilled-trades/",
+    "source_nom": "Future Skills Centre / Centre des Compétences futures",
+    "source_id": "fsc-ccf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "fsc-ccf.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 60, fiabilité 74, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "certification-immigrants-metiers-qualifies",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "6a95ee40773d63d1",
+   "titre_fr": "Évaluer les programmes d'insertion des immigrants par les données administratives : trois projets pilotes",
+   "resume_fr": "Le rapport s'appuie sur trois projets pilotes pour montrer l'intérêt de lier des données administratives. Il rappelle que les immigrants, très diplômés, connaissent un chômage plus élevé. Les données liées complètent les essais randomisés pour suivre les parcours et les effets. L'extrait ne donne pas de résultats chiffrés des pilotes.",
+   "affirmation": "Les données administratives liées permettent de voir qui les programmes touchent et leurs résultats, et d'évaluer leur efficacité quand un groupe de comparaison crédible existe.",
+   "verdict": "amelioration",
+   "verdict_raison": "Le chaînage de données rend l'évaluation plus complète, mais l'approche existe déjà.",
+   "importance": 56,
+   "fiabilite": 61,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Évaluation de programmes d'insertion professionnelle d'immigrants par données administratives.",
+     "importance": 49,
+     "fiabilite": 64,
+     "verdict": "amelioration",
+     "verdict_raison": "Le chaînage de données rend l'évaluation plus complète, mais l'approche existe déjà.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Méthode d'évaluation utile aux financeurs, peu accessible aux petites entreprises.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Centre de recherche public, méthode plausible mais résultats absents de l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les trois projets pilotes étudient le recours des personnes immigrées aux dispositifs d’insertion professionnelle.",
+     "importance": 62,
+     "fiabilite": 58,
+     "verdict": "amelioration",
+     "verdict_raison": "Le rapprochement des dossiers rend visible le recours à différents services à plusieurs étapes d’un même parcours.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le suivi entre services change ce que les évaluateurs peuvent observer, mais son transfert dépend de l’accès aux dossiers de plusieurs organismes.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le centre de recherche tire un constat descriptif de trois pilotes et précise une limite de l’évaluation causale, mais l’extrait ne détaille ni les fichiers appariés ni leur couverture."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "evaluation-programmes-immigrants-donnees",
+   "sujet_libelle": "Évaluation des programmes d'insertion des immigrants",
+   "origine": {
+    "titre": "Future Skills Centre • Centre des Compétences futures",
+    "url": "https://fsc-ccf.ca/research/understanding-immigrant-workforce-programs/",
+    "source_nom": "Future Skills Centre / Centre des Compétences futures",
+    "source_id": "fsc-ccf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "fsc-ccf.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 56, fiabilité 61, verdict amelioration"
+    }
+   ],
+   "sujet_id": "donnees-evaluation-immigrants-programmes",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "814e14e85dd5c0be",
+   "titre_fr": "Billet : les compétences au cœur des grands investissements canadiens",
+   "resume_fr": "Billet de blog d'un centre de recherche qui plaide pour la montée en compétences à toute étape de la carrière. Il s'appuie sur un forum national et évoque des pénuries de talents. Aucune donnée ni dispositif concret n'apparaît dans l'extrait.",
+   "affirmation": "Le Canada doit organiser un système permettant de se former et se requalifier à tout moment pour répondre aux investissements.",
+   "verdict": "effet_annonce",
+   "verdict_raison": "Il énonce un souhait de système de formation sans changement concret ni preuve.",
+   "importance": 38,
+   "fiabilite": 10,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Plaidoyer sur la formation continue et la reconversion des adultes.",
+     "importance": 35,
+     "fiabilite": 10,
+     "verdict": "effet_annonce",
+     "verdict_raison": "Il énonce un souhait de système de formation sans changement concret ni preuve.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Message général sans dispositif décrit.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Blog sans observation ni méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le billet aborde l’accès à la formation et à la reconversion tout au long de la vie professionnelle.",
+     "importance": 41,
+     "fiabilite": 10,
+     "verdict": "effet_annonce",
+     "verdict_raison": "L’appel à mieux relier formation et recrutement laisse ouverts le fonctionnement du dispositif et la mesure de ses effets.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’accès à la formation en cours de carrière touche de nombreux secteurs, mais le billet donne peu de prises concrètes aux petites entreprises.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Ce billet institutionnel situe le forum à l’origine du propos, sans fournir d’observation reliant une formation à une embauche."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "competences-formation-continue-canada",
+   "sujet_libelle": "Compétences et formation continue au Canada",
+   "origine": {
+    "titre": "Future Skills Centre • Centre des Compétences futures",
+    "url": "https://fsc-ccf.ca/blog-future-built-on-skills/",
+    "source_nom": "Future Skills Centre / Centre des Compétences futures",
+    "source_id": "fsc-ccf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "fsc-ccf.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 10, verdict effet_annonce"
+    }
+   ],
+   "sujet_id": "canada-competences-continue-formation",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "5be009039a38bae9",
+   "titre_fr": "Billet : faire entrer plus de personnes dans les métiers, c'est la moitié du chemin",
+   "resume_fr": "Témoignage d'une professionnelle des métiers qui défend l'apprentissage en emploi dès le départ. Elle invite les employeurs à réexaminer les exigences d'entrée et évoque les obstacles des femmes. C'est un avis, sans données.",
+   "affirmation": "Il faudrait placer les apprentis sur les chantiers plus tôt, sans exiger de préformation, et revoir les exigences des offres d'emploi.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Apprendre en travaillant est le principe même de l'apprentissage en alternance.",
+   "importance": 58,
+   "fiabilite": 10,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Accès aux métiers et apprentissage en situation de travail pour jeunes adultes et femmes.",
+     "importance": 53,
+     "fiabilite": 10,
+     "verdict": "deja_connu",
+     "verdict_raison": "Apprendre en travaillant est le principe même de l'apprentissage en alternance.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Idée transférable à l'alternance et aux petites entreprises, mais non éprouvée ici.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Opinion personnelle sur un blog."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’accès au premier poste et à l’apprentissage en entreprise concerne les adultes débutant dans les métiers spécialisés.",
+     "importance": 63,
+     "fiabilite": 26,
+     "verdict": "deja_connu",
+     "verdict_raison": "L’apprentissage en alternance associe déjà formation et travail chez un employeur dès le début du parcours.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 5
+     },
+     "raison_importance": "Avancer la première expérience de chantier et ajuster les critères d’embauche sont deux décisions à la portée des employeurs artisanaux.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le billet s’appuie sur une expérience professionnelle située, sans suivi d’apprentis permettant d’estimer les effets d’une entrée plus précoce en entreprise."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "methode_dispositif",
+    "organisation_travail"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "apprentissage-metiers-acces-precoce",
+   "sujet_libelle": "Accès précoce aux métiers et apprentissage",
+   "origine": {
+    "titre": "Future Skills Centre • Centre des Compétences futures",
+    "url": "https://fsc-ccf.ca/getting-more-people-into-trades/",
+    "source_nom": "Future Skills Centre / Centre des Compétences futures",
+    "source_id": "fsc-ccf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "fsc-ccf.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 10, verdict deja_connu ; divergences : fiabilite"
+    }
+   ],
+   "sujet_id": "acces-apprentissage-metiers-precoce",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "93e5de4c573128a4",
+   "titre_fr": "Forum national sur les compétences : quatre axes pour mobiliser la main-d'œuvre canadienne",
+   "resume_fr": "Communiqué sur un forum de deux jours réunissant politiques, entreprises, syndicats et acteurs de la formation. Il évoque l'exposition plus précoce aux métiers et la remise en cause de formations longues préalables. Aucune preuve ni mesure n'est présentée.",
+   "affirmation": "Le forum conclut à quatre changements pour répondre à la demande de talents, dont un accès plus précoce des jeunes aux métiers.",
+   "verdict": "effet_annonce",
+   "verdict_raison": "Il annonce des orientations sans changement concret ni preuve.",
+   "importance": 44,
+   "fiabilite": 26,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Compte rendu d'un forum sur compétences, emploi et accès aux métiers.",
+     "importance": 39,
+     "fiabilite": 24,
+     "verdict": "effet_annonce",
+     "verdict_raison": "Il annonce des orientations sans changement concret ni preuve.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Orientations générales de politique, sans effet décrit.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Communiqué institutionnel sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les échanges portent sur la transition vers un premier emploi dans les métiers spécialisés, notamment pour les jeunes en début de carrière.",
+     "importance": 49,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’idée d’avancer la découverte du métier est identifiable, mais le compte rendu ne précise ni le parcours proposé ni ce qu’il apporte aux débutants.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le calendrier du premier contact avec un métier concerne les employeurs qui accueillent des débutants, mais les modalités d’accueil restent à définir.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le centre organisateur identifie le contexte et les participants aux échanges, mais ne suit aucun parcours permettant de juger l’effet sur l’insertion."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "forum-competences-main-oeuvre-canada",
+   "sujet_libelle": "Forum sur les compétences et la main-d'œuvre",
+   "origine": {
+    "titre": "Future Skills Centre • Centre des Compétences futures",
+    "url": "https://fsc-ccf.ca/engage/mobilizing-canadas-workforce/",
+    "source_nom": "Future Skills Centre / Centre des Compétences futures",
+    "source_id": "fsc-ccf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "fsc-ccf.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 44, fiabilité 26, verdict effet_annonce ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "canada-competences-forum-main-oeuvre",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "788a71ddf1422c8e",
+   "titre_fr": "Stratégie d'évaluation et d'apprentissage du Centre des compétences futures",
+   "resume_fr": "Page de méthode décrivant comment le centre évalue ses projets d'expérimentation en compétences. Elle distingue évaluation et recherche et intègre diverses visions de la valeur d'une intervention. Elle ne présente ni résultat ni nouveauté d'usage.",
+   "affirmation": "Le centre fonde l'innovation sur l'évaluation systématique de ce qui fonctionne, en tenant compte des contextes et des savoirs communautaires.",
+   "verdict": "deja_connu",
+   "verdict_raison": "L'évaluation de programmes est une pratique établie.",
+   "importance": 48,
+   "fiabilite": 51,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Stratégie d'évaluation de projets d'innovation en développement des compétences.",
+     "importance": 36,
+     "fiabilite": 54,
+     "verdict": "deja_connu",
+     "verdict_raison": "L'évaluation de programmes est une pratique établie.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Cadre méthodologique institutionnel classique.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institution financée publiquement, page descriptive sans résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La stratégie concerne la façon d’évaluer et d’adapter les dispositifs de développement des compétences des adultes.",
+     "importance": 59,
+     "fiabilite": 48,
+     "verdict": "a_instruire",
+     "verdict_raison": "Un exemple montrant quel critère les partenaires ont modifié permettrait de juger ce que leur participation change dans l’évaluation.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Associer les partenaires au jugement sur la valeur d’une formation peut modifier le rôle des évaluateurs, y compris dans un dispositif de branche.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le centre décrit sa propre stratégie et les méthodes mobilisables, mais aucun cas ne permet de suivre le passage des contributions des partenaires aux conclusions de l’évaluation."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif",
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "evaluation-innovation-competences",
+   "sujet_libelle": "Évaluation des innovations en compétences",
+   "origine": {
+    "titre": "Future Skills Centre • Centre des Compétences futures",
+    "url": "https://fsc-ccf.ca/innovation-projects/evaluation-strategy/",
+    "source_nom": "Future Skills Centre / Centre des Compétences futures",
+    "source_id": "fsc-ccf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "fsc-ccf.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 48, fiabilité 51, verdict deja_connu ; divergences : importance, verdict"
+    }
+   ],
+   "sujet_id": "competences-evaluation-innovation",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "f2ae9c76da0bb703",
+   "titre_fr": "Institut allemand : alphabétisation et formation de base des adultes",
+   "resume_fr": "Page de présentation d'un institut de recherche sur le soutien aux adultes ayant des difficultés de lecture, d'écriture et de calcul. Un centre de compétences vise à relier les offres, renforcer les transitions et réduire les abandons. Aucune preuve ni résultat n'est donné.",
+   "affirmation": "Le DIE mène des recherches et propose des outils pour l'alphabétisation des adultes, avec un centre de compétences sur les parcours et la coopération régionale.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Le texte présente un programme sans résultats permettant de juger sa nouveauté.",
+   "importance": 51,
+   "fiabilite": 28,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation de base et alphabétisation des adultes, orientation et transitions.",
+     "importance": 39,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le texte présente un programme sans résultats permettant de juger sa nouveauté.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Sujet important mais présentation institutionnelle sans détail.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Institut de recherche, mais page de présentation sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le projet porte sur les apprentissages fondamentaux des adultes et leur accompagnement entre organismes de formation.",
+     "importance": 63,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "La coopération régionale est décrite, mais son effet sur la poursuite de la formation reste à mesurer.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "La coordination régionale peut modifier la façon dont les conseillers orientent les adultes entre formations et se transpose aux réseaux locaux intervenant auprès des petites entreprises.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut de recherche identifie le public, les partenaires visés et l’objectif, mais l’extrait ne fournit aucun indicateur de transition ou d’abandon."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "alphabetisation-adultes-parcours",
+   "sujet_libelle": "Alphabétisation et formation de base des adultes",
+   "origine": {
+    "titre": "DIE | Alphabetisierung & Grundbildung",
+    "url": "http://www.die-bonn.de/de/forschung/themen/alphabetisierung-grundbildung/",
+    "source_nom": "DIE, Institut allemand pour l'éducation des adultes",
+    "source_id": "die-bonn",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "die-bonn.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 51, fiabilité 28, verdict a_instruire ; divergences : importance"
+    }
+   ],
+   "sujet_id": "adultes-alphabetisation-parcours",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "7007e70e11c435c1",
+   "titre_fr": "Réseau DIALOG : transfert entre recherche et pratique en éducation des adultes",
+   "resume_fr": "Page de présentation d'un réseau de transfert de connaissances de l'institut allemand. Il organise des rencontres annuelles ouvertes. Aucun contenu, résultat ni preuve n'est décrit.",
+   "affirmation": "Un réseau organise chaque année des événements d'échange entre recherche et pratique en éducation des adultes.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Les rencontres recherche-pratique sont un format courant.",
+   "importance": 34,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Réseau de transfert entre recherche et pratique en éducation des adultes.",
+     "importance": 28,
+     "fiabilite": 22,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les rencontres recherche-pratique sont un format courant.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Simple réseau d'événements, sans effet décrit.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Institut reconnu, mais page très brève."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le réseau organise des échanges entre chercheurs et professionnels de la formation des adultes.",
+     "importance": 40,
+     "fiabilite": 42,
+     "verdict": "a_instruire",
+     "verdict_raison": "La tenue de rencontres annuelles est documentée, mais aucun exemple ne montre comment un échange a fait évoluer une pratique de formation.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le format annuel peut être repris dans un réseau de formateurs ou de branche, mais la taille du public et les changements pédagogiques restent inconnus.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’institut de recherche indique la périodicité des rencontres, sans préciser leur fréquentation, leur déroulement ou leurs suites professionnelles."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "transfert-recherche-pratique-adultes",
+   "sujet_libelle": "Transfert recherche-pratique en éducation des adultes",
+   "origine": {
+    "titre": "DIE | DIALOG-Praxisnetzwerk für Wissenstransfer und Innovation",
+    "url": "http://www.die-bonn.de/de/angebot/dialog-praxisnetzwerk/",
+    "source_nom": "DIE, Institut allemand pour l'éducation des adultes",
+    "source_id": "die-bonn",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "die-bonn.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 34, fiabilité 22, verdict deja_connu ; divergences : fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "adultes-pratique-recherche-transfert",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "0be820f89a4594ed",
+   "titre_fr": "Revue allemande de recherche sur la formation continue : numéro sur le suivi statistique et la politique",
+   "resume_fr": "Il s'agit d'une page de présentation de la revue de référence de la recherche sur la formation des adultes dans l'espace germanophone. Elle annonce un numéro thématique sur le suivi statistique de l'éducation et la place de la formation continue dans la politique publique. Aucun résultat ni méthode n'est décrit.",
+   "affirmation": "La revue présente un numéro consacré au reporting éducatif et à la place de la formation continue dans la politique et le débat public, sans résultat précis.",
+   "verdict": "effet_annonce",
+   "verdict_raison": "La page présente une revue et un thème sans rien établir de nouveau.",
+   "importance": 22,
+   "fiabilite": 27,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Page de présentation d'une revue de recherche sur la formation des adultes, numéro sur le reporting éducatif et la politique de formation continue.",
+     "importance": 22,
+     "fiabilite": 22,
+     "verdict": "effet_annonce",
+     "verdict_raison": "La page présente une revue et un thème sans rien établir de nouveau.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Simple présentation de revue, sans contenu décrit.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Institut de recherche, mais page de présentation sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le numéro porte sur la production de bilans de la formation continue et sur la place de cette formation dans le débat public.",
+     "importance": 22,
+     "fiabilite": 32,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le sommaire thématique ne permet pas de savoir si ces bilans changent la façon de décider en matière de formation.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Le thème concerne les acteurs de la formation dans l’espace germanophone, mais son usage pour un organisme ou une petite entreprise reste indéterminé.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’institut de recherche identifie la revue et le sujet du numéro, mais l’extrait ne donne accès à aucune méthode ni conclusion d’article."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit",
+    "sciences_education"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "recherche-formation-continue-allemagne",
+   "sujet_libelle": "Recherche allemande sur la formation continue",
+   "origine": {
+    "titre": "DIE | Zeitschrift für Weiterbildungsforschung",
+    "url": "http://www.die-bonn.de/de/angebot/publikationen/zeitschrift-fuer-weiterbildungsforschung/",
+    "source_nom": "DIE, Institut allemand pour l'éducation des adultes",
+    "source_id": "die-bonn",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "die-bonn.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 22, fiabilité 27, verdict effet_annonce ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "allemagne-continue-formation-recherche",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "59314c742d1fec43",
+   "titre_fr": "Le DIE encourage la publication en libre accès en formation des adultes",
+   "resume_fr": "L'institut allemand présente sa politique de libre accès et son magazine thématique destiné à relier recherche et pratique. Rien n'est évalué ni chiffré. L'intérêt est limité à l'accessibilité des connaissances pour les professionnels de la formation.",
+   "affirmation": "Le DIE encourage ses chercheurs à publier en libre accès selon sa politique interne, sans effet mesuré.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Le libre accès est une pratique de publication scientifique largement établie.",
+   "importance": 26,
+   "fiabilite": 28,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Politique de publication en libre accès d'un institut de recherche sur la formation des adultes ; lien indirect avec les pratiques.",
+     "importance": 19,
+     "fiabilite": 28,
+     "verdict": "deja_connu",
+     "verdict_raison": "Le libre accès est une pratique de publication scientifique largement établie.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Politique institutionnelle sans effet décrit sur les pratiques.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Source institutionnelle, mais simple déclaration d'intention."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La politique décrite concerne l’accès aux recherches sur la formation des adultes, notamment pour les professionnels du domaine.",
+     "importance": 32,
+     "fiabilite": 58,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’engagement écrit est identifiable, mais le texte ne permet pas de savoir combien de travaux sont devenus accessibles grâce à lui.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "La politique porte sur les publications d’un institut allemand et peut faciliter leur consultation, mais l’usage en petite entreprise reste inconnu.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut décrit sa propre politique et ses destinataires, sans préciser sa date, son taux d’application ou l’évolution du lectorat."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "libre-acces-recherche-formation-adultes",
+   "sujet_libelle": "Libre accès en recherche sur la formation des adultes",
+   "origine": {
+    "titre": "DIE | Open Access am DIE",
+    "url": "http://www.die-bonn.de/de/angebot/publikationen/open-access/",
+    "source_nom": "DIE, Institut allemand pour l'éducation des adultes",
+    "source_id": "die-bonn",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "die-bonn.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 26, fiabilité 28, verdict deja_connu ; divergences : fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "acces-adultes-formation-libre-recherche",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "24f8aaaf0bd9f98b",
+   "titre_fr": "Statistique allemande commune sur la formation continue publique",
+   "resume_fr": "La page décrit une base statistique agrégée issue d'associations coopérantes de formation continue. Elle couvre structures, financement, personnel et offre. Aucun résultat chiffré n'est présenté ici, mais l'outil sert au pilotage et à la comparaison.",
+   "affirmation": "Un dispositif statistique commun fournit des données comparables sur établissements, offres, personnel, finances et participants de la formation continue financée publiquement.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Cette statistique de branche existe de longue date, la page ne signale pas de changement.",
+   "importance": 44,
+   "fiabilite": 51,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Statistiques comparables sur l'offre, le personnel, le financement et les participants de la formation continue publique.",
+     "importance": 39,
+     "fiabilite": 54,
+     "verdict": "deja_connu",
+     "verdict_raison": "Cette statistique de branche existe de longue date, la page ne signale pas de changement.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Outil de pilotage à large couverture, mais sans nouveauté ni résultat présenté.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institut de recherche, méthode de collecte annoncée mais non détaillée ici."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le dispositif permet de comparer l’offre, les publics et les moyens des organismes de formation continue financés sur fonds publics.",
+     "importance": 49,
+     "fiabilite": 48,
+     "verdict": "a_instruire",
+     "verdict_raison": "Les domaines de comparaison sont identifiés, mais l’apport du dispositif par rapport aux statistiques antérieures reste à établir.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "La comparaison entre réseaux allemands intéresse aussi les branches qui souhaitent suivre leur offre, sous réserve de partager des définitions communes.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut de recherche précise les structures couvertes et les dimensions mesurées, mais omet les définitions, la couverture effective et les contrôles de comparabilité."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "statistique-formation-continue-publique",
+   "sujet_libelle": "Statistique de la formation continue publique",
+   "origine": {
+    "titre": "DIE | Weiterbildungsstatistik im Verbund",
+    "url": "http://www.die-bonn.de/de/angebot/statistiken-zur-weiterbildung/weiterbildungsstatistik-im-verbund/",
+    "source_nom": "DIE, Institut allemand pour l'éducation des adultes",
+    "source_id": "die-bonn",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "die-bonn.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 44, fiabilité 51, verdict deja_connu ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "continue-formation-publique-statistique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "2a00cd0f0e7679c6",
+   "titre_fr": "Recherche sur la coopération direction-planification et le recrutement de publics en formation des adultes",
+   "resume_fr": "La page présente un groupe de jeunes chercheurs travaillant sur l'organisation des établissements de formation des adultes. Le thème est la façon dont plusieurs acteurs coordonnent l'accès des publics aux formations. Aucun résultat ni méthode n'est donné.",
+   "affirmation": "Un département du DIE étudie la coopération entre personnel de direction et de planification et la mobilisation des participants comme tâche de coordination multi-niveaux.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Un programme de recherche est annoncé sans résultats, on ne peut pas juger de sa nouveauté.",
+   "importance": 38,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Recherche sur l'organisation des structures de formation des adultes et le recrutement des participants.",
+     "importance": 36,
+     "fiabilite": 22,
+     "verdict": "a_instruire",
+     "verdict_raison": "Un programme de recherche est annoncé sans résultats, on ne peut pas juger de sa nouveauté.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Thème utile aux organismes de formation, mais seulement annoncé.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Institut de recherche, mais aucun protocole ni résultat."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La recherche concerne la coopération entre directions et responsables de programmation ainsi que le recrutement des participants en formation d’adultes.",
+     "importance": 40,
+     "fiabilite": 22,
+     "verdict": "a_instruire",
+     "verdict_raison": "Pour juger de la nouveauté, il faudrait savoir comment les acteurs se répartissent effectivement le recrutement et ce que cette répartition change.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "La répartition du recrutement entre acteurs intéresse aussi les petits organismes de formation, mais aucun changement de rôle n’est décrit.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’institut précise la question et les catégories d’acteurs, mais ne décrit ni observation, ni échantillon, ni résultat."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "travail_changement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "psycho_sociale_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "recrutement-participants-formation-adultes",
+   "sujet_libelle": "Recrutement des participants en formation des adultes",
+   "origine": {
+    "titre": "DIE | Abteilung „Organisation und Programmplanung“",
+    "url": "http://www.die-bonn.de/de/institut/organisation-und-abteilungen/organisation-und-programmplanung/",
+    "source_nom": "DIE, Institut allemand pour l'éducation des adultes",
+    "source_id": "die-bonn",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "die-bonn.de"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 22, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "adultes-formation-participants-recrutement",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "2bb3a36765b22a3d",
+   "titre_fr": "Branche industrie et services nautiques : profil des entreprises et de l'emploi",
+   "resume_fr": "La fiche présente les activités de la branche (construction, maintenance, services aux plaisanciers) et ses chiffres clés par taille et région. Elle sert de repère pour les enjeux d'emploi, de compétences et d'alternance. Elle ne décrit aucun changement ni évaluation.",
+   "affirmation": "La fiche décrit la branche nautique, composée surtout de TPE et PME du littoral, avec 2 646 entreprises.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Les fiches de branche sont des états des lieux réguliers, sans innovation.",
+   "importance": 38,
+   "fiabilite": 54,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche professionnelle avec données sur entreprises, emploi et alternance.",
+     "importance": 37,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "Les fiches de branche sont des états des lieux réguliers, sans innovation.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Données de cadrage utiles pour les TPE de la branche, sans fait nouveau.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, sources et méthode peu détaillées dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La fiche situe l’emploi salarié de la branche nautique selon la taille des entreprises et distingue la branche conventionnelle de la filière entière.",
+     "importance": 40,
+     "fiabilite": 60,
+     "verdict": "a_instruire",
+     "verdict_raison": "Cette répartition situe les employeurs de la branche, mais une comparaison dans le temps serait nécessaire pour identifier un déplacement de l’emploi.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Les 2 646 entreprises relèvent d’une branche française où les petites structures concentrent une part importante de l’emploi, sans évolution des métiers décrite.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’observatoire professionnel précise le périmètre conventionnel, le nombre d’entreprises et un seuil de répartition des salariés, mais le détail du calcul manque."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "formation_adultes"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "observatoire-branches-industrie",
+   "sujet_libelle": "Profils des branches industrielles",
+   "origine": {
+    "titre": "Industrie et services nautiques",
+    "url": "https://observatoire-competences-industries.fr/branches/industrie-services-nautiques/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 38, fiabilité 54, verdict deja_connu ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "7370433a88882706",
+   "titre_fr": "Branche plasturgie : profil des entreprises et enjeux",
+   "resume_fr": "La fiche présente la branche, ses secteurs clients et ses effectifs par taille d'entreprise. Elle signale l'enjeu du coût des matières et de la transition durable. Aucune évaluation ni mesure d'effet sur les compétences n'apparaît dans l'extrait.",
+   "affirmation": "La fiche décrit la plasturgie, composée de 3 321 entreprises surtout petites, et ses enjeux d'approvisionnement et de transformation durable.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Une fiche de branche décrit l'existant, sans proposer de nouvelle pratique.",
+   "importance": 36,
+   "fiabilite": 46,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche avec enjeux d'emploi et de compétences, très orientée TPE/PME.",
+     "importance": 37,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "Une fiche de branche décrit l'existant, sans proposer de nouvelle pratique.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Cadrage sectoriel utile, sans nouveauté.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, méthode non détaillée dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La répartition des salariés par taille d’employeur renseigne sur la structure de l’emploi dans la plasturgie française.",
+     "importance": 36,
+     "fiabilite": 44,
+     "verdict": "a_instruire",
+     "verdict_raison": "La photographie de l’emploi ne permet pas d’identifier un métier ou une pratique qui aurait changé avec la transformation du secteur.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le portrait couvre une branche française comptant de nombreux petits employeurs, sans préciser comment leurs salariés adaptent leur travail.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’observatoire de branche fournit un effectif d’entreprises et une proportion de salariés, mais l’extrait ne donne ni source statistique ni tableau chiffré complet."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "observatoire-branches-industrie",
+   "sujet_libelle": "Profils des branches industrielles",
+   "origine": {
+    "titre": "Plasturgie",
+    "url": "https://observatoire-competences-industries.fr/branches/plasturgie/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 36, fiabilité 46, verdict deja_connu ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ba955c796f5acbb4",
+   "titre_fr": "Branche fabrication et commerce de produits pharmaceutiques, parapharmaceutiques et vétérinaires",
+   "resume_fr": "La fiche délimite les activités de la branche, du diagnostic in vitro aux produits vétérinaires. Elle propose des chiffres de cadrage et des enjeux. Elle ne contient pas de changement évalué.",
+   "affirmation": "La fiche décrit le périmètre d'activité de la branche FC2PV (dispositifs médicaux, diagnostic, produits vétérinaires).",
+   "verdict": "deja_connu",
+   "verdict_raison": "Description de branche classique, sans nouveauté.",
+   "importance": 16,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche professionnelle, cadrage emploi et compétences.",
+     "importance": 33,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "Description de branche classique, sans nouveauté.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cadrage de branche sans fait nouveau.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, méthode peu visible."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "La fiche décrit des produits et l’usage médical du diagnostic sans documenter de changement dans les métiers, la formation ou l’emploi.",
+     "importance": 0,
+     "fiabilite": 0,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le texte ne présente aucune innovation de formation, d’emploi ou d’organisation du travail.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Aucun enjeu professionnel du périmètre n’est documenté.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucune affirmation sur une évolution du travail à évaluer."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "observatoire-branches-industrie",
+   "sujet_libelle": "Profils des branches industrielles",
+   "origine": {
+    "titre": "Fabrication et commerce des produits à usage pharmaceutique, parapharmaceutique et vétérinaire",
+    "url": "https://observatoire-competences-industries.fr/branches/produits-pharmaceutique-parapharmaceutique-veterinaire/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 16, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "e2d5972c9daf0462",
+   "titre_fr": "Branche de l'industrie pharmaceutique : profil et chiffres clés",
+   "resume_fr": "La fiche présente le cycle du médicament, la montée des médicaments biologiques et le niveau de qualification des salariés. Elle fournit des chiffres sur les entreprises. Elle n'évalue aucune pratique de formation ou d'emploi.",
+   "affirmation": "La fiche décrit la branche pharmaceutique (1 624 entreprises), des normes strictes et un haut niveau de qualification.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Simple état des lieux d'une branche, sans nouveauté.",
+   "importance": 36,
+   "fiabilite": 28,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche avec données d'emploi et d'alternance.",
+     "importance": 29,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "Simple état des lieux d'une branche, sans nouveauté.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Cadrage sectoriel, peu transférable aux TPE.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, sources non détaillées dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La fiche relie les exigences réglementaires de production au niveau de qualification des salariés de l’industrie pharmaceutique.",
+     "importance": 42,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "La part des nouveaux médicaments biologiques ne permet pas de déterminer quelles compétences de production auraient évolué.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Les exigences de qualification concernent une branche française de 1 624 entreprises, mais les gestes concernés et leur transposition à d’autres secteurs restent imprécis.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’observatoire professionnel avance une explication sans donner de données sur les qualifications par poste ni de comparaison selon les contraintes de production."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "travail_changement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "reglementation_financement"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "observatoire-branches-industrie",
+   "sujet_libelle": "Profils des branches industrielles",
+   "origine": {
+    "titre": "Industrie pharmaceutique",
+    "url": "https://observatoire-competences-industries.fr/branches/industrie-pharmaceutique/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 36, fiabilité 28, verdict deja_connu ; divergences : fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "703461d9655c4083",
+   "titre_fr": "Branche industrie papier carton : profil et chiffres clés",
+   "resume_fr": "La fiche présente les six secteurs de la branche et son ancrage dans l'économie circulaire. Elle donne la structure des entreprises. Aucune observation sur les métiers ou la formation n'est visible dans l'extrait.",
+   "affirmation": "La fiche décrit la branche papier carton (1 220 entreprises, 21 milliards d'euros de chiffre d'affaires), surtout PME et ETI.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Fiche descriptive classique, sans pratique nouvelle.",
+   "importance": 16,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche avec données d'emploi, PME et alternance.",
+     "importance": 33,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "Fiche descriptive classique, sans pratique nouvelle.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cadrage sectoriel sans fait nouveau.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, méthode peu détaillée."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "La fiche décrit les produits, la propriété et l’implantation des entreprises, sans relier ces éléments à l’emploi ou au travail des salariés.",
+     "importance": 0,
+     "fiabilite": 0,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’implantation des entreprises ne renseigne pas à elle seule sur une évolution du travail.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le portrait industriel ne documente aucune évolution professionnelle.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucune affirmation sur les pratiques professionnelles à évaluer."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "observatoire-branches-industrie",
+   "sujet_libelle": "Profils des branches industrielles",
+   "origine": {
+    "titre": "Industrie papier carton",
+    "url": "https://observatoire-competences-industries.fr/branches/industrie-papier-carton/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 16, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "476dee9152a8a19a",
+   "titre_fr": "Branche recyclage et réemploi : profil et chiffres clés",
+   "resume_fr": "La fiche présente les filières de recyclage et leur rôle dans l'économie circulaire. Elle donne la répartition des entreprises par taille et région, et cite des enjeux de réglementation. Elle ne documente aucun changement de pratique.",
+   "affirmation": "La fiche décrit la branche du recyclage (2 212 entreprises, 12 filières) et ses enjeux réglementaires et sociétaux.",
+   "verdict": "deja_connu",
+   "verdict_raison": "Description de branche habituelle, sans innovation.",
+   "importance": 32,
+   "fiabilite": 28,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche avec enjeux d'emploi, compétences et réglementation.",
+     "importance": 33,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "Description de branche habituelle, sans innovation.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cadrage sectoriel sans nouveauté.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, méthode non détaillée dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La maîtrise des règles applicables aux déchets est identifiée comme un enjeu professionnel pour les filières de la récupération.",
+     "importance": 32,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "Aucun exemple ne montre comment une règle aurait modifié une opération de collecte, de tri ou de traitement.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’enjeu concerne douze filières françaises, mais l’absence de règle et de tâche précises limite son application dans une petite entreprise.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’observatoire professionnel délimite la branche sans présenter d’analyse des postes ni de mesure des besoins en compétences réglementaires."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "travail_changement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "reglementation_financement"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "observatoire-branches-industrie",
+   "sujet_libelle": "Profils des branches industrielles",
+   "origine": {
+    "titre": "Recyclage et réemploi",
+    "url": "https://observatoire-competences-industries.fr/branches/recyclage-reemploi/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 32, fiabilité 28, verdict deja_connu ; divergences : fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "517a1f25225e4782",
+   "titre_fr": "Branche de la métallurgie : présentation et chiffres clés des entreprises",
+   "resume_fr": "Fiche de présentation de la branche métallurgie par un observatoire des compétences. Elle décrit les activités, la diversité des entreprises et des chiffres clés (nombre d'entreprises, tailles, alternance). Il s'agit d'une donnée de cadrage, sans nouveauté ni analyse d'effet.",
+   "affirmation": "La page décrit la branche métallurgie (44 254 entreprises, répartition par taille) sans proposer de changement de pratique.",
+   "verdict": "deja_connu",
+   "verdict_raison": "C'est une présentation statistique de branche, de type habituel, sans pratique nouvelle.",
+   "importance": 18,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche (métallurgie) d'un observatoire des compétences : contexte emploi, alternance, métiers.",
+     "importance": 35,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "C'est une présentation statistique de branche, de type habituel, sans pratique nouvelle.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Branche très large mais simple fiche descriptive sans enjeu nouveau.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, mais extrait descriptif sans méthode détaillée."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "La fiche décrit le tissu industriel. L’alternance figure parmi les rubriques, sans donnée sur les parcours ou les pratiques de formation.",
+     "importance": 0,
+     "fiabilite": 0,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le dénombrement des entreprises ne renseigne pas sur un changement de pratique.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Portrait de branche hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucune affirmation à évaluer dans le périmètre."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "portrait-branche-metallurgie",
+   "sujet_libelle": "Portrait de la branche métallurgie",
+   "origine": {
+    "titre": "Métallurgie",
+    "url": "https://observatoire-competences-industries.fr/branches/metallurgie/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 18, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "branche-metallurgie-portrait",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "d4a145e230ce664e",
+   "titre_fr": "Branche cristal, verre et vitrail : présentation et chiffres clés",
+   "resume_fr": "Fiche de présentation d'une petite branche artisanale et industrielle. Elle décrit les activités, la taille des entreprises et annonce des enjeux d'emploi et de compétences. Aucune évaluation ni nouveauté n'est établie dans l'extrait.",
+   "affirmation": "La page décrit la branche (386 entreprises, savoir-faire verriers) et ses enjeux sans proposer de changement de pratique.",
+   "verdict": "deja_connu",
+   "verdict_raison": "C'est une fiche de cadrage classique de branche, sans pratique nouvelle.",
+   "importance": 15,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Fiche de branche (cristal, verre, vitrail) avec enjeux emploi et compétences.",
+     "importance": 30,
+     "fiabilite": 48,
+     "verdict": "deja_connu",
+     "verdict_raison": "C'est une fiche de cadrage classique de branche, sans pratique nouvelle.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Petite branche d'ateliers, fiche descriptive sans nouveauté.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire institutionnel, extrait descriptif sans méthode."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "La fiche présente les activités verrières, mais les rubriques sur l’emploi et les compétences ne livrent aucun résultat exploitable dans l’extrait.",
+     "importance": 0,
+     "fiabilite": 0,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’extrait ne décrit aucun changement dans la transmission ou l’exercice des savoir-faire.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "La description porte sur la structure de la branche.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucune affirmation à évaluer dans le périmètre."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite",
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "portrait-branche-verre-vitrail",
+   "sujet_libelle": "Portrait de la branche cristal, verre et vitrail",
+   "origine": {
+    "titre": "Cristal, verre et vitrail",
+    "url": "https://observatoire-competences-industries.fr/branches/cristal-verre-vitrail/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 15, fiabilité 0, verdict deja_connu ; divergences : pertinence, importance, fiabilite, verdict"
+    }
+   ],
+   "sujet_id": "branche-portrait-verre-vitrail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "5ba5e39b7edee971",
+   "titre_fr": "Un forum de l'IWH diffuse la recherche sur la sécurité dans les petites entreprises",
+   "resume_fr": "L'institut lance une série de forums pour toucher les dirigeants de très petites entreprises et leur transmettre des connaissances de prévention. Il rappelle que ces entreprises ont plus de blessures, écart qui s'efface avec des protections adaptées. Le texte relate un événement, sans évaluation de son effet.",
+   "affirmation": "Un forum destiné aux dirigeants de petites entreprises ontariennes vise à transférer tôt les connaissances de prévention, l'écart de blessures avec les grandes entreprises disparaissant selon la recherche quand les protections existent.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Le forum est décrit mais son effet sur les pratiques n'est pas évalué.",
+   "importance": 58,
+   "fiabilite": 43,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Santé-sécurité au travail dans les petites entreprises : qualité de vie au travail.",
+     "importance": 60,
+     "fiabilite": 38,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le forum est décrit mais son effet sur les pratiques n'est pas évalué.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Concerne les TPE, très transposables, mais le dispositif est un forum sans effet mesuré.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Centre de recherche, mais compte rendu d'événement sans évaluation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le forum s’adresse aux dirigeants de petites entreprises qui organisent la prévention des accidents du travail.",
+     "importance": 56,
+     "fiabilite": 48,
+     "verdict": "a_instruire",
+     "verdict_raison": "Pour juger l’apport du forum, il manque une observation des protections que les dirigeants ont effectivement mises en place.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Les petites entreprises sont très nombreuses en Ontario et une rencontre entre chercheurs et dirigeants est transposable, même si les gestes de prévention abordés restent peu détaillés.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut organisateur identifie le financeur, le public et le lieu, mais ne décrit ni le protocole des recherches citées ni les suites du forum."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement",
+    "formation_adultes"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "sante-securite-petites-entreprises",
+   "sujet_libelle": "Santé et sécurité dans les petites entreprises",
+   "origine": {
+    "titre": "IWH launches new forum series with research on safety in small businesses",
+    "url": "https://www.iwh.on.ca/news/iwh-launches-new-forum-series-with-research-on-safety-in-small-businesses",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "on.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 43, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "entreprises-petites-sante-securite",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "e642efcd44587838",
+   "titre_fr": "Une étude sur le vieillissement et la santé des préposés aux services de soutien à la personne",
+   "resume_fr": "Une bourse de jeune chercheuse finance une étude sur la santé des préposés à domicile au fil de l'âge. Elle part des risques psychosociaux du métier et vise des solutions co-conçues pour la rétention. Aucun résultat n'est encore disponible.",
+   "affirmation": "Une chercheuse va co-concevoir des solutions de travail pour maintenir en poste les préposés vieillissants du soin à domicile.",
+   "verdict": "a_instruire",
+   "verdict_raison": "L'étude commence : aucun résultat ne permet de juger.",
+   "importance": 58,
+   "fiabilite": 33,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Santé et maintien en emploi de travailleurs vieillissants du soin à domicile.",
+     "importance": 53,
+     "fiabilite": 38,
+     "verdict": "a_instruire",
+     "verdict_raison": "L'étude commence : aucun résultat ne permet de juger.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Métier en tension et vieillissement, mais étude à venir.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Annonce d'une bourse, sans protocole ni résultat."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le projet porte sur les conditions de travail et le maintien en emploi du personnel expérimenté de l’aide à la personne.",
+     "importance": 63,
+     "fiabilite": 28,
+     "verdict": "a_instruire",
+     "verdict_raison": "Les aménagements à concevoir et leurs effets sur la poursuite des carrières restent à observer.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Associer les salariés expérimentés à l’aménagement de leur activité concerne aussi les petites structures d’aide à domicile, où le travail isolé est courant.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut qui attribue le financement identifie la responsable, le public et la démarche envisagée, mais ne fournit encore aucune observation sur le maintien en emploi."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail",
+    "ergonomie_design"
+   ],
+   "objet": [
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "vieillissement-aides-soignants-domicile",
+   "sujet_libelle": "Vieillissement des préposés au soutien à domicile",
+   "origine": {
+    "titre": "New early career award recipient to study aging, health and wellbeing among PSWs",
+    "url": "https://www.iwh.on.ca/news/new-early-career-award-recipient-to-study-aging-health-and-wellbeing-among-psws",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "on.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 33, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "aides-domicile-soignants-vieillissement",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "35e0b2646ad3103b",
+   "titre_fr": "Hausse des méfaits liés aux opioïdes chez les travailleurs blessés, forte en usinage, construction et vente",
+   "resume_fr": "Une étude suit sur deux décennies les méfaits des opioïdes chez des travailleurs ontariens ayant déjà eu une blessure professionnelle. Les hausses sont plus marquées en usinage et construction, mais aussi en vente et travail administratif. Les hommes sont plus touchés. La preuve est observationnelle sur données administratives.",
+   "affirmation": "Entre 2006 et 2022, les passages aux urgences pour surdose (+12 % par an) et troubles liés aux opioïdes (+8 % par an) ont augmenté chez les travailleurs ontariens déjà blessés, surtout dans certains métiers.",
+   "verdict": "amelioration",
+   "verdict_raison": "Il documente par métier une tendance mal connue chez les travailleurs blessés.",
+   "importance": 58,
+   "fiabilite": 74,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Santé au travail : méfaits des opioïdes chez des travailleurs blessés selon les métiers.",
+     "importance": 57,
+     "fiabilite": 74,
+     "verdict": "amelioration",
+     "verdict_raison": "Il documente par métier une tendance mal connue chez les travailleurs blessés.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Enjeu de santé au travail large, mais mesure épidémiologique sans levier d'action.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Centre de recherche, données administratives sur 16 ans, résumé accessible."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude suit les atteintes liées aux opioïdes chez des personnes ayant subi un accident du travail et compare leur évolution selon le métier.",
+     "importance": 60,
+     "fiabilite": 74,
+     "verdict": "a_instruire",
+     "verdict_raison": "La comparaison repère des métiers concernés par la hausse, mais l’étude ne teste aucun changement de prévention ou de prise en charge.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Les résultats élargissent l’attention à des métiers présents dans les petites entreprises, dont la vente, sans évaluer de pratique de prévention.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Le centre de recherche présente des tendances chiffrées sur une période définie et les compare par métier, mais l’extrait s’interrompt avant la description des sources de données et des ajustements."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "opioides-travailleurs-blesses",
+   "sujet_libelle": "Méfaits des opioïdes chez les travailleurs blessés",
+   "origine": {
+    "titre": "Rises in opioid harms highest in machining, construction, sales",
+    "url": "https://www.iwh.on.ca/plain-language-summaries/rises-in-opioid-harms-highest-in-machining-construction-sales",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "on.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 58, fiabilité 74, verdict amelioration ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "blesses-opioides-travailleurs",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "93363773f84b7dd7",
+   "titre_fr": "Un outil de 20 questions validé pour mesurer le risque de lésion de stress professionnel",
+   "resume_fr": "Une étude valide un questionnaire court d'évaluation du risque psychosocial des organisations. Son score est lié à l'épuisement et à la détresse, y compris un an plus tard. Il performe comme deux outils établis, d'où un intérêt de simplicité pour les employeurs.",
+   "affirmation": "Un questionnaire de 20 items produit un score global corrélé à l'épuisement, à la détresse et aux atteintes mentales liées au travail, au moment de l'enquête et 12 mois plus tard, aussi bien que deux outils courants.",
+   "verdict": "amelioration",
+   "verdict_raison": "Outil plus court validé, de performance équivalente aux outils existants.",
+   "importance": 56,
+   "fiabilite": 74,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Outil de mesure des risques psychosociaux et de la santé mentale au travail.",
+     "importance": 53,
+     "fiabilite": 74,
+     "verdict": "amelioration",
+     "verdict_raison": "Outil plus court validé, de performance équivalente aux outils existants.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Outil court utile aux organisations, mais proche d'outils existants.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Validation psychométrique avec suivi à 12 mois, résumé accessible."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude évalue un outil permettant aux organisations d’apprécier les risques psychosociaux auxquels leurs salariés sont exposés.",
+     "importance": 60,
+     "fiabilite": 74,
+     "verdict": "amelioration",
+     "verdict_raison": "Les organisations disposent d’un questionnaire supplémentaire dont le score est lié à des indicateurs de santé mentale mesurés jusque douze mois plus tard.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Un questionnaire de 20 items peut servir dans de nombreux métiers, mais l’interprétation du score dans de très petits collectifs reste à documenter.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’institut, également associé à la conception de l’outil, rapporte un suivi à douze mois et deux comparaisons pertinentes, sans préciser l’effectif ni la force des associations."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "mesure-risques-psychosociaux",
+   "sujet_libelle": "Mesure des risques psychosociaux au travail",
+   "origine": {
+    "titre": "New tool for measuring risk of occupational stress injury now validated by IWH study",
+    "url": "https://www.iwh.on.ca/plain-language-summaries/new-tool-for-measuring-risk-of-occupational-stress-injury-now-validated-by-iwh-study",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "on.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 56, fiabilité 74, verdict amelioration"
+    }
+   ],
+   "sujet_id": "mesure-psychosociaux-risques",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "6cf7806ab73983fc",
+   "titre_fr": "Intégrer la santé et la sécurité des travailleurs aux sept étapes du cycle de vie d'un système d'IA",
+   "resume_fr": "Des chercheurs proposent un cadre préliminaire pour intégrer la santé au travail dans la conception et le déploiement de l'IA. Il identifie sept étapes et des recommandations générales. Le cadre est conceptuel et n'est pas testé en entreprise dans l'extrait.",
+   "affirmation": "Un cadre préliminaire propose de considérer la santé-sécurité à sept moments du cycle de vie d'une IA, avec responsabilité partagée, transparence et culture de l'IA.",
+   "verdict": "a_instruire",
+   "verdict_raison": "Le cadre est préliminaire et sa méthode ou son usage ne sont pas montrés.",
+   "importance": 63,
+   "fiabilite": 43,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Effets de l'IA sur la santé et la sécurité des travailleurs.",
+     "importance": 66,
+     "fiabilite": 48,
+     "verdict": "a_instruire",
+     "verdict_raison": "Le cadre est préliminaire et sa méthode ou son usage ne sont pas montrés.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Enjeu large d'intégration de l'IA, cadre encore préliminaire.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Centre de recherche, cadre préliminaire dont la base méthodologique n'apparaît pas."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le cadre proposé concerne la responsabilité des équipes qui conçoivent ou introduisent des systèmes d’IA affectant les conditions de travail.",
+     "importance": 60,
+     "fiabilite": 38,
+     "verdict": "a_instruire",
+     "verdict_raison": "La répartition des responsabilités est concrète, mais son apport à la prévention reste à vérifier dans des situations de travail.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "Ce cadre sans terrain national précisé concerne de nombreux métiers, mais une petite entreprise qui achète un outil a peu de prise sur sa conception.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Un centre de recherche expose plusieurs recommandations concrètes, sans détailler dans l’extrait leur élaboration ni leur évaluation auprès de travailleurs."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "ergonomie_design"
+   ],
+   "objet": [
+    "ia",
+    "methode_dispositif",
+    "organisation_travail"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "ia-sante-securite-travail",
+   "sujet_libelle": "IA et santé-sécurité des travailleurs",
+   "origine": {
+    "titre": "How to make AI healthier and safer for workers",
+    "url": "https://www.iwh.on.ca/plain-language-summaries/how-to-make-ai-healthier-and-safer-for-workers",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "on.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 63, fiabilité 43, verdict a_instruire"
+    }
+   ],
+   "sujet_id": "ia-sante-securite-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "12278c788be03843",
+   "titre_fr": "Près de la moitié des travailleurs handicapés cachent l'impact de leur état de santé au travail",
+   "resume_fr": "L'étude distingue ne pas révéler et cacher activement l'impact d'une condition de santé. Cacher est fréquent et associé à des perturbations d'emploi. Les facteurs vont au-delà de l'existence de dispositifs de soutien : culture perçue, objectifs personnels, stabilité du contrat. Les liens sont des associations.",
+   "affirmation": "Même après avoir révélé leur condition, près de la moitié des travailleurs handicapés cachent ses effets sur le travail, ce qui est lié à plus de problèmes de productivité, selon la culture perçue et la stabilité d'emploi.",
+   "verdict": "amelioration",
+   "verdict_raison": "Il distingue deux comportements souvent confondus et mesure leur fréquence.",
+   "importance": 68,
+   "fiabilite": 61,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Travailleurs en situation de handicap, divulgation et maintien en emploi.",
+     "importance": 66,
+     "fiabilite": 64,
+     "verdict": "amelioration",
+     "verdict_raison": "Il distingue deux comportements souvent confondus et mesure leur fréquence.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Concerne de nombreux salariés et change la lecture du soutien aux handicaps.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Enquête de centre de recherche, associations et non causalité, résumé accessible."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude éclaire la relation entre handicap, confiance au travail et possibilité de parler des difficultés rencontrées dans son activité.",
+     "importance": 70,
+     "fiabilite": 58,
+     "verdict": "a_instruire",
+     "verdict_raison": "La distinction éclaire un besoin d’accompagnement, mais le texte ne mesure les effets d’aucune nouvelle façon d’aborder ces difficultés avec les salariés.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Distinguer ce que le salarié a révélé de ce qu’il peut dire de son activité concerne directement les échanges sur les aménagements, y compris dans une TPE.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le centre de recherche distingue les comportements et rapporte une fréquence ainsi que des associations, mais l’extrait omet l’effectif, le recrutement et la formulation des questions."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "dissimulation-sante-handicap-travail",
+   "sujet_libelle": "Dissimulation de l'impact de la santé au travail",
+   "origine": {
+    "titre": "Nearly half of workers with disabilities hide impact of health condition on work",
+    "url": "https://www.iwh.on.ca/plain-language-summaries/nearly-half-of-workers-with-disabilities-hide-impact-of-health-condition-on-work",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "on.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 68, fiabilité 61, verdict amelioration ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "dissimulation-handicap-sante-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "a0d6d154f7970e09",
+   "titre_fr": "Pendant la pandémie, meilleur retour au travail pour les cas de COVID-19 que pour les autres atteintes",
+   "resume_fr": "Une étude compare le retour au travail de cas de COVID-19 professionnelle et d'autres atteintes indemnisées. Les premiers reviennent plus souvent à 18 mois. Seuls deux facteurs expliquent en partie l'écart, les facteurs habituels pesant peu dans ce contexte exceptionnel.",
+   "affirmation": "Les travailleurs indemnisés pour COVID-19 avaient 18 mois plus tard de meilleurs taux de retour au travail, la santé perçue et le désaccord avec l'assureur expliquant en partie l'écart.",
+   "verdict": "amelioration",
+   "verdict_raison": "Il montre que les déterminants habituels du retour au travail valent peu dans ce contexte.",
+   "importance": 50,
+   "fiabilite": 71,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Retour au travail après maladie ou blessure professionnelle.",
+     "importance": 46,
+     "fiabilite": 74,
+     "verdict": "amelioration",
+     "verdict_raison": "Il montre que les déterminants habituels du retour au travail valent peu dans ce contexte.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Contexte pandémique spécifique, peu transposable à l'ordinaire.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Cohorte observationnelle d'un centre de recherche avec résumé de méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La comparaison porte sur la reprise du travail après une maladie ou une blessure professionnelle et sur les facteurs associés à cette reprise.",
+     "importance": 53,
+     "fiabilite": 68,
+     "verdict": "a_instruire",
+     "verdict_raison": "L’écart entre les groupes est documenté, mais les résultats ne désignent aucune nouvelle pratique d’accompagnement dont l’efficacité aurait été testée.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "La comparaison intéresse les professionnels du retour au travail, mais la période pandémique et le régime d’indemnisation limitent la transposition aux situations actuelles.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le centre de recherche précise le groupe de comparaison et l’échéance, mais l’extrait ne donne ni les taux de reprise, ni les effectifs, ni les détails de l’analyse."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "travail_changement",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "retour-travail-covid-indemnisation",
+   "sujet_libelle": "Retour au travail après COVID-19 professionnelle",
+   "origine": {
+    "titre": "Workers with COVID-19 had better return-to-work rates than others during the pandemic",
+    "url": "https://www.iwh.on.ca/plain-language-summaries/workers-with-covid-19-had-better-return-to-work-rates-than-others-during-pandemic",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "on.ca"
+   },
+   "date_detection": "2026-12-02",
+   "historique": [
+    {
+     "date": "2026-12-02",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : importance 50, fiabilité 71, verdict amelioration ; divergences : verdict"
+    }
+   ],
+   "sujet_id": "covid-indemnisation-retour-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   }
  ]
 }

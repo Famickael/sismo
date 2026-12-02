@@ -1,20 +1,20 @@
 {
- "maj": "2026-12-02T07:24:57+00:00",
+ "maj": "2026-12-02T07:45:57+00:00",
  "date": "2026-12-02",
  "premier_jour": "2026-12-02",
  "jours_recolte": [
   "2026-12-02"
  ],
  "recolte": {
-  "elements": 54,
-  "navigateur": false,
-  "sources_ok": 14,
+  "elements": 80,
+  "navigateur": true,
+  "sources_ok": 31,
   "sources": 35,
   "journal": [
    {
     "source": "centre-inffo",
     "statut": "echec",
-    "erreur": "HTTPSConnectionPool(host='www.centre-inffo.fr', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.centre-inffo.fr', port=443) at 0x1073d8590>, '"
+    "erreur": "HTTPSConnectionPool(host='www.centre-inffo.fr', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.centre-inffo.fr', port=443) at 0x7bfc602905c0>"
    },
    {
     "source": "conversation-fr-education",
@@ -107,98 +107,117 @@
    },
    {
     "source": "centre-inffo",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "echec",
+    "erreur": "Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://www.centre-inffo.fr/site-droit-formation/actualites-droit\", waiting until \"domcontentloaded\"\n",
+    "via": "navigateur"
    },
    {
     "source": "cereq",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 8,
+    "via": "navigateur"
    },
    {
     "source": "dares",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "anact",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "strategie",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 8,
+    "via": "navigateur"
    },
    {
     "source": "injep",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "echec",
+    "erreur": "Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://injep.fr/publications/\", waiting until \"domcontentloaded\"\n",
+    "via": "navigateur"
    },
    {
     "source": "icea",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "fsc-ccf",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 8,
+    "via": "navigateur"
    },
    {
     "source": "cedefop",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "eurofound",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "epale",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "oecd-education",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "die-bonn",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 6,
+    "via": "navigateur"
    },
    {
     "source": "bibb",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 3,
+    "via": "navigateur"
    },
    {
     "source": "nvl",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "cipd",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "inapp",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 0,
+    "via": "navigateur"
    },
    {
     "source": "oci",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 8,
+    "via": "navigateur"
    },
    {
     "source": "iwh",
-    "statut": "non_lu",
-    "erreur": "navigateur non demandé"
+    "statut": "ok",
+    "n": 8,
+    "via": "navigateur"
    }
   ]
  },
@@ -206,18 +225,18 @@
   "l1": {
    "lecteur": "Claude (Anthropic)",
    "modele": "claude-sonnet-5-5",
-   "lus": 54,
+   "lus": 80,
    "anomalies": []
   },
   "l2": {
    "lecteur": "Codex (OpenAI)",
    "modele": "codex gpt-6.2-astra",
-   "lus": 54,
+   "lus": 80,
    "anomalies": []
   }
  },
- "nouveaux": 26,
- "ecartes": 28,
+ "nouveaux": 55,
+ "ecartes": 25,
  "injections_suspectees": [],
- "total_affiches": 26
+ "total_affiches": 61
 }
