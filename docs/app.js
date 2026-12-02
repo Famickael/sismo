@@ -31,7 +31,8 @@ const etat = {
 async function charger() {
   const lire = async (f) => { const r = await fetch(`data/${f}?v=${Date.now().toString(36).slice(0, -3)}`); if (!r.ok) throw new Error(f); return r.json(); };
   try {
-    const [s, a, i, t] = await Promise.all([lire('signaux.json'), lire('axes.json').catch(() => ({ axes: {} })), lire('etat.json').catch(() => ({})), lire('taxonomie.json')]);
+    const [s, a, i, t, y] = await Promise.all([lire('signaux.json'), lire('axes.json').catch(() => ({ axes: {} })), lire('etat.json').catch(() => ({})), lire('taxonomie.json'), lire('syntheses.json').catch(() => null)]);
+    etat.syntheses = y;
     etat.signaux = s.signaux || []; etat.sujets = s.sujets || {}; etat.axes = a.axes || {}; etat.axesInfo = a; etat.info = i; etat.taxo = t;
   } catch (e) {
     $('#maj').textContent = 'Données indisponibles pour le moment.';
@@ -49,7 +50,9 @@ async function charger() {
   construireFiltres();
   construireAxes();
   construireJournal();
+  construireSynthese();
   appliquer();
+  majDefil();
 }
 
 /* ---------------- Filtres ---------------- */
@@ -408,7 +411,7 @@ function morph(de, vers, contenu = null) {
 }
 
 const RAYON_PANNEAU = { gauche: '0 28px 8px 0', droite: '28px 0 0 8px' };
-const accent = (n) => (n.classList.contains('accent-rose') ? '#FF0451' : n.classList.contains('signal') ? '#282F69' : '#111156');
+const accent = (n) => getComputedStyle(n).getPropertyValue('--accent').trim() || '#111156';
 function formePanneau(p, cote) {
   const r = p.getBoundingClientRect();
   return { rect: r, rayon: estTelephone() ? '24px 24px 0 0' : RAYON_PANNEAU[cote], fond: '#FFFFFF', tete: p.querySelector('.panneau-tete').offsetHeight, teinte: accent(p) };
@@ -525,8 +528,7 @@ function majLanguettes() {
     presentes.delete(id);
   }
   presentes.forEach((id) => $(`[data-panneau="${id}"]`, zone)?.remove());
-  for (const z of $$('.languettes')) z.classList.toggle('jointe', !!$('[aria-expanded="true"]', z));
-}
+  }
 
 function initPanneau(p, id) {
   p.querySelector('.fermer').addEventListener('click', () => fermer(id));
@@ -701,27 +703,40 @@ function progression(lib, val, seuil) {
   barre.firstChild.style.width = `${Math.min(100, (val / seuil) * 100)}%`;
   return el('div', { class: `mesure${val >= seuil ? ' atteint' : ''}` }, [el('span', { text: lib }), barre, el('strong', { text: `${val}/${seuil}` })]);
 }
+const ETAPES = [
+  { cle: 'sujet', nom: 'Sujet', def: 'Ce dont parle un signal, résumé par une clé (par exemple « AFEST en TPE »). Chaque signal a un sujet ; les signaux qui partagent le même sujet sont regroupés.' },
+  { cle: 'surveille', nom: 'À surveiller', def: 'Un sujet qui revient : une pépite, ou 2 sources indépendantes en 30 jours, ou 3 en 90 jours. Rien n\'est encore établi.' },
+  { cle: 'emergent', nom: 'Tendance émergente', def: 'Au moins 5 signaux issus d\'au moins 3 sources indépendantes en 30 jours.' },
+  { cle: 'etabli', nom: 'Tendance établie', def: 'Une tendance émergente qui tient 4 lundis de suite, avec des signaux nouveaux sur au moins 2 semaines.' },
+  { cle: 'archive', nom: 'Archivée', def: 'Repassée sous le seuil pendant 90 jours. Elle revient si le seuil est de nouveau atteint.' },
+];
 function construireAxes() {
   const c = $('#corps-sujets');
   const ordre = { etabli: 0, emergent: 1, surveille: 2, archive: 3 };
-  const lib = { etabli: 'axe établi', emergent: 'axe émergent', surveille: 'à surveiller', archive: 'archivé' };
+  const lib = Object.fromEntries(ETAPES.map((e) => [e.cle, e.nom]));
   const liste = Object.entries(etat.axes).sort((a, b) => ordre[a[1].statut] - ordre[b[1].statut] || (b[1].n30 || 0) - (a[1].n30 || 0));
   const actifs = liste.filter(([, a]) => a.statut !== 'archive').length;
   const cpt = $('#compteur-sujets'); cpt.hidden = !actifs; cpt.textContent = actifs;
+  const nb = (k) => (k === 'sujet' ? Object.keys(etat.sujets || {}).length || new Set(etat.signaux.map((s) => s.sujet_cle)).size : liste.filter(([, a]) => a.statut === k).length);
   c.replaceChildren(
-    el('p', { class: 'intro-sujets', text: 'Les thèmes qui reviennent dans plusieurs sources indépendantes. Un sujet passe « à surveiller », puis devient un axe émergent (5 signaux de 3 origines en 30 jours), puis un axe établi s\'il tient 4 semaines.' }),
-    el('p', { class: 'note', text: `Dernière révision : ${etat.axesInfo?.revise_le ? dateFr(etat.axesInfo.revise_le) : 'aucune'}. Les sujets ne sont révisés que le lundi, pour rester stables.` }),
+    el('p', { class: 'intro-sujets', text: 'Un sujet devient une tendance quand plusieurs sources indépendantes en parlent, et le reste dans la durée. Quatre étapes, du plus fragile au plus solide :' }),
+    el('ol', { class: 'echelle' }, ETAPES.map((e) => el('li', { class: e.cle }, [
+      el('span', { class: 'echelle-nb', text: String(nb(e.cle)) }),
+      el('span', {}, [el('strong', { text: e.nom }), el('span', { text: e.def })]),
+    ]))),
+    el('p', { class: 'note', text: `Une source indépendante est un site éditorial : toutes les éditions d'un même média comptent pour une. Dernière révision : ${etat.axesInfo?.revise_le ? dateFr(etat.axesInfo.revise_le) : 'aucune'} ; les tendances ne sont révisées que le lundi, pour rester stables.` }),
   );
-  if (!liste.length) c.append(el('p', { class: 'note', text: 'Aucun sujet pour l\'instant.' }));
+  if (!liste.length) c.append(el('p', { class: 'note', text: 'Aucun sujet à surveiller pour l\'instant.' }));
   for (const [cle, a] of liste) {
     const ids = new Set(a.historique.flatMap((h) => h.signaux || []));
     const sigs = etat.signaux.filter((s) => s.axe === cle || ids.has(s.id)).sort((x, y) => y.importance - x.importance);
     c.append(el('section', { class: `axe-carte ${a.statut}` }, [
       el('div', { class: 'axe-haut' }, [el('span', { class: `statut ${a.statut}`, text: lib[a.statut] }), el('span', { class: 'note', text: `suivi depuis le ${dateFr(a.cree_le)}` })]),
       el('h3', { text: a.libelle }),
+      el('p', { class: 'note', text: 'Vers une tendance émergente :' }),
       el('div', { class: 'mesures' }, [
         progression('Signaux (30 j)', a.n30 || 0, 5),
-        progression('Origines (30 j)', a.origines30 || 0, 3),
+        progression('Sources (30 j)', a.origines30 || 0, 3),
       ]),
       sigs.length ? el('ul', { class: 'meme-sujet' }, sigs.map((s) => el('li', {}, [el('button', { type: 'button', text: s.titre_fr, onclick: (e) => { e.stopPropagation(); ouvrirSignal(s.id); } })]))) : null,
       el('details', { class: 'axe-historique' }, [
@@ -732,26 +747,62 @@ function construireAxes() {
   }
 }
 
+/* ---------------- Synthèse par thématique ---------------- */
+function construireSynthese() {
+  const c = $('#corps-synthese'), y = etat.syntheses;
+  if (!y || !Object.keys(y.syntheses || {}).length) { c.replaceChildren(el('p', { class: 'note', text: 'Pas encore de synthèse.' })); return; }
+  const champs = Object.keys(etat.taxo.champ || {}).filter((k) => y.syntheses[k]);
+  const zone = el('div', { class: 'synthese' });
+  const puces = el('div', { class: 'puces-themes', role: 'group', 'aria-label': 'Thématique' });
+  const montrer = (k) => {
+    $$('button', puces).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === k)));
+    const x = y.syntheses[k], parId = new Map(etat.signaux.map((s) => [s.id, s]));
+    zone.replaceChildren(
+      el('h3', { text: x.titre }),
+      el('p', { class: 'synthese-resume', text: x.resume }),
+      el('ol', { class: 'synthese-points' }, x.points.map((pt) => el('li', {}, [
+        el('span', { class: `nature ${pt.nature}`, text: pt.nature === 'innovation' ? 'Innovation' : 'Connaissance nouvelle' }),
+        el('p', { text: pt.idee }),
+        el('ul', { class: 'meme-sujet' }, pt.signaux.filter((i) => parId.has(i)).map((i) => el('li', {}, [
+          el('button', { type: 'button', text: parId.get(i).titre_fr, onclick: (e) => { e.stopPropagation(); ouvrirSignal(i); } }),
+        ]))),
+      ]))),
+      x.limites ? el('p', { class: 'synthese-limites' }, [el('strong', { text: 'Limites : ' }), x.limites]) : null,
+      el('p', { class: 'note', text: `${x.nb_signaux} signaux innovants ou à instruire, d'importance 50 ou plus, sur ${y.fenetre_jours} jours. Rédigé le ${dateFr(y.date)} par Claude (${y.modele}) à partir des seuls signaux cités : à vérifier dans les sources.` }),
+    );
+  };
+  for (const k of champs) {
+    const b = el('button', { type: 'button', 'data-theme': k, text: etat.taxo.champ[k].libelle, onclick: (e) => { e.stopPropagation(); montrer(k); } });
+    b.style.setProperty('--teinte', etat.taxo.champ[k].couleur);
+    puces.append(b);
+  }
+  c.replaceChildren(
+    el('p', { class: 'intro-sujets', text: 'Ce qui est innovant dans chaque thématique, à partir des signaux du mois. Chaque idée dit s\'il s\'agit d\'une innovation (une pratique qui change) ou d\'une connaissance nouvelle (un résultat qui éclaire les pratiques), et renvoie aux signaux.' }),
+    puces, zone,
+  );
+  montrer(champs[0]);
+}
+
 function construireJournal() {
-  const i = etat.info, c = $('#methode-journal');
+  const i = etat.info, c = $('#corps-journal');
   if (!i.date) { c.replaceChildren(el('p', { text: 'Pas encore de passe.' })); return; }
   const r = i.recolte || {}, l = i.lectures || {};
   c.replaceChildren(
     el('h3', { text: `Passe du ${dateFr(i.date)}` }),
     el('ul', {}, [
-      el('li', { text: `Récolte : ${r.elements} éléments nouveaux, ${r.sources_ok} sources lues sur ${r.sources}${r.navigateur ? ', navigateur cloisonné compris' : ', sans le navigateur cloisonné'}.` }),
+      el('li', { text: `Récolte : ${r.elements} éléments nouveaux, ${r.sources_ok} sources lues sur ${r.sources}.` }),
       el('li', { text: `Lecture 1 (${l.l1?.lecteur || 'Claude'}${l.l1?.modele ? `, ${l.l1.modele}` : ''}) : ${l.l1?.lus ?? 0} signaux lus.` }),
       el('li', { text: `Lecture 2 (${l.l2?.lecteur || 'Codex'}${l.l2?.modele ? `, ${l.l2.modele}` : ''}) : ${l.l2?.lus ?? 0} signaux lus.` }),
-      el('li', { text: `Consolidation : ${i.nouveaux} nouveaux signaux retenus, ${i.ecartes} écartés (hors périmètre ou douteux), ${i.total_affiches} affichés.` }),
-      el('li', { text: `Injections d'instructions suspectées : ${(i.injections_suspectees || []).length}.` }),
+      el('li', { text: `Résultat : ${i.nouveaux} nouveaux signaux retenus, ${i.ecartes} écartés (hors périmètre ou douteux), ${i.total_affiches} affichés.` }),
+      etat.syntheses?.date ? el('li', { text: `Synthèse par thématique : rédigée le ${dateFr(etat.syntheses.date)}.` }) : null,
     ]),
   );
-  const echecs = (r.journal || []).filter((j) => j.statut !== 'ok');
+  const echecs = [...new Map((r.journal || []).filter((j) => j.statut !== 'ok').map((j) => [j.source, j])).values()];
   if (echecs.length) {
-    c.append(el('h3', { text: 'Sources non lues aujourd\'hui' }), el('ul', {}, echecs.map((j) => el('li', { text: `${j.source} : ${j.statut === 'non_lu' ? 'réservée au navigateur cloisonné' : 'échec de lecture'}` }))));
+    c.append(el('h3', { text: 'Sources non lues aujourd\'hui' }), el('ul', {}, echecs.map((j) => el('li', { text: `${j.source} : ${j.statut === 'non_lu' ? 'lue seulement quand la récolte en ligne fonctionne' : 'échec de lecture'}` }))));
   }
   if ((i.injections_suspectees || []).length) {
-    c.append(el('h3', { text: 'Pages écartées pour texte suspect' }), el('ul', {}, i.injections_suspectees.map((x) => el('li', { text: x.source }))));
+    c.append(el('p', { class: 'note', text: `${i.injections_suspectees.length} page(s) écartée(s) parce que leur texte s'adressait à une IA.` }));
   }
 }
 
@@ -796,11 +847,21 @@ function initOnglets() {
   });
 }
 
+/* ---------------- Indicateur de défilement ---------------- */
+function majDefil() {
+  const m = $('#mosaique'), d = $('#defil');
+  if (!m || !d) return;
+  const total = m.scrollWidth, vu = m.clientWidth;
+  d.hidden = total <= vu + 2;
+  d.style.left = `${(m.scrollLeft / total) * 100}%`;
+  d.style.width = `${(vu / total) * 100}%`;
+}
+
 /* ---------------- Démarrage ---------------- */
 function init() {
   initAcces();
   initOnglets();
-  for (const id of ['filtres', 'sujets', 'methode', 'accessibilite']) initPanneau(elPanneau(id), id);
+  for (const id of ['filtres', 'sujets', 'synthese', 'methode', 'journal', 'accessibilite']) initPanneau(elPanneau(id), id);
   $$('#languettes-gauche .languette').forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation();
     const id = b.dataset.panneau;
@@ -817,7 +878,9 @@ function init() {
     if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === 'f') ouvrirPanneau('filtres');
-    else if (k === 's') ouvrirPanneau('sujets');
+    else if (k === 't') ouvrirPanneau('sujets');
+    else if (k === 's') ouvrirPanneau('synthese');
+    else if (k === 'j') ouvrirPanneau('journal');
     else if (k === 'm') ouvrirPanneau('methode');
     else if (k === 'a') ouvrirPanneau('accessibilite');
     else if (e.key === 'Escape') { const id = panneaux.ouvert.droite || panneaux.ouvert.gauche; if (id) reduire(id); }
@@ -831,8 +894,15 @@ function init() {
   $('#mosaique').addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.currentTarget.scrollLeft += e.deltaY; e.preventDefault(); }
   }, { passive: false });
+  $('#mosaique').addEventListener('scroll', majDefil, { passive: true });
+  new MutationObserver(() => requestAnimationFrame(majDefil)).observe($('#mosaique'), { childList: true, subtree: true });
+  // Un clic sur l'axe d'importance amène la mosaïque à cet endroit.
+  $('.axe-importance .fleche').addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect(), m = $('#mosaique');
+    m.scrollTo({ left: ((e.clientX - r.left) / r.width) * m.scrollWidth - m.clientWidth / 2, behavior: document.documentElement.classList.contains('sans-animation') ? 'auto' : 'smooth' });
+  });
   let attente;
-  addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(dessiner, 120); });
+  addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(() => { dessiner(); majDefil(); }, 120); });
   charger();
 }
 init();

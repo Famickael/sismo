@@ -14,6 +14,7 @@ Le cahier des charges complet est dans [CLAUDE.md](CLAUDE.md). La page elle-mêm
 | Lecture 1 | Mac mini, 7 h 07 | Claude Sonnet traduit, résume, classe et note chaque signal, sans aucun outil. |
 | Lecture 2 | Mac mini | Codex note de son côté, en bac à sable lecture seule, sans réseau. |
 | Consolidation | Mac mini | Un script revérifie tout, calcule importance, fiabilité, écho, pépites, axes et historique, puis publie `docs/data/`. |
+| Synthèse | Mac mini | Claude rédige une synthèse par thématique des signaux innovants des 30 derniers jours (`docs/data/syntheses.json`), revalidée par le script. |
 | Page | GitHub Pages | Page statique qui lit `docs/data/`. |
 
 Si la récolte GitHub manque, le Mac mini récolte lui-même (sans navigateur). Si le Mac mini ne publie rien, la page garde les données de la veille et affiche sa date.

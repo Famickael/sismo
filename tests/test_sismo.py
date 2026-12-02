@@ -13,6 +13,7 @@ sys.path.insert(0, str(RACINE / "scripts"))
 import axes  # noqa: E402
 import consolider as c  # noqa: E402
 import recolte as r  # noqa: E402
+import synthese as sy  # noqa: E402
 
 TAXO = json.loads((RACINE / "config" / "taxonomie.json").read_text())
 SCHEMA = json.loads((RACINE / "config" / "schema_lecture.json").read_text())["properties"]["lectures"]["items"]
@@ -189,3 +190,31 @@ def test_navigateur_domaines_autorises():
     racine = n.domaine_racine("https://www.cereq.fr/publications")
     assert n.autorise("https://www.cereq.fr/x", racine) and not n.autorise("https://pisteur.example/x", racine)
     assert n.domaine_racine("https://dares.travail-emploi.gouv.fr/x") == "travail-emploi.gouv.fr"
+
+
+def test_synthese_valide_les_identifiants_et_nettoie():
+    groupes = {"formation_adultes": [{"id": "a1"}, {"id": "a2"}]}
+    reponse = {"syntheses": [
+        {"theme": "formation_adultes", "titre": "<b>Titre</b>", "resume": "R", "limites": "L", "points": [
+            {"idee": "ok", "nature": "innovation", "signaux": ["a1", "inconnu"]},
+            {"idee": "aucune source valide", "nature": "innovation", "signaux": ["inconnu"]},
+            {"idee": "nature inconnue", "nature": "autre", "signaux": ["a2"]},
+        ]},
+        {"theme": "theme_invente", "titre": "x", "resume": "x", "limites": "x", "points": []},
+    ]}
+    s = sy.valider(reponse, groupes)
+    assert list(s) == ["formation_adultes"]
+    assert s["formation_adultes"]["titre"] == "bTitre/b"
+    assert s["formation_adultes"]["points"] == [{"idee": "ok", "nature": "innovation", "signaux": ["a1"]}]
+
+
+def test_synthese_ne_garde_que_les_signaux_innovants_recents():
+    import datetime as dt
+    taxo = {"champ": {"formation_adultes": {}}}
+    sigs = [
+        {"id": "1", "date_detection": "2026-12-01", "verdict": "rupture", "importance": 70, "fiabilite": 60, "champ": ["formation_adultes"]},
+        {"id": "2", "date_detection": "2026-12-01", "verdict": "deja_connu", "importance": 90, "fiabilite": 60, "champ": ["formation_adultes"]},
+        {"id": "3", "date_detection": "2026-09-01", "verdict": "rupture", "importance": 90, "fiabilite": 60, "champ": ["formation_adultes"]},
+    ]
+    g = sy.themes(sigs, taxo, dt.date(2026, 12, 2))
+    assert [s["id"] for s in g["formation_adultes"]] == ["1"]

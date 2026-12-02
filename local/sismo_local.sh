@@ -67,7 +67,6 @@ principal() {
           || security find-generic-password -s veille-x -a CLAUDE_CODE_OAUTH_TOKEN -w 2>/dev/null) \
     || { echec "jeton Claude absent du trousseau"; return 1; }
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/lire.py claude || echo "Lecture 1 en échec : on continue avec la lecture 2."
-  unset JETON
 
   # 3. Lecture 2 : Codex.
   "$VENV/bin/python" scripts/lire.py codex || echo "Lecture 2 en échec : signaux publiés avec une seule lecture."
@@ -75,7 +74,11 @@ principal() {
   [ -s travail/lecture1.json ] || [ -s travail/lecture2.json ] || { echec "aucune lecture produite"; return 1; }
 
   # 4. Consolidation et publication des données.
-  "$VENV/bin/python" scripts/consolider.py || { echec "consolidation"; return 1; }
+  "$VENV/bin/python" scripts/consolider.py || { echec "consolidation"; unset JETON; return 1; }
+
+  # 5. Synthèse des sujets innovants par thématique (Claude, sans outil) ; en cas d'échec on garde la précédente.
+  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/synthese.py || echo "Synthèse en échec : la précédente est gardée."
+  unset JETON
   if [ "${SISMO_ESSAI:-non}" = "oui" ]; then echo "Essai : ni commit ni push."; return 0; fi
   git add docs/data
   if ! git diff --cached --quiet; then
