@@ -57,3 +57,7 @@ Journaux : `~/Library/Logs/sismo/`. Après 2 échecs dans la journée, une issue
 ## Second avis
 
 La grille de scores, les règles des axes et les sources ont été relues par Codex le 2 décembre 2026 : [docs-avis/avis-codex.md](docs-avis/avis-codex.md). Ce qui a été retenu est intégré au cahier des charges (sections 2 à 4).
+
+## Licence
+
+Code : MIT (`LICENSE`). Données publiées (`docs/data/`, `docs/flux/`) : CC BY 4.0, voir `LICENSE-DONNEES.md`.
