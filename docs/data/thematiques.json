@@ -741,6 +741,26 @@
   "b8cab54845087585": {
    "t": "education-adultes-citoyenne",
    "n": "methode-pedagogique"
+  },
+  "6a1fe78ac8fc9569": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "2624fd87ad46f385": {
+   "t": "organisation-management",
+   "n": "regle-financement"
+  },
+  "95695d34db7e3041": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "2bc965c5df203ac8": {
+   "t": "ingenierie-pedagogique",
+   "n": "simulation-jeu"
+  },
+  "01c5d27dab6a12e9": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
   }
  },
  "evenements": [
