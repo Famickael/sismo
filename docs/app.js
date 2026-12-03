@@ -304,12 +304,12 @@ function majCompteur() {
 }
 
 // Lien vers la page qui explique la logique des trois onglets (système de management de l'innovation).
-// Mickael donnera l'adresse ; tant qu'elle est vide, le « ? » reste caché.
-const LIEN_SMI = '';
+// Page de Sismo (docs/systeme-innovation.html) ; tant que l'adresse est vide, le « ? » reste caché.
+const LIEN_SMI = 'systeme-innovation.html';
 function initOngletsVeille() {
   const g = $('#onglets-veille');
   if (!g) return;
-  const url = LIEN_SMI && lienSur(LIEN_SMI);
+  const url = LIEN_SMI && lienSur(new URL(LIEN_SMI, location.href).href);
   $$('#lien-smi, [data-lien-smi]').forEach((a) => { if (url) { a.href = url; a.hidden = false; } });
   for (const b of $$('button[data-onglet]', g)) {
     b.setAttribute('aria-pressed', String(b.dataset.onglet === etat.onglet));

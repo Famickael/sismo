@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Pourquoi trois onglets · Sismo</title>
+<meta name="description" content="Innovations, Connaissances, Contexte : la logique d'un système de management de l'innovation, appliquée à la veille de Sismo.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+  :root {
+    --marine: #111156; --jaune: #FFD400; --fond: #F4F5F8; --carte: #fff; --texte: #1B1B3A; --doux: #4A4A63; --trait: #D6D8E5;
+    --innov: #FFD400; --conn: #4EB3C5; --ctx: #B9BCD0;
+    --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --titre: Montserrat, "Avenir Next", Avenir, "Century Gothic", "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font-family: var(--police); font-size: 1.0625rem; line-height: 1.6; }
+  a { color: var(--marine); text-underline-offset: .15em; }
+  a:focus-visible { outline: 3px solid var(--marine); outline-offset: 2px; border-radius: 2px; }
+  .lien-evitement { position: absolute; left: -999px; }
+  .lien-evitement:focus { left: 1rem; top: 1rem; background: #fff; padding: .4rem .8rem; z-index: 2; }
+  header { background: var(--marine); color: #fff; }
+  .bandeau { max-width: 52rem; margin: 0 auto; padding: 1.1rem 1.25rem 2.4rem; }
+  .retour { display: inline-block; color: #fff; font-weight: 600; text-decoration: none; padding: .3rem .8rem; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; font-size: .9rem; }
+  .retour:hover { background: rgba(255,255,255,.12); }
+  .retour:focus-visible { outline-color: var(--jaune); }
+  h1 { font-family: var(--titre); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 1.4rem 0 .6rem; }
+  .chapeau { font-size: 1.15rem; max-width: 44rem; margin: 0; color: #E4E5F2; }
+  main { max-width: 52rem; margin: -1.4rem auto 0; padding: 0 1.25rem 3rem; }
+  section { background: var(--carte); border-radius: 14px; padding: 1.4rem 1.5rem; margin-bottom: 1.1rem; box-shadow: 0 1px 2px rgba(17,17,86,.08); }
+  h2 { font-family: var(--titre); font-weight: 700; font-size: 1.3rem; line-height: 1.25; color: var(--marine); margin: 0 0 .7rem; }
+  h3 { font-size: 1.02rem; margin: 1.1rem 0 .3rem; color: var(--marine); }
+  p { margin: 0 0 .75rem; }
+  ul, ol { margin: 0 0 .75rem; padding-left: 1.3rem; }
+  li { margin-bottom: .35rem; }
+  .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: .4rem 0 .6rem; }
+  .onglet { border-radius: 12px; padding: 1rem; border-top: 6px solid; background: #FAFAFD; }
+  .onglet h3 { margin-top: 0; font-family: var(--titre); }
+  .onglet p { margin: 0; font-size: .97rem; }
+  .onglet .question { display: block; margin-top: .5rem; font-weight: 600; color: var(--marine); }
+  .onglet.innov { border-color: var(--innov); }
+  .onglet.conn { border-color: var(--conn); }
+  .onglet.ctx { border-color: var(--ctx); }
+  .definition { border-left: 5px solid var(--jaune); background: #FFFBEA; padding: .9rem 1.1rem; border-radius: 0 10px 10px 0; font-size: 1.08rem; margin: .4rem 0 .9rem; }
+  .definition strong { color: var(--marine); }
+  .chaine { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; counter-reset: etape; }
+  .chaine li { background: #F2F3F8; border-radius: 10px; padding: .7rem .6rem .6rem; font-size: .92rem; line-height: 1.35; margin: 0; position: relative; }
+  .chaine li::before { counter-increment: etape; content: counter(etape); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--marine); color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: .35rem; }
+  .chaine li.ici { background: #FFF4B8; }
+  .chaine strong { display: block; color: var(--marine); }
+  table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--trait); }
+  th { color: var(--marine); font-weight: 700; }
+  thead th { border-bottom: 2px solid var(--marine); }
+  .note { color: var(--doux); font-size: .93rem; }
+  footer { max-width: 52rem; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--doux); font-size: .9rem; }
+  @media (max-width: 720px) {
+    .trois { grid-template-columns: 1fr; }
+    .chaine { grid-template-columns: 1fr 1fr; }
+    section { padding: 1.1rem 1.1rem; }
+    th, td { padding: .5rem .35rem; }
+  }
+</style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header>
+  <div class="bandeau">
+    <a class="retour" href="./">← Revenir à Sismo</a>
+    <h1>Pourquoi trois onglets&nbsp;?</h1>
+    <p class="chapeau">Innovations, Connaissances, Contexte : Sismo range chaque signal comme le ferait une organisation qui pilote son innovation avec méthode. Cette page explique cette logique en quelques minutes.</p>
+  </div>
+</header>
+
+<main id="contenu">
+  <section aria-labelledby="t-smi">
+    <h2 id="t-smi">Un système de management de l'innovation, c'est quoi&nbsp;?</h2>
+    <p>Beaucoup de structures innovent au coup par coup : une bonne idée, une personne motivée, un appel à projets. Un <strong>système de management de l'innovation</strong> organise cela dans la durée. La structure se donne une direction, regarde ce qui change autour d'elle, repère des opportunités, les teste, déploie ce qui marche et apprend de ce qui ne marche pas.</p>
+    <p>Ce n'est pas réservé aux grandes entreprises. Un organisme de formation, une mission locale, une structure d'insertion ou un service RH peuvent s'en inspirer, à leur échelle. Le point de départ est toujours le même : <strong>savoir regarder</strong>. C'est le rôle de la veille, et c'est là que Sismo intervient.</p>
+  </section>
+
+  <section aria-labelledby="t-def">
+    <h2 id="t-def">Ce qu'on appelle une innovation</h2>
+    <p class="definition">Une innovation, c'est <strong>quelque chose de nouveau ou de modifié</strong> qui <strong>crée de la valeur pour quelqu'un</strong>.</p>
+    <p>Trois idées tiennent dans cette phrase :</p>
+    <ul>
+      <li><strong>Nouveau ou modifié.</strong> Pas forcément une invention : une pratique connue ailleurs et adaptée chez soi, pour un nouveau public ou sur un nouveau territoire, est aussi une innovation. Sismo l'appelle un <em>essaimage</em>.</li>
+      <li><strong>Pour quelqu'un.</strong> Une personne accompagnée, un apprenant, un salarié, un employeur, un financeur… La valeur n'est pas toujours de l'argent : du temps gagné, un parcours plus sûr, un geste mieux appris.</li>
+      <li><strong>Une façon de faire, pas un savoir.</strong> Une découverte sur la mémoire n'est pas encore une innovation. Un atelier qui en tire une nouvelle façon d'accompagner en est une, même s'il n'a encore été essayé nulle part.</li>
+    </ul>
+    <p>Ce qui n'est pas nouveau n'est pas une innovation, même si c'est important. Un dispositif connu depuis dix ans, présenté comme neuf, va dans les Connaissances. Une annonce sans changement concret va dans le Contexte.</p>
+  </section>
+
+  <section aria-labelledby="t-trois">
+    <h2 id="t-trois">Trois façons d'être utile</h2>
+    <p>Pour innover, une structure a besoin de trois choses. Elle doit comprendre ce qui change autour d'elle, connaître les besoins des personnes qu'elle sert, et repérer des façons de faire dont elle pourrait s'inspirer. Les trois onglets de Sismo y répondent.</p>
+    <div class="trois">
+      <div class="onglet ctx">
+        <h3>Contexte</h3>
+        <p>Les règles, le marché, les politiques publiques, les financements : ce qui change autour de nous et qu'il faut anticiper.</p>
+        <span class="question">Qu'est-ce qui va changer pour nous ?</span>
+      </div>
+      <div class="onglet conn">
+        <h3>Connaissances</h3>
+        <p>Les études, les données, les découvertes, les concepts : ce qui éclaire les besoins et aide à choisir où agir.</p>
+        <span class="question">Que sait-on des besoins et de ce qui marche ?</span>
+      </div>
+      <div class="onglet innov">
+        <h3>Innovations</h3>
+        <p>Les nouvelles façons de faire, déployées, expérimentées ou seulement proposées : des pistes à transférer chez soi.</p>
+        <span class="question">De quoi pourrions-nous nous inspirer ?</span>
+      </div>
+    </div>
+    <p class="note">Un même sujet peut apparaître dans les trois onglets. Une loi sur l'insertion relève du Contexte, une étude sur ses effets des Connaissances, et un dispositif inventé pour l'appliquer des Innovations.</p>
+  </section>
+
+  <section aria-labelledby="t-chaine">
+    <h2 id="t-chaine">Du signal à l'innovation chez soi</h2>
+    <p>Une démarche d'innovation suit à peu près toujours le même chemin. Sismo travaille sur la première étape et prépare la deuxième. La suite appartient à chaque équipe.</p>
+    <ol class="chaine">
+      <li class="ici"><strong>Repérer</strong>ce qui change et ce qui se fait ailleurs. C'est la veille.</li>
+      <li class="ici"><strong>Choisir</strong>une opportunité qui répond à un besoin réel.</li>
+      <li><strong>Concevoir</strong>sa propre version, adaptée à son public.</li>
+      <li><strong>Tester</strong>à petite échelle, mesurer, ajuster.</li>
+      <li><strong>Déployer</strong>ce qui marche, et partager ce qu'on a appris.</li>
+    </ol>
+    <p>C'est pourquoi chaque fiche d'innovation se termine par <strong>« Et chez nous ? »</strong> : quels publics ou partenaires sont concernés, ce qu'il faut réunir pour s'en inspirer, et la question qu'une équipe devrait se poser avant de se lancer.</p>
+  </section>
+
+  <section aria-labelledby="t-fiche">
+    <h2 id="t-fiche">Lire une fiche d'innovation</h2>
+    <table>
+      <thead><tr><th scope="col">Dans la fiche</th><th scope="col">Ce que cela veut dire</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Qu'est-ce qui est nouveau ?</th><td>Le changement concret, et par rapport à quelle pratique habituelle.</td></tr>
+        <tr><th scope="row">Quelle valeur, pour qui ?</th><td>Le bénéfice, et la personne qui en profite. Un bénéfice seulement attendu est présenté comme tel.</td></tr>
+        <tr><th scope="row">Mis en œuvre où ?</th><td>Où, par qui, depuis quand. Pour une idée : « Pas encore essayée ».</td></tr>
+        <tr><th scope="row">Et chez nous ?</th><td>Ce qu'il faudrait pour s'en inspirer, et une question à se poser.</td></tr>
+        <tr><th scope="row">Maturité</th><td><strong>Idée</strong> : proposée, pas encore essayée. <strong>Expérimentation</strong> : testée quelque part. <strong>Déployée</strong> : un usage durable attesté.</td></tr>
+        <tr><th scope="row">Degré</th><td><strong>Amélioration</strong> d'une façon de faire, <strong>rupture</strong> qui la change en profondeur, ou <strong>essaimage</strong> d'une pratique éprouvée ailleurs.</td></tr>
+        <tr><th scope="row">Type</th><td>Méthode, dispositif, outil, organisation, métier ou fonction, service, financement.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="t-limites">
+    <h2 id="t-limites">Ce que Sismo ne fait pas</h2>
+    <ul>
+      <li>Sismo <strong>ne juge pas à votre place</strong>. Deux intelligences artificielles lisent chaque signal et le qualifient, avec des règles publiques. Leurs avis restent visibles dans la fiche, y compris quand elles ne sont pas d'accord.</li>
+      <li>Une innovation repérée n'est <strong>pas une recommandation</strong>. La preuve est souvent mince : un dispositif de terrain est rarement évalué. La fiabilité de la source est indiquée, mais elle pèse peu dans le classement des innovations, pour ne pas écarter ce qui vient du terrain.</li>
+      <li>La décision d'innover, et la manière de le faire, reviennent à chaque équipe, avec les personnes concernées.</li>
+    </ul>
+    <p class="note">Les règles complètes de lecture, de notation et de classement sont décrites dans la page « Fonctionnement » de Sismo.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="./">← Revenir à Sismo</a></p>
+</footer>
+</body>
+</html>
