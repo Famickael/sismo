@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Sismo : veille quotidienne sur l'innovation en formation des adultes, accompagnement et travail. Chaque actualité est un carreau, sa couleur dit sa thématique, sa taille son importance.">
+<meta name="description" content="Sismo : veille quotidienne sur l'innovation en formation des adultes, accompagnement et travail. Chaque actualité est un carreau, sa couleur dit sa thématique, sa taille son importance et son potentiel d'innovation.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
@@ -25,14 +25,14 @@
     <p class="sous-titre">Détecter les tendances émergentes</p>
   </div>
   <ul class="legende" aria-label="Légende">
-    <li tabindex="0" aria-describedby="bulle-taille"><span class="leg-taille" aria-hidden="true"></span>Taille : importance
-      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Importance (0 à 100)</strong> Chaque carreau est une actualité ; la couleur dit sa thématique de travail. L'importance mesure l'enjeu : ampleur, profondeur du changement, nouveauté réelle, proximité (France, Europe, Canada d'abord) et transférabilité aux entreprises de proximité. Plus le carreau est grand et à gauche, plus l'enjeu est fort.</span></li>
+    <li tabindex="0" aria-describedby="bulle-taille"><span class="leg-taille" aria-hidden="true"></span>Taille : importance et potentiel
+      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Importance et potentiel d'innovation (0 à 100)</strong> Chaque carreau est une actualité ; la couleur dit sa thématique de travail. La taille réunit l'enjeu (importance) et le caractère innovant : nouveauté, intensité de l'innovation, transférabilité aux entreprises de proximité. Une étude ou un chiffre pèse moins qu'une innovation de même note. Trois tailles : grand, large, simple. Les actualités à faible impact sont masquées (Filtres pour les afficher).</span></li>
     <li tabindex="0" aria-describedby="bulle-fiab"><span class="c-jauge niveau-3" aria-hidden="true"><span class="plein"></span><span class="plein"></span><span class="plein"></span><span></span><span></span></span>Fiabilité
       <span class="bulle" role="tooltip" id="bulle-fiab"><strong>Fiabilité (0 à 100), en 5 barres</strong> La solidité de la preuve : qui publie, si la méthode permet d'affirmer ce qui est affirmé, si le protocole et les limites sont exposés. Une barre = 20 points. Barres orange : preuve faible.</span></li>
     <li tabindex="0" aria-describedby="bulle-liens"><svg class="i-pile" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 12h12M8 16h8"/></svg><svg class="i-onde" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Liens et écho
       <span class="bulle" role="tooltip" id="bulle-liens"><strong>En lien, écho</strong> La pile : le nombre d'actualités en lien (même sujet, ou même thématique et même nature d'innovation), listées dans la carte. L'onde : le nombre de sources indépendantes qui parlent du même sujet sur 30 jours ; un écho faible signale souvent un signal faible.</span></li>
     <li tabindex="0" aria-describedby="bulle-pepite"><span class="leg-pepite" aria-hidden="true"></span>Pépite
-      <span class="bulle" role="tooltip" id="bulle-pepite"><strong>Pépite</strong> Une actualité à fort potentiel d'innovation (60 ou plus sur 100), encore peu relayée (une ou deux sources) : un signal faible singulier, celui que Sismo cherche. Repérée par le quart d'anneau jaune en fond de carreau. L'étiquette « Fort potentiel » marque les autres actualités au-dessus du seuil. Repérée par un quart d'anneau jaune.</span></li>
+      <span class="bulle" role="tooltip" id="bulle-pepite"><strong>Pépite</strong> Une actualité qui sort de l'ordinaire, même parmi les innovations : elle ouvre un angle neuf sur l'année, annonce une thématique qui émerge ou propose une approche singulière. Claude en choisit chaque jour au plus huit ; la carte dit pourquoi. Repérée par le quart d'anneau jaune en fond de carreau.</span></li>
   </ul>
   <p class="maj" id="maj" aria-live="polite">Chargement…</p>
 </header>
@@ -117,11 +117,11 @@
       <p>Chaque signal est décrit sur trois dimensions qui ne se confondent pas : le <strong>champ</strong> (à qui et à quoi cela sert), le <strong>domaine</strong> de connaissance (le mécanisme étudié) et l'<strong>objet</strong> (le moyen qui fait varier la pratique). La charge cognitive est un domaine ; un outil d'IA est un objet.</p>
       <h3>Lire un carreau</h3>
       <ul>
-        <li><strong>Taille</strong> : l'importance, c'est-à-dire l'enjeu du sujet. <strong>Place</strong> : le temps. Les actualités les plus récentes sont à gauche ; en faisant défiler vers la droite, on remonte le temps.</li>
+        <li><strong>Taille</strong> : l'importance et le potentiel d'innovation réunis ; les actualités à faible impact sont masquées. <strong>Place</strong> : le temps. Les actualités les plus récentes sont à gauche ; en faisant défiler vers la droite, on remonte le temps.</li>
         <li><strong>Étiquettes</strong> (en haut à gauche) : le champ d'application principal, puis le verdict d'innovation, ou « Éclairage » et « Contexte » pour ce qui n'est pas une innovation. Cliquer sur une étiquette ne garde que les signaux qui la portent ; recliquer l'enlève.</li>
         <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
         <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
-        <li><strong>Pépite</strong> (anneau jaune dans le coin) : important, fiable, mais encore peu relayé.</li>
+        <li><strong>Pépite</strong> (quart d'anneau jaune dans le coin) : un sujet qui sort de l'ordinaire, même parmi les innovations ; à chercher quand on veut une idée neuve.</li>
         <li><strong>Épingle</strong> (en haut à droite) : range le signal dans le dock, en bas de l'écran, pour le lire plus tard.</li>
         <li><strong>Fenêtres</strong> : un signal ouvert est une fenêtre qu'on déplace par sa barre de titre, qu'on réduit dans le dock ou qu'on ferme.</li>
         <li><strong>Sismographe</strong> (à droite) : il annonce d'abord les filtres sur lesquels il va porter, puis enregistre les actualités des 60 derniers jours, une ligne par thématique. Chaque actualité y fait une oscillation, d'autant plus ample qu'elle est importante ; les actualités à fort potentiel d'innovation font un pic, qu'on peut ouvrir pour savoir pourquoi. Il marque l'apparition d'une nouvelle thématique ou d'une nouvelle nature d'innovation. Une seconde vue montre la carte des sujets et les prémices.</li>
@@ -145,7 +145,7 @@
       <h3>Limites</h3>
       <ul>
         <li>Les notes sont produites par des IA à partir d'un résumé ou d'un extrait : elles aident à trier, elles ne remplacent pas la lecture de la source.</li>
-        <li>Les sources suivies ne couvrent pas tout ; une pépite est « peu relayée dans les sources suivies », pas forcément ailleurs.</li>
+        <li>Les sources suivies ne couvrent pas tout ; une pépite « sort de l'ordinaire » au regard de ces sources, pas forcément ailleurs. Elle est choisie par Claude : c'est un jugement, à vérifier.</li>
         <li>Pendant les 30 premiers jours de Sismo, l'écho est provisoire.</li>
       </ul>
           <h3>Vie privée</h3>
@@ -194,16 +194,16 @@
         <li>Pertinence : le signal est gardé si au moins une lecture le juge dans le périmètre, avec la mention « pertinence discutée ».</li>
       </ul>
       <p>L'accord des deux lectures sur un même texte n'est pas une preuve de plus : la fiabilité ne monte pas pour autant.</p>
-      <h3>Le potentiel d'innovation</h3>
-      <p>Pour chaque actualité, sur 100 : 40 % importance, 25 % nouveauté (note des lectures, sur 5), 20 % intensité (rupture 1 ; amélioration 0,7 ; innovation à instruire 0,5 ; connaissance nouvelle 0,4 ; déjà connu ou contexte 0,1 ; effet d'annonce 0), 15 % transférabilité aux entreprises de proximité (sur 5). À partir de 60, c'est un <strong>fort potentiel</strong> et un pic au sismographe, sauf si la preuve est faible (fiabilité sous 40) ou s'il s'agit d'un élément de contexte. Le seuil sera revu quand les sources de pratique auront enrichi la veille.</p>
+      <h3>Importance et potentiel d'innovation (la taille)</h3>
+      <p>Pour chaque actualité, sur 100 : 35 % importance, 20 % nouveauté (note des lectures, sur 5), 30 % intensité (rupture 1 ; amélioration 0,7 ; innovation à instruire 0,5 ; connaissance nouvelle 0,4 ; déjà connu 0,1 ; effet d'annonce 0), 15 % transférabilité aux entreprises de proximité (sur 5). Une connaissance (étude, chiffre) compte pour 70 % : Sismo met d'abord en avant ce qui change les pratiques. Carreau grand à partir de 55 (et pic au sismographe si la preuve n'est pas faible), large à partir de 47, simple en dessous ; sous 38, l'actualité est jugée à faible impact et masquée par défaut.</p>
       <h3>La pépite</h3>
-      <p>Une actualité à fort potentiel d'innovation et encore peu relayée : une ou deux sources indépendantes parlent de son sujet sur 30 jours. C'est le signal faible singulier que Sismo cherche.</p>
+      <p>Chaque jour, Claude relit les actualités de l'année (hors contexte) et choisit au plus huit pépites : celles qui sortent de l'ordinaire, même parmi les innovations (un angle neuf sur l'année, une thématique qui émerge, une approche singulière et transposable). Une étude solide ou une innovation attendue n'en est pas une. Il dit en une phrase l'angle neuf, affiché dans la carte. Même cloisonnement que les lectures : Claude n'a aucun outil, et sa réponse est revérifiée.</p>
       <h3>Thématiques et natures d'innovation</h3>
       <p>Les thématiques de travail (par exemple « Accompagnement vers l'emploi ») et les natures d'innovation (par exemple « IA et automatisation », « Dispositif d'accompagnement ») sont proposées par Claude à partir des actualités, et revues chaque lundi. Chaque actualité reçoit une thématique et une nature. Une nouvelle thématique n'apparaît que si plusieurs actualités ne trouvent pas leur place ailleurs : le sismographe la signale, comme l'apparition d'une nouvelle nature.</p>
       <h3>Les tendances</h3>
       <p>Pour chaque thématique, Claude résume les grands mouvements du mois à partir des actualités innovantes, à instruire ou éclairantes d'importance 50 ou plus, en citant les actualités sur lesquelles il s'appuie.</p>
-      <h3>La taille des carreaux</h3>
-      <p>Les carreaux sont rangés par date de publication, de la plus récente (à gauche) à la plus ancienne (à droite) ; les dates visibles s'affichent sous la mosaïque. La surface d'un carreau est divisée par deux chaque fois que l'importance perd 8 points : un signal à 70 a un carreau deux fois plus grand qu'un signal à 62.</p>
+      <h3>La place des carreaux</h3>
+      <p>Les carreaux sont rangés par date de publication, de la plus récente (à gauche) à la plus ancienne (à droite), sur une grille régulière : chacun prend la première place libre. Les dates visibles s'affichent sous la mosaïque.</p>
       <h3>Le sismographe et ses prémices</h3>
       <p>Le sismographe porte sur les signaux retenus par vos filtres. Il place chaque signal à sa date de publication (sinon de détection) sur 60 jours, regroupe les signaux par sujet et estime, pour chaque sujet qui n'est pas déjà une tendance établie, un <strong>potentiel</strong> sur 100 :</p>
       <ul>
@@ -341,7 +341,7 @@
   <ul class="sismo-legende" id="sismo-legende" aria-label="Légende du sismographe" hidden>
     <li data-vue="sismogramme"><span class="lg-voie" aria-hidden="true"></span>Une ligne par thématique ; une oscillation par actualité, d'autant plus ample qu'elle est importante</li>
     <li data-vue="sismogramme"><span class="lg-pic" aria-hidden="true"></span>Pic : fort potentiel d'innovation (cliquer pour savoir pourquoi)</li>
-    <li data-vue="sismogramme"><span class="lg-pepite" aria-hidden="true"></span>Pépite : fort potentiel, encore peu relayé</li>
+    <li data-vue="sismogramme"><span class="lg-pepite" aria-hidden="true"></span>Pépite : sort de l'ordinaire</li>
     <li data-vue="sismogramme"><span class="lg-evt" aria-hidden="true"></span>Repère : nouvelle thématique ou nouvelle nature d'innovation</li>
     <li data-vue="carte"><span class="lg-epi" aria-hidden="true"></span>Épicentre : un sujet ; taille = magnitude (importance moyenne, nombre d'actualités et de sources)</li>
     <li data-vue="carte"><span class="lg-rang" aria-hidden="true">1</span>Prémice repérée, par rang de potentiel</li>

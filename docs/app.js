@@ -75,8 +75,8 @@ const libNature = (k) => etat.natures?.[k]?.libelle || '';
 // Potentiel d'innovation d'une actualité (sur 100) : ce qui peut transformer les pratiques.
 // 40 % importance, 25 % nouveauté, 20 % intensité, 15 % transférabilité aux entreprises de proximité.
 const SEUIL_FORT = 55;   // pic au sismographe
-const SEUIL_FAIBLE = 35;
-const SEUIL_LARGE = 45;  // carreau large dans la mosaïque // en dessous : faible impact, masqué par défaut (sauf pépite)
+const SEUIL_FAIBLE = 38; // en dessous : faible impact, masqué par défaut (sauf pépite)
+const SEUIL_LARGE = 47;  // carreau large dans la mosaïque
 const INTENSITE = { rupture: 1, amelioration: 0.7, a_instruire: 0.5, deja_connu: 0.1, effet_annonce: 0 };
 const LIB_INTENSITE = { rupture: 'rupture', amelioration: 'amélioration', a_instruire: 'innovation à instruire', deja_connu: 'déjà connu', effet_annonce: 'effet d\'annonce' };
 function noteLectures(s, k) {
@@ -90,10 +90,10 @@ function potentielDe(s) {
   const transf = noteLectures(s, 'transferabilite') ?? 2.5;
   const intens = nature === 'innovation' ? (INTENSITE[s.verdict] ?? 0.4) : nature === 'connaissance' ? 0.4 : 0.1;
   const libIntens = nature === 'innovation' ? (LIB_INTENSITE[s.verdict] || 'innovation') : nature === 'connaissance' ? 'connaissance nouvelle' : 'élément de contexte';
-  // Taille du carreau = importance et potentiel d'innovation réunis ; une connaissance (étude, chiffre) pèse 80 %
+  // Taille du carreau = importance et potentiel d'innovation réunis ; une connaissance (étude, chiffre) pèse 70 %
   // d'une innovation de même note : Sismo met d'abord en avant ce qui change les pratiques.
   const brut = 100 * (0.35 * s.importance / 100 + 0.2 * Math.min(5, nouv) / 5 + 0.3 * intens + 0.15 * Math.min(5, transf) / 5);
-  const facteur = nature === 'connaissance' ? 0.8 : 1;
+  const facteur = nature === 'connaissance' ? 0.7 : 1;
   const valeur = Math.round(brut * facteur);
   const fort = valeur >= SEUIL_FORT && s.fiabilite >= 40 && nature !== 'contexte';
   const pep = etat.pepites?.[s.id];
@@ -399,10 +399,9 @@ function dessiner() {
   liste.classList.toggle('fil', fil);
   $('.axe-importance').hidden = modeListe || fil;
   if (modeListe || fil) {
-    const rang = new Map([...etat.visibles].sort((a, b) => b.importance - a.importance).map((s, i) => [s, i]));
     const items = etat.visibles.map((s) => {
-      const w = caseCarreau(s), i = rang.get(s);
-      w.firstChild.classList.add(!fil ? 't-l' : i < 3 ? 'f-une' : i < 10 ? 'f-moyen' : 'f-compact');
+      const w = caseCarreau(s), [lg, ht] = tailleGrille(s);
+      w.firstChild.classList.add(!fil ? 't-l' : ht === 2 ? 'f-une' : lg === 2 ? 'f-moyen' : 'f-compact');
       return el('li', {}, [w]);
     });
     if (fil && items.length) items.unshift(el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: 'Les plus récentes d\u2019abord, en grand les plus importantes' }));
@@ -782,7 +781,7 @@ function explicationPotentiel(s) {
       el('li', { text: `Nouveauté ${p.nouv.toFixed(1)}/5 (20 %)` }),
       el('li', { text: `Intensité : ${p.libIntens} (30 %)` }),
       el('li', { text: `Transférabilité aux entreprises de proximité ${p.transf.toFixed(1)}/5 (15 %)` }),
-      p.facteur < 1 ? el('li', { text: 'Connaissance plutôt qu\'innovation : compte pour 80 %' }) : null,
+      p.facteur < 1 ? el('li', { text: 'Connaissance plutôt qu\'innovation : compte pour 70 %' }) : null,
     ]),
     p.faible && !p.pepite ? el('p', { class: 'note', text: 'Faible impact : masquée par défaut (Filtres, « Inclure les actualités à faible impact »).' }) : null,
     s.fiabilite < 40 ? el('p', { class: 'note', text: 'Preuve faible (fiabilité sous 40) : pas de pic au sismographe tant que ce n\'est pas confirmé.' }) : null,
