@@ -204,11 +204,33 @@ def test_prefiltre():
 
 
 def test_navigateur_domaines_autorises():
-    pytest.importorskip("playwright")
     import navigateur as n
     racine = n.domaine_racine("https://www.cereq.fr/publications")
     assert n.autorise("https://www.cereq.fr/x", racine) and not n.autorise("https://pisteur.example/x", racine)
     assert n.domaine_racine("https://dares.travail-emploi.gouv.fr/x") == "travail-emploi.gouv.fr"
+
+
+def test_navigateur_ne_garde_que_les_articles():
+    import navigateur as n
+    cereq = {"url": "https://www.cereq.fr/publications", "motif_lien": "^/publications/[^/]+/[^/]+$"}
+    r = n.domaine_racine(cereq["url"])
+    assert n.lien_retenu("https://www.cereq.fr/publications/cereq-bref/adapter-loffre", "Adapter", cereq, r)
+    # pages de liste filtrée, pages thématiques générales, page de départ : écartées
+    assert not n.lien_retenu("https://www.cereq.fr/publications?f%5B0%5D=thematiques_publication%3A9582", "x" * 40, cereq, r)
+    assert not n.lien_retenu("https://www.cereq.fr/parcours-de-formation-et-parcours-professionnels", "x" * 40, cereq, r)
+    assert not n.lien_retenu("https://www.cereq.fr/publications/", "x" * 40, cereq, r)
+    sans_motif = {"url": "https://exemple.org/actus"}
+    r2 = n.domaine_racine(sans_motif["url"])
+    assert n.lien_retenu("https://exemple.org/actus/un-article", "Un titre d'article assez long pour passer", sans_motif, r2)
+    assert not n.lien_retenu("https://exemple.org/actus?page=2", "Un titre d'article assez long pour passer", sans_motif, r2)
+    assert not n.lien_retenu("https://exemple.org/actus/court", "Court", sans_motif, r2)
+
+
+def test_openalex_date_la_plus_ancienne():
+    # numéro de revue daté de 2027 pour un article entré dans OpenAlex en mai 2026
+    assert r.date_openalex({"publication_date": "2027-01-03", "created_date": "2026-05-29T00:00:00"}) == "2026-05-29"
+    assert r.date_openalex({"publication_date": "2026-11-30", "created_date": "2026-12-01T00:00:00"}) == "2026-11-30"
+    assert r.date_openalex({}) == ""
 
 
 def test_synthese_valide_les_identifiants_et_nettoie():

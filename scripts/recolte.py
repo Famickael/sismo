@@ -115,6 +115,14 @@ def lire_rss(source: dict) -> list[dict]:
     return sortie
 
 
+def date_openalex(w: dict) -> str:
+    """Date utile d'une publication OpenAlex. La « publication_date » est souvent celle du futur numéro
+    de revue (2027 pour un article mis en ligne des mois plus tôt) : on garde la plus ancienne des deux
+    dates, publication ou première entrée dans OpenAlex, pour qu'un vieil article ne passe pas pour neuf."""
+    dates = [d for d in (date_iso(w.get("publication_date")), date_iso(w.get("created_date"))) if d]
+    return min(dates) if dates else ""
+
+
 def lire_openalex(source: dict, depuis: str) -> list[dict]:
     sortie = []
     for q in source["requetes"]:
@@ -133,7 +141,7 @@ def lire_openalex(source: dict, depuis: str) -> list[dict]:
             revue = ((lieu.get("source") or {}).get("display_name") or "")
             auteurs = ", ".join((a.get("author") or {}).get("display_name", "") for a in (w.get("authorships") or [])[:6])
             texte = (f"Revue : {revue}. " if revue else "") + resume
-            it = element(source, w.get("title") or "", url, texte, date_iso(w.get("publication_date")), auteurs, w.get("language") or "")
+            it = element(source, w.get("title") or "", url, texte, date_openalex(w), auteurs, w.get("language") or "")
             if it and resume:
                 it["requete"] = q
                 sortie.append(it)

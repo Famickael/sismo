@@ -18,7 +18,8 @@
       "langue": "fr",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://www.cereq.fr/publications"
+      "url": "https://www.cereq.fr/publications",
+      "motif_lien": "^/publications/[^/]+/[^/]+$"
     },
     {
       "id": "dares",
@@ -162,7 +163,8 @@
       "langue": "de",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://www.bibb.de/de/pressemitteilungen.php"
+      "url": "https://www.bibb.de/de/presse.php",
+      "motif_lien": "pressemitteilung_\\d+\\.php$"
     },
     {
       "id": "nvl",
