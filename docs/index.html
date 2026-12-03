@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#111156">
 <title>Sismo · veille innovation</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=13">
-<script type="module" src="app.js?v=13"></script>
+<link rel="stylesheet" href="style.css?v=15">
+<script type="module" src="app.js?v=15"></script>
 </head>
 <body>
 <a class="evitement" href="#mosaique">Aller aux actualités</a>
@@ -50,7 +50,7 @@
   <button class="languette" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="nom">Filtres</span><span class="compteur" id="compteur-filtres" hidden></span>
   </button>
-  <button class="languette sismo-bouton" id="lancer-sismographe" aria-controls="sismographe" aria-label="Sismographe" aria-keyshortcuts="g">
+  <button class="languette sismo-bouton" id="lancer-sismographe" aria-controls="sismographe" aria-expanded="false" aria-label="Sismographe" aria-keyshortcuts="g">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-5 3 11 3-14 3 12 2-4h4"/></svg><span class="nom">Sismographe</span>
   </button>
   <button class="languette accent-orange" data-panneau="synthese" aria-label="Tendances par thématique" aria-controls="panneau-synthese" aria-expanded="false" aria-keyshortcuts="t">
@@ -297,7 +297,7 @@
   </section>
 </template>
 
-<section class="sismographe" id="sismographe" role="dialog" aria-modal="true" aria-labelledby="sismo-titre" hidden>
+<section class="sismographe" id="sismographe" role="dialog" aria-modal="false" aria-labelledby="sismo-titre" hidden>
   <header class="sismo-tete">
     <div>
       <h2 id="sismo-titre" tabindex="-1">Sismographe</h2>

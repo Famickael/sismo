@@ -571,6 +571,7 @@ function formeLanguette(b, cote) {
 }
 function ouvrirTiroir(id) {
   if (ui.tiroir === id) return;
+  if (sismoOuvert()) fermerSismographe({ rendreFocus: false });
   const p = elPanneau(id);
   if (!p) return;
   if (ui.tiroir) fermerTiroir({ rendreFocus: false });
@@ -1623,11 +1624,19 @@ function lancerSismographe() {
   $('#sismo-resultat').hidden = true;
   $('#sismo-legende').hidden = true;
   $('#sismo-vues').hidden = true;
-  $('#sismographe').hidden = false;
+  const o = $('#sismographe'), bouton = $('#lancer-sismographe');
+  o.hidden = false;
+  bouton.setAttribute('aria-expanded', 'true');
   document.body.classList.add('sismo-ouvert');
   chargerPremices();
+  // Comme les autres panneaux : il sort de son bouton, dans sa couleur, et y rentre à la fermeture.
+  const jeton = (o._jeton = (o._jeton || 0) + 1);
+  o.classList.add('en-morph');
+  morph(formeLanguette(bouton, 'gauche'), formeSismo(o)).then(() => { if (o._jeton === jeton) o.classList.remove('en-morph'); });
   (assez ? $('#sismo-demarrer') : $('#sismo-modifier')).focus({ preventScroll: true });
 }
+const formeSismo = (o) => ({ rect: o.getBoundingClientRect(), rayon: estTelephone() ? '24px 24px 0 0' : '0 28px 8px 0', fond: '#FBFAF6', tete: o.querySelector('.sismo-tete').offsetHeight, teinte: '#FBFAF6' });
+const sismoOuvert = () => !$('#sismographe').hidden;
 // 2. Enregistrement puis résultat, propres à ce lancement.
 async function demarrerSismographie() {
   await chargerPremices();
@@ -1641,17 +1650,24 @@ async function demarrerSismographie() {
   $('#sismo-titre').focus({ preventScroll: true });
   requestAnimationFrame(() => tracerSismo({ animer: !sansAnimation() }));
 }
-function fermerSismographe() {
+function fermerSismographe({ rendreFocus = true } = {}) {
+  const o = $('#sismographe'), bouton = $('#lancer-sismographe');
+  if (o.hidden) return;
   arreterSismo();
-  $('#sismographe').hidden = true;
+  const de = formeSismo(o);
+  o.hidden = true;
+  o._jeton = (o._jeton || 0) + 1;
+  o.classList.remove('en-morph');
+  bouton.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('sismo-ouvert');
-  SISMO.retour?.focus?.({ preventScroll: true });
+  morph(de, formeLanguette(bouton, 'gauche'));
+  if (rendreFocus) bouton.focus({ preventScroll: true });
 }
 function initSismographe() {
   const o = $('#sismographe');
   $('#sismo-fermer').addEventListener('click', fermerSismographe);
   $('#sismo-demarrer').addEventListener('click', demarrerSismographie);
-  $('#sismo-modifier').addEventListener('click', () => { fermerSismographe(); ouvrirTiroir('filtres'); });
+  $('#sismo-modifier').addEventListener('click', () => { fermerSismographe({ rendreFocus: false }); ouvrirTiroir('filtres'); });
   $$('#sismo-vues button').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); SISMO.vue = b.dataset.vue; tracerSismo({ animer: false }); }));
   o.addEventListener('click', (e) => { e.stopPropagation(); if (!e.target.closest('.sismo-epi, .sismo-actu, .sismo-detail, .premice')) $('#sismo-detail').hidden = true; });
   o.addEventListener('keydown', (e) => {
@@ -1731,23 +1747,24 @@ function init() {
   initVisite();
   for (const id of ['filtres', 'synthese', 'methode', 'accessibilite', 'ameliorer']) initTiroir(elPanneau(id), id);
   $$('.languettes [data-panneau]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); basculerTiroir(b.dataset.panneau); }));
-  $('#lancer-sismographe').addEventListener('click', (e) => { e.stopPropagation(); lancerSismographe(); });
+  $('#lancer-sismographe').addEventListener('click', (e) => { e.stopPropagation(); if (sismoOuvert()) fermerSismographe(); else lancerSismographe(); });
   initSismographe();
   initApercu();
   $('#dock').addEventListener('click', (e) => e.stopPropagation());
   // Clic à côté : le tiroir de réglage se referme (les fenêtres restent, comme sur un bureau).
-  document.addEventListener('click', () => fermerTiroir({ rendreFocus: false }));
+  document.addEventListener('click', () => { fermerTiroir({ rendreFocus: false }); fermerSismographe({ rendreFocus: false }); });
   addEventListener('resize', () => $$('.fenetre:not([hidden])').forEach(appliquerPos));
   document.addEventListener('keydown', (e) => {
-    if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!$('#visite').hidden || !$('#sismographe').hidden) return;
+    if (e.target.matches?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!$('#visite').hidden) return;
     const k = e.key.toLowerCase();
     const raccourcis = { f: 'filtres', t: 'synthese', s: 'synthese', m: 'methode', a: 'accessibilite' };
     if (raccourcis[k]) ouvrirTiroir(raccourcis[k]);
     else if (k === 'j') { ouvrirTiroir('methode'); $('#onglet-journal')?.click(); }
-    else if (k === 'g') lancerSismographe();
+    else if (k === 'g') { if (sismoOuvert()) fermerSismographe(); else lancerSismographe(); }
     else if (e.key === 'Escape') {
-      if (ui.tiroir) fermerTiroir();
+      if (sismoOuvert()) fermerSismographe();
+      else if (ui.tiroir) fermerTiroir();
       else { const f = $('.fenetre.active:not([hidden])'); if (f) reduireFenetre(f.id.slice(8)); }
     }
     else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.classList.contains('carreau')) {

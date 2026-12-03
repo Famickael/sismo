@@ -988,3 +988,35 @@ body.sismo-ouvert .visite-offre { display: none; }
 
 /* v12 : Fonctionnement et Accessibilité en gris (informations, au second plan). */
 .accent-gris { --accent: #7A7F93 !important; --sur-accent: #fff; }
+
+/* v13 : le sismographe est un grand panneau, comme les autres : il sort de son bouton, couvre la zone centrale sous
+   le bandeau (les boutons compris) et y rentre à la fermeture. Pas de réduction dans le dock. */
+.sismographe {
+  inset: auto; top: calc(var(--entete-h) + 14px); bottom: calc(10px + env(safe-area-inset-bottom)); left: env(safe-area-inset-left); right: 16px;
+  z-index: 40; border: 3px solid var(--marine); border-left: 0; border-radius: 0 var(--rayon-fort) var(--rayon) 0;
+  box-shadow: var(--ombre); overflow: hidden; animation: none;
+  padding: 0 0 0 var(--rail-l);
+}
+.sismographe.en-morph { visibility: hidden; }
+@media (max-width: 640px) {
+  .sismographe { top: var(--entete-h); right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); border: 0; border-radius: 24px 24px 0 0; padding: 0; }
+}
+
+/* v13 : animation du bouton Sismographe, même dessin qu'avant mais fluide : le dégradé est porté par un calque qui
+   glisse (transform, sans recalcul du fond), aller-retour doux ; le reflet glisse de la même façon, sans fusion. */
+.sismo-bouton { background: #111156; animation: none; isolation: isolate; }
+.sismo-bouton::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 320%; z-index: -2; pointer-events: none;
+  background: linear-gradient(170deg, #111156 0%, #282F69 28%, #6b2a8f 52%, #FF0451 78%, #FF7B03 100%);
+  animation: sismo-calque 8s cubic-bezier(.45, 0, .55, 1) infinite alternate; will-change: transform;
+}
+.sismo-bouton::after {
+  mix-blend-mode: normal; z-index: -1; top: 0; bottom: auto; height: 220%; inset-inline: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, .13) 50%, transparent 100%);
+  animation: sismo-reflet-glisse 4.5s cubic-bezier(.45, 0, .55, 1) infinite; will-change: transform;
+}
+@keyframes sismo-calque { from { transform: translateY(0); } to { transform: translateY(-68.75%); } }
+@keyframes sismo-reflet-glisse { from { transform: translateY(-60%); } to { transform: translateY(15%); } }
+.sans-animation .sismo-bouton::before, .sans-animation .sismo-bouton::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sismo-bouton::before, .sismo-bouton::after { animation: none; } }
+@media (max-width: 640px) { .sismo-tete > div:first-child { flex-basis: calc(100% - 4.5rem); } .sismo-tete > .sismo-fermer { order: 2; } }
