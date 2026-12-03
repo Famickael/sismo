@@ -44,12 +44,6 @@ async function charger() {
     $('#maj').textContent = 'Données indisponibles pour le moment.';
     return;
   }
-  const maj = etat.info.maj ? new Date(etat.info.maj) : null;
-  const n = `${etat.signaux.length} actualités`;
-  $('#maj').replaceChildren(
-    el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} · ${n}` : n }),
-    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · ${n}` : n }),
-  );
   construireFiltres();
   construireJournal();
   construireSynthese();
@@ -218,10 +212,22 @@ function nbFiltresActifs() {
     + (f.texte ? 1 : 0) + (f.pepites ? 1 : 0) + (f.divergences ? 1 : 0) + (f.impMin ? 1 : 0) + (f.fiabMin ? 1 : 0) + (f.periode !== 30 ? 1 : 0);
 }
 
+// Pastille de l'en-tête : date de la dernière mise à jour, puis actualités affichées sur le total de la veille.
+function majCompteur() {
+  const maj = etat.info.maj ? new Date(etat.info.maj) : null, v = etat.visibles.length, tot = etat.signaux.length;
+  const nb = `${v} affichée${v > 1 ? 's' : ''} sur ${tot}`;
+  $('#maj')?.replaceChildren(
+    el('span', { class: 'maj-long', text: maj ? `À jour le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} · ${nb} actualités au total` : nb }),
+    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · ${nb}` : nb }),
+  );
+  $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${v} actualité${v > 1 ? 's' : ''} affichée${v > 1 ? 's' : ''} avec vos filtres (30 derniers jours par défaut), sur ${tot} dans toute la veille.`);
+}
+
 function appliquer() {
   etat.visibles = filtrer();
   const n = nbFiltresActifs(), cpt = $('#compteur-filtres');
   cpt.hidden = !n; cpt.textContent = n;
+  majCompteur();
   const r = $('#nb-resultats');
   if (r) r.textContent = etat.visibles.length > 1 ? `${etat.visibles.length} actualités affichées` : `${etat.visibles.length} actualité affichée`;
   dessiner();
