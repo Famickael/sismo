@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#111156">
 <title>Sismo · veille innovation</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=19">
-<script type="module" src="app.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=20">
+<script type="module" src="app.js?v=20"></script>
 </head>
 <body>
 <a class="evitement" href="#mosaique">Aller aux signaux</a>
@@ -23,6 +23,15 @@
   <div class="titre-page">
     <p class="titre-veille">Veille innovation</p>
     <p class="sous-titre">Détecter les tendances émergentes</p>
+  </div>
+  <div class="onglets-veille" id="onglets-veille" role="group" aria-label="Que voulez-vous voir ?">
+    <button type="button" data-onglet="innovation" aria-pressed="true" aria-describedby="bulle-o-innov"><span class="o-lib">Innovations</span> <span class="o-nb"></span>
+      <span class="bulle" role="tooltip" id="bulle-o-innov"><strong>Innovations</strong> Du nouveau qui crée de la valeur pour quelqu'un et qui est mis en œuvre quelque part, ou au moins expérimenté : une méthode, un dispositif, un outil, une organisation, un métier. Ce sont les idées à transférer chez soi. Chaque fiche dit ce qui est nouveau, quelle valeur, pour qui, et où c'est mis en œuvre.</span></button>
+    <button type="button" data-onglet="connaissance" aria-pressed="false" aria-describedby="bulle-o-conn"><span class="o-lib">Connaissances</span> <span class="o-nb"></span>
+      <span class="bulle" role="tooltip" id="bulle-o-conn"><strong>Connaissances</strong> Des études, des données et des résultats qui éclairent les besoins et les pratiques. Ce ne sont pas des innovations en soi, mais elles aident à en concevoir et à choisir où agir.</span></button>
+    <button type="button" data-onglet="contexte" aria-pressed="false" aria-describedby="bulle-o-ctx"><span class="o-lib">Contexte</span> <span class="o-nb"></span>
+      <span class="bulle" role="tooltip" id="bulle-o-ctx"><strong>Contexte</strong> Ce qui change autour de nous : règles, marché, politiques publiques, financements, et les façons de s'y conformer. À connaître pour anticiper, même quand rien n'y est nouveau dans les pratiques.</span></button>
+    <a class="o-aide" id="lien-smi" href="#" target="_blank" rel="noopener noreferrer" hidden title="Pourquoi ces trois onglets : la logique d'un système de management de l'innovation">?<span class="lecteur"> Pourquoi ces trois onglets (nouvel onglet)</span></a>
   </div>
   <ul class="legende" aria-label="Légende">
     <li tabindex="0" aria-describedby="bulle-taille"><svg class="leg-taille" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="10" width="5" height="5" rx="1"/><rect x="9" y="7" width="8" height="8" rx="1.5"/><rect x="20" y="3" width="12" height="12" rx="2"/></svg>Notoriété
