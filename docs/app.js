@@ -443,7 +443,7 @@ function dessiner() {
     marquerOuverts();
     return;
   }
-  $('#tri-bureau').replaceChildren(controleTri());
+  $('#tri-bureau')?.replaceChildren(controleTri());
   const style = getComputedStyle(mos);
   const H = mos.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   const { cases, largeur } = disposerGrille(etat.visibles.map(tailleGrille), H, mos.clientWidth);
@@ -603,6 +603,7 @@ function majRail() {
   $$('.languettes [data-panneau]').forEach((b) => b.setAttribute('aria-expanded', String(ui.tiroir === b.dataset.panneau)));
 }
 function initTiroir(p, id) {
+  if (!p) return;
   p.querySelector('.fermer').addEventListener('click', () => fermerTiroir());
   p.addEventListener('click', (e) => e.stopPropagation());
   p.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); fermerTiroir(); } });
@@ -977,6 +978,7 @@ function construireSynthese() {
 
 function construireJournal() {
   const i = etat.info, c = $('#corps-journal');
+  if (!c) return;
   if (!i.date) { c.replaceChildren(el('p', { text: 'Pas encore de mise à jour.' })); return; }
   const r = i.recolte || {}, l = i.lectures || {};
   c.replaceChildren(
@@ -1709,9 +1711,11 @@ function majDefil() {
   }
   const court = (x) => x ? new Date(`${x}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
   vus.sort();
-  if (etat.tri !== 'date') { $('#axe-debut').textContent = 'Plus important'; $('#axe-fin').textContent = 'Moins important'; return; }
-  $('#axe-debut').textContent = vus.length ? (x0 < 4 ? `Plus récent · ${court(vus.at(-1))}` : court(vus.at(-1))) : 'Plus récent';
-  $('#axe-fin').textContent = vus.length ? (x1 >= total - 4 ? `${court(vus[0])} · Plus ancien` : court(vus[0])) : 'Plus ancien';
+  const deb = $('#axe-debut'), fin = $('#axe-fin');
+  if (!deb || !fin) return;
+  if (etat.tri !== 'date') { deb.textContent = 'Plus important'; fin.textContent = 'Moins important'; return; }
+  deb.textContent = vus.length ? (x0 < 4 ? `Plus récent · ${court(vus.at(-1))}` : court(vus.at(-1))) : 'Plus récent';
+  fin.textContent = vus.length ? (x1 >= total - 4 ? `${court(vus[0])} · Plus ancien` : court(vus[0])) : 'Plus ancien';
 }
 
 /* ---------------- Démarrage ---------------- */
@@ -1734,7 +1738,7 @@ function init() {
     const k = e.key.toLowerCase();
     const raccourcis = { f: 'filtres', t: 'synthese', s: 'synthese', m: 'methode', a: 'accessibilite' };
     if (raccourcis[k]) ouvrirTiroir(raccourcis[k]);
-    else if (k === 'j') { ouvrirTiroir('methode'); $('#onglet-journal').click(); }
+    else if (k === 'j') { ouvrirTiroir('methode'); $('#onglet-journal')?.click(); }
     else if (k === 'g') lancerSismographe();
     else if (e.key === 'Escape') {
       if (ui.tiroir) fermerTiroir();

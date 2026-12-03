@@ -950,8 +950,8 @@ body.sismo-ouvert .visite-offre { display: none; }
 .encadre.pepite strong { color: var(--marine); }
 
 /* v11 : tous les boutons à gauche, en deux blocs (outils ; informations et réglages). */
-.groupe-languettes { display: flex; flex-direction: column; gap: 10px; }
-.languettes.gauche { gap: 36px; }
+.groupe-languettes { display: flex; flex-direction: column; gap: 16px; }
+.languettes.gauche { gap: 64px; }
 @media (max-width: 640px) {
   .groupe-languettes, .groupe-languettes.infos { display: contents; }
   .languettes.gauche { gap: 0; }
@@ -985,3 +985,20 @@ body.sismo-ouvert .visite-offre { display: none; }
   .maj-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .maj-court { display: inline; }
 }
+
+/* v12 : Fonctionnement et Accessibilité en gris (informations, au second plan). */
+.accent-gris { --accent: #7A7F93 !important; --sur-accent: #fff; }
+
+/* v12 : dégradé du Sismographe plus fluide. Une bande de couleurs périodique glisse en continu (transform, sans
+   recalcul du fond) ; plus de reflet superposé qui saccadait. */
+.sismo-bouton { background: var(--marine); animation: none; isolation: isolate; }
+.sismo-bouton::after { display: none; }
+.sismo-bouton::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -200%; height: 300%; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, #111156 0%, #3B2A86 22%, #8A2C8E 42%, #E8325F 58%, #FF7B03 70%, #8A2C8E 85%, #111156 100%);
+  background-size: 100% 66.6667%; background-repeat: repeat-y;
+  animation: sismo-glisse 10s linear infinite; will-change: transform;
+}
+@keyframes sismo-glisse { from { transform: translateY(0); } to { transform: translateY(66.6667%); } }
+.sans-animation .sismo-bouton::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sismo-bouton::before { animation: none; } }
