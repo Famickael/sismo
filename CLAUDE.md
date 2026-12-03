@@ -112,6 +112,7 @@ Chaque signal garde l'historique de ses notes (date, lecture, valeurs, raison), 
 - Priorité à l'Europe (France comprise) et au Canada, plus proches : elles sont collectées en priorité et le critère de proximité les avantage.
 - Toutes les langues sont acceptées ; titres et résumés sont traduits en français, la langue d'origine reste visible.
 - Liste dans `config/sources.json` : flux RSS et Atom, API gratuites de la recherche (OpenAlex, HAL, arXiv), pages lues par le navigateur cloisonné.
+- **Sources de pratique** (ajoutées le 3 décembre 2026, marquées `"pratique": true`) : 24 flux d'expérimentations, de dispositifs et de réseaux de terrain (France : Innovation pédagogique, Carif-Oref, Agefiph, ANLCI, Missions locales, TZCLD, FAS, Parlons RH, Sydologie, Erasmus+ ; Canada : CERIC, CareerWise, SRDC, Magnet, OCCOQ, CEIQ ; Europe : ETF, EAEA, ELM, EfVET, wb-web, Youth Futures ; monde : MDRC, JFF). Raison : au 3 décembre, 24 actualités sur 162 seulement étaient des innovations ; le corpus venait surtout de la recherche et de la statistique. Écartés pour l'instant : France Travail (flux sans dates de 2 251 éléments) et ANSA (dates illisibles, contenu surtout hors champ).
 - Exclus : contenus payants illisibles, publications de réseaux sociaux (on remonte à la source d'origine), contenus militants ou polémiques.
 
 ## 5. Architecture
