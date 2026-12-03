@@ -15,7 +15,6 @@ import hashlib
 import re
 import urllib.parse
 
-from playwright.sync_api import sync_playwright
 
 LIENS_PAR_SOURCE = 8
 PAGES_MAX = 70
@@ -51,7 +50,22 @@ def autorise(url: str, racine: str) -> bool:
     return p.scheme in ("http", "https") and (hote == racine or hote.endswith("." + racine))
 
 
+def lien_retenu(href: str, texte: str, source: dict, racine: str) -> bool:
+    """Lien candidat vers un article : même site, pas une page de liste filtrée (paramètres « ? »),
+    pas un fichier, et, si la source donne un « motif_lien », une adresse qui y correspond."""
+    if len(texte) < 30 and not source.get("motif_lien"):
+        return False
+    if not autorise(href, racine) or href.rstrip("/") == source["url"].rstrip("/"):
+        return False
+    if urllib.parse.urlsplit(href).query or re.search(r"\.(pdf|zip|docx?|xlsx?)$", href, re.I):
+        return False
+    motif = source.get("motif_lien")
+    return not motif or bool(re.search(motif, urllib.parse.urlsplit(href).path))
+
+
 def lire_sources(sources: list[dict], vus: set[str]) -> tuple[list[dict], list[dict]]:
+    from playwright.sync_api import sync_playwright  # import ici : le reste du module se teste sans navigateur
+
     resultats, journal, pages = [], [], 0
     with sync_playwright() as pw:
         nav = pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-extensions", "--disable-gpu"])
@@ -78,8 +92,7 @@ def lire_sources(sources: list[dict], vus: set[str]) -> tuple[list[dict], list[d
                     liens, deja = [], set()
                     for l in page.evaluate(EXTRAIRE_LIENS):
                         href = l["href"].split("#")[0]
-                        if (len(l["texte"]) >= 30 and autorise(href, racine) and href != s["url"]
-                                and href not in deja and not re.search(r"\.(pdf|zip|docx?|xlsx?)$", href, re.I)):
+                        if href not in deja and lien_retenu(href, l["texte"], s, racine):
                             deja.add(href)
                             liens.append(href)
                     for href in liens:
