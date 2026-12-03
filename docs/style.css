@@ -626,6 +626,10 @@ kbd { border: 1px solid var(--trait); border-bottom-width: 2px; border-radius: 4
 .visite-offre p { margin: 0 0 .6rem; font-size: .9rem; }
 .visite-offre-titre { font-family: var(--police-titre); font-weight: 800; font-size: 1.1rem !important; color: var(--jaune); }
 .visite-offre .bouton-texte { background: transparent; color: #fff; border-color: #fff; }
+.visite-fermer { position: absolute; top: .45rem; right: .45rem; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.visite-fermer:hover, .visite-fermer:focus-visible { background: rgba(255,255,255,.15); }
+.visite-fermer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.visite-offre-titre { padding-right: 2rem; }
 .visite-offre .lien-discret { color: #C9CBE6; margin-top: .5rem; }
 .visite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .visite { position: fixed; inset: 0; z-index: 95; }

@@ -109,7 +109,8 @@ function filtrer() {
     avec(f.nature, s.nature || 'innovation') && avec(f.verdict, s.verdict) && avec(f.champ, s.champ) && avec(f.domaine, s.domaine) && avec(f.objet, s.objet) &&
     avec(f.zone, s.zone) && avec(f.axe, s.axe || '—') && avec(f.langue, (s.origine.langue || '').toLowerCase()) &&
     (!q || [s.titre_fr, s.resume_fr, s.origine.titre, s.origine.source_nom, s.sujet_libelle, s.pays].join(' ').toLowerCase().includes(q))
-  ).sort((a, b) => b.importance - a.importance || b.fiabilite - a.fiabilite);
+  // Glissement dans le temps : la plus récente à gauche ; la taille du carreau garde l'importance.
+  ).sort((a, b) => dateDe(b).localeCompare(dateDe(a)) || b.importance - a.importance || b.fiabilite - a.fiabilite);
 }
 
 function compter(cle) {
@@ -311,8 +312,10 @@ function disposer(valeurs, H, Lmax) {
   const max = Math.max(...valeurs);
   const v = valeurs.map((x) => Math.pow(2, (x - max) / 8));
   const parEcran = Math.max(3, Math.min(14, Math.round((H * Lmax) / (190 * 150))));
-  const somme = v.slice(0, parEcran).reduce((a, b) => a + b, 0);
-  const k = Math.min((H * Lmax * 0.92) / somme, (H * Math.min(H, Lmax * 0.85)) / v[0]);
+  // Même échelle que par importance (les parEcran plus importants rempliraient un écran), quel que soit l'ordre.
+  const tries = [...v].sort((a, b) => b - a);
+  const somme = tries.slice(0, parEcran).reduce((a, b) => a + b, 0);
+  const k = Math.min((H * Lmax * 0.92) / somme, (H * Math.min(H, Lmax * 0.85)) / tries[0]);
   const minA = Math.min(112 * 82, (H * Lmax) / 4);
   const aires = v.map((x) => Math.max(x * k, minA));
   const pire = (col) => {
@@ -359,12 +362,13 @@ function dessiner() {
   liste.classList.toggle('fil', fil);
   $('.axe-importance').hidden = modeListe || fil;
   if (modeListe || fil) {
-    const items = etat.visibles.map((s, i) => {
-      const w = caseCarreau(s);
+    const rang = new Map([...etat.visibles].sort((a, b) => b.importance - a.importance).map((s, i) => [s, i]));
+    const items = etat.visibles.map((s) => {
+      const w = caseCarreau(s), i = rang.get(s);
       w.firstChild.classList.add(!fil ? 't-l' : i < 3 ? 'f-une' : i < 10 ? 'f-moyen' : 'f-compact');
       return el('li', {}, [w]);
     });
-    if (fil && items.length) items.unshift(el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: 'Les plus importants d\u2019abord' }));
+    if (fil && items.length) items.unshift(el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: 'Les plus récentes d\u2019abord, en grand les plus importantes' }));
     liste.replaceChildren(...items);
     marquerOuverts();
     return;
@@ -376,6 +380,7 @@ function dessiner() {
   plan.style.width = `${Math.ceil(largeur)}px`;
   for (const c of cases) {
     const w = caseCarreau(etat.visibles[c.i]);
+    w.dataset.date = dateDe(etat.visibles[c.i]);
     Object.assign(w.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` });
     w.firstChild.classList.add(classeTaille(c.w, c.h));
     w.classList.add(classeTaille(c.w, c.h));
@@ -1054,7 +1059,6 @@ function montrerEtape() {
 }
 function initVisite() {
   $('#visite-commencer').addEventListener('click', () => { addEventListener('resize', montrerEtape); lancerVisite(); });
-  $('#visite-plus-tard').addEventListener('click', () => { $('#visite-offre').hidden = true; });
   $('#visite-jamais').addEventListener('click', () => { $('#visite-offre').hidden = true; ecrireVisite('jamais'); });
   $('#visite-passer').addEventListener('click', finirVisite);
   $('#visite-prec').addEventListener('click', () => { visite.i = Math.max(0, visite.i - 1); montrerEtape(); });
@@ -1583,6 +1587,16 @@ function majDefil() {
   d.hidden = total <= vu + 2;
   d.style.left = `${(m.scrollLeft / total) * 100}%`;
   d.style.width = `${(vu / total) * 100}%`;
+  // Dates du premier et du dernier carreau visibles : on voit le temps glisser en défilant.
+  const x0 = m.scrollLeft, x1 = x0 + vu, vus = [];
+  for (const c of m.querySelectorAll('.case[data-date]')) {
+    const g = parseFloat(c.style.left), l = parseFloat(c.style.width);
+    if (g + l > x0 && g < x1) vus.push(c.dataset.date);
+  }
+  const court = (x) => x ? new Date(`${x}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
+  vus.sort();
+  $('#axe-debut').textContent = vus.length ? (x0 < 4 ? `Plus récent · ${court(vus.at(-1))}` : court(vus.at(-1))) : 'Plus récent';
+  $('#axe-fin').textContent = vus.length ? (x1 >= total - 4 ? `${court(vus[0])} · Plus ancien` : court(vus[0])) : 'Plus ancien';
 }
 
 /* ---------------- Démarrage ---------------- */
