@@ -1031,15 +1031,6 @@ svg.leg-taille { width: 30px; height: 14px; border: 0; border-radius: 0; fill: n
 svg.leg-taille rect:last-child { fill: color-mix(in srgb, var(--marine) 14%, transparent); }
 
 /* ---------- v15 : mosaïque allégée, barre de défilement lisible, sismographe au-dessus de tout ---------- */
-/* Carreau simple : la couleur de thématique en liseré, pas d'étiquette ni de résumé ; carreau large : l'étiquette ;
-   grand carreau : étiquette et résumé. Moins de texte, plus d'air. */
-.carreau.g-simple { border-top: 5px solid var(--teinte); padding-top: .75rem; }
-.carreau.g-simple .c-haut, .carreau.g-simple .c-resume, .carreau.g-large .c-resume { display: none; }
-.carreau.g-simple .c-titre { -webkit-line-clamp: 5; }
-.carreau.g-large .c-theme, .carreau.g-grand .c-theme { max-width: calc(100% - 2.2rem); overflow: hidden; text-overflow: ellipsis; }
-.carreau .c-bas { gap: .9rem; opacity: .85; }
-.carreau.pepite::before { top: -46px; right: -46px; width: 92px; height: 92px; border-width: 16px; }
-.carreau.pepite.g-simple::before, .carreau.pepite.t-s::before, .carreau.pepite.t-xs::before { top: -34px; right: -34px; width: 68px; height: 68px; border-width: 12px; }
 
 /* Barre de défilement : flèches, piste, curseur qu'on fait glisser, et ce que l'on voit. */
 .axe-importance { gap: .5rem; }
@@ -1054,7 +1045,6 @@ svg.leg-taille rect:last-child { fill: color-mix(in srgb, var(--marine) 14%, tra
 .defil-btn:hover:not(:disabled) { background: var(--jaune); }
 .defil-btn:disabled { opacity: .35; cursor: default; }
 .defil-btn:focus-visible { outline: 2px solid var(--marine); outline-offset: 2px; }
-.axe-info { flex: 0 0 auto; min-width: 9.5rem; text-align: right; font-weight: 600; color: var(--marine); }
 .axe-importance.sans-defil .fleche, .axe-importance.sans-defil .defil-btn { visibility: hidden; }
 
 /* Sismographe ouvert : tout passe derrière, fenêtres et signaux réduits compris. */
@@ -1062,10 +1052,12 @@ body.sismo-ouvert .sismographe { z-index: 900; }
 body.sismo-ouvert .doublure { z-index: 901; }
 body.avec-dock .sismographe { bottom: 10px; }
 @media (max-width: 640px) { body.avec-dock .sismographe { bottom: calc(64px + env(safe-area-inset-bottom)); } }
-.carreau.g-simple .c-titre { padding-right: 1.6rem; }
 /* Onglets « Pour situer » / « En lien » de la fiche ouverte, comme ceux de Fonctionnement. */
 .d-onglets { display: flex; gap: .25rem; border-bottom: 1px solid var(--trait); margin-bottom: .6rem; }
 .d-onglets [role="tab"] { border: 0; background: none; padding: .45rem .7rem; border-bottom: 3px solid transparent; cursor: pointer; font: inherit; font-family: var(--police-titre); font-weight: 700; font-size: .92rem; color: var(--texte-doux); white-space: nowrap; }
 .d-onglets [aria-selected="true"] { color: var(--marine); border-bottom-color: var(--rose); }
 .d-onglets [role="tab"]:hover { color: var(--marine); }
 .d-onglets [role="tab"]:focus-visible { outline: 2px solid var(--marine); outline-offset: -2px; border-radius: 4px; }
+/* v16 : sens de la mosaïque aux deux bouts de la barre de défilement. */
+.axe-bout { flex: 0 0 auto; font-weight: 600; color: var(--marine); white-space: nowrap; }
+.axe-bout.fin { color: var(--texte-doux); font-weight: 500; }

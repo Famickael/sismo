@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#111156">
 <title>Sismo · veille innovation</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=17">
-<script type="module" src="app.js?v=17"></script>
+<link rel="stylesheet" href="style.css?v=18">
+<script type="module" src="app.js?v=18"></script>
 </head>
 <body>
 <a class="evitement" href="#mosaique">Aller aux signaux</a>
@@ -42,7 +42,7 @@
   <div class="mosaique" id="mosaique" tabindex="-1" aria-label="Signaux"></div>
   <ol class="liste" id="liste" hidden aria-label="Signaux"></ol>
   <p class="vide" id="vide" hidden>Aucun signal ne correspond aux filtres.</p>
-  <div class="axe-importance"><div class="tri-place" id="tri-bureau"></div><button type="button" class="defil-btn" id="defil-prec" aria-label="Faire défiler vers la gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="fleche" aria-hidden="true"><span class="defil" id="defil"></span></span><button type="button" class="defil-btn" id="defil-suiv" aria-label="Faire défiler vers la droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="axe-info" id="axe-info" aria-live="polite"></span></div>
+  <div class="axe-importance"><div class="tri-place" id="tri-bureau"></div><span class="axe-bout" id="axe-debut" aria-hidden="true">Plus innovant</span><button type="button" class="defil-btn" id="defil-prec" aria-label="Faire défiler vers la gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="fleche" aria-hidden="true"><span class="defil" id="defil"></span></span><button type="button" class="defil-btn" id="defil-suiv" aria-label="Faire défiler vers la droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="axe-bout fin" id="axe-fin" aria-hidden="true">Moins innovant</span></div>
 </main>
 
 <nav class="languettes gauche" id="languettes-gauche" aria-label="Outils et réglages">

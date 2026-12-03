@@ -310,6 +310,7 @@ function carreau(s) {
   }, [
     el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
       etiquette('c-champ c-theme', 'theme', th, lth),
+      lna ? etiquette('puce-natinnov', 'natinnov', na, lna) : null,
     ]),
     el('span', { class: 'c-titre', 'aria-hidden': 'true', text: s.titre_fr }),
     el('span', { class: 'c-resume', 'aria-hidden': 'true', text: s.resume_fr }),
@@ -392,7 +393,7 @@ function tailleGrille(s) {
 }
 function disposerGrille(tailles, H, Lmax) {
   if (!tailles.length) return { cases: [], largeur: 0 };
-  const GAP = innerWidth <= 640 ? 8 : 18;
+  const GAP = innerWidth <= 640 ? 8 : 14;
   const R = Math.max(2, Math.round(H / 165));
   const uh = H / R, uw = Math.max(170, Math.min(250, uh * 1.3, Lmax / 3));
   const occ = [];                                  // occ[col][row] = vrai si occupé
@@ -471,8 +472,7 @@ function dessiner() {
     const w = caseCarreau(etat.visibles[c.i]);
     w.dataset.date = dateDe(etat.visibles[c.i]);
     Object.assign(w.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` });
-    const [lg, ht] = tailleGrille(etat.visibles[c.i]);
-    w.firstChild.classList.add(classeTaille(c.w, c.h), ht === 2 ? 'g-grand' : lg === 2 ? 'g-large' : 'g-simple');
+    w.firstChild.classList.add(classeTaille(c.w, c.h));
     w.classList.add(classeTaille(c.w, c.h));
     plan.append(w);
   }
@@ -1764,9 +1764,9 @@ function initApercu() {
 }
 
 /* ---------------- Barre de défilement ---------------- */
-// Une vraie barre : flèches, curseur qu'on fait glisser, et ce qu'on voit (« signaux 1 à 24 sur 130 », ou les dates).
+// Une vraie barre : flèches, curseur qu'on fait glisser, et le sens aux deux bouts (plus innovant → moins innovant, ou les dates).
 function majDefil() {
-  const m = $('#mosaique'), d = $('#defil'), info = $('#axe-info');
+  const m = $('#mosaique'), d = $('#defil');
   if (!m || !d) return;
   const total = m.scrollWidth, vu = m.clientWidth, x0 = m.scrollLeft, x1 = x0 + vu;
   const rien = total <= vu + 2;
@@ -1776,23 +1776,19 @@ function majDefil() {
   const prec = $('#defil-prec'), suiv = $('#defil-suiv');
   if (prec) prec.disabled = x0 < 4;
   if (suiv) suiv.disabled = x1 >= total - 4;
-  if (!info) return;
-  const rang = new Map(etat.visibles.map((s, i) => [s.id, i]));
+  const deb = $('#axe-debut'), fin = $('#axe-fin');
+  if (!deb || !fin) return;
+  if (etat.tri !== 'date') { deb.textContent = 'Plus innovant'; fin.textContent = 'Moins innovant'; return; }
+  // Tri par date : dates du premier et du dernier carreau visibles, on voit le temps glisser.
   const vus = [];
-  for (const c of m.querySelectorAll('.case[data-id]')) {
+  for (const c of m.querySelectorAll('.case[data-date]')) {
     const g = parseFloat(c.style.left), l = parseFloat(c.style.width);
-    if (g + l / 2 > x0 && g + l / 2 < x1) vus.push(c);
+    if (g + l > x0 && g < x1) vus.push(c.dataset.date);
   }
-  const n = etat.visibles.length;
-  if (!vus.length) { info.textContent = `${n} signa${n > 1 ? 'ux' : 'l'}`; return; }
-  if (etat.tri === 'date') {
-    const dates = vus.map((c) => c.dataset.date).filter(Boolean).sort();
-    const court = (x) => new Date(`${x}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-    info.textContent = dates.length ? (dates[0] === dates.at(-1) ? court(dates[0]) : `du ${court(dates.at(-1))} au ${court(dates[0])}`) : '';
-    return;
-  }
-  const ix = vus.map((c) => rang.get(c.dataset.id)).filter((v) => v !== undefined);
-  info.textContent = `signaux ${Math.min(...ix) + 1} à ${Math.max(...ix) + 1} sur ${n}`;
+  vus.sort();
+  const court = (x) => new Date(`${x}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  deb.textContent = vus.length ? (x0 < 4 ? `Plus récent · ${court(vus.at(-1))}` : court(vus.at(-1))) : 'Plus récent';
+  fin.textContent = vus.length ? (x1 >= total - 4 ? `${court(vus[0])} · Plus ancien` : court(vus[0])) : 'Plus ancien';
 }
 function initDefil() {
   const m = $('#mosaique'), piste = $('.axe-importance .fleche');
