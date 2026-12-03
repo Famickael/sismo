@@ -300,3 +300,15 @@ def test_premices_candidats_et_validation():
                         {"sujet": "s1", "annonce": "doublon", "confirmation": "", "horizon": "incertain"}]}
     v = pm.valider(rep, set(c))
     assert v == {"s1": {"annonce": "bPeut/b changer", "confirmation": "Une évaluation", "horizon": "6 à 18 mois"}}
+
+
+def test_heure_de_reprise_lue_dans_le_message():
+    import datetime as dt
+    import lire
+    nuit = dt.datetime(2026, 12, 3, 2, 40)
+    codex = "ERROR: You've hit your usage limit. Upgrade to Pro, or try again at 5:52 AM."
+    assert lire.heure_de_reprise(codex, nuit) == dt.datetime(2026, 12, 3, 5, 55)
+    assert lire.heure_de_reprise("Claude usage limit reached. Your limit resets 3am", nuit) == dt.datetime(2026, 12, 3, 3, 3)
+    assert lire.heure_de_reprise("quota dépassé", nuit) == dt.datetime(2026, 12, 3, 3, 5)
+    assert lire.heure_de_reprise("try again at 9:10 AM", nuit) is None       # après 6 h 30 : la passe du matin prend le relais
+    assert lire.heure_de_reprise("quota dépassé", dt.datetime(2026, 12, 3, 4, 0)) is None  # 3 h 05 déjà passé

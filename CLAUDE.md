@@ -124,7 +124,7 @@ Chaque signal garde l'historique de ses notes (date, lecture, valeurs, raison), 
 | Synthèse par thématique (`scripts/synthese.py`) | Mac mini, après la consolidation | Claude Sonnet, même cloisonnement que la lecture 1 ; réponse revalidée (identifiants limités à la thématique, longueurs plafonnées) | Jeton Claude seulement |
 | Page | GitHub Pages, dossier `docs/` | Aucune | Aucun |
 
-Veille de nuit (`local/sismo_nuit.sh`, lancée à la main) : récolte élargie dans GitHub Actions (par défaut 60 jours, 300 éléments), puis la même chaîne cloisonnée que la passe du jour. Si les crédits sont épuisés avant 3 h, les lectures attendent 3 h 05 (remise à zéro) une fois ; les signaux non lus sont reproposés ensuite. Les éléments déjà lus (`vus.json`) ne sont jamais relus.
+Veille de nuit (`local/sismo_nuit.sh`, lancée à la main) : récolte élargie dans GitHub Actions (par défaut 60 jours, 300 éléments), puis la même chaîne cloisonnée que la passe du jour. Si les crédits d'un modèle sont épuisés, sa lecture attend une fois l'heure de reprise lue dans son message d'erreur (Codex : par exemple 5 h 52 ; à défaut 3 h 05, remise à zéro de Claude), au plus tard 6 h 30 pour laisser la place à la passe de 7 h 07 ; les signaux non lus sont reproposés ensuite. Les éléments déjà lus (`vus.json`) ne sont jamais relus.
 
 Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et API lui-même, sans navigateur. Si le Mac mini ne publie rien, la page garde les données précédentes et affiche la date de mise à jour.
 

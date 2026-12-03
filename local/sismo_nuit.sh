@@ -4,7 +4,7 @@
 # - La récolte se fait dans GitHub Actions (machine jetable, sans secret, navigateur cloisonné), lancée à la main
 #   avec une fenêtre élargie (par défaut 60 jours, 30 éléments par source, 300 au total).
 # - Lectures, consolidation et synthèse : mêmes scripts et même cloisonnement que la passe du jour.
-# - Crédits épuisés avant 3 h : les lectures attendent 3 h 05 (remise à zéro), une fois ; sinon les signaux non lus
+# - Crédits épuisés : chaque lecture attend une fois l'heure de reprise lue dans le message (à défaut 3 h 05, au plus tard 6 h 30) ; sinon les signaux non lus
 #   seront reproposés aux passes suivantes.
 # - Ne marque pas la passe du jour comme faite : la passe de 7 h 07 a lieu normalement (elle attend si la nuit tourne encore).
 #
