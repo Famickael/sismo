@@ -206,9 +206,97 @@
        "connaissance",
        "contexte"
       ]
+     },
+     "innovation": {
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "nouveaute",
+         "valeur",
+         "mise_en_oeuvre",
+         "degre",
+         "maturite",
+         "type"
+        ],
+        "properties": {
+         "nouveaute": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "valeur": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "mise_en_oeuvre": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "degre": {
+          "type": "string",
+          "enum": [
+           "incremental",
+           "radical"
+          ]
+         },
+         "maturite": {
+          "type": "string",
+          "enum": [
+           "idee",
+           "experimentation",
+           "deploye"
+          ]
+         },
+         "type": {
+          "type": "string",
+          "enum": [
+           "methode",
+           "dispositif",
+           "outil",
+           "organisation",
+           "metier"
+          ]
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "if": {
+     "properties": {
+      "nature": {
+       "const": "innovation"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "innovation": {
+       "type": "object"
+      }
+     }
+    },
+    "else": {
+     "properties": {
+      "innovation": {
+       "type": "null"
+      }
      }
     }
-   }
+   },
+   "allOf": [
+    {
+     "items": {
+      "required": [
+       "innovation"
+      ]
+     }
+    }
+   ]
   }
  }
 }

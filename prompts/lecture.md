@@ -37,7 +37,7 @@ Pour un signal non pertinent, remplis quand même tous les champs avec des valeu
 Note de 0 à 5 :
 - `ampleur` : nombre de personnes, de métiers ou d'entreprises concernés ;
 - `profondeur` : ce que cela change dans les gestes, les rôles, l'organisation ou la relation (0 = rien de décrit) ;
-- `nouveaute` : 5 = rupture, 3 = version neuve d'une pratique connue, 0 = rien de neuf ;
+- `nouveaute` : utilise toute l’échelle selon le texte. 0 = pratique inchangée, 1 = changement de présentation, 2 = petite adaptation, 3 = nouvelle version d’une pratique connue, 4 = changement majeur, 5 = rupture. Évite la note moyenne par défaut ;
 - `proximite` (terrain étudié) : 5 = France, 4 = Europe ou Canada, 2 = reste du monde transposable, 1 = reste du monde peu transposable ;
 - `transferabilite` : facilité de transfert aux entreprises de proximité (TPE, artisanat, commerce, alternance, branches) ;
 - `raison` : une phrase qui justifie l'ensemble.
@@ -54,9 +54,20 @@ Un signal peut être très important et peu fiable, ou fiable et peu repris : no
 
 ### Nature du signal
 
-- `innovation` : une pratique, un outil, un dispositif, une organisation ou une règle qui change (ou prétend changer) la manière de former, d'accompagner ou de travailler ;
-- `connaissance` : un résultat de recherche ou d'étude qui éclaire les pratiques sans en proposer une nouvelle (par exemple : « la moitié des travailleurs handicapés cachent l'impact de leur état de santé ») ;
-- `contexte` : une donnée de situation (budget, statistique, marché du travail, loi en débat, calendrier) sans pratique nouvelle ni résultat de recherche.
+Choisis la nature d’après ce que le texte apporte principalement.
+
+- `innovation` décrit quelque chose de nouveau ou de modifié qui crée de la valeur pour quelqu’un. Indique où le changement est essayé ou utilisé. Une idée, un modèle théorique ou une proposition de recherche qui propose une nouvelle façon de faire relève aussi de cette nature, au stade `idee`.
+- `connaissance` regroupe les études, les données et les résultats qui aident à comprendre. Une enquête sur les difficultés des tuteurs apporte une connaissance. Un dispositif qui change leur façon de former relève de l’innovation.
+- `contexte` couvre les règles, le marché, les politiques publiques et les réponses à une obligation réglementaire. Une directive sur la transparence salariale et un guide pour s’y conformer relèvent tous deux du contexte.
+
+Renseigne toujours le champ `innovation`. Pour une connaissance ou un contexte, écris `null`. Pour une innovation, remplis les six champs suivants. Chaque texte tient en 200 caractères au plus. Appuie-toi uniquement sur les faits fournis.
+
+- `nouveaute` décrit en une phrase le changement concret. Exemple : « Un tuteur observe le geste en atelier puis en discute avec l’apprenti. »
+- `valeur` précise le bénéfice et son bénéficiaire. Exemple : « L’apprenti repère le geste à corriger dès la fin de l’exercice. » Présente un bénéfice attendu comme tel.
+- `mise_en_oeuvre` indique où, par qui et depuis quand, selon les précisions disponibles. Exemple : « Deux tuteurs l’essaient à Lille depuis mars. » Écris une chaîne vide si le texte ne décrit aucune mise en œuvre.
+- `degre` vaut `incremental` pour une amélioration progressive. Ose `radical` si le texte justifie un changement fondamental, par exemple quand les opérateurs prennent en charge une formation jusque-là réservée aux formateurs.
+- `maturite` vaut `idee` pour une proposition sans essai décrit, `experimentation` pour un essai sur le terrain et `deploye` pour un usage courant attesté. Un pilote dans deux ateliers est une `experimentation`.
+- `type` indique ce qui change principalement. Choisis `methode` pour une façon de faire, `dispositif` pour un parcours organisé, `outil` pour un instrument, `organisation` pour une répartition du travail ou `metier` pour un nouveau métier ou une nouvelle fonction, par exemple un tuteur de simulation.
 
 Le verdict d'innovation ne s'applique qu'à une `innovation`. Pour une `connaissance` ou un `contexte`, mets `verdict` à `sans_objet`, et utilise `verdict_raison` pour dire en une phrase ce que ce signal apporte à la conception ou à l'accompagnement (son éclairage). Ne qualifie jamais une connaissance d'innovation pour la valoriser : une connaissance importante a simplement une importance élevée.
 
