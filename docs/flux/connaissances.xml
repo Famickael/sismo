@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+ <channel>
+  <title>Sismo · Connaissances</title>
+  <link>https://famickael.github.io/sismo/</link>
+  <description>Les études, données et concepts les plus importants de la semaine. Les 15 meilleurs signaux des 7 derniers jours.</description>
+  <language>fr</language>
+  <lastBuildDate>Thu, 03 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+   <title>Assistants de codage IA et demande de travail : moins d'embauches de juniors</title>
+   <link>https://famickael.github.io/sismo/#signal-8aa7485a22aefc1c</link>
+   <guid isPermaLink="false">sismo-8aa7485a22aefc1c</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;étude suit l&amp;#x27;adoption de GitHub Copilot dans 5 414 multinationales, soit 38 % des programmeurs américains. Elle exploite les cycles d&amp;#x27;achat de logiciels pour isoler un effet causal. Après un an, l&amp;#x27;embauche technique baisse de 29 % chez les adoptants, sans effet sur les départs ni sur les effectifs totaux. Les postes juniors les plus liés au code sont les plus touchés, la demande se déplace vers des profils expérimentés combinant code et conception.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
+  </item>
+  <item>
+   <title>Performance d'insertion des CFA : analyse des données InserJeunes</title>
+   <link>https://famickael.github.io/sismo/#signal-4acb473d53e6691c</link>
+   <guid isPermaLink="false">sismo-4acb473d53e6691c</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Analyse économétrique sur données de panel InserJeunes avec effets fixes et variables instrumentales. Aucune relation robuste n&amp;#x27;apparaît au sein d&amp;#x27;un même CFA entre poursuite d&amp;#x27;études et insertion. Les écarts d&amp;#x27;insertion reflètent des différences structurelles entre établissements. Utile pour lire les indicateurs de performance des CFA avec prudence.&lt;br&gt;Source : HAL (archive ouverte française)</description>
+  </item>
+  <item>
+   <title>Adultes peu lettrés et ChatGPT : compétences intuitives de prompt en Allemagne</title>
+   <link>https://famickael.github.io/sismo/#signal-a2ae9fd6e57a9762</link>
+   <guid isPermaLink="false">sismo-a2ae9fd6e57a9762</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;étude analyse comment des adultes à faible niveau de littératie utilisent ChatGPT sans connaître de stratégies de prompt. À partir de protocoles de chat et d&amp;#x27;enregistrements écran et audio, elle décrit leurs sujets d&amp;#x27;intérêt, leur traitement de l&amp;#x27;information et leurs besoins d&amp;#x27;aide. Elle conclut à des compétences intuitives et à une fragilité face à la désinformation. Elle propose des pistes pour intégrer l&amp;#x27;IA en formation de base.&lt;br&gt;Source : RELA, revue européenne de recherche sur l&amp;#x27;éducation des adultes</description>
+  </item>
+  <item>
+   <title>Épanouissement des jeunes au travail et conditions de travail</title>
+   <link>https://famickael.github.io/sismo/#signal-225e7f2d4bed6911</link>
+   <guid isPermaLink="false">sismo-225e7f2d4bed6911</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Rapport s&amp;#x27;appuyant sur des enquêtes quantitatives et qualitatives, dont celles du Céreq. Il contredit l&amp;#x27;image d&amp;#x27;une jeunesse désengagée et explore trois explications du désir de réorientation. Les inégalités de diplôme et de genre pèsent sur la réalisation des aspirations. Utile pour l&amp;#x27;accompagnement des transitions des jeunes actifs.&lt;br&gt;Source : HAL (archive ouverte française)</description>
+  </item>
+  <item>
+   <title>Au Pendjab pakistanais, les critères qui guident la délégation de tâches enseignantes à l’IA</title>
+   <link>https://famickael.github.io/sismo/#signal-d8d2ca392b8a1083</link>
+   <guid isPermaLink="false">sismo-d8d2ca392b8a1083</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Parmi les 13 enseignants interrogés, neuf acceptent une aide substantielle de l’IA pour préparer les cours et aucun ne lui confierait la rédaction des objectifs d’apprentissage. Ceux qui accepteraient son aide pour noter exigent un barème ou des critères de correction. Même avec un corrigé, certains préfèrent corriger eux-mêmes car ils pensent que les élèves accordent de l’importance à leur implication personnelle. La vérification dépend aussi du temps, des connaissances disciplinaires et du soutien de l’établissement.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
+  </item>
+  <item>
+   <title>Une IA mal calibrée améliore la calibration humaine : enjeu pour l'éducation à la décision assistée par IA</title>
+   <link>https://famickael.github.io/sismo/#signal-161715149e39030d</link>
+   <guid isPermaLink="false">sismo-161715149e39030d</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Une expérience préenregistrée auprès de 300 novices leur fait estimer la probabilité que des cellules sanguines soient cancéreuses, avant et après exposition à une IA précise. Seule l&amp;#x27;affichage d&amp;#x27;origine, conservateur et mal calibré pour le modèle, améliore ensuite la calibration, en réduisant l&amp;#x27;excès de certitude. Cela suggère que l&amp;#x27;IA peut enseigner des compétences de jugement par simple observation, mais que le meilleur affichage n&amp;#x27;est pas le plus exact. La preuve est expérimentale avec comparaison de conditions, sur une tâche précise.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
+  </item>
+  <item>
+   <title>Près de la moitié des travailleurs handicapés cachent l'impact de leur état de santé au travail</title>
+   <link>https://famickael.github.io/sismo/#signal-12278c788be03843</link>
+   <guid isPermaLink="false">sismo-12278c788be03843</guid>
+   <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;étude distingue ne pas révéler et cacher activement l&amp;#x27;impact d&amp;#x27;une condition de santé. Cacher est fréquent et associé à des perturbations d&amp;#x27;emploi. Les facteurs vont au-delà de l&amp;#x27;existence de dispositifs de soutien : culture perçue, objectifs personnels, stabilité du contrat. Les liens sont des associations.&lt;br&gt;Source : Institute for Work &amp;amp; Health (Ontario)</description>
+  </item>
+  <item>
+   <title>Décrochage, césure, réorientation : les pauses comme étape de l'entrée dans l'âge adulte</title>
+   <link>https://famickael.github.io/sismo/#signal-1484c1a62a318561</link>
+   <guid isPermaLink="false">sismo-1484c1a62a318561</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Une sociologue propose de regarder ensemble décrochage, césure, rupture professionnelle et réorientation, habituellement étudiés séparément. Selon ses enquêtes, ces pauses sont un geste commun de repenser son parcours, ni échec ni choix pur. Leur valorisation dépend des ressources familiales et économiques. Cela invite à repenser l&amp;#x27;accompagnement des transitions des jeunes adultes ; le texte tronqué ne détaille pas l&amp;#x27;échantillon.&lt;br&gt;Source : Innovation Pédagogique et transition</description>
+  </item>
+  <item>
+   <title>Livraison de repas et baisse de la délinquance en France</title>
+   <link>https://famickael.github.io/sismo/#signal-79a9e370298ee62f</link>
+   <guid isPermaLink="false">sismo-79a9e370298ee62f</guid>
+   <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;étude compare les territoires où les plateformes de livraison se sont implantées à des territoires témoins. Elle estime une baisse de 4,7 % des infractions, et six nouveaux livreurs sur dix étaient sans emploi. Elle invite à intégrer la délinquance dans l&amp;#x27;évaluation des politiques d&amp;#x27;accès à l&amp;#x27;emploi. Elle ne suit pas les trajectoires individuelles et ne conclut pas à une insertion durable.&lt;br&gt;Source : HAL (archive ouverte française)</description>
+  </item>
+  <item>
+   <title>Détecter les textes écrits par IA : une conception déjà dépassée ?</title>
+   <link>https://famickael.github.io/sismo/#signal-edb4f964a6c45fbd</link>
+   <guid isPermaLink="false">sismo-edb4f964a6c45fbd</guid>
+   <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;article distingue trois régimes d&amp;#x27;usage de l&amp;#x27;IA générative et soutient que des usages différents donnent le même texte final, donc indétectables par provenance. Des essais exploratoires avec un détecteur illustrent la sensibilité au contexte sans servir de test de performance. Il propose de documenter les processus et un programme de recherche. La preuve est surtout conceptuelle.&lt;br&gt;Source : HAL (archive ouverte française)</description>
+  </item>
+  <item>
+   <title>Trente ans de participation des adultes à la formation au Royaume-Uni</title>
+   <link>https://famickael.github.io/sismo/#signal-8339a1ecea41fa5f</link>
+   <guid isPermaLink="false">sismo-8339a1ecea41fa5f</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;enquête 2026, la plus longue du genre, montre 43 % d&amp;#x27;adultes en formation actuelle ou récente, contre 40 % en 1996. L&amp;#x27;apprentissage de loisir passe de 20 % à 46 % des apprenants depuis 2019 et près de la moitié se forment uniquement en ligne. Les financements publics et employeurs ont baissé, et les inégalités selon la classe sociale, l&amp;#x27;âge et le niveau d&amp;#x27;études persistent.&lt;br&gt;Source : Learning and Work Institute</description>
+  </item>
+  <item>
+   <title>Hausse des méfaits liés aux opioïdes chez les travailleurs blessés, forte en usinage, construction et vente</title>
+   <link>https://famickael.github.io/sismo/#signal-35e0b2646ad3103b</link>
+   <guid isPermaLink="false">sismo-35e0b2646ad3103b</guid>
+   <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Une étude suit sur deux décennies les méfaits des opioïdes chez des travailleurs ontariens ayant déjà eu une blessure professionnelle. Les hausses sont plus marquées en usinage et construction, mais aussi en vente et travail administratif. Les hommes sont plus touchés. La preuve est observationnelle sur données administratives.&lt;br&gt;Source : Institute for Work &amp;amp; Health (Ontario)</description>
+  </item>
+  <item>
+   <title>Approches systémiques de prévention et de gestion des atteintes psychologiques liées au travail</title>
+   <link>https://famickael.github.io/sismo/#signal-9efdfbe5ed50eeb0</link>
+   <guid isPermaLink="false">sismo-9efdfbe5ed50eeb0</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Le projet a passé en revue 22 juridictions du Canada et d&amp;#x27;Australie sur la prévention des risques psychosociaux, la reconnaissance et l&amp;#x27;indemnisation des atteintes psychologiques et le retour au travail. Il observe une orientation vers la conception du travail, le leadership et la culture, avec plus de conseil et de formation. Il décrit aussi des évolutions de gestion des réclamations. La preuve est une cartographie documentaire.&lt;br&gt;Source : Institute for Work &amp;amp; Health (Ontario)</description>
+  </item>
+  <item>
+   <title>Explications d'IA et exigences de la justice européenne face aux décisions automatisées</title>
+   <link>https://famickael.github.io/sismo/#signal-6a1fe78ac8fc9569</link>
+   <guid isPermaLink="false">sismo-6a1fe78ac8fc9569</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;article déduit quatre exigences de l&amp;#x27;arrêt de la Cour de justice de l&amp;#x27;UE sur le droit à l&amp;#x27;explication d&amp;#x27;une décision automatisée. Il les confronte à des exemples d&amp;#x27;explications locales post hoc. Pour les modèles simples elles suffisent ; pour les modèles complexes elles sont infidèles, peu intelligibles et ne permettent pas toujours de contester. Cela concerne les employeurs qui utilisent des outils de tri de candidatures. La preuve est un raisonnement juridique et technique sur cas illustratifs.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
+  </item>
+  <item>
+   <title>Moins de blessures quand les travailleurs jugent leur organisation soucieuse de leur bien-être</title>
+   <link>https://famickael.github.io/sismo/#signal-6c3f51c675c0b70e</link>
+   <guid isPermaLink="false">sismo-6c3f51c675c0b70e</guid>
+   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Une étude de l&amp;#x27;IWH interroge des travailleurs sur la sécurité psychosociale de leur organisation. Une faible sécurité psychosociale double le risque de blessure physique ou mentale, et l&amp;#x27;exposition à des dangers sans protection le triple. Les efforts de prévention doivent donc traiter ensemble sécurité physique et psychosociale. L&amp;#x27;étude est observationnelle, donc corrélationnelle.&lt;br&gt;Source : Institute for Work &amp;amp; Health (Ontario)</description>
+  </item>
+ </channel>
+</rss>

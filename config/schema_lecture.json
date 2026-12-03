@@ -218,7 +218,9 @@
          "mise_en_oeuvre",
          "degre",
          "maturite",
-         "type"
+         "type",
+         "chez_nous",
+         "question"
         ],
         "properties": {
          "nouveaute": {
@@ -237,7 +239,8 @@
           "type": "string",
           "enum": [
            "incremental",
-           "radical"
+           "radical",
+           "essaimage"
           ]
          },
          "maturite": {
@@ -255,8 +258,18 @@
            "dispositif",
            "outil",
            "organisation",
-           "metier"
+           "metier",
+           "service",
+           "financement"
           ]
+         },
+         "chez_nous": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "question": {
+          "type": "string",
+          "maxLength": 160
          }
         }
        },

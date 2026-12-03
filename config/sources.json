@@ -9,7 +9,9 @@
       "type": "institution",
       "mode": "rss",
       "url": "https://www.centre-inffo.fr/feed",
-      "page": "https://www.centre-inffo.fr/site-droit-formation/actualites-droit"
+      "page": "https://www.centre-inffo.fr/site-droit-formation/actualites-droit",
+      "actif": false,
+      "raison": "Flux et page de repli injoignables (délais de connexion dépassés)."
     },
     {
       "id": "cereq",
@@ -28,7 +30,9 @@
       "langue": "fr",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://dares.travail-emploi.gouv.fr/publications"
+      "url": "https://dares.travail-emploi.gouv.fr/publications",
+      "actif": false,
+      "raison": "La liste et le flux renvoient une vérification de sécurité, sans publications."
     },
     {
       "id": "anact",
@@ -37,7 +41,9 @@
       "langue": "fr",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://www.anact.fr/actualites"
+      "url": "https://www.anact.fr/actualites",
+      "actif": false,
+      "raison": "La page des actualités et le flux renvoient un contrôle automatisé sans article."
     },
     {
       "id": "strategie",
@@ -46,7 +52,8 @@
       "langue": "fr",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://www.strategie-plan.gouv.fr/publications"
+      "url": "https://www.strategie-plan.gouv.fr/publications",
+      "motif_lien": "^/publications/[^/]+/?$"
     },
     {
       "id": "injep",
@@ -54,8 +61,10 @@
       "zone": "france",
       "langue": "fr",
       "type": "institution",
-      "mode": "navigateur",
-      "url": "https://injep.fr/publications/"
+      "mode": "rss",
+      "url": "https://injep.fr/feed/?post_type=publication",
+      "page": "https://injep.fr/publications/",
+      "motif_lien": "^/publication/[^/]+/?$"
     },
     {
       "id": "conversation-fr-education",
@@ -91,7 +100,11 @@
       "langue": "fr",
       "type": "organisation_pro",
       "mode": "navigateur",
-      "url": "https://icea.qc.ca/fr/actualites"
+      "url": "https://icea.qc.ca/nouvelles",
+      "selecteur_liens": "a[href*=\"/nouvelles/\"]",
+      "attendre_liens": true,
+      "attendre_article": ".publication-single .publication-header__banner",
+      "motif_lien": "^/nouvelles/[^/]+/?$"
     },
     {
       "id": "fsc-ccf",
@@ -100,7 +113,8 @@
       "langue": "en",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://fsc-ccf.ca/research/"
+      "url": "https://fsc-ccf.ca/research/",
+      "motif_lien": "^/research/[^/]+/?$"
     },
     {
       "id": "conversation-ca",
@@ -117,8 +131,10 @@
       "zone": "europe",
       "langue": "en",
       "type": "institution",
-      "mode": "navigateur",
-      "url": "https://www.cedefop.europa.eu/en/news"
+      "mode": "rss",
+      "url": "https://www.cedefop.europa.eu/en/news.rss",
+      "page": "https://www.cedefop.europa.eu/en/news",
+      "motif_lien": "^/en/news/[^/]+/?$"
     },
     {
       "id": "eurofound",
@@ -127,7 +143,9 @@
       "langue": "en",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://www.eurofound.europa.eu/en/news"
+      "url": "https://www.eurofound.europa.eu/en/news",
+      "actif": false,
+      "raison": "Le site et le flux répondent HTTP 429 avec une page de vérification."
     },
     {
       "id": "epale",
@@ -136,7 +154,10 @@
       "langue": "multi",
       "type": "plateforme",
       "mode": "navigateur",
-      "url": "https://epale.ec.europa.eu/fr/blog"
+      "url": "https://epale.ec.europa.eu/fr/content/epale-blog-post",
+      "motif_lien": "^/fr/blog/[^/]+/?$",
+      "selecteur_article": ".field--name-body",
+      "selecteur_liens": "a[rel~=\"bookmark\"][href]"
     },
     {
       "id": "oecd-education",
@@ -145,7 +166,9 @@
       "langue": "en",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://www.oecd.org/en/topics/education.html"
+      "url": "https://www.oecd.org/en/topics/education.html",
+      "actif": false,
+      "raison": "La rubrique éducation répond HTTP 403 avec une page de vérification."
     },
     {
       "id": "die-bonn",
@@ -154,7 +177,9 @@
       "langue": "de",
       "type": "recherche",
       "mode": "navigateur",
-      "url": "https://www.die-bonn.de/institut/presse/pressemitteilungen.aspx"
+      "url": "https://www.die-bonn.de/de/institut/presse/newsroom/",
+      "liens_https": true,
+      "motif_lien": "^/de/institut/presse/newsroom/[^/]+/?$"
     },
     {
       "id": "bibb",
@@ -168,12 +193,13 @@
     },
     {
       "id": "nvl",
-      "nom": "NVL, réseau nordique pour l'éducation des adultes",
+      "nom": "NLL, réseau nordique pour l’apprentissage tout au long de la vie",
       "zone": "europe",
       "langue": "multi",
       "type": "organisation_pro",
       "mode": "navigateur",
-      "url": "https://nvl.org/"
+      "url": "https://nll.org/nyheder/",
+      "motif_lien": "^/nyheder/[^/]+/?$"
     },
     {
       "id": "learning-work",
@@ -191,7 +217,9 @@
       "langue": "en",
       "type": "organisation_pro",
       "mode": "navigateur",
-      "url": "https://www.cipd.org/uk/knowledge/"
+      "url": "https://www.cipd.org/uk/knowledge/",
+      "actif": false,
+      "raison": "Le portail et la liste des communiqués ne livrent pas de liens de publications exploitables dans le HTML vérifié."
     },
     {
       "id": "inapp",
@@ -199,8 +227,10 @@
       "zone": "europe",
       "langue": "it",
       "type": "institution",
-      "mode": "navigateur",
-      "url": "https://www.inapp.gov.it/news"
+      "mode": "rss",
+      "url": "https://www.inapp.gov.it/comunicazione/stampa-e-media/comunicati-stampa/feed",
+      "page": "https://www.inapp.gov.it/comunicazione/stampa-e-media/comunicati-stampa",
+      "motif_lien": "^/stampa-e-media/comunicati-stampa/[^/]+/?$"
     },
     {
       "id": "conversation-uk",
@@ -246,7 +276,9 @@
       "type": "recherche",
       "mode": "rss",
       "url": "https://cjsae-rceea.ca/index.php/cjsae/en/gateway/plugin/WebFeedGatewayPlugin/atom",
-      "sans_filtre": true
+      "sans_filtre": true,
+      "actif": false,
+      "raison": "Les flux Atom et RSS et le numéro courant servent une page de vérification au collecteur."
     },
     {
       "id": "rela",
@@ -265,7 +297,8 @@
       "langue": "fr",
       "type": "institution",
       "mode": "navigateur",
-      "url": "https://observatoire-competences-industries.fr/recherche/"
+      "url": "https://observatoire-competences-industries.fr/recherche/",
+      "motif_lien": "^/etudes/[^/]+/?$"
     },
     {
       "id": "iwh",
@@ -605,6 +638,129 @@
       "mode": "rss",
       "url": "https://www.jff.org/feed/?post_type=post",
       "page": "https://www.jff.org/",
+      "pratique": true
+    },
+    {
+      "id": "avise",
+      "nom": "Avise",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Innovation sociale et insertion",
+      "type": "organisation_pro",
+      "mode": "navigateur",
+      "url": "https://www.avise.org/actualites",
+      "motif_lien": "^/actualites/[^/]+/?$",
+      "pratique": true,
+      "selecteur_liens": ".NodeTeaser-title a[href]"
+    },
+    {
+      "id": "federation-entreprises-insertion",
+      "nom": "Fédération des entreprises d’insertion",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Insertion par l’activité économique",
+      "type": "organisation_pro",
+      "mode": "navigateur",
+      "url": "https://www.lesentreprisesdinsertion.org/ressources/actualites/",
+      "motif_lien": "^/[^/]+-[^/]+/?$",
+      "pratique": true,
+      "selecteur_liens": ".postcard_title a[href]"
+    },
+    {
+      "id": "alliance-villes-emploi",
+      "nom": "Alliance Villes Emploi",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Initiatives territoriales pour l’emploi",
+      "type": "organisation_pro",
+      "mode": "navigateur",
+      "url": "https://www.ville-emploi.asso.fr/toutes-les-actualites",
+      "motif_lien": "^/actualites/[^/]+/?$",
+      "pratique": true
+    },
+    {
+      "id": "fej",
+      "nom": "Fonds d’expérimentation pour la jeunesse",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Évaluation des expérimentations pour les jeunes",
+      "type": "institution",
+      "mode": "navigateur",
+      "url": "https://injep.fr/le-fonds-dexperimentation-pour-la-jeunesse/les-publications-du-fonds-dexperimentation-pour-la-jeunesse/",
+      "motif_lien": "^/publication/[^/]+/?$",
+      "pratique": true,
+      "selecteur_liens": ".wp-block-post-title a[href]"
+    },
+    {
+      "id": "france-competences",
+      "nom": "France compétences",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Formation professionnelle et apprentissage",
+      "type": "institution",
+      "mode": "navigateur",
+      "url": "https://www.francecompetences.fr/actualites/",
+      "motif_lien": "^/fiche/[^/]+/?$",
+      "pratique": true,
+      "selecteur_liens": ".layout--filtered-list__right__results a[href]"
+    },
+    {
+      "id": "france-travail-etudes",
+      "nom": "France Travail – études et expérimentations",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Études sur l’emploi et l’accompagnement",
+      "type": "institution",
+      "mode": "navigateur",
+      "url": "https://www.francetravail.org/statistiques-analyses/",
+      "motif_lien": "^/statistiques-analyses/(?:demandeurs-demploi|entreprises)/[^/]+/[^/]+\\.html/?$",
+      "pratique": true,
+      "parametre_article": "type=article"
+    },
+    {
+      "id": "afpa",
+      "nom": "Afpa",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Pratiques de formation des adultes",
+      "type": "institution",
+      "mode": "navigateur",
+      "url": "https://www.afpa.fr/a-la-une",
+      "motif_lien": "^/actualites/[^/]+/?$",
+      "pratique": true,
+      "selecteur_liens": "a.edito-link-title[href]"
+    },
+    {
+      "id": "cheops",
+      "nom": "Cheops",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Emploi et handicap",
+      "type": "organisation_pro",
+      "mode": "navigateur",
+      "url": "https://www.cheops-ops.org/actualites/",
+      "motif_lien": "^/actualites/[^/]+/(?:\\d{4}/)?[^/]+\\.html/?$",
+      "pratique": true,
+      "selecteur_liens": ".aside_articles a.stretched-link[href]"
+    },
+    {
+      "id": "chantier-ecole",
+      "nom": "CHANTIER école",
+      "zone": "france",
+      "pays": "France",
+      "langue": "fr",
+      "thematique": "Insertion par les ateliers et chantiers d’insertion",
+      "type": "organisation_pro",
+      "mode": "rss",
+      "url": "https://cdr-chantierecole.org/feed/",
       "pratique": true
     }
   ]

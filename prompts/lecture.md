@@ -14,6 +14,8 @@ Est pertinent un signal qui concerne au moins l'un de ces champs, chez des adult
 - le travail et le changement en entreprise (comportements, collectifs, management, conduite du changement, santé et qualité de vie au travail) ;
 - l'emploi et l'insertion (retour à l'emploi, transitions, politiques de l'emploi, métiers en mutation).
 
+Le lecteur final travaille souvent dans une structure d'accompagnement, d'insertion ou de formation. Reconnais les pratiques de ce terrain et leur vocabulaire : aller-vers, accompagnement global, emploi accompagné et job coaching, médiation active vers l'emploi, pair-aidance, immersion en entreprise (PMSMP), insertion par l'activité économique (SIAE, chantiers et entreprises d'insertion), PLIE, missions locales et contrat d'engagement jeune, Cap emploi, conseil en évolution professionnelle (CEP), VAE, conseiller en insertion professionnelle (CIP), encadrant technique, chargé de relation entreprise, référent de parcours.
+
 Sont aussi pertinentes les technologies qui ont un effet sur ces pratiques, et la recherche (neurosciences, cognition, psychologie sociale et du travail) qui en a un.
 
 Ne sont pas pertinents : l'école, le collège, le lycée et l'enfance (sauf transfert explicite aux adultes) ; la finance, la gouvernance d'entreprise ou la géopolitique sans lien avec le travail réel des personnes ; les annonces purement commerciales ; les sujets polémiques ou partisans. L'enseignement supérieur n'est pertinent que s'il concerne des adultes en reprise d'études, la formation continue ou l'insertion professionnelle.
@@ -39,7 +41,7 @@ Note de 0 à 5 :
 - `profondeur` : ce que cela change dans les gestes, les rôles, l'organisation ou la relation (0 = rien de décrit) ;
 - `nouveaute` : utilise toute l’échelle selon le texte. 0 = pratique inchangée, 1 = changement de présentation, 2 = petite adaptation, 3 = nouvelle version d’une pratique connue, 4 = changement majeur, 5 = rupture. Évite la note moyenne par défaut ;
 - `proximite` (terrain étudié) : 5 = France, 4 = Europe ou Canada, 2 = reste du monde transposable, 1 = reste du monde peu transposable ;
-- `transferabilite` : facilité de transfert aux entreprises de proximité (TPE, artisanat, commerce, alternance, branches) ;
+- `transferabilite` : facilité de transfert aux structures de proximité : organismes de formation, structures d'accompagnement et d'insertion (missions locales, SIAE, PLIE, Cap emploi), TPE, artisanat et branches ;
 - `raison` : une phrase qui justifie l'ensemble.
 
 ### Fiabilité : la qualité de la preuve dans ce que tu lis (indépendante du nombre de sources)
@@ -56,18 +58,22 @@ Un signal peut être très important et peu fiable, ou fiable et peu repris : no
 
 Choisis la nature d’après ce que le texte apporte principalement.
 
-- `innovation` décrit quelque chose de nouveau ou de modifié qui crée de la valeur pour quelqu’un. Indique où le changement est essayé ou utilisé. Une idée, un modèle théorique ou une proposition de recherche qui propose une nouvelle façon de faire relève aussi de cette nature, au stade `idee`.
-- `connaissance` regroupe les études, les données et les résultats qui aident à comprendre. Une enquête sur les difficultés des tuteurs apporte une connaissance. Un dispositif qui change leur façon de former relève de l’innovation.
-- `contexte` couvre les règles, le marché, les politiques publiques et les réponses à une obligation réglementaire. Une directive sur la transparence salariale et un guide pour s’y conformer relèvent tous deux du contexte.
+- `innovation` décrit une façon de faire nouvelle ou modifiée, appliquée aux pratiques du périmètre, qui crée de la valeur pour quelqu’un : une méthode, un dispositif, un outil, une organisation, un métier, un service ou un financement. Elle peut être déployée, expérimentée, ou seulement proposée : une idée d’application concrète, jamais essayée nulle part, est une innovation au stade `idee` (par exemple « faire co-animer les ateliers de recherche d’emploi par d’anciens bénéficiaires »).
+- `connaissance` regroupe les études, les données, les résultats, les découvertes, les théories et les concepts qui aident à comprendre, même s’ils laissent entrevoir des applications. Une découverte en neurosciences sur la mémoire est une connaissance ; un atelier qui en tire une nouvelle façon d’accompagner est une innovation. Une enquête sur les difficultés des tuteurs apporte une connaissance ; un dispositif qui change leur façon de former relève de l’innovation. Un avis, une tribune, un billet d’opinion ou un ouvrage de synthèse est une connaissance, sauf s’il propose une application concrète précise.
+- `contexte` couvre les règles, le marché, les politiques publiques, les financements et les réponses à une obligation réglementaire, ainsi que les annonces d’événements, les lancements de publication et les offres d’emploi. Une directive sur la transparence salariale et un guide pour s’y conformer relèvent tous deux du contexte.
 
-Renseigne toujours le champ `innovation`. Pour une connaissance ou un contexte, écris `null`. Pour une innovation, remplis les six champs suivants. Chaque texte tient en 200 caractères au plus. Appuie-toi uniquement sur les faits fournis.
+N’appelle pas innovation ce qui n’est pas nouveau : une pratique courante décrite à nouveau (note `nouveaute` de 0 ou 1) est une connaissance.
 
-- `nouveaute` décrit en une phrase le changement concret. Exemple : « Un tuteur observe le geste en atelier puis en discute avec l’apprenti. »
+Renseigne toujours le champ `innovation`. Pour une connaissance ou un contexte, écris `null`. Pour une innovation, remplis les huit champs suivants. Chaque texte tient en 200 caractères au plus. Appuie-toi uniquement sur les faits fournis.
+
+- `nouveaute` décrit en une phrase le changement concret, et par rapport à quelle pratique habituelle. Exemple : « Un tuteur observe le geste en atelier puis en discute avec l’apprenti. »
 - `valeur` précise le bénéfice et son bénéficiaire. Exemple : « L’apprenti repère le geste à corriger dès la fin de l’exercice. » Présente un bénéfice attendu comme tel.
-- `mise_en_oeuvre` indique où, par qui et depuis quand, selon les précisions disponibles. Exemple : « Deux tuteurs l’essaient à Lille depuis mars. » Écris une chaîne vide si le texte ne décrit aucune mise en œuvre.
-- `degre` vaut `incremental` pour une amélioration progressive. Ose `radical` si le texte justifie un changement fondamental, par exemple quand les opérateurs prennent en charge une formation jusque-là réservée aux formateurs.
-- `maturite` vaut `idee` pour une proposition sans essai décrit, `experimentation` pour un essai sur le terrain et `deploye` pour un usage courant attesté. Un pilote dans deux ateliers est une `experimentation`.
-- `type` indique ce qui change principalement. Choisis `methode` pour une façon de faire, `dispositif` pour un parcours organisé, `outil` pour un instrument, `organisation` pour une répartition du travail ou `metier` pour un nouveau métier ou une nouvelle fonction, par exemple un tuteur de simulation.
+- `mise_en_oeuvre` indique où, par qui et depuis quand, selon les précisions disponibles. Exemple : « Deux tuteurs l’essaient à Lille depuis mars. » Pour une idée jamais essayée, écris « Pas encore essayée » et, si le texte le dit, qui la propose.
+- `degre` vaut `incremental` pour une amélioration progressive. Ose `radical` si le texte justifie un changement fondamental, par exemple quand les opérateurs prennent en charge une formation jusque-là réservée aux formateurs. Choisis `essaimage` quand une pratique déjà éprouvée ailleurs est reprise sur un nouveau territoire ou pour un nouveau public.
+- `maturite` vaut `idee` pour une proposition sans essai décrit, `experimentation` pour un essai sur le terrain et `deploye` pour un usage courant attesté par des faits (plusieurs sites, un nombre de bénéficiaires, une durée). Un pilote dans deux ateliers est une `experimentation`. Un guide, un rapport ou un outil qui vient d’être publié n’est pas encore `deploye`.
+- `type` indique ce qui change principalement. Choisis `methode` pour une façon de faire, `dispositif` pour un parcours organisé, `outil` pour un instrument, `organisation` pour une répartition du travail `metier` pour un nouveau métier ou une nouvelle fonction (par exemple un tuteur de simulation, un conseiller emploi-santé ; un poste classique d’encadrant n’en est pas un), `service` pour une nouvelle offre rendue aux personnes, ou `financement` pour un nouveau modèle économique ou de financement.
+- `chez_nous` dit, pour une structure de formation, d’accompagnement ou d’insertion qui voudrait s’en inspirer, quels publics ou partenaires sont concernés et ce qu’il faut réunir pour le reprendre (moyens, partenaires, limites). Reste factuel : n’invente pas de chiffres.
+- `question` pose en une phrase interrogative la question qu’une équipe devrait se poser avant de s’en inspirer. Exemple : « Nos conseillers ont-ils le temps d’aller vers les jeunes là où ils sont ? »
 
 Le verdict d'innovation ne s'applique qu'à une `innovation`. Pour une `connaissance` ou un `contexte`, mets `verdict` à `sans_objet`, et utilise `verdict_raison` pour dire en une phrase ce que ce signal apporte à la conception ou à l'accompagnement (son éclairage). Ne qualifie jamais une connaissance d'innovation pour la valoriser : une connaissance importante a simplement une importance élevée.
 

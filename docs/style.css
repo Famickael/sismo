@@ -1098,3 +1098,32 @@ body.avec-dock .sismographe { bottom: 10px; }
 }
 @media (max-width: 1100px) and (min-width: 641px) { .titre-page { display: none; } }
 .detail .criteres dd { font-size: .9rem; line-height: 1.5; } .detail .criteres dd.note { font-size: .78rem; }
+
+/* ---------- v19 : taille = intérêt, fiche « Et chez nous ? », partage, dock gardé ---------- */
+.onglets-veille button.sans-bulle .bulle { opacity: 0 !important; visibility: hidden !important; }
+.d-badge { position: relative; }
+.d-badge .d-axe { font-weight: 600; opacity: .8; }
+.d-badge .bulle { left: 0; right: auto; top: calc(100% + .4rem); width: 16rem; font-weight: 400; }
+.d-badge:hover .bulle, .d-badge:focus .bulle, .d-badge:focus-visible .bulle { opacity: 1; visibility: visible; transform: none; }
+.d-badge:focus-visible { outline: 2px solid var(--marine); outline-offset: 2px; }
+.criteres .chez-nous { padding: .55rem .7rem; border-left: 3px solid var(--jaune); background: #FFFBEA; border-radius: 0 .4rem .4rem 0; }
+.criteres .chez-nous .question { margin-top: .3rem; font-style: italic; color: var(--marine); }
+.partage { margin-top: .6rem; }
+.partager { padding: .35rem .8rem; border: 1px solid var(--marine); border-radius: 999px; background: #fff; color: var(--marine); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.partager:hover { background: #F2F3F8; }
+.partager:focus-visible { outline: 2px solid var(--marine); outline-offset: 2px; }
+.partage-zone { margin-top: .5rem; display: grid; gap: .35rem; }
+.partage-zone input { width: 100%; padding: .35rem .5rem; border: 1px solid #C9CCDA; border-radius: .35rem; font: inherit; font-size: .8rem; }
+.vide { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.vide-aller { padding: .35rem .8rem; border: 0; border-radius: 999px; background: var(--marine); color: #fff; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.vide-aller:focus-visible { outline: 2px solid var(--marine); outline-offset: 2px; }
+/* Carreau rangé « à lire plus tard » : il garde ses couleurs, un liseré jaune le signale. */
+.carreau.ouvert { opacity: 1; filter: none; box-shadow: 0 0 0 3px var(--jaune); }
+.carreau.ouvert:hover { opacity: 1; }
+.case .c-ranger[aria-pressed="true"] { background: var(--jaune); color: var(--marine); }
+@media (max-width: 640px) {
+  .entete { flex-wrap: wrap; height: auto; min-height: var(--entete-h); row-gap: .35rem; padding-bottom: .4rem; }
+  .onglets-veille { order: 3; flex: 1 1 100%; width: 100%; overflow: visible; }
+  .onglets-veille button { flex: 1 1 0; justify-content: center; padding: .35rem .3rem; font-size: .74rem; }
+  .onglets-veille .o-aide { flex: 0 0 auto; }
+}

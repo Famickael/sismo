@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import sys
@@ -23,6 +24,7 @@ import jsonschema
 
 sys.path.insert(0, str(Path(__file__).parent))
 import axes as module_axes  # noqa: E402
+import flux as module_flux  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "docs" / "data"
@@ -35,6 +37,8 @@ POIDS_FIABILITE = {"provenance": 20, "methode": 50, "transparence": 30}
 PRUDENCE = ["effet_annonce", "deja_connu", "amelioration", "rupture"]
 # Nature : en cas de désaccord, la qualification la plus prudente l'emporte (une innovation doit faire l'accord).
 PRUDENCE_NATURE = ["connaissance", "contexte", "innovation"]
+PRUDENCE_DEGRE = ["essaimage", "incremental", "radical"]
+NOUVEAUTE_MIN_INNOVATION = 2  # sur 5 : en dessous, ce n'est pas nouveau, donc pas une innovation
 LONGUEURS = {"titre_fr": 160, "resume_fr": 900, "affirmation": 400, "raison_pertinence": 300, "verdict_raison": 400,
              "pays": 60, "sujet_cle": 80, "sujet_libelle": 80}
 MOTS_VIDES = {"de", "la", "le", "les", "des", "du", "et", "en", "pour", "a", "au", "aux", "un", "une", "the", "of", "and", "in", "for", "on"}
@@ -100,7 +104,37 @@ def valider_lectures(fichier: Path, schema_item: dict, ids_recolte: set[str], ta
 
 
 def nettoyer_innovation(bloc: dict) -> dict:
-    return bloc | {k: propre(bloc[k], 200) for k in ("nouveaute", "valeur", "mise_en_oeuvre")}
+    bloc = {"chez_nous": "", "question": ""} | bloc
+    return bloc | {k: propre(bloc[k], 200) for k in ("nouveaute", "valeur", "mise_en_oeuvre", "chez_nous", "question")}
+
+
+def ecart_innovation(nouveaute: float, verdict: str) -> tuple[str, str] | None:
+    """Garde-fous d'entrée dans l'onglet Innovations : rend (nouvelle nature, motif) ou None."""
+    if nouveaute < NOUVEAUTE_MIN_INNOVATION:
+        return "connaissance", f"nouveauté {nouveaute:.1f}/5 : pratique déjà courante"
+    if verdict == "deja_connu":
+        return "connaissance", "déjà connu"
+    if verdict == "effet_annonce":
+        return "contexte", "effet d'annonce, sans changement concret"
+    return None
+
+
+def verifier_coherence(s: dict) -> list[str]:
+    """Contrôles de cohérence d'un signal publié (utilisés par les tests et la requalification)."""
+    pbs = []
+    if s.get("nature") == "innovation":
+        if not s.get("innovation"):
+            pbs.append("innovation sans bloc")
+        if s.get("verdict") == "sans_objet":
+            pbs.append("innovation avec verdict sans objet")
+    else:
+        if s.get("innovation"):
+            pbs.append("bloc innovation hors innovation")
+        if s.get("verdict") != "sans_objet":
+            pbs.append("verdict tranché hors innovation")
+        if s.get("pepite"):
+            pbs.append("pépite hors innovation")
+    return pbs
 
 
 def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) -> dict | None:
@@ -113,16 +147,25 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
     divergences = []
     if len(lectures) == 2 and l1["pertinent"] != l2["pertinent"]:
         divergences.append("pertinence")
+    # Une lecture qui juge le signal hors périmètre note tout à 0 : elle ne compte pas dans les notes,
+    # sinon la moyenne et le minimum de fiabilité seraient faussés.
+    paires = [(f"l{i}", x) for i, x in ((1, l1), (2, l2)) if x]
+    paires_u = [(k, x) for k, x in paires if x["pertinent"]]
+    utiles = [x for _, x in paires_u]
 
-    imp = {f"l{i}": score(x["importance"], POIDS_IMPORTANCE) for i, x in ((1, l1), (2, l2)) if x}
-    fia = {f"l{i}": score(x["fiabilite"], POIDS_FIABILITE) for i, x in ((1, l1), (2, l2)) if x}
-    importance = round(sum(imp.values()) / len(imp))
-    fiabilite = round(sum(fia.values()) / len(fia))
-    if len(imp) == 2 and abs(imp["l1"] - imp["l2"]) > ECART_DIVERGENCE:
+    imp = {k: score(x["importance"], POIDS_IMPORTANCE) for k, x in paires}
+    fia = {k: score(x["fiabilite"], POIDS_FIABILITE) for k, x in paires}
+    imp_u = [imp[k] for k, _ in paires_u]
+    fia_u = [fia[k] for k, _ in paires_u]
+    importance = round(sum(imp_u) / len(imp_u))
+    fiabilite = round(sum(fia_u) / len(fia_u))
+    if len(imp_u) == 2 and abs(imp_u[0] - imp_u[1]) > ECART_DIVERGENCE:
         divergences.append("importance")
-    if len(fia) == 2 and abs(fia["l1"] - fia["l2"]) > ECART_DIVERGENCE:
+    if len(fia_u) == 2 and abs(fia_u[0] - fia_u[1]) > ECART_DIVERGENCE:
         divergences.append("fiabilite")
-        fiabilite = min(fia.values())
+        fiabilite = min(fia_u)
+    nouveaute = sum(int(x["importance"].get("nouveaute", 0)) for x in utiles) / len(utiles)
+    lectures_toutes, lectures = lectures, utiles
     natures = {x.get("nature", "innovation") for x in lectures}
     nature = min(natures, key=PRUDENCE_NATURE.index)
     if len(natures) > 1:
@@ -138,12 +181,14 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         for champ in ("maturite", "degre"):
             if len({b[champ] for b in blocs}) > 1:
                 divergences.append(champ)
+            for champ in ("chez_nous", "question"):
+                innovation[champ] = innovation[champ] or secours[champ]
         prudence = ("idee", "experimentation", "deploye")
         innovation["maturite"] = min((b["maturite"] for b in blocs), key=prudence.index)
-        if len(blocs) != len(lectures) or any(b["degre"] == "incremental" for b in blocs):
-            innovation["degre"] = "incremental"
+        degres = [b["degre"] for b in blocs] + (["incremental"] if len(blocs) != len(lectures) else [])
+        innovation["degre"] = min(degres, key=PRUDENCE_DEGRE.index)
     # Le verdict d'innovation ne vaut que pour une innovation : sinon il est « sans objet ».
-    verdicts = {f"l{i}": x["verdict"] for i, x in ((1, l1), (2, l2)) if x and x.get("nature", "innovation") == "innovation"}
+    verdicts = {k: x["verdict"] for k, x in paires_u if x.get("nature", "innovation") == "innovation"}
     if nature != "innovation":
         verdict = "sans_objet"
     else:
@@ -153,6 +198,9 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         verdict = min(tranches, key=PRUDENCE.index) if tranches else "a_instruire"
         if len(set(verdicts.values())) > 1:
             divergences.append("verdict")
+    ecart = ecart_innovation(nouveaute, verdict) if nature == "innovation" else None
+    if ecart:
+        nature, innovation, verdict = ecart[0], None, "sans_objet"
     methode = min(x["fiabilite"]["methode"] for x in lectures)
 
     def dims(nom):
@@ -183,7 +231,8 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
                 "raison_fiabilite": x["fiabilite"]["raison"],
             } for i, x in ((1, l1), (2, l2)) if x
         },
-        "nb_lectures": len(lectures),
+        "nouveaute": round(nouveaute, 1),
+        "nb_lectures": len(lectures_toutes),
         "divergences": divergences,
         "champ": champs, "champ_principal": champs[0], "domaine": dims("domaine"), "objet": dims("objet"),
         "zone": base["zone"], "pays": base["pays"],
@@ -197,7 +246,8 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         "date_detection": aujourd_hui,
         "historique": [{"date": aujourd_hui, "evenement": "detection",
                         "detail": f"Lu par {len(lectures)} lecture(s) : nature {nature}, importance {importance}, fiabilité {fiabilite}, verdict {verdict}"
-                                  + (f" ; divergences : {', '.join(divergences)}" if divergences else "")}],
+                                  + (f" ; divergences : {', '.join(divergences)}" if divergences else "")
+                                  + (f" ; écarté des innovations ({ecart[1]})" if ecart else "")}],
     }
 
 
@@ -252,6 +302,21 @@ def calculer_echo(signaux: list[dict], sujets: dict, aujourd_hui: str, premier_j
         suj["origines_30j"] = sorted(origines.get(sid, set()))
 
 
+def archiver(signaux: list[dict]) -> None:
+    """Archives mensuelles (mois de détection) : chaque signal y figure dans sa dernière version connue,
+    requalifications et retraits compris. Un signal déjà archivé et absent d'ici reste tel quel."""
+    par_mois: dict[str, list[dict]] = {}
+    for s in signaux:
+        par_mois.setdefault(s["date_detection"][:7], []).append(s)
+    for mois, liste in par_mois.items():
+        archive = DONNEES / "archives" / f"{mois}.json"
+        deja = lire_json(archive, {"signaux": []})
+        a_jour = {s["id"]: s for s in liste}
+        ids = {s["id"] for s in deja["signaux"]}
+        deja["signaux"] = [a_jour.get(s["id"], s) for s in deja["signaux"]] + [s for s in liste if s["id"] not in ids]
+        ecrire_json(archive, deja)
+
+
 def principal() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat())
@@ -271,6 +336,9 @@ def principal() -> int:
     vus = lire_json(DONNEES / "vus.json", {"ids": {}})
     premier_jour = etat.get("premier_jour", aujourd_hui)
 
+    # Traçabilité : quelle consigne (consigne + schéma) et quels modèles ont produit les lectures du jour.
+    consigne = hashlib.sha256((RACINE / "prompts" / "lecture.md").read_bytes()
+                              + (RACINE / "config" / "schema_lecture.json").read_bytes()).hexdigest()[:12]
     nouveaux, ecartes, injections = [], 0, []
     for i, brut in bruts.items():
         if i not in l1 and i not in l2:
@@ -280,12 +348,17 @@ def principal() -> int:
             injections.append({"source": brut["source_nom"], "url": brut["url"]})
         s = fusionner(brut, l1.get(i), l2.get(i), aujourd_hui)
         if s:
+            s["trace"] = {"consigne": consigne, "modeles": {k: m for k, m, lus in (("l1", modele1, l1), ("l2", modele2, l2)) if i in lus}}
             nouveaux.append(s)
         else:
             ecartes += 1
 
     limite = (dt.date.fromisoformat(aujourd_hui) - dt.timedelta(days=FENETRE_AFFICHAGE)).isoformat()
     anciens = [s for s in publie["signaux"] if s["date_detection"] >= limite and s["id"] not in {n["id"] for n in nouveaux}]
+    retires = [s for s in publie["signaux"] if s["date_detection"] < limite and s["id"] not in {n["id"] for n in nouveaux}]
+    for s in retires:
+        s["historique"].append({"date": aujourd_hui, "evenement": "retrait",
+                                "detail": f"Sorti de l'affichage après {FENETRE_AFFICHAGE} jours ; version finale archivée."})
     signaux = anciens + nouveaux
     sujets = publie.get("sujets", {})
     rattacher_sujets(signaux, sujets, aujourd_hui)
@@ -305,12 +378,9 @@ def principal() -> int:
     ecrire_json(DONNEES / "signaux.json", {"date": aujourd_hui, "signaux": signaux, "sujets": sujets})
     ecrire_json(DONNEES / "axes.json", axes)
     ecrire_json(DONNEES / "taxonomie.json", taxo)
+    module_flux.ecrire_flux(signaux, aujourd_hui, RACINE / "docs" / "flux")
 
-    archive = DONNEES / "archives" / f"{aujourd_hui[:7]}.json"
-    deja = lire_json(archive, {"signaux": []})
-    ids = {s["id"] for s in deja["signaux"]}
-    deja["signaux"] += [s for s in nouveaux if s["id"] not in ids]
-    ecrire_json(archive, deja)
+    archiver(signaux + retires)
 
     limite_vus = (dt.date.fromisoformat(aujourd_hui) - dt.timedelta(days=180)).isoformat()
     vus["ids"] = {k: v for k, v in vus["ids"].items() if v >= limite_vus}

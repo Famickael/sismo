@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#111156">
 <title>Sismo · veille innovation</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20">
-<script type="module" src="app.js?v=20"></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script type="module" src="app.js?v=21"></script>
 </head>
 <body>
 <a class="evitement" href="#mosaique">Aller aux signaux</a>
@@ -26,16 +26,16 @@
   </div>
   <div class="onglets-veille" id="onglets-veille" role="group" aria-label="Que voulez-vous voir ?">
     <button type="button" data-onglet="innovation" aria-pressed="true" aria-describedby="bulle-o-innov"><span class="o-lib">Innovations</span> <span class="o-nb"></span>
-      <span class="bulle" role="tooltip" id="bulle-o-innov"><strong>Innovations</strong> Du nouveau qui crée de la valeur pour quelqu'un et qui est mis en œuvre quelque part, ou au moins expérimenté : une méthode, un dispositif, un outil, une organisation, un métier. Ce sont les idées à transférer chez soi. Chaque fiche dit ce qui est nouveau, quelle valeur, pour qui, et où c'est mis en œuvre.</span></button>
+      <span class="bulle" role="tooltip" id="bulle-o-innov"><strong>Innovations</strong> Une nouvelle façon de faire, appliquée à la formation, à l'accompagnement, à l'insertion ou au travail, qui crée de la valeur pour quelqu'un : une méthode, un dispositif, un outil, une organisation, un métier, un service. Déployée, expérimentée, ou encore à l'état d'idée d'application. Chaque fiche dit ce qui est nouveau, pour qui, où c'est mis en œuvre, et ce qu'il faudrait pour s'en inspirer chez soi.</span></button>
     <button type="button" data-onglet="connaissance" aria-pressed="false" aria-describedby="bulle-o-conn"><span class="o-lib">Connaissances</span> <span class="o-nb"></span>
-      <span class="bulle" role="tooltip" id="bulle-o-conn"><strong>Connaissances</strong> Des études, des données et des résultats qui éclairent les besoins et les pratiques. Ce ne sont pas des innovations en soi, mais elles aident à en concevoir et à choisir où agir.</span></button>
+      <span class="bulle" role="tooltip" id="bulle-o-conn"><strong>Connaissances</strong> Des études, des données, des découvertes et des concepts qui éclairent les besoins et les pratiques. Ce ne sont pas des innovations en soi, mais elles aident à en concevoir et à choisir où agir.</span></button>
     <button type="button" data-onglet="contexte" aria-pressed="false" aria-describedby="bulle-o-ctx"><span class="o-lib">Contexte</span> <span class="o-nb"></span>
       <span class="bulle" role="tooltip" id="bulle-o-ctx"><strong>Contexte</strong> Ce qui change autour de nous : règles, marché, politiques publiques, financements, et les façons de s'y conformer. À connaître pour anticiper, même quand rien n'y est nouveau dans les pratiques.</span></button>
     <a class="o-aide" id="lien-smi" href="#" target="_blank" rel="noopener noreferrer" hidden title="Pourquoi ces trois onglets : la logique d'un système de management de l'innovation">?<span class="lecteur"> Pourquoi ces trois onglets (nouvel onglet)</span></a>
   </div>
   <ul class="legende" aria-label="Légende">
-    <li tabindex="0" aria-describedby="bulle-taille"><svg class="leg-taille" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="10" width="5" height="5" rx="1"/><rect x="9" y="7" width="8" height="8" rx="1.5"/><rect x="20" y="3" width="12" height="12" rx="2"/></svg>Notoriété
-      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Notoriété</strong> Plus le carreau est grand, plus le sujet est déjà connu : jugé peu nouveau par les lectures, ou repris par plusieurs sources. Un signal d'avant-garde a toujours un petit carreau.</span></li>
+    <li tabindex="0" aria-describedby="bulle-taille"><svg class="leg-taille" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="10" width="5" height="5" rx="1"/><rect x="9" y="7" width="8" height="8" rx="1.5"/><rect x="20" y="3" width="12" height="12" rx="2"/></svg>Taille
+      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Taille</strong> Plus le carreau est grand, plus le signal est intéressant dans son onglet : les plus innovants dans Innovations, les plus importants dans Connaissances et Contexte. Les plus intéressants sont aussi à gauche.</span></li>
     <li tabindex="0" aria-describedby="bulle-fiab"><span class="c-jauge niveau-3" aria-hidden="true"><span class="plein"></span><span class="plein"></span><span class="plein"></span><span></span><span></span></span>Fiabilité
       <span class="bulle" role="tooltip" id="bulle-fiab"><strong>Fiabilité (0 à 100), en 5 barres</strong> La solidité de la preuve : qui publie, si la méthode permet d'affirmer ce qui est affirmé, si le protocole et les limites sont exposés. Une barre = 20 points. Barres orange : preuve faible.</span></li>
     <li tabindex="0" aria-describedby="bulle-liens"><svg class="i-pile" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 12h12M8 16h8"/></svg>En lien
@@ -121,7 +121,7 @@
       <p>Chaque signal reçoit une <strong>thématique</strong> de travail (sa couleur) et une <strong>nature d'innovation</strong> (son étiquette), proposées par Claude et revues chaque lundi.</p>
       <h3>Lire un carreau</h3>
       <ul>
-        <li><strong>Taille</strong> : la notoriété ; plus le carreau est grand, plus le sujet est déjà connu. <strong>Place</strong> : en tri Innovation (Importance dans les onglets Connaissances et Contexte), les plus intéressants à gauche. Les sujets connus et les sujets émergents sont classés chacun de leur côté puis entremêlés : tout à gauche, les meilleurs de chaque groupe, grands carreaux connus et petits carreaux émergents ; triés par date (bouton « Trier » en bas, « Innovation » ou « Date »), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
+        <li><strong>Taille et place</strong> : plus le carreau est grand et à gauche, plus le signal est intéressant dans son onglet (tri Innovation dans l'onglet Innovations, Importance dans les onglets Connaissances et Contexte) ; triés par date (bouton « Trier » en bas, « Innovation » ou « Date »), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
         <li><strong>Couleur et étiquettes</strong> (en haut à gauche) : la thématique de travail, puis la nature de l'innovation. Cliquer sur une étiquette ne garde que les signaux qui la portent ; recliquer l'enlève.</li>
         <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
         <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
@@ -134,15 +134,15 @@
       <h3>Trois onglets : Innovations, Connaissances, Contexte</h3>
       <p>Tout ce qui est utile n'est pas une innovation. Sismo suit la logique d'un système de management de l'innovation : repérer des innovations à transférer, des connaissances qui éclairent les besoins, et le contexte qui change autour de nous. <a data-lien-smi href="#" target="_blank" rel="noopener noreferrer" hidden>En savoir plus sur cette logique</a></p>
       <dl class="verdicts">
-        <dt><span class="puce-nature innovation">Innovations</span></dt><dd>Du nouveau, ou du modifié, qui crée de la valeur pour quelqu'un et qui est mis en œuvre quelque part, ou au moins expérimenté : une méthode, un dispositif, un outil, une organisation, un métier. Chaque fiche répond à trois questions : qu'est-ce qui est nouveau, quelle valeur et pour qui, où c'est mis en œuvre.</dd>
+        <dt><span class="puce-nature innovation">Innovations</span></dt><dd>Une façon de faire nouvelle ou modifiée, appliquée aux pratiques de formation, d'accompagnement, d'insertion ou de travail, qui crée de la valeur pour quelqu'un : une méthode, un dispositif, un outil, une organisation, un métier, un service, un financement. Elle peut être déployée, expérimentée, ou seulement proposée : une idée d'application jamais essayée est une innovation au stade « idée ». Une découverte ou un concept, même prometteur, reste une connaissance. Ce qui n'est pas nouveau (une pratique courante, un effet d'annonce) n'entre pas dans cet onglet. Chaque fiche répond à quatre questions : qu'est-ce qui est nouveau, quelle valeur et pour qui, où c'est mis en œuvre, et « Et chez nous ? » (ce qu'il faut réunir pour s'en inspirer, et la question à se poser).</dd>
         <dt><span class="puce-nature connaissance">Connaissances</span></dt><dd>Des études, des données et des résultats qui éclairent les besoins et les pratiques, sans proposer une nouvelle façon de faire.</dd>
         <dt><span class="puce-nature contexte">Contexte</span></dt><dd>Ce qui change autour de nous : règles, marché, politiques publiques, financements, et les façons de s'y conformer.</dd>
       </dl>
       <h3>Maturité, degré et type d'une innovation</h3>
       <dl class="verdicts">
-        <dt>Maturité</dt><dd><strong>Idée</strong> : pas encore mise en œuvre (une proposition, un modèle, un projet). <strong>Expérimentation</strong> : testée quelque part, à petite échelle ou pour une durée limitée. <strong>Déployée</strong> : mise en œuvre durablement.</dd>
-        <dt>Degré</dt><dd><strong>Amélioration</strong> : améliore une façon de faire qui existe. <strong>Rupture</strong> : change en profondeur la façon de faire.</dd>
-        <dt>Type</dt><dd>Méthode, dispositif, outil, organisation, métier ou fonction.</dd>
+        <dt>Maturité</dt><dd><strong>Idée</strong> : une application concrète proposée, pas encore essayée. <strong>Expérimentation</strong> : testée quelque part, à petite échelle ou pour une durée limitée. <strong>Déployée</strong> : un usage durable attesté (plusieurs sites, des bénéficiaires, une durée) ; un guide qui vient de paraître ne l'est pas encore.</dd>
+        <dt>Degré</dt><dd><strong>Amélioration</strong> : améliore une façon de faire qui existe. <strong>Rupture</strong> : change en profondeur la façon de faire. <strong>Essaimage</strong> : reprend une pratique déjà éprouvée ailleurs, sur un nouveau territoire ou pour un nouveau public.</dd>
+        <dt>Type</dt><dd>Méthode, dispositif, outil, organisation, métier ou fonction, service, financement.</dd>
       </dl>
       <h3>Le verdict d'innovation (ancien classement, gardé pour les signaux pas encore relus)</h3>
       <dl class="verdicts">
@@ -201,19 +201,19 @@
         <li>Écart de plus de 15 points : le signal est marqué « lectures divergentes ». L'importance retenue est la moyenne ; la fiabilité retenue est la plus basse, par prudence. Les deux avis restent visibles dans le détail.</li>
         <li>Nature : si les lectures ne sont pas d'accord, la qualification la plus prudente l'emporte (une innovation doit faire l'accord des deux).</li>
         <li>Verdict : une lecture qui tranche l'emporte sur une lecture « à instruire » ; entre deux verdicts tranchés, le plus prudent l'emporte (effet d'annonce, puis déjà connu, puis amélioration, puis rupture).</li>
+        <li>Garde-fous de l'onglet Innovations : un signal jugé « déjà connu » ou de nouveauté inférieure à 2 sur 5 passe en Connaissances ; un « effet d'annonce » passe en Contexte.</li>
+        <li>Une lecture qui juge le signal hors périmètre ne compte pas dans les notes d'importance et de fiabilité.</li>
         <li>Pertinence : le signal est gardé si au moins une lecture le juge dans le périmètre, avec la mention « pertinence discutée ».</li>
       </ul>
       <p>L'accord des deux lectures sur un même texte n'est pas une preuve de plus : la fiabilité ne monte pas pour autant.</p>
       <h3>La place, onglet par onglet</h3>
       <p>Chaque onglet a son propre rangement, sur 100 :</p>
       <ul>
-        <li><strong>Innovations</strong> : 30 % la maturité (déployée 1, expérimentation 0,75, idée 0,35), 25 % le degré (rupture 1, amélioration 0,5), 20 % la nouveauté (note des lectures, sur 5), 15 % l'importance, 10 % la transférabilité aux entreprises de proximité (sur 5). Une preuve très faible (fiabilité sous 20) compte pour 80 %. La fiabilité pèse peu ici : un dispositif de terrain est souvent raconté par une association ou un communiqué, sans étude, et il mérite d'être vu.</li>
+        <li><strong>Innovations</strong> : 35 % la nouveauté (note des lectures, sur 5), 20 % le degré (rupture 1, amélioration et essaimage 0,5), 20 % l'importance, 15 % la maturité (déployée 1, expérimentation 0,75, idée 0,35), 10 % la transférabilité aux structures de proximité (sur 5). Pour entrer dans l'onglet, il faut au moins 2 sur 5 de nouveauté. Une preuve très faible (fiabilité sous 20) compte pour 80 %. La fiabilité pèse peu ici : un dispositif de terrain est souvent raconté par une association ou un communiqué, sans étude, et il mérite d'être vu.</li>
         <li><strong>Connaissances</strong> : 50 % l'importance, 30 % la nouveauté, 20 % la fiabilité, car pour une étude la solidité de la preuve compte.</li>
         <li><strong>Contexte</strong> : 60 % l'importance, 20 % la nouveauté, 20 % la fiabilité.</li>
       </ul>
-      <p>Les plus forts sont à gauche. Les lectures jugent moins importants les sujets déjà connus ; pour ne pas repousser tous les grands carreaux à droite, chaque taille est classée à part, puis les trois files sont entremêlées en proportion. Le rang se juge sur l'année, dans chaque onglet : les 12 % les plus forts font un pic au sismographe si la fiabilité atteint 40 ; les signaux du bas (15 % des innovations, 35 % des connaissances et du contexte) sont jugés à faible impact et masqués par défaut.</p>
-      <h3>Notoriété (la taille)</h3>
-      <p>À quel point le sujet est déjà connu : 70 % la nouveauté inversée (un sujet jugé peu nouveau par les lectures est connu), 20 % l'écho (plusieurs sources indépendantes en parlent), 10 % un verdict « déjà connu ». Parmi les signaux des 365 derniers jours, les 20 % les plus connus ont un grand carreau, les 30 % suivants un carreau large, les autres un carreau simple. Un signal d'avant-garde a toujours un carreau simple : il n'est pas encore connu. Aujourd'hui, presque tous les sujets n'ont qu'une source : la notoriété repose donc surtout sur la nouveauté jugée par les lectures.</p>
+      <p>Les plus forts sont à gauche, en grand : sur l'année, dans chaque onglet, les 12 % les plus forts ont un grand carreau, les 23 % suivants un carreau large. Le rang se juge sur l'année, dans chaque onglet : les 12 % les plus forts font un pic au sismographe si la fiabilité atteint 40 ; les signaux du bas (15 % des innovations, 35 % des connaissances et du contexte) sont jugés à faible impact et masqués par défaut.</p>
       <h3>L'avant-garde</h3>
       <p>Chaque jour, Claude relit les signaux de l'année et choisit au plus huit signaux d'avant-garde : ceux qui sortent de l'ordinaire, même parmi les innovations (angle neuf, thématique qui émerge, approche singulière et transposable). Une étude solide ou une innovation attendue n'en est pas une. Il dit en une phrase pourquoi, dans la carte.</p>
       <h3>Thématiques et natures d'innovation</h3>

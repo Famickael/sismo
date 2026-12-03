@@ -229,6 +229,38 @@ def selectionner(elements: list[dict], vus: set[str], aujourd_hui: dt.date) -> l
     return retenus[:TOTAL_MAX]
 
 
+def compter_jours_vides(journal: list[dict], etat: dict, jour: dt.date) -> None:
+    """Annote le journal transmis tel quel à etat.json par la consolidation.
+    Une lecture positive (flux ou repli, quelle que soit la passe) suffit dans la journée.
+    """
+    def par_source(entrees):
+        groupes = {}
+        for entree in entrees:
+            groupes.setdefault(entree["source"], []).append(entree)
+        return groupes
+
+    anciens = par_source(etat.get("recolte", {}).get("journal", []))
+    hier = (jour - dt.timedelta(days=1)).isoformat()
+    date_jour = jour.isoformat()
+    for source, lignes in par_source(journal).items():
+        precedent = anciens.get(source, [])
+        # Transition depuis le journal sans compteur : une seule journée observable.
+        mesure = [p for p in precedent if p["statut"] in ("ok", "vide", "echec")]
+        dernier = next((p for p in precedent if "date_controle" in p), {})
+        date = dernier.get("date_controle", etat.get("date") if mesure else None)
+        n = dernier.get("jours_vides", int(bool(mesure) and not any(p.get("n", 0) for p in mesure)))
+        if any(l["statut"] == "desactive" for l in lignes):
+            date, n = None, 0
+        elif any(l["statut"] in ("ok", "echec", "vide") for l in lignes):
+            if any(l.get("n", 0) > 0 for l in lignes):
+                n = 0
+            elif date != date_jour:
+                n = n + 1 if date == hier else 1
+            date = date_jour
+        for ligne in lignes:
+            ligne.update(jours_vides=n, date_controle=date)
+
+
 def principal() -> int:
     global FENETRE_JOURS, PAR_SOURCE_MAX, TOTAL_MAX, PAR_REQUETE
     ap = argparse.ArgumentParser()
@@ -251,6 +283,9 @@ def principal() -> int:
     filtre = charger_filtre()
 
     for s in sources:
+        if not s.get("actif", True):
+            journal.append({"source": s["id"], "statut": "desactive", "erreur": s["raison"]})
+            continue
         try:
             if s["mode"] == "rss":
                 lus = lire_rss(s)
@@ -269,7 +304,10 @@ def principal() -> int:
             if s["mode"] == "rss" and s["type"] in ("recherche", "presse_specialisee", "presse") and not s.get("sans_filtre"):
                 lus = [it for it in lus if pertinent(it, filtre)]
             elements += lus
-            journal.append({"source": s["id"], "statut": "ok", "n": len(lus), "lus": n_lus})
+            entree = {"source": s["id"], "statut": "ok" if lus else "vide", "n": len(lus), "lus": n_lus}
+            if not lus:
+                entree["erreur"] = "aucun élément après pré-filtre" if n_lus else "aucun élément exploitable dans la réponse"
+            journal.append(entree)
         except Exception as exc:  # une source en échec ne bloque jamais la récolte
             journal.append({"source": s["id"], "statut": "echec", "erreur": str(exc)[:200]})
             if s["mode"] == "rss" and s.get("page"):
@@ -288,6 +326,8 @@ def principal() -> int:
     else:
         journal += [{"source": s["id"], "statut": "non_lu", "erreur": "navigateur non demandé"} for s in a_lire_navigateur]
 
+    precedent = RACINE / "docs" / "data" / "etat.json"
+    compter_jours_vides(journal, json.loads(precedent.read_text()) if precedent.exists() else {}, aujourd_hui)
     retenus = selectionner(elements, charger_vus(), aujourd_hui)
     sortie = Path(args.sortie)
     sortie.parent.mkdir(parents=True, exist_ok=True)
