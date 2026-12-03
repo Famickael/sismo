@@ -273,7 +273,7 @@ function couleurs(s) {
 // Jauge de fiabilité : 5 barres croissantes, remplies selon la note (sur 100).
 function jauge(fiab) {
   const n = Math.max(0, Math.min(5, Math.round(fiab / 20)));
-  const j = el('span', { class: `c-jauge niveau-${n}`, title: `Fiabilité ${fiab}/100` });
+  const j = el('span', { class: `c-jauge niveau-${n}` });
   for (let i = 0; i < 5; i++) j.append(el('span', { class: i < n ? 'plein' : '' }));
   return j;
 }
@@ -287,7 +287,7 @@ function qualif(s) {
 }
 function etiquette(cls, cle, val, texte) {
   const actif = ['pepites', 'divergences', 'faibles'].includes(cle) ? etat.filtres[cle] : etat.filtres[cle].has(val);
-  return el('span', { class: `${cls} filtrant${actif ? ' actif' : ''}`, 'data-filtre': cle, 'data-valeur': val, title: actif ? 'Retirer ce filtre' : 'Ne garder que les signaux avec cette étiquette', text: texte });
+  return el('span', { class: `${cls} filtrant${actif ? ' actif' : ''}`, 'data-filtre': cle, 'data-valeur': val, text: texte });
 }
 function basculerFiltre(cle, val) {
   const f = etat.filtres;
@@ -310,12 +310,10 @@ function carreau(s) {
   }, [
     el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
       etiquette('c-champ c-theme', 'theme', th, lth),
-      lna ? etiquette('puce-natinnov', 'natinnov', na, lna) : null,
     ]),
     el('span', { class: 'c-titre', 'aria-hidden': 'true', text: s.titre_fr }),
     el('span', { class: 'c-resume', 'aria-hidden': 'true', text: s.resume_fr }),
     el('span', { class: 'c-bas', 'aria-hidden': 'true' }, [
-      el('span', { class: 'c-source', text: [s.origine.source_nom, s.pays].filter(Boolean).join(' · ') }),
       jauge(s.fiabilite),
       lieesDe(s).length ? el('span', { class: 'c-nb', title: `${lieesDe(s).length} signa${lieesDe(s).length > 1 ? 'ux' : 'l'} en lien` }, [icone(PILE, 'i-pile'), el('span', { text: String(lieesDe(s).length) })]) : null,
       el('span', { class: 'c-echo', title: `Écho : ${s.echo || 1} source${(s.echo || 1) > 1 ? 's' : ''} indépendante${(s.echo || 1) > 1 ? 's' : ''} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(s.echo || 1) })]),
@@ -324,7 +322,6 @@ function carreau(s) {
   b.style.setProperty('--teinte', c.teinte);
   b.style.setProperty('--teinte-claire', c.claire);
   b.style.setProperty('--sur-teinte', c.sur);
-  b.title = s.titre_fr;
   b.addEventListener('click', (e) => {
     e.stopPropagation();
     const t = e.target.closest('[data-filtre]');
@@ -395,7 +392,7 @@ function tailleGrille(s) {
 }
 function disposerGrille(tailles, H, Lmax) {
   if (!tailles.length) return { cases: [], largeur: 0 };
-  const GAP = innerWidth <= 640 ? 8 : 14;
+  const GAP = innerWidth <= 640 ? 8 : 18;
   const R = Math.max(2, Math.round(H / 165));
   const uh = H / R, uw = Math.max(170, Math.min(250, uh * 1.3, Lmax / 3));
   const occ = [];                                  // occ[col][row] = vrai si occupé
@@ -428,7 +425,7 @@ function classeTaille(w, h) {
 // Bouton de tri, discret, à côté du défilement (et en tête du fil sur téléphone).
 function controleTri() {
   const g = el('div', { class: 'tri', role: 'group', 'aria-label': 'Trier les signaux' }, [el('span', { class: 'tri-lib', text: 'Trier' })]);
-  for (const [k, lib] of [['importance', 'Importance'], ['date', 'Date']]) {
+  for (const [k, lib] of [['importance', 'Innovation'], ['date', 'Date']]) {
     const b = el('button', { type: 'button', 'aria-pressed': String(etat.tri === k), text: lib });
     b.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -474,7 +471,8 @@ function dessiner() {
     const w = caseCarreau(etat.visibles[c.i]);
     w.dataset.date = dateDe(etat.visibles[c.i]);
     Object.assign(w.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` });
-    w.firstChild.classList.add(classeTaille(c.w, c.h));
+    const [lg, ht] = tailleGrille(etat.visibles[c.i]);
+    w.firstChild.classList.add(classeTaille(c.w, c.h), ht === 2 ? 'g-grand' : lg === 2 ? 'g-large' : 'g-simple');
     w.classList.add(classeTaille(c.w, c.h));
     plan.append(w);
   }
@@ -892,27 +890,50 @@ function remplirDetail(corps, s) {
     : el('div', { class: 'origine' }, [el('span', { class: 'o-titre', text: o.titre }), el('span', { class: 'o-meta', text: meta })]);
   const titreInnov = nature === 'innovation' ? 'Pourquoi c\'est innovant' : nature === 'connaissance' ? 'Ce que cela éclaire pour les pratiques' : 'Ce que cela situe';
   const ctx = contextesDe(s);
+  const liees = lieesDe(s);
+  const bouton = (x, avant) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [avant, x.titre_fr])]);
+  // Pour situer et En lien : deux onglets, Pour situer d'abord (s'il y a du contexte).
+  const onglets = [
+    ctx.length ? ['situer', 'Pour situer', [
+      el('p', { class: 'note', text: 'Des éléments de contexte de la veille qui éclairent ce signal.' }),
+      el('ul', { class: 'meme-sujet' }, ctx.map((x) => bouton(x, null))),
+    ]] : null,
+    liees.length ? ['lien', `En lien (${liees.length})`, [
+      el('p', { class: 'note', text: 'Même sujet, puis même thématique et même nature d\'innovation.' }),
+      el('ul', { class: 'meme-sujet' }, liees.slice(0, 8).map((x) => bouton(x, x.sujet_id === s.sujet_id ? el('span', { class: 'lien-sujet', text: 'Même sujet · ' }) : null))),
+    ]] : null,
+  ].filter(Boolean);
+  let blocOnglets = null;
+  if (onglets.length) {
+    const uid = `${s.id}-${Math.random().toString(36).slice(2, 7)}`;
+    const liste = el('div', { class: 'd-onglets', role: 'tablist', 'aria-label': 'Pour aller plus loin' });
+    const panneaux = onglets.map(([k, , contenu], i) => el('div', { class: 'd-onglet-panneau', role: 'tabpanel', id: `op-${uid}-${k}`, 'aria-labelledby': `ob-${uid}-${k}`, hidden: i > 0 }, contenu));
+    const boutons = onglets.map(([k, lib], i) => {
+      const b = el('button', { type: 'button', role: 'tab', id: `ob-${uid}-${k}`, 'aria-controls': `op-${uid}-${k}`, 'aria-selected': String(i === 0), tabindex: i === 0 ? '0' : '-1', text: lib });
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        boutons.forEach((x, j) => { x.setAttribute('aria-selected', String(j === i)); x.tabIndex = j === i ? 0 : -1; panneaux[j].hidden = j !== i; });
+      });
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault(); const j = (i + (e.key === 'ArrowRight' ? 1 : boutons.length - 1)) % boutons.length; boutons[j].click(); boutons[j].focus();
+      });
+      return b;
+    });
+    liste.append(...boutons);
+    blocOnglets = el('div', { class: 'd-section d-plus' }, [liste, ...panneaux]);
+  }
+  // Ordre : en bref, pourquoi c'est innovant, importance, source, puis pour situer / en lien.
   ajouter(corps,
     el('div', { class: 'd-section' }, [el('h3', { text: 'En bref' }), el('p', { text: s.resume_fr })]),
-    el('div', { class: 'd-section' }, [el('h3', { text: 'Source' }), carte]),
     el('div', { class: 'd-section' }, [
       el('h3', { text: titreInnov }),
       s.affirmation ? el('p', { text: s.affirmation }) : null,
       el('div', { class: 'encadre' }, [el('strong', { text: `${potentielDe(s).libIntens[0].toUpperCase()}${potentielDe(s).libIntens.slice(1)} : ` }), s.verdict_raison]),
     ]),
     explicationPotentiel(s),
-    ctx.length ? el('div', { class: 'd-section' }, [
-      el('h3', { text: 'Pour situer' }),
-      el('p', { class: 'note', text: 'Des éléments de contexte de la veille qui éclairent ce signal.' }),
-      el('ul', { class: 'meme-sujet' }, ctx.map((x) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [`${x.titre_fr} `, el('span', { class: 'note', text: `· ${x.origine.source_nom}` })])]))),
-    ]) : null,
-    lieesDe(s).length ? el('div', { class: 'd-section' }, [
-      el('h3', { text: `En lien (${lieesDe(s).length})` }),
-      el('p', { class: 'note', text: 'Même sujet, puis même thématique et même nature d\'innovation.' }),
-      el('ul', { class: 'meme-sujet' }, lieesDe(s).slice(0, 8).map((x) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [
-        x.sujet_id === s.sujet_id ? el('span', { class: 'lien-sujet', text: 'Même sujet · ' }) : null, `${x.titre_fr} `, el('span', { class: 'note', text: `· ${x.origine.source_nom}` }),
-      ])]))),
-    ]) : null,
+    el('div', { class: 'd-section' }, [el('h3', { text: 'Source' }), carte]),
+    blocOnglets,
   );
 
   // 2. En savoir plus sur la lecture : notes, double lecture, classement, historique.
@@ -1742,27 +1763,50 @@ function initApercu() {
   $('#mosaique').addEventListener('scroll', cacher, { passive: true });
 }
 
-/* ---------------- Indicateur de défilement ---------------- */
+/* ---------------- Barre de défilement ---------------- */
+// Une vraie barre : flèches, curseur qu'on fait glisser, et ce qu'on voit (« signaux 1 à 24 sur 130 », ou les dates).
 function majDefil() {
-  const m = $('#mosaique'), d = $('#defil');
+  const m = $('#mosaique'), d = $('#defil'), info = $('#axe-info');
   if (!m || !d) return;
-  const total = m.scrollWidth, vu = m.clientWidth;
-  d.hidden = total <= vu + 2;
-  d.style.left = `${(m.scrollLeft / total) * 100}%`;
-  d.style.width = `${(vu / total) * 100}%`;
-  // Dates du premier et du dernier carreau visibles : on voit le temps glisser en défilant.
-  const x0 = m.scrollLeft, x1 = x0 + vu, vus = [];
-  for (const c of m.querySelectorAll('.case[data-date]')) {
+  const total = m.scrollWidth, vu = m.clientWidth, x0 = m.scrollLeft, x1 = x0 + vu;
+  const rien = total <= vu + 2;
+  $('.axe-importance')?.classList.toggle('sans-defil', rien);
+  d.style.left = `${(x0 / total) * 100}%`;
+  d.style.width = `${Math.min(100, (vu / total) * 100)}%`;
+  const prec = $('#defil-prec'), suiv = $('#defil-suiv');
+  if (prec) prec.disabled = x0 < 4;
+  if (suiv) suiv.disabled = x1 >= total - 4;
+  if (!info) return;
+  const rang = new Map(etat.visibles.map((s, i) => [s.id, i]));
+  const vus = [];
+  for (const c of m.querySelectorAll('.case[data-id]')) {
     const g = parseFloat(c.style.left), l = parseFloat(c.style.width);
-    if (g + l > x0 && g < x1) vus.push(c.dataset.date);
+    if (g + l / 2 > x0 && g + l / 2 < x1) vus.push(c);
   }
-  const court = (x) => x ? new Date(`${x}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
-  vus.sort();
-  const deb = $('#axe-debut'), fin = $('#axe-fin');
-  if (!deb || !fin) return;
-  if (etat.tri !== 'date') { deb.textContent = 'Plus innovant'; fin.textContent = 'Moins innovant'; return; }
-  deb.textContent = vus.length ? (x0 < 4 ? `Plus récent · ${court(vus.at(-1))}` : court(vus.at(-1))) : 'Plus récent';
-  fin.textContent = vus.length ? (x1 >= total - 4 ? `${court(vus[0])} · Plus ancien` : court(vus[0])) : 'Plus ancien';
+  const n = etat.visibles.length;
+  if (!vus.length) { info.textContent = `${n} signa${n > 1 ? 'ux' : 'l'}`; return; }
+  if (etat.tri === 'date') {
+    const dates = vus.map((c) => c.dataset.date).filter(Boolean).sort();
+    const court = (x) => new Date(`${x}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+    info.textContent = dates.length ? (dates[0] === dates.at(-1) ? court(dates[0]) : `du ${court(dates.at(-1))} au ${court(dates[0])}`) : '';
+    return;
+  }
+  const ix = vus.map((c) => rang.get(c.dataset.id)).filter((v) => v !== undefined);
+  info.textContent = `signaux ${Math.min(...ix) + 1} à ${Math.max(...ix) + 1} sur ${n}`;
+}
+function initDefil() {
+  const m = $('#mosaique'), piste = $('.axe-importance .fleche');
+  const doux = () => (document.documentElement.classList.contains('sans-animation') ? 'auto' : 'smooth');
+  $('#defil-prec')?.addEventListener('click', (e) => { e.stopPropagation(); m.scrollBy({ left: -m.clientWidth * 0.8, behavior: doux() }); });
+  $('#defil-suiv')?.addEventListener('click', (e) => { e.stopPropagation(); m.scrollBy({ left: m.clientWidth * 0.8, behavior: doux() }); });
+  // Glisser le curseur (ou cliquer sur la piste) amène la mosaïque à cet endroit.
+  const aller = (x) => { const r = piste.getBoundingClientRect(); m.scrollLeft = ((x - r.left) / r.width) * m.scrollWidth - m.clientWidth / 2; };
+  piste.addEventListener('pointerdown', (e) => { e.stopPropagation(); piste.setPointerCapture(e.pointerId); piste.classList.add('saisi'); aller(e.clientX); });
+  piste.addEventListener('pointermove', (e) => { if (piste.hasPointerCapture(e.pointerId)) aller(e.clientX); });
+  const lacher = (e) => { piste.classList.remove('saisi'); if (piste.hasPointerCapture(e.pointerId)) piste.releasePointerCapture(e.pointerId); };
+  piste.addEventListener('pointerup', lacher);
+  piste.addEventListener('pointercancel', lacher);
+  piste.addEventListener('click', (e) => e.stopPropagation());
 }
 
 /* ---------------- Démarrage ---------------- */
@@ -1804,11 +1848,7 @@ function init() {
   }, { passive: false });
   $('#mosaique').addEventListener('scroll', majDefil, { passive: true });
   new MutationObserver(() => requestAnimationFrame(majDefil)).observe($('#mosaique'), { childList: true, subtree: true });
-  // Un clic sur l'axe d'importance amène la mosaïque à cet endroit.
-  $('.axe-importance .fleche').addEventListener('click', (e) => {
-    const r = e.currentTarget.getBoundingClientRect(), m = $('#mosaique');
-    m.scrollTo({ left: ((e.clientX - r.left) / r.width) * m.scrollWidth - m.clientWidth / 2, behavior: document.documentElement.classList.contains('sans-animation') ? 'auto' : 'smooth' });
-  });
+  initDefil();
   let attente;
   addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(() => { dessiner(); majDefil(); }, 120); });
   charger();
