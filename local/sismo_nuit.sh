@@ -72,6 +72,7 @@ principal() {
   echo "--- $(date '+%H:%M') consolidation"
   "$VENV/bin/python" scripts/consolider.py || { echo "ÉCHEC : consolidation"; unset JETON; return 1; }
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/thematiques.py || echo "Thématiques en échec : la carte précédente est gardée."
+  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/pepites.py || echo "Pépites en échec : les précédentes sont gardées."
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/synthese.py || echo "Synthèse en échec : la précédente est gardée."
   if [ -f scripts/premices.py ]; then
     CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/premices.py || echo "Prémices en échec : les précédentes sont gardées."

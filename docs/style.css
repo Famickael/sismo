@@ -935,3 +935,16 @@ body.sismo-ouvert .visite-offre { display: none; }
 .i-pile { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .carreau.t-s .c-nb, .carreau.t-s .c-echo { display: none; }
 .lien-sujet { font-weight: 700; color: var(--marine); }
+
+/* v10 : lisibilité des carreaux. Textes plus petits ; sur les petits carreaux, la thématique devient un liseré de couleur. */
+.carreau.t-xl .c-titre { font-size: 1.3rem; }
+.carreau.t-xl .c-resume { font-size: .84rem; }
+.carreau.t-l .c-titre { font-size: 1.02rem; }
+.carreau.t-l .c-resume { font-size: .78rem; }
+.carreau.t-m .c-titre { font-size: .84rem; }
+.carreau.t-s .c-titre { font-size: .74rem; }
+.carreau.t-xs .c-titre { font-size: .68rem; }
+.carreau.t-m .c-theme { max-width: 100%; }
+.carreau.t-s .c-haut { display: none; }
+.carreau.t-s, .carreau.t-xs { border-top: 4px solid var(--teinte); }
+.encadre.pepite strong { color: var(--marine); }

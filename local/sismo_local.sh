@@ -79,6 +79,7 @@ principal() {
 
   # 4 bis. Thématiques de travail et natures d'innovation, évolutives (Claude, sans outil) ; révision le lundi.
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/thematiques.py || echo "Thématiques en échec : la carte précédente est gardée."
+  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/pepites.py || echo "Pépites en échec : les précédentes sont gardées."
 
   # 5. Tendances par thématique (Claude, sans outil) ; en cas d'échec on garde la précédente.
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/synthese.py || echo "Synthèse en échec : la précédente est gardée."

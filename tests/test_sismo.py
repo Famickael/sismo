@@ -369,3 +369,14 @@ def test_lectures_paralleles(tmp_path, monkeypatch):
     sortie = json.loads((tmp_path / "travail" / "lecture1.json").read_text())
     assert [x["id"] for x in sortie["lectures"]] == [f"x{i:03}" for i in range(35)]
     assert len(fils) > 1
+
+
+def test_pepites_validation():
+    """Pépites : identifiants fournis seulement, sans doublon, 8 au plus, date d'entrée gardée."""
+    import pepites as pp
+    permis = {f"s{i}" for i in range(12)}
+    reponse = {"pepites": [{"signal": f"s{i}", "angle": "Un angle neuf."} for i in range(12)]
+               + [{"signal": "s1", "angle": "doublon"}, {"signal": "inconnu", "angle": "x"}, {"signal": "s2", "angle": ""}]}
+    sortie = pp.valider(reponse, permis, {"s0": {"angle": "ancien", "depuis": "2026-11-01"}}, "2026-12-03")
+    assert len(sortie) == pp.MAX_PEPITES and "inconnu" not in sortie
+    assert sortie["s0"]["depuis"] == "2026-11-01" and sortie["s1"]["depuis"] == "2026-12-03"
