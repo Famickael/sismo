@@ -81,7 +81,7 @@ principal() {
 
   git add docs/data
   if ! git diff --cached --quiet; then
-    git -c user.name="sismo" -c user.email="sismo@users.noreply.github.com" commit -q -m "Veille de nuit du $DATE"
+    git -c user.name="Sismo (passe automatique)" -c user.email="296390398+Famickael@users.noreply.github.com" commit -q -m "Veille de nuit du $DATE"
     for i in 1 2 3 4; do
       git push -q origin HEAD:main && break
       sleep $((i * 5)); git pull -q --rebase origin main
