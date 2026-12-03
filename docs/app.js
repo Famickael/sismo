@@ -23,7 +23,7 @@ const langue = (c) => LANGUES[(c || '').toLowerCase()] || c || 'inconnue';
 
 const etat = {
   signaux: [], sujets: {}, axes: {}, info: {}, taxo: {},
-  filtres: { texte: '', periode: 90, pepites: false, divergences: false, nature: new Set(), verdict: new Set(), champ: new Set(), domaine: new Set(), objet: new Set(), zone: new Set(), axe: new Set(), langue: new Set(), impMin: 0, fiabMin: 0 },
+  filtres: { texte: '', periode: 90, pepites: false, divergences: false, tendances: false, nature: new Set(), verdict: new Set(), champ: new Set(), domaine: new Set(), objet: new Set(), zone: new Set(), axe: new Set(), langue: new Set(), impMin: 0, fiabMin: 0 },
   visibles: [],
 };
 
@@ -50,7 +50,6 @@ async function charger() {
   if (l1) $('#nom-l1').textContent = `Claude (Anthropic, modèle ${l1})`;
   if (l2) $('#nom-l2').textContent = `Codex (OpenAI, modèle ${l2.replace(/^codex\s*/, '')})`;
   construireFiltres();
-  construireAxes();
   construireJournal();
   construireSynthese();
   initAmeliorer();
@@ -68,6 +67,7 @@ function filtrer() {
   return etat.signaux.filter((s) =>
     s.date_detection >= limite &&
     (!f.pepites || s.pepite) &&
+    (!f.tendances || etat.fiches.get(s.sujet_id)?.statut) &&
     (!f.divergences || (s.divergences || []).length) &&
     s.importance >= f.impMin && s.fiabilite >= f.fiabMin &&
     avec(f.nature, s.nature || 'innovation') && avec(f.verdict, s.verdict) && avec(f.champ, s.champ) && avec(f.domaine, s.domaine) && avec(f.objet, s.objet) &&
@@ -85,6 +85,17 @@ function indexerSujets() {
   const parSujet = new Map();
   for (const s of etat.signaux) { if (!parSujet.has(s.sujet_id)) parSujet.set(s.sujet_id, []); parSujet.get(s.sujet_id).push(s); }
   const il30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  // Statut de tendance : un sujet prend le statut le plus avancé des tendances qui comptent ses actualités.
+  const RANG = { etabli: 3, emergent: 2, surveille: 1 };
+  const axeDe = new Map();
+  for (const [cle, a] of Object.entries(etat.axes || {})) {
+    if (!RANG[a.statut]) continue;
+    const ids = new Set((a.historique || []).flatMap((h) => h.signaux || []));
+    for (const x of etat.signaux) if (x.axe === cle || ids.has(x.id)) {
+      const avant = axeDe.get(x.sujet_id);
+      if (!avant || RANG[a.statut] > RANG[etat.axes[avant].statut]) axeDe.set(x.sujet_id, cle);
+    }
+  }
   etat.fiches = new Map();
   for (const [id, l] of parSujet) {
     const sigs = l.sort((a, b) => b.importance - a.importance || b.fiabilite - a.fiabilite);
@@ -98,7 +109,8 @@ function indexerSujets() {
       pepite: sigs.some((x) => x.pepite),
       divergences: sigs.some((x) => (x.divergences || []).length),
       champ_principal: tete.champ_principal,
-      axe: sigs.find((x) => x.axe)?.axe || null,
+      axe: axeDe.get(id) || null,
+      statut: axeDe.has(id) ? etat.axes[axeDe.get(id)].statut : null,
       sources: [...new Set(sigs.map((x) => x.origine.source_nom).filter(Boolean))],
       n30: sigs.filter((x) => datePub(x) >= il30).length,
       derniere: sigs.map(datePub).sort().at(-1),
@@ -169,7 +181,7 @@ function construireFiltres() {
     i.addEventListener('change', () => { f[cle] = i.checked; appliquer(); });
     return el('label', { class: 'interrupteur' }, [i, el('span', { text: lib })]);
   };
-  c.append(inter('Pépites seulement', 'pepites'), inter('Lectures divergentes seulement', 'divergences'));
+  c.append(inter('Pépites seulement', 'pepites'), inter('Tendances seulement (à surveiller, émergentes, établies)', 'tendances'), inter('Lectures divergentes seulement', 'divergences'));
 
   const nb = (cle) => compter(cle);
   const ord = (obj, n) => Object.entries(obj).map(([k, v]) => [k, typeof v === 'string' ? v : v.libelle, n[k] || 0]).filter((x) => x[2]);
@@ -177,11 +189,6 @@ function construireFiltres() {
   c.append(groupePuces('Nature', 'nature', ord(t.nature || {}, nn)));
   c.append(groupePuces('Verdict d\'innovation', 'verdict', ord(t.verdict, nb('verdict')).filter((x) => x[0] !== 'sans_objet')));
   c.append(groupePuces('Champ d\'application', 'champ', ord(t.champ, nb('champ')), (v) => t.champ[v].couleur));
-  const axes = Object.entries(etat.axes).filter(([, a]) => ['emergent', 'etabli'].includes(a.statut));
-  if (axes.length) {
-    const n = nb('axe');
-    c.append(groupePuces('Axes', 'axe', axes.map(([k, a]) => [k, `${a.libelle}${a.statut === 'emergent' ? ' (émergent)' : ''}`, n[k] || 0])));
-  }
   c.append(groupePuces('Domaine de connaissance', 'domaine', ord(t.domaine, nb('domaine'))));
   c.append(groupePuces('Objet', 'objet', ord(t.objet, nb('objet'))));
   c.append(groupePuces('Zone du terrain étudié', 'zone', ord(t.zone, nb('zone'))));
@@ -201,7 +208,7 @@ function construireFiltres() {
 function nbFiltresActifs() {
   const f = etat.filtres;
   return ['nature', 'verdict', 'champ', 'domaine', 'objet', 'zone', 'axe', 'langue'].reduce((n, k) => n + f[k].size, 0)
-    + (f.texte ? 1 : 0) + (f.pepites ? 1 : 0) + (f.divergences ? 1 : 0) + (f.impMin ? 1 : 0) + (f.fiabMin ? 1 : 0) + (f.periode !== 90 ? 1 : 0);
+    + (f.texte ? 1 : 0) + (f.pepites ? 1 : 0) + (f.tendances ? 1 : 0) + (f.divergences ? 1 : 0) + (f.impMin ? 1 : 0) + (f.fiabMin ? 1 : 0) + (f.periode !== 90 ? 1 : 0);
 }
 
 function appliquer() {
@@ -252,12 +259,12 @@ function qualif(s) {
     : { cle: 'nature', val: n, lib: etat.taxo.nature?.[n] || n, cls: `puce-nature ${n}` };
 }
 function etiquette(cls, cle, val, texte) {
-  const actif = cle === 'pepites' || cle === 'divergences' ? etat.filtres[cle] : etat.filtres[cle].has(val);
+  const actif = ['pepites', 'divergences', 'tendances'].includes(cle) ? etat.filtres[cle] : etat.filtres[cle].has(val);
   return el('span', { class: `${cls} filtrant${actif ? ' actif' : ''}`, 'data-filtre': cle, 'data-valeur': val, title: actif ? 'Retirer ce filtre' : 'Ne garder que les sujets avec cette étiquette', text: texte });
 }
 function basculerFiltre(cle, val) {
   const f = etat.filtres;
-  if (cle === 'pepites' || cle === 'divergences') f[cle] = !f[cle];
+  if (['pepites', 'divergences', 'tendances'].includes(cle)) f[cle] = !f[cle];
   else f[cle].has(val) ? f[cle].delete(val) : f[cle].add(val);
   construireFiltres();
   appliquer();
@@ -274,13 +281,14 @@ function carreau(f) {
   const provenance = n > 1 ? `${pluriel(n, 'actualité', 'actualités')} · ${pluriel(f.sources.length, 'source', 'sources')}` : [s.origine.source_nom, s.pays].filter(Boolean).join(' · ');
   const b = el('button', {
     type: 'button', class: `carreau${f.pepite ? ' pepite' : ''}`, 'data-id': f.id,
-    'aria-label': `Sujet : ${f.libelle}. ${champ}. Force ${f.force}, écho ${f.echo}, ${pluriel(n, 'actualité', 'actualités')}.${f.pepite ? ' Pépite.' : ''}`,
+    'aria-label': `Sujet : ${f.libelle}. ${champ}. Force ${f.force}, écho ${f.echo}, ${pluriel(n, 'actualité', 'actualités')}.${f.pepite ? ' Pépite.' : ''}${f.statut ? ` ${LIB_STATUT[f.statut]}.` : ''}`,
   }, [
     el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
       etiquette('c-champ', 'champ', f.champ_principal, CHAMP_COURT[f.champ_principal] || champ),
       etiquette(q.cls, q.cle, q.val, q.lib),
       f.divergences ? etiquette('puce-div', 'divergences', '', '≠') : null,
       f.pepite ? etiquette('c-pepite', 'pepites', '', 'Pépite') : null,
+      f.statut ? etiquette(`c-tendance ${f.statut}`, 'tendances', '', LIB_STATUT[f.statut]) : null,
     ]),
     el('span', { class: 'c-titre', 'aria-hidden': 'true', text: f.libelle }),
     el('span', { class: 'c-resume', 'aria-hidden': 'true', text: n > 1 ? `À la une : ${s.titre_fr}` : s.resume_fr }),
@@ -304,6 +312,7 @@ function carreau(f) {
 }
 
 const PILE = 'M4 8h16M6 12h12M8 16h8';
+const LIB_STATUT = { surveille: 'À surveiller', emergent: 'Tendance émergente', etabli: 'Tendance établie' };
 const PUNAISE = 'M9 3h6l-1 6 4 4H6l4-4zM12 13v8';
 // Case de la mosaïque : le carreau et son épingle « à lire plus tard », qui le range à droite sans l'ouvrir.
 function caseCarreau(f) {
@@ -749,10 +758,9 @@ function remplirTete(p, f) {
   const t = etat.taxo;
   const tete = p.querySelector('.panneau-tete');
   const champ = t.champ?.[f.champ_principal]?.libelle || '';
-  const axe = f.axe && etat.axes[f.axe];
   tete.prepend(el('div', { class: 'tete-etiquettes' }, [
     el('span', { class: 'c-champ', text: champ }),
-    axe ? el('span', { class: 'puce-tendance', text: axe.statut === 'etabli' ? 'Tendance établie' : axe.statut === 'emergent' ? 'Tendance émergente' : 'À surveiller' }) : null,
+    f.statut ? el('span', { class: `c-tendance ${f.statut}`, text: LIB_STATUT[f.statut] }) : null,
     f.pepite ? el('span', { class: 'c-pepite', text: 'Pépite' }) : null,
   ]));
   tete.append(el('p', { class: 'tete-meta', text: [`Sujet · ${pluriel(f.signaux.length, 'actualité', 'actualités')}`, pluriel(f.sources.length, 'source', 'sources'), f.derniere ? `dernière le ${dateFr(f.derniere)}` : null].filter(Boolean).join(' · ') }));
@@ -770,6 +778,7 @@ function remplirSujet(corps, f) {
     ]),
     el('p', { class: 'note', text: `Force : la plus forte importance parmi ses actualités. Écho : sources indépendantes en 30 jours. Rythme : actualités publiées en 30 jours (5 pour une tendance émergente).${f.echo_provisoire ? ' * Écho provisoire : moins de 30 jours d\'historique.' : ''}` }),
     f.pepite ? el('div', { class: 'encadre pepite', text: `Pépite : sujet encore peu relayé (${pluriel(f.echo, 'source', 'sources')}), mais porté par au moins une actualité importante, fiable et innovante.` }) : null,
+    statutSujet(f),
     el('h3', { class: 'actualites-titre', text: `Actualités (${n})` }),
   );
   const liste = el('ul', { class: 'actualites' });
@@ -879,56 +888,34 @@ function remplirDetail(corps, s) {
 
 const libDecision = (d) => ({ surveille: 'à surveiller', emergent: 'axe émergent', etabli: 'axe établi', archive: 'archivé', reactive: 'réactivé', archivage_suspendu: 'archivage suspendu' }[d] || d);
 
-/* ---------------- Méthode : axes et journal ---------------- */
-// Panneau « Sujets émergents » : les thèmes qui ressortent des signaux, leur progression vers le seuil
-// d'un axe, les signaux qui les composent et l'historique de chaque décision.
+/* ---------------- Statut de tendance d'un sujet ---------------- */
+// Dans la fenêtre du sujet : son statut, sa progression vers le seuil d'une tendance émergente
+// et l'historique des décisions (révisées le lundi seulement).
 function progression(lib, val, seuil) {
   const barre = el('span', { class: 'barre', 'aria-hidden': 'true' }, [el('span')]);
   barre.firstChild.style.width = `${Math.min(100, (val / seuil) * 100)}%`;
   return el('div', { class: `mesure${val >= seuil ? ' atteint' : ''}` }, [el('span', { text: lib }), barre, el('strong', { text: `${val}/${seuil}` })]);
 }
-const ETAPES = [
-  { cle: 'sujet', nom: 'Sujet', def: 'Ce dont parle un signal, résumé par une clé (par exemple « AFEST en TPE »). Chaque signal a un sujet ; les signaux qui partagent le même sujet sont regroupés.' },
-  { cle: 'surveille', nom: 'À surveiller', def: 'Un sujet qui revient : une pépite, ou 2 sources indépendantes en 30 jours, ou 3 en 90 jours. Rien n\'est encore établi.' },
-  { cle: 'emergent', nom: 'Tendance émergente', def: 'Au moins 5 signaux issus d\'au moins 3 sources indépendantes en 30 jours.' },
-  { cle: 'etabli', nom: 'Tendance établie', def: 'Une tendance émergente qui tient 4 lundis de suite, avec des signaux nouveaux sur au moins 2 semaines.' },
-  { cle: 'archive', nom: 'Archivée', def: 'Repassée sous le seuil pendant 90 jours. Elle revient si le seuil est de nouveau atteint.' },
-];
-function construireAxes() {
-  const c = $('#corps-sujets');
-  const ordre = { etabli: 0, emergent: 1, surveille: 2, archive: 3 };
-  const lib = Object.fromEntries(ETAPES.map((e) => [e.cle, e.nom]));
-  const liste = Object.entries(etat.axes).sort((a, b) => ordre[a[1].statut] - ordre[b[1].statut] || (b[1].n30 || 0) - (a[1].n30 || 0));
-  const actifs = liste.filter(([, a]) => a.statut !== 'archive').length;
-  const cpt = $('#compteur-sujets'); cpt.hidden = !actifs; cpt.textContent = actifs;
-  const nb = (k) => (k === 'sujet' ? Object.keys(etat.sujets || {}).length || new Set(etat.signaux.map((s) => s.sujet_cle)).size : liste.filter(([, a]) => a.statut === k).length);
-  c.replaceChildren(
-    el('p', { class: 'intro-sujets', text: 'Un sujet devient une tendance quand plusieurs sources indépendantes en parlent, et le reste dans la durée. Quatre étapes, du plus fragile au plus solide :' }),
-    el('ol', { class: 'echelle' }, ETAPES.map((e) => el('li', { class: e.cle }, [
-      el('span', { class: 'echelle-nb', text: String(nb(e.cle)) }),
-      el('span', {}, [el('strong', { text: e.nom }), el('span', { text: e.def })]),
-    ]))),
-    el('p', { class: 'note', text: `Une source indépendante est un site éditorial : toutes les éditions d'un même média comptent pour une. Dernière révision : ${etat.axesInfo?.revise_le ? dateFr(etat.axesInfo.revise_le) : 'aucune'} ; les tendances ne sont révisées que le lundi, pour rester stables.` }),
-  );
-  if (!liste.length) c.append(el('p', { class: 'note', text: 'Aucun sujet à surveiller pour l\'instant.' }));
-  for (const [cle, a] of liste) {
-    const ids = new Set(a.historique.flatMap((h) => h.signaux || []));
-    const sigs = etat.signaux.filter((s) => s.axe === cle || ids.has(s.id)).sort((x, y) => y.importance - x.importance);
-    c.append(el('section', { class: `axe-carte ${a.statut}` }, [
-      el('div', { class: 'axe-haut' }, [el('span', { class: `statut ${a.statut}`, text: lib[a.statut] }), el('span', { class: 'note', text: `suivi depuis le ${dateFr(a.cree_le)}` })]),
-      el('h3', { text: a.libelle }),
-      el('p', { class: 'note', text: 'Vers une tendance émergente :' }),
-      el('div', { class: 'mesures' }, [
-        progression('Signaux (30 j)', a.n30 || 0, 5),
-        progression('Sources (30 j)', a.origines30 || 0, 3),
-      ]),
-      sigs.length ? el('ul', { class: 'meme-sujet' }, sigs.map((s) => el('li', {}, [el('button', { type: 'button', text: s.titre_fr, onclick: (e) => { e.stopPropagation(); ouvrirSignal(s.id); } })]))) : null,
-      el('details', { class: 'axe-historique' }, [
-        el('summary', { text: 'Historique des décisions' }),
-        el('ol', { class: 'historique' }, a.historique.map((h) => el('li', {}, [el('time', { datetime: h.date, text: dateCourte(h.date) }), `${libDecision(h.decision)} : ${h.regle}`]))),
-      ]),
-    ]));
-  }
+const DEF_STATUT = {
+  surveille: 'Le sujet revient : une pépite, ou 2 sources indépendantes en 30 jours, ou 3 en 90 jours. Rien n\'est encore établi.',
+  emergent: 'Au moins 5 actualités issues d\'au moins 3 sources indépendantes en 30 jours.',
+  etabli: 'Resté au seuil 4 lundis de suite, avec des actualités nouvelles sur au moins 2 semaines.',
+};
+function statutSujet(f) {
+  const a = f.axe && etat.axes[f.axe];
+  if (!a) return null;
+  return el('section', { class: `statut-sujet ${a.statut}` }, [
+    el('h3', { text: `${LIB_STATUT[a.statut]} : pourquoi ce statut` }),
+    el('p', { class: 'note', text: `${DEF_STATUT[a.statut]}${a.libelle !== f.libelle ? ` Tendance suivie : « ${a.libelle} ».` : ''} Suivie depuis le ${dateFr(a.cree_le)} ; révision le lundi seulement.` }),
+    a.statut === 'surveille' ? el('div', { class: 'mesures' }, [
+      progression('Actualités 30 j', a.n30 || 0, 5),
+      progression('Sources 30 j', a.origines30 || 0, 3),
+    ]) : null,
+    el('details', { class: 'axe-historique' }, [
+      el('summary', { text: 'Historique des décisions' }),
+      el('ol', { class: 'historique' }, a.historique.map((h) => el('li', {}, [el('time', { datetime: h.date, text: dateCourte(h.date) }), `${libDecision(h.decision)} : ${h.regle}`]))),
+    ]),
+  ]);
 }
 
 /* ---------------- Synthèse par thématique ---------------- */
@@ -1073,7 +1060,7 @@ const ETAPES_VISITE = [
   { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le sujet dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
   { cible: () => $('.case .carreau'), titre: 'Ouvrir un sujet', texte: 'Un clic ouvre le sujet dans une fenêtre : une ligne par actualité, avec sa source, sa date et sa fiabilité ; elle se déplie sur le détail et le lien vers la source. Déplacez la fenêtre par sa barre de titre, réduisez-la dans le dock ou fermez-la.' },
   { cible: () => $('.axe-importance:not([hidden])'), titre: 'Faire défiler', texte: 'Les sujets vont du plus fort au moins fort, de gauche à droite. Le curseur montre où vous êtes ; un clic sur la flèche y amène.' },
-  { cible: () => $('#languettes-gauche'), titre: 'Les réglages', texte: 'Filtres, tendances (les sujets qui montent), synthèse par thématique, fonctionnement et calculs, journal de la dernière passe et accessibilité.' },
+  { cible: () => $('#languettes-gauche'), titre: 'Les réglages', texte: 'Filtres, synthèse par thématique, fonctionnement et calculs, journal de la dernière passe et accessibilité.' },
   { cible: () => $('#lancer-sismographe'), titre: 'Le sismographe', texte: 'Il enregistre l\'activité du mois, puis dessine la carte des sujets du moment : chaque sujet est un épicentre, d\'autant plus fort qu\'il est important et repris. La carte est recalculée à chaque passe.' },
   { cible: () => $('#languettes-droite [data-panneau="ameliorer"]'), titre: 'Améliorer la détection', texte: 'Proposez un site à suivre : Sismo dit s\'il est déjà suivi, sinon il le vérifie et l\'ajoute à la veille s\'il est pertinent.' },
 ];
@@ -1583,7 +1570,7 @@ function init() {
   initAcces();
   initOnglets();
   initVisite();
-  for (const id of ['filtres', 'sujets', 'synthese', 'methode', 'journal', 'accessibilite', 'ameliorer']) initTiroir(elPanneau(id), id);
+  for (const id of ['filtres', 'synthese', 'methode', 'journal', 'accessibilite', 'ameliorer']) initTiroir(elPanneau(id), id);
   $$('.languettes [data-panneau]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); basculerTiroir(b.dataset.panneau); }));
   $('#lancer-sismographe').addEventListener('click', (e) => { e.stopPropagation(); lancerSismographe(); });
   initSismographe();
@@ -1595,7 +1582,7 @@ function init() {
     if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (!$('#visite').hidden || !$('#sismographe').hidden) return;
     const k = e.key.toLowerCase();
-    const raccourcis = { f: 'filtres', t: 'sujets', s: 'synthese', m: 'methode', j: 'journal', a: 'accessibilite' };
+    const raccourcis = { f: 'filtres', s: 'synthese', m: 'methode', j: 'journal', a: 'accessibilite' };
     if (raccourcis[k]) ouvrirTiroir(raccourcis[k]);
     else if (k === 'g') lancerSismographe();
     else if (e.key === 'Escape') {

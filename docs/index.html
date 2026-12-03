@@ -49,9 +49,6 @@
   <button class="languette" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="nom">Filtres</span><span class="compteur" id="compteur-filtres" hidden></span>
   </button>
-  <button class="languette accent-rose" data-panneau="sujets" aria-label="Tendances" aria-controls="panneau-sujets" aria-expanded="false" aria-keyshortcuts="t">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg><span class="nom">Tendances</span><span class="compteur" id="compteur-sujets" hidden></span>
-  </button>
   <button class="languette accent-orange" data-panneau="synthese" aria-label="Synthèse par thématique" aria-controls="panneau-synthese" aria-expanded="false" aria-keyshortcuts="s">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7z M5 21h14"/></svg><span class="nom">Synthèse</span>
   </button>
@@ -83,13 +80,6 @@
   <div class="panneau-corps" id="corps-filtres"></div>
 </aside>
 
-<aside class="panneau gauche accent-rose" id="panneau-sujets" role="dialog" aria-modal="false" aria-labelledby="titre-sujets" hidden>
-  <div class="panneau-tete">
-    <h2 id="titre-sujets" tabindex="-1">Tendances</h2>
-    <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
-  </div>
-  <div class="panneau-corps texte" id="corps-sujets"></div>
-</aside>
 
 <aside class="panneau gauche accent-orange" id="panneau-synthese" role="dialog" aria-modal="false" aria-labelledby="titre-synthese" hidden>
   <div class="panneau-tete">
@@ -208,7 +198,7 @@
       <h3>Sujet et actualités</h3>
       <p>Chaque carreau est un sujet ; ses actualités sont rangées dessous. La <strong>force</strong> du sujet est la plus forte importance parmi ses actualités ; son <strong>écho</strong> compte les sources indépendantes qui en parlent sur 30 jours ; son <strong>rythme</strong> compte les actualités publiées ces 30 jours. La <strong>fiabilité</strong> reste propre à chaque actualité : elle juge la preuve apportée par un document. Les filtres choisissent les sujets affichés (au moins une actualité y répond) sans changer leurs mesures.</p>
       <h3>Les tendances</h3>
-      <p>Un sujet devient « à surveiller » avec une pépite, 2 sources en 30 jours ou 3 sources en 90 jours ; une tendance émergente avec 5 signaux issus de 3 sources en 30 jours ; une tendance établie s'il reste au seuil 4 lundis de suite avec des signaux nouveaux sur au moins 2 semaines. Il est archivé après 90 jours sous le seuil. Révision le lundi seulement. Le détail est dans le panneau « Tendances ».</p>
+      <p>Un sujet devient « à surveiller » avec une pépite, 2 sources en 30 jours ou 3 sources en 90 jours ; une tendance émergente avec 5 signaux issus de 3 sources en 30 jours ; une tendance établie s'il reste au seuil 4 lundis de suite avec des signaux nouveaux sur au moins 2 semaines. Il est archivé après 90 jours sous le seuil. Révision le lundi seulement. Le statut s'affiche sur le carreau du sujet (filtre « Tendances seulement ») ; le détail et l'historique des décisions sont dans sa fenêtre.</p>
       <h3>La taille des carreaux</h3>
       <p>Les carreaux sont rangés par force décroissante, de gauche à droite. La surface d'un carreau est divisée par deux chaque fois que la force perd 8 points : un sujet à 70 a un carreau deux fois plus grand qu'un sujet à 62.</p>
       <h3>Le sismographe et ses prémices</h3>
@@ -288,7 +278,7 @@
     <ul class="raccourcis">
       <li><kbd>Tab</kbd> parcourt les signaux du plus au moins important ; <kbd>←</kbd> <kbd>→</kbd> aussi.</li>
       <li><kbd>Entrée</kbd> ouvre le sujet.</li>
-      <li><kbd>F</kbd> filtres, <kbd>T</kbd> tendances, <kbd>S</kbd> synthèse, <kbd>M</kbd> fonctionnement, <kbd>J</kbd> journal, <kbd>A</kbd> accessibilité, <kbd>G</kbd> sismographe.</li>
+      <li><kbd>F</kbd> filtres, <kbd>S</kbd> synthèse, <kbd>M</kbd> fonctionnement, <kbd>J</kbd> journal, <kbd>A</kbd> accessibilité, <kbd>G</kbd> sismographe.</li>
       <li>L'épingle d'un carreau le range dans le dock sans l'ouvrir, pour le lire plus tard.</li>
       <li><kbd>Échap</kbd> referme le panneau dans sa languette, ou réduit la fenêtre active dans le dock.</li>
     </ul>
