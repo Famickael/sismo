@@ -3,154 +3,154 @@
  "modele": "claude-sonnet-5-5",
  "sujets": {
   "attentes-jeunes-reorientation-travail": {
-   "annonce": "Si ce constat se confirme, les jeunes pourraient demander des passerelles de réorientation plus souples et des conditions de travail meilleures, ce qui obligerait entreprises et organismes à repenser accueil, alternance et accompagnement.",
-   "confirmation": "Une enquête répétée ou une branche qui met en place des dispositifs de réorientation pour jeunes salariés ou apprentis confirmerait la tendance.",
-   "horizon": "6 à 18 mois"
+   "annonce": "Si ce constat se confirme, les jeunes pourraient demander des passerelles plus souples entre formations et métiers, et les entreprises devraient soigner conditions de travail et possibilités de réorientation pour les attirer et les garder.",
+   "confirmation": "Une enquête de suivi ou un dispositif de branche proposant des réorientations facilitées pour les jeunes, avec des premiers chiffres d'usage.",
+   "horizon": "incertain"
   },
   "apprentis-cfa-insertion": {
-   "annonce": "Cette analyse pourrait conduire à regarder les différences propres à chaque CFA, plutôt que les seuls parcours d'apprentis, pour comprendre l'insertion et orienter l'accompagnement des centres.",
-   "confirmation": "Un financeur ou une branche utilisant ces écarts entre CFA pour piloter ou appuyer les centres, ou une seconde analyse aux résultats voisins.",
+   "annonce": "Cet éclairage pourrait amener à lire les écarts d'insertion entre CFA comme des différences propres à chaque établissement, et à mieux repérer les pratiques de CFA qui facilitent le placement des apprentis.",
+   "confirmation": "Une étude identifiant les pratiques précises des CFA les plus performants, ou l'usage de ces comparaisons par un financeur ou une branche.",
    "horizon": "6 à 18 mois"
   },
+  "managers-salariale-transparence": {
+   "annonce": "La directive sur la transparence salariale pourrait conduire les entreprises, y compris les PME, à former leurs managers pour expliquer et justifier les écarts de rémunération par des critères objectifs.",
+   "confirmation": "La transposition française de la directive, ou des offres de formation de branche destinées aux managers et aux TPE-PME sur ce sujet.",
+   "horizon": "6 à 18 mois"
+  },
+  "adultes-jeunes-lineaires-non-parcours": {
+   "annonce": "Cet éclairage pourrait inciter les accompagnants à traiter les pauses des jeunes comme une étape normale du parcours, tout en tenant compte des inégalités de ressources qui rendent ces pauses plus ou moins faciles.",
+   "confirmation": "Une structure d'accompagnement ou un financeur intégrant explicitement les pauses dans ses parcours, ou une enquête plus large confirmant ces résultats qualitatifs.",
+   "horizon": "plus de 18 mois"
+  },
   "detection-ia-textes": {
-   "annonce": "Les organismes de formation pourraient remplacer la détection des textes écrits par IA par la documentation du processus de travail de l'apprenant, comme preuve de son effort intellectuel.",
-   "confirmation": "Un organisme ou certificateur adoptant des portfolios ou journaux de production pour évaluer les travaux, avec un retour d'usage publié.",
+   "annonce": "Les organismes de formation pourraient remplacer les détecteurs de textes d'IA par la documentation du processus de production, pour évaluer les écrits des apprenants à l'heure des assistants génératifs.",
+   "confirmation": "Un organisme de formation ou un certificateur testant la traçabilité des processus d'écriture, avec un retour d'expérience publié.",
    "horizon": "6 à 18 mois"
   },
   "politiques-psychosociaux-publiques-risques": {
-   "annonce": "La prévention des risques psychosociaux pourrait s'éloigner des consignes individuelles vers l'organisation du travail, avec plus de conseil et de formation pour les employeurs, y compris les petites structures.",
-   "confirmation": "Une réforme ou un guide public français reprenant cette approche organisationnelle, ou une branche proposant des outils de prévention aux TPE-PME.",
+   "annonce": "Cette revue pourrait annoncer, dans la prévention des risques psychosociaux, un déplacement vers l'organisation du travail plutôt que les seuls gestes individuels, avec davantage de conseil et de formation pour les entreprises.",
+   "confirmation": "Une orientation comparable dans la politique française de santé au travail, ou des outils de prévention de branche centrés sur l'organisation destinés aux petites entreprises.",
    "horizon": "plus de 18 mois"
   },
   "dissimulation-handicap-sante-travail": {
-   "annonce": "Cette étude pourrait inciter les employeurs et accompagnants à agir sur la culture d'équipe et la stabilité de l'emploi, pour que les salariés handicapés osent dire l'impact réel de leur état.",
-   "confirmation": "Des résultats comparables sur un public français, ou des entreprises qui testent des pratiques d'échange sur les aménagements avec mesure des effets.",
+   "annonce": "Cet éclairage pourrait amener employeurs et accompagnants à ne pas s'arrêter à la déclaration du handicap, en travaillant la culture d'équipe et la stabilité d'emploi pour que les effets sur le travail soient dits.",
+   "confirmation": "Une étude menée en France reproduisant ce constat, ou des pratiques d'entreprise évaluées qui augmentent l'expression des besoins après la déclaration.",
    "horizon": "incertain"
   },
   "adultes-biais-formation": {
-   "annonce": "Ces signaux pourraient pousser les acteurs de la formation à cibler les publics écartés par la classe, l'âge ou le diplôme, plutôt qu'à élargir l'offre globale, qui stagne.",
-   "confirmation": "Un financeur ou une branche qui fixe des objectifs de participation pour les publics peu qualifiés et publie des résultats mesurés.",
+   "annonce": "Ces études étrangères pourraient pousser à cibler davantage les publics qui se forment peu (classe, âge, diplôme), en s'appuyant sur les petits organismes, mais les signaux ne décrivent pas de pratique nouvelle.",
+   "confirmation": "Un financeur ou une branche fixant des objectifs d'accès pour les publics éloignés de la formation, avec une évaluation de résultats.",
    "horizon": "plus de 18 mois"
   },
+  "hors-locales-missions-murs": {
+   "annonce": "La notion de hors-les-murs, plus large que l'aller-vers, pourrait structurer des pratiques d'accompagnement des jeunes où le conseiller fait avec eux et les emmène ailleurs, dans les Missions Locales.",
+   "confirmation": "Une évaluation de l'effet de ces pratiques sur l'accès des jeunes à l'emploi ou à la formation, ou leur reprise dans un cadre financé par le réseau.",
+   "horizon": "6 à 18 mois"
+  },
   "faible-generative-ia-litteratie": {
-   "annonce": "L'IA générative pourrait devenir un appui pour des adultes peu lettrés, à condition de les former aussi à vérifier ses réponses, car leur esprit critique y semble faible.",
-   "confirmation": "Une expérimentation en formation de base montrant des gains d'autonomie à l'écrit avec l'IA et un meilleur recul critique des apprenants.",
+   "annonce": "Cet éclairage pourrait permettre de proposer l'IA générative à des adultes peu lettrés, en associant l'usage de prompts courts à un apprentissage de l'esprit critique, aujourd'hui leur point faible.",
+   "confirmation": "Une expérimentation en formation de base montrant que des adultes peu lettrés progressent avec l'IA tout en développant leur esprit critique.",
+   "horizon": "6 à 18 mois"
+  },
+  "cadres-emploi-handicap": {
+   "annonce": "Le filtre « Accueil handicap » de QuiForme pourrait faciliter l'orientation des personnes handicapées vers des organismes de formation adaptés, mais la campagne et la ressource canadienne restent du contexte.",
+   "confirmation": "Des données d'usage du filtre, ou son adoption par des financeurs et conseillers pour orienter, avec un effet mesuré sur l'accès à la formation.",
+   "horizon": "6 à 18 mois"
+  },
+  "industrie-jeunes-metallurgie-parcours": {
+   "annonce": "Un parcours industrie pourrait permettre à des jeunes de découvrir par la pratique les métiers de la métallurgie, et aux entreprises de la branche de repérer de futurs recrues face à d'importants besoins.",
+   "confirmation": "Le déploiement effectif du parcours dans les territoires, avec un nombre de jeunes accueillis et un suivi de leur entrée en formation ou en emploi.",
    "horizon": "6 à 18 mois"
   },
   "embauche-ia-juniors-programmation": {
-   "annonce": "Les assistants de codage pourraient réduire les postes d'entrée très centrés sur le code, ce qui obligerait à repenser l'alternance et l'insertion des juniors dans le numérique.",
-   "confirmation": "Des données françaises sur les offres d'alternance ou d'embauche de juniors dans le numérique, ou une branche qui fait évoluer ses référentiels.",
+   "annonce": "Cette étude américaine pourrait annoncer, dans les métiers du code, un recul de l'embauche de juniors, et donc un besoin de repenser les formations d'entrée et l'alternance dans ces métiers.",
+   "confirmation": "Des données françaises sur l'embauche et l'alternance dans le numérique confirmant ce recul, ou des ajustements de formations par les branches concernées.",
    "horizon": "6 à 18 mois"
   },
   "deconnexion-droit-effets": {
-   "annonce": "Le droit à la déconnexion pourrait ne profiter aux salariés que là où le dialogue social est solide, ce qui interroge la situation des TPE et PME, souvent peu couvertes.",
-   "confirmation": "Une évaluation plus robuste, ou une enquête française comparant les effets selon la taille d'entreprise et la présence d'accords de branche.",
+   "annonce": "Cet éclairage pourrait montrer que le droit à la déconnexion ne protège vraiment que si le dialogue social est solide, d'où un besoin d'accompagner les entreprises peu outillées, notamment les petites.",
+   "confirmation": "Une évaluation française de ces dispositifs selon la taille d'entreprise, ou des accords de branche accompagnant la déconnexion.",
    "horizon": "incertain"
   },
   "continue-formation-histoire-individualisation": {
-   "annonce": "Cet éclairage historique pourrait aider à comprendre pourquoi la formation continue sert mal certains publics, et nourrir des discussions sur des formules plus collectives pour les petites entreprises.",
-   "confirmation": "Des travaux ou des accords de branche qui s'appuient sur ce constat pour concevoir des offres collectives ou ciblées sur les salariés peu qualifiés et les femmes.",
-   "horizon": "incertain"
+   "annonce": "Cet éclairage historique pourrait aider à questionner l'individualisation et la certification, héritées d'un modèle pensé pour des hommes qualifiés de grandes entreprises, et à rouvrir des formes collectives pour les publics écartés.",
+   "confirmation": "Un financeur ou une branche expérimentant des formations collectives ciblant des publics peu qualifiés ou féminisés, avec évaluation.",
+   "horizon": "plus de 18 mois"
   },
   "competences-ia-pme": {
-   "annonce": "Un cadre de compétences à trois niveaux pourrait guider la montée en compétence des PME sur l'IA, en allant au-delà de la seule formation technique, de la culture générale à la conception.",
-   "confirmation": "Une branche ou un financeur qui adopte un cadre de ce type pour ses offres, ou un retour d'usage publié par des PME.",
+   "annonce": "Un cadre à trois niveaux (littératie, innovation, conception) pourrait guider la formation des salariés de petites entreprises à l'IA, au-delà de la seule formation technique.",
+   "confirmation": "L'utilisation du cadre par des organismes ou une branche, avec une évaluation montrant une adoption de l'IA plus réussie dans les petites entreprises.",
    "horizon": "6 à 18 mois"
   },
+  "blessures-psychosociale-securite": {
+   "annonce": "Cet éclairage pourrait inciter les entreprises à traiter le sentiment de soin organisationnel comme un levier de prévention des blessures, et à y former encadrants et équipes.",
+   "confirmation": "Une étude française reproduisant ce lien, ou des démarches de prévention de branche mesurant la sécurité psychosociale perçue.",
+   "horizon": "incertain"
+  },
   "dialogue-professionnel-qualite-travail": {
-   "annonce": "Un dialogue professionnel organisé sur la qualité du travail pourrait aider les équipes et leur hiérarchie à agir ensemble sur l'organisation, comme levier d'amélioration et d'apprentissage au travail.",
-   "confirmation": "Des évaluations dans d'autres organisations, notamment des entreprises privées de petite taille, ou son intégration dans des offres d'accompagnement de branche.",
+   "annonce": "Un dialogue professionnel organisé méthodiquement pourrait permettre aux équipes de terrain et à leur hiérarchie d'agir ensemble sur la qualité du travail, démarche testée dans une collectivité et à vérifier ailleurs.",
+   "confirmation": "La reprise de la méthode dans des entreprises privées ou de proximité, avec un bilan publié sur la qualité du travail.",
+   "horizon": "plus de 18 mois"
+  },
+  "adultes-jeunes-mentorat-racises": {
+   "annonce": "Cette étude pourrait aider à structurer des dispositifs de mentorat pour jeunes adultes racisés autour de cinq formes de soutien identifiées, mais elle décrit un contexte canadien.",
+   "confirmation": "Un programme de mentorat en France s'appuyant sur ces formes de soutien, avec une évaluation de ses effets sur l'insertion.",
    "horizon": "plus de 18 mois"
   },
   "competences-net-vertes-zero": {
-   "annonce": "Les pénuries de techniciens et le faible attrait des métiers verts pourraient pousser à lier plus étroitement formation, orientation et besoins de la transition, pour les adultes en reconversion.",
-   "confirmation": "Un plan de financeur ou de branche dédié aux métiers de la transition, avec objectifs de places de formation et suivi de l'attractivité.",
-   "horizon": "6 à 18 mois"
+   "annonce": "Ce constat britannique pourrait annoncer un besoin accru de formations aux métiers de la transition, avec un défi d'attractivité auprès des publics, mais aucune pratique nouvelle n'est décrite.",
+   "confirmation": "Un plan de formation de branche ou de financeur en France ciblant des métiers verts, avec des objectifs d'effectifs et des actions d'attractivité.",
+   "horizon": "incertain"
   },
   "ia-sante-securite-travail": {
-   "annonce": "Un cadre préliminaire pourrait amener les entreprises à prendre en compte la santé-sécurité à chaque étape d'un outil d'IA, avec responsabilité partagée et formation des salariés.",
-   "confirmation": "Une consolidation du cadre par des tests en entreprise, ou sa reprise par un organisme de prévention ou une branche professionnelle.",
+   "annonce": "Un cadre préliminaire pourrait conduire à intégrer la santé-sécurité des salariés à chaque étape de conception et d'usage d'une IA en entreprise, avec responsabilité partagée et culture de l'IA.",
+   "confirmation": "La validation du cadre par des tests en entreprise, ou sa reprise par un organisme de prévention ou une branche.",
    "horizon": "plus de 18 mois"
   },
   "ia-langue-professionnelle-simulation": {
-   "annonce": "Des patients virtuels animés par IA pourraient compléter la formation linguistique de salariés étrangers et aider à réussir les examens de langue, en particulier dans les métiers du soin.",
-   "confirmation": "Une étude reproduite sur un échantillon plus large, ou l'adoption de ces simulations par un organisme de formation ou un financeur sur d'autres métiers.",
+   "annonce": "Des simulations avec patients virtuels par IA pourraient compléter la formation linguistique de professionnels étrangers, en réduisant les échecs à l'examen de langue, d'après un résultat à confirmer.",
+   "confirmation": "Une évaluation sur un échantillon plus large ou dans un autre métier, ou l'adoption de ces simulations par un organisme de formation linguistique.",
    "horizon": "6 à 18 mois"
   },
   "automatisee-decision-explication-recrutement": {
-   "annonce": "Les exigences européennes d'explication pourraient limiter l'usage d'outils automatisés complexes dans le recrutement, et pousser vers des modèles plus simples, ce qui concerne aussi les petites entreprises.",
-   "confirmation": "Une décision de justice ou une consigne de régulateur précisant l'explication attendue pour les outils de tri de candidatures.",
+   "annonce": "Cet éclairage juridique pourrait amener les recruteurs à privilégier des outils automatisés simples, dont les décisions sont explicables, pour respecter le droit à l'explication des candidats.",
+   "confirmation": "Une décision de justice ou des lignes directrices d'une autorité précisant les exigences d'explication pour les outils de recrutement automatisés.",
    "horizon": "6 à 18 mois"
   },
   "acces-formation-inegalites-ouvriers": {
-   "annonce": "Ce constat pourrait amener à cibler l'accès des ouvriers à la formation selon les entreprises, tandis que la formation à distance, inégalement diffusée, pourrait devenir un levier dans les structures de taille moyenne.",
-   "confirmation": "Une branche ou un financeur qui déploie une offre pour les ouvriers, avec suivi des taux d'accès, ou une nouvelle enquête confirmant les écarts.",
+   "annonce": "Cet éclairage pourrait inciter les entreprises et branches à cibler les ouvriers pour la formation continue, avec la formation à distance comme outil possible mais très inégalement diffusée.",
+   "confirmation": "Un dispositif de branche ou de financeur visant l'accès des ouvriers à la formation, avec des données d'accès publiées par le Céreq ou d'autres.",
    "horizon": "6 à 18 mois"
   },
   "delinquance-emploi-plateformes": {
-   "annonce": "Cette étude pourrait ouvrir une discussion sur l'emploi de plateforme comme voie d'accès rapide au travail pour des personnes condamnées, avec des enjeux d'accompagnement et de qualité de l'emploi.",
-   "confirmation": "Une reproduction du résultat avec d'autres méthodes, ou un dispositif d'insertion qui s'appuie sur des emplois de plateforme et publie son évaluation.",
+   "annonce": "Cet éclairage pourrait montrer qu'un emploi rapidement accessible, comme la livraison, aide à prévenir la récidive, et alimenter la réflexion sur l'insertion de personnes condamnées, sans en faire une solution.",
+   "confirmation": "Une étude sur la qualité et la durabilité de ces emplois pour les personnes condamnées, ou un dispositif d'insertion s'appuyant sur ce constat.",
    "horizon": "incertain"
   },
+  "chantier-heures-premieres": {
+   "annonce": "Une reprise progressive et adaptée du travail pourrait aider des personnes très précaires à retrouver confiance et à se remobiliser avant une insertion, selon le programme Premières heures en chantier.",
+   "confirmation": "Une évaluation chiffrée des sorties vers l'emploi ou la formation, ou l'extension du programme à d'autres régions avec un financeur.",
+   "horizon": "6 à 18 mois"
+  },
   "cap-insertion-sortants": {
-   "annonce": "Ces chiffres pourraient aider les CFA, lycées professionnels et branches à mieux situer les parcours après le CAP, notamment l'avantage apparent de l'apprentissage pour l'emploi à six mois.",
-   "confirmation": "Les prochaines publications de suivi des cohortes de CAP montrant la même différence, ou une branche qui s'en sert pour piloter l'offre en apprentissage.",
+   "annonce": "Ces données pourraient aider à orienter l'accompagnement des sortants de CAP, dont une part poursuit ses études, et à valoriser l'apprentissage, associé à une meilleure insertion à six mois.",
+   "confirmation": "Des chiffres sur l'insertion à plus long terme des mêmes cohortes, ou leur usage par les branches pour orienter vers l'apprentissage.",
    "horizon": "6 à 18 mois"
   },
   "capacitant-environnement-handicap": {
-   "annonce": "L'idée d'environnement capacitant pourrait guider des politiques handicap où la visibilité de relais et du temps dédié comptent autant que le diplôme, pour la formation comme pour l'emploi.",
-   "confirmation": "Des organisations qui appliquent explicitement cette approche et publient des résultats sur la déclaration du handicap et la réussite des parcours.",
+   "annonce": "L'idée d'environnement capacitant pourrait amener à juger la réussite en formation et au travail par le parcours réalisé, et à rendre les politiques handicap plus visibles, mais ces constats restent qualitatifs.",
+   "confirmation": "Une évaluation d'une politique handicap fondée sur l'environnement capacitant dans plusieurs organisations, ou son reprise dans des référentiels d'accompagnement.",
    "horizon": "plus de 18 mois"
   },
   "locale-preuves-reconversion": {
-   "annonce": "Cette revue de preuves pourrait aider les territoires à choisir, pour la reconversion, les caractéristiques de programmes qui fonctionnent, en tenant compte de la solidité des preuves.",
-   "confirmation": "Des collectivités, financeurs ou branches qui citent cette revue pour concevoir ou évaluer leurs dispositifs de reconversion.",
-   "horizon": "6 à 18 mois"
+   "annonce": "Cette revue de preuves pourrait aider les acteurs locaux à choisir, pour la reconversion, les caractéristiques de programmes les mieux étayées, mais les signaux ne les détaillent pas.",
+   "confirmation": "L'usage de cette revue pour concevoir ou financer des programmes de reconversion locaux, ou des évaluations de ces programmes en France.",
+   "horizon": "incertain"
   },
   "formation-ia-professionnelle-qualifications": {
-   "annonce": "Les travaux allemands sur l'IA, un portail métiers-compétences et les stéréotypes d'âge pourraient fournir des repères pour anticiper l'évolution des qualifications et l'accès des seniors à la formation.",
-   "confirmation": "La publication de résultats détaillés du portail ou de l'étude, et leur reprise par des branches ou des certificateurs en France.",
-   "horizon": "incertain"
-  },
-  "cooperative-gouvernance-sens-travail": {
-   "annonce": "La gouvernance partagée des coopératives pourrait demander un accompagnement spécifique des salariés et dirigeants, pour éviter surengagement et perte de sens au travail.",
-   "confirmation": "Des études complémentaires sur les Scic, ou des offres de formation et d'accompagnement dédiées à la gouvernance coopérative par un réseau ou une branche.",
-   "horizon": "incertain"
-  },
-  "certification-immigrants-metiers-qualifies": {
-   "annonce": "La faible obtention de certifications par les immigrants visant un métier qualifié pourrait pousser à des dispositifs de reconnaissance des acquis plus accessibles, y compris pour les métiers en tension.",
-   "confirmation": "Un programme de reconnaissance ou de certification ciblant les immigrants qualifiés, avec taux de certification publiés, ou une étude similaire en France.",
+   "annonce": "Le renforcement de la recherche allemande sur l'IA et le portail métiers-compétences pourraient nourrir l'évolution des qualifications, et l'étude sur les stéréotypes d'âge celle du recrutement et de la formation continue.",
+   "confirmation": "Des résultats publiés sur les compétences liées à l'IA ou des recommandations du BIBB reprises dans les référentiels de formation professionnelle.",
    "horizon": "plus de 18 mois"
-  },
-  "alternance-integration-savoirs": {
-   "annonce": "Cette revue pourrait aider centres de formation et entreprises à mieux articuler leurs apprentissages en alternance, grâce à des ingénieries pédagogiques qui relient savoirs théoriques et situations de travail.",
-   "confirmation": "Des CFA ou branches qui expérimentent ces ingénieries intégratives et en publient une évaluation sur les acquis des alternants.",
-   "horizon": "6 à 18 mois"
-  },
-  "agents-incivilites-publics": {
-   "annonce": "Les incivilités subies par les agents publics pourraient conduire à intégrer leur gestion dans la formation et la prévention, car elles pèsent sur l'engagement et la qualité du service.",
-   "confirmation": "Un plan de prévention ou une offre de formation aux incivilités déployés par une administration, avec évaluation de l'effet sur l'engagement.",
-   "horizon": "incertain"
-  },
-  "incertitude-leadership-participatif": {
-   "annonce": "Un encadrement participatif pourrait protéger le bien-être de conseillers en insertion pendant les changements d'organisation, en réduisant l'incertitude, ce qui oriente la formation des managers.",
-   "confirmation": "Une étude sur un échantillon plus large ou une organisation qui forme ses encadrants au management participatif et mesure l'effet sur les équipes.",
-   "horizon": "incertain"
-  },
-  "emotions-enfance-petite-usure": {
-   "annonce": "L'usure des métiers de la petite enfance pourrait appeler des réponses collectives sur les conditions de travail plutôt que des formations à la gestion des émotions individuelles.",
-   "confirmation": "Des accords ou plans d'action de branche ou d'employeurs qui agissent sur les conditions de travail de ces métiers, avec suivi de l'usure.",
-   "horizon": "incertain"
-  },
-  "anticipatoire-inspection-stress": {
-   "annonce": "L'attente d'un contrôle pourrait être reconnue comme source de stress en soi, ce qui inviterait à mieux préparer et accompagner les équipes avant inspections ou audits, y compris en formation.",
-   "confirmation": "Des travaux étendus à d'autres métiers contrôlés, ou des pratiques d'accompagnement avant contrôle testées et évaluées dans des organisations.",
-   "horizon": "incertain"
-  },
-  "competences-experience-professionnelle": {
-   "annonce": "Ces éclairages pourraient inspirer des formations qui aident les adultes à tirer des compétences de leur expérience, par la réflexion sur leur activité réelle, plutôt que de la supposer formatrice.",
-   "confirmation": "Des dispositifs d'analyse de pratiques ou de tutorat en entreprise appuyés sur ces approches, avec évaluation publiée de leurs effets sur les compétences.",
-   "horizon": "incertain"
   }
  }
 }
