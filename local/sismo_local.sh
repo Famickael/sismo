@@ -89,6 +89,7 @@ principal() {
 
   # 6. Sites proposés par les lecteurs : avis de Claude (sans outil), ajout éventuel à config/sources.json, réponse au ticket.
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/propositions.py traiter || echo "Propositions en échec : réessai à la prochaine passe."
+  "$VENV/bin/python" scripts/propositions.py publier || echo "Liste publique des sources non mise à jour."
   unset JETON
   if [ "${SISMO_ESSAI:-non}" = "oui" ]; then echo "Essai : ni commit ni push."; return 0; fi
   git add docs/data config/sources.json
