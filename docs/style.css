@@ -883,3 +883,25 @@ body.sismo-ouvert .visite-offre { display: none; }
   .sismo-premices { flex: 0 0 auto; overflow: visible; }
   .sismo-detail { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 75vh; border-radius: 22px 22px 0 0; z-index: 90; }
 }
+
+/* v8 : un carreau par sujet, une ligne par actualité */
+.c-nb { display: inline-flex; align-items: center; gap: .2rem; color: var(--marine); font-weight: 700; white-space: nowrap; flex: 0 0 auto; }
+.i-pile { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.carreau.t-s .c-nb { display: none; }
+.puce-tendance { display: inline-block; padding: .15rem .55rem; border-radius: 999px; background: var(--rose, #E5007E); color: #fff; font-size: .72rem; font-weight: 700; }
+.actualites-titre { margin: 1.2rem 0 .5rem; font-size: 1rem; }
+.actualites { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.actualite { border: 1px solid var(--trait, #E1E3EE); border-radius: 10px; background: #fff; }
+.actualite > summary { list-style: none; cursor: pointer; padding: .6rem .75rem .6rem 2rem; position: relative; display: grid; gap: .3rem; }
+.actualite > summary::-webkit-details-marker { display: none; }
+.actualite > summary::before { content: ''; position: absolute; left: .8rem; top: .95rem; width: .45rem; height: .45rem; border-right: 2px solid var(--marine); border-bottom: 2px solid var(--marine); transform: rotate(-45deg); transition: transform .2s; }
+.actualite[open] > summary::before { transform: rotate(45deg); }
+.actualite > summary:focus-visible { outline: 3px solid var(--marine); outline-offset: 2px; border-radius: 10px; }
+.a-titre { font-weight: 700; font-size: .9rem; line-height: 1.3; }
+.a-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; font-size: .75rem; color: var(--texte-doux); }
+.a-source { min-width: 0; }
+.a-fiab { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; color: var(--texte); }
+.a-fiab.faible { color: #A24A00; }
+.actualite-corps { padding: 0 .9rem .9rem; border-top: 1px solid var(--trait, #E1E3EE); }
+.actualite-corps:empty { display: none; }
+.actualite-corps > :first-child { margin-top: .8rem; }

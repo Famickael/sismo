@@ -35,12 +35,13 @@ async function charger() {
     etat.syntheses = y;
     etat.suivies = await lire('sources.json').catch(() => null);
     etat.signaux = s.signaux || []; etat.sujets = s.sujets || {}; etat.axes = a.axes || {}; etat.axesInfo = a; etat.info = i; etat.taxo = t;
+    indexerSujets();
   } catch (e) {
     $('#maj').textContent = 'Données indisponibles pour le moment.';
     return;
   }
   const maj = etat.info.maj ? new Date(etat.info.maj) : null;
-  const n = `${etat.signaux.length} signaux`;
+  const n = `${pluriel(etat.fiches.size, "sujet", "sujets")} · ${pluriel(etat.signaux.length, "actualité", "actualités")}`;
   $('#maj').replaceChildren(
     el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} · ${n}` : n }),
     el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · ${n}` : n }),
@@ -74,6 +75,43 @@ function filtrer() {
     (!q || [s.titre_fr, s.resume_fr, s.origine.titre, s.origine.source_nom, s.sujet_libelle, s.pays].join(' ').toLowerCase().includes(q))
   ).sort((a, b) => b.importance - a.importance || b.fiabilite - a.fiabilite);
 }
+
+/* ---------------- Sujets ---------------- */
+// Un carreau par sujet : les actualités (signaux) se rangent sous leur sujet. La force, l'écho et la pépite
+// sont ceux du sujet ; la fiabilité reste propre à chaque actualité. Les mesures d'un sujet ne dépendent pas des filtres :
+// les filtres décident seulement quels sujets apparaissent (au moins une de leurs actualités y répond).
+const datePub = (s) => { const p = s.origine?.date_pub || ''; return p.length === 10 && p <= s.date_detection ? p : s.date_detection; };
+function indexerSujets() {
+  const parSujet = new Map();
+  for (const s of etat.signaux) { if (!parSujet.has(s.sujet_id)) parSujet.set(s.sujet_id, []); parSujet.get(s.sujet_id).push(s); }
+  const il30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  etat.fiches = new Map();
+  for (const [id, l] of parSujet) {
+    const sigs = l.sort((a, b) => b.importance - a.importance || b.fiabilite - a.fiabilite);
+    const tete = sigs[0];
+    etat.fiches.set(id, {
+      id, signaux: sigs, tete,
+      libelle: etat.sujets?.[id]?.libelle || tete.sujet_libelle || tete.titre_fr,
+      force: tete.importance,
+      echo: Math.max(...sigs.map((x) => x.echo || 1)),
+      echo_provisoire: sigs.some((x) => x.echo_provisoire),
+      pepite: sigs.some((x) => x.pepite),
+      divergences: sigs.some((x) => (x.divergences || []).length),
+      champ_principal: tete.champ_principal,
+      axe: sigs.find((x) => x.axe)?.axe || null,
+      sources: [...new Set(sigs.map((x) => x.origine.source_nom).filter(Boolean))],
+      n30: sigs.filter((x) => datePub(x) >= il30).length,
+      derniere: sigs.map(datePub).sort().at(-1),
+    });
+  }
+}
+function regrouper(visibles) {
+  const ids = [...new Set(visibles.map((s) => s.sujet_id))];
+  return ids.map((id) => etat.fiches.get(id)).filter(Boolean)
+    .sort((a, b) => b.force - a.force || (b.pepite - a.pepite) || b.echo - a.echo || b.signaux.length - a.signaux.length);
+}
+const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
+const resume = () => { const nS = etat.sujetsVisibles.length, nA = etat.visibles.length; return `${pluriel(nS, 'sujet', 'sujets')} · ${pluriel(nA, 'actualité', 'actualités')}`; };
 
 function compter(cle) {
   const n = {};
@@ -168,10 +206,11 @@ function nbFiltresActifs() {
 
 function appliquer() {
   etat.visibles = filtrer();
+  etat.sujetsVisibles = regrouper(etat.visibles);
   const n = nbFiltresActifs(), cpt = $('#compteur-filtres');
   cpt.hidden = !n; cpt.textContent = n;
   const r = $('#nb-resultats');
-  if (r) r.textContent = etat.visibles.length > 1 ? `${etat.visibles.length} signaux affichés` : `${etat.visibles.length} signal affiché`;
+  if (r) r.textContent = `${resume()} affichés`;
   dessiner();
 }
 
@@ -214,7 +253,7 @@ function qualif(s) {
 }
 function etiquette(cls, cle, val, texte) {
   const actif = cle === 'pepites' || cle === 'divergences' ? etat.filtres[cle] : etat.filtres[cle].has(val);
-  return el('span', { class: `${cls} filtrant${actif ? ' actif' : ''}`, 'data-filtre': cle, 'data-valeur': val, title: actif ? 'Retirer ce filtre' : 'Ne garder que les signaux avec cette étiquette', text: texte });
+  return el('span', { class: `${cls} filtrant${actif ? ' actif' : ''}`, 'data-filtre': cle, 'data-valeur': val, title: actif ? 'Retirer ce filtre' : 'Ne garder que les sujets avec cette étiquette', text: texte });
 }
 function basculerFiltre(cle, val) {
   const f = etat.filtres;
@@ -222,54 +261,56 @@ function basculerFiltre(cle, val) {
   else f[cle].has(val) ? f[cle].delete(val) : f[cle].add(val);
   construireFiltres();
   appliquer();
-  const n = etat.visibles.length;
-  annoncer(`${n > 1 ? `${n} signaux affichés` : `${n} signal affiché`}.`);
+  annoncer(`${resume()} affichés.`);
 }
 function annoncer(t) { const a = $('#annonce'); if (a) { a.textContent = ''; requestAnimationFrame(() => { a.textContent = t; }); } }
 
-function carreau(s) {
+function carreau(f) {
+  const s = f.tete;
   const c = couleurs(s);
   const q = qualif(s);
-  const verdict = q.lib;
-  const champ = etat.taxo.champ?.[s.champ_principal]?.libelle || '';
+  const champ = etat.taxo.champ?.[f.champ_principal]?.libelle || '';
+  const n = f.signaux.length;
+  const provenance = n > 1 ? `${pluriel(n, 'actualité', 'actualités')} · ${pluriel(f.sources.length, 'source', 'sources')}` : [s.origine.source_nom, s.pays].filter(Boolean).join(' · ');
   const b = el('button', {
-    type: 'button', class: `carreau${s.pepite ? ' pepite' : ''}`, 'data-id': s.id,
-    'aria-label': `${s.titre_fr}. ${champ}. Importance ${s.importance}, fiabilité ${s.fiabilite}, écho ${s.echo}. ${verdict}.${s.pepite ? ' Pépite.' : ''}`,
+    type: 'button', class: `carreau${f.pepite ? ' pepite' : ''}`, 'data-id': f.id,
+    'aria-label': `Sujet : ${f.libelle}. ${champ}. Force ${f.force}, écho ${f.echo}, ${pluriel(n, 'actualité', 'actualités')}.${f.pepite ? ' Pépite.' : ''}`,
   }, [
     el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
-      etiquette('c-champ', 'champ', s.champ_principal, CHAMP_COURT[s.champ_principal] || champ),
-      etiquette(q.cls, q.cle, q.val, verdict),
-      (s.divergences || []).length ? etiquette('puce-div', 'divergences', '', '≠') : null,
-      s.pepite ? etiquette('c-pepite', 'pepites', '', 'Pépite') : null,
+      etiquette('c-champ', 'champ', f.champ_principal, CHAMP_COURT[f.champ_principal] || champ),
+      etiquette(q.cls, q.cle, q.val, q.lib),
+      f.divergences ? etiquette('puce-div', 'divergences', '', '≠') : null,
+      f.pepite ? etiquette('c-pepite', 'pepites', '', 'Pépite') : null,
     ]),
-    el('span', { class: 'c-titre', 'aria-hidden': 'true', text: s.titre_fr }),
-    el('span', { class: 'c-resume', 'aria-hidden': 'true', text: s.resume_fr }),
+    el('span', { class: 'c-titre', 'aria-hidden': 'true', text: f.libelle }),
+    el('span', { class: 'c-resume', 'aria-hidden': 'true', text: n > 1 ? `À la une : ${s.titre_fr}` : s.resume_fr }),
     el('span', { class: 'c-bas', 'aria-hidden': 'true' }, [
-      el('span', { class: 'c-source', text: [s.origine.source_nom, s.pays].filter(Boolean).join(' · ') }),
-      jauge(s.fiabilite),
-      el('span', { class: 'c-echo', title: `Écho : ${s.echo} origine(s) indépendante(s)` }, [icone(ONDE, 'i-onde'), el('span', { text: String(s.echo) })]),
+      el('span', { class: 'c-source', text: provenance }),
+      n > 1 ? el('span', { class: 'c-nb', title: pluriel(n, 'actualité', 'actualités') }, [icone(PILE, 'i-pile'), el('span', { text: String(n) })]) : null,
+      el('span', { class: 'c-echo', title: `Écho : ${pluriel(f.echo, 'source indépendante', 'sources indépendantes')} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(f.echo) })]),
     ]),
   ]);
   b.style.setProperty('--teinte', c.teinte);
   b.style.setProperty('--teinte-claire', c.claire);
   b.style.setProperty('--sur-teinte', c.sur);
-  b.title = s.titre_fr;
+  b.title = f.libelle;
   b.addEventListener('click', (e) => {
     e.stopPropagation();
     const t = e.target.closest('[data-filtre]');
     if (t) basculerFiltre(t.dataset.filtre, t.dataset.valeur);
-    else ouvrirSignal(s.id, b);
+    else ouvrirSignal(f.id, b);
   });
   return b;
 }
 
+const PILE = 'M4 8h16M6 12h12M8 16h8';
 const PUNAISE = 'M9 3h6l-1 6 4 4H6l4-4zM12 13v8';
 // Case de la mosaïque : le carreau et son épingle « à lire plus tard », qui le range à droite sans l'ouvrir.
-function caseCarreau(s) {
-  const b = carreau(s);
-  const ep = el('button', { type: 'button', class: 'c-ranger', 'aria-pressed': 'false', 'aria-label': `À lire plus tard : ${s.titre_fr}`, title: 'À lire plus tard : ranger sur le côté' }, [icone(PUNAISE, 'i-punaise')]);
-  ep.addEventListener('click', (e) => { e.stopPropagation(); rangerPlusTard(s.id, b); });
-  return el('div', { class: 'case', 'data-id': s.id }, [b, ep]);
+function caseCarreau(f) {
+  const b = carreau(f);
+  const ep = el('button', { type: 'button', class: 'c-ranger', 'aria-pressed': 'false', 'aria-label': `À lire plus tard : ${f.libelle}`, title: 'À lire plus tard : ranger sur le côté' }, [icone(PUNAISE, 'i-punaise')]);
+  ep.addEventListener('click', (e) => { e.stopPropagation(); rangerPlusTard(f.id, b); });
+  return el('div', { class: 'case', 'data-id': f.id }, [b, ep]);
 }
 
 // Mosaïque proportionnelle en bande horizontale : algorithme « squarified » à hauteur fixe.
@@ -324,28 +365,28 @@ function dessiner() {
   const mos = $('#mosaique'), liste = $('#liste'), vide = $('#vide');
   const modeListe = document.documentElement.classList.contains('mode-liste');
   const fil = !modeListe && estTelephone();
-  vide.hidden = etat.visibles.length > 0;
+  vide.hidden = etat.sujetsVisibles.length > 0;
   mos.hidden = modeListe || fil; liste.hidden = !(modeListe || fil);
   liste.classList.toggle('fil', fil);
   $('.axe-importance').hidden = modeListe || fil;
   if (modeListe || fil) {
-    const items = etat.visibles.map((s, i) => {
-      const w = caseCarreau(s);
+    const items = etat.sujetsVisibles.map((f, i) => {
+      const w = caseCarreau(f);
       w.firstChild.classList.add(!fil ? 't-l' : i < 3 ? 'f-une' : i < 10 ? 'f-moyen' : 'f-compact');
       return el('li', {}, [w]);
     });
-    if (fil && items.length) items.unshift(el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: 'Les plus importants d\u2019abord' }));
+    if (fil && items.length) items.unshift(el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: 'Les plus forts d\u2019abord' }));
     liste.replaceChildren(...items);
     marquerOuverts();
     return;
   }
   const style = getComputedStyle(mos);
   const H = mos.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-  const { cases, largeur } = disposer(etat.visibles.map((s) => s.importance), H, mos.clientWidth);
+  const { cases, largeur } = disposer(etat.sujetsVisibles.map((f) => f.force), H, mos.clientWidth);
   const plan = el('div', { class: 'plan' });
   plan.style.width = `${Math.ceil(largeur)}px`;
   for (const c of cases) {
-    const w = caseCarreau(etat.visibles[c.i]);
+    const w = caseCarreau(etat.sujetsVisibles[c.i]);
     Object.assign(w.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` });
     w.firstChild.classList.add(classeTaille(c.w, c.h));
     w.classList.add(classeTaille(c.w, c.h));
@@ -555,19 +596,20 @@ function creerFenetre(sid) {
   const id = `signal-${sid}`;
   let f = elPanneau(id);
   if (f) return f;
-  const s = etat.signaux.find((x) => x.id === sid);
-  if (!s) return null;
+  const fiche = etat.fiches.get(sid);
+  if (!fiche) return null;
+  const s = fiche.tete;
   f = $('#modele-detail').content.firstElementChild.cloneNode(true);
   f.id = `panneau-${id}`;
   f.setAttribute('aria-labelledby', `${f.id}-titre`);
   const h = f.querySelector('h2');
-  h.id = `${f.id}-titre`; h.textContent = s.titre_fr; h.tabIndex = -1;
+  h.id = `${f.id}-titre`; h.textContent = fiche.libelle; h.tabIndex = -1;
   const c = couleurs(s);
   f.style.setProperty('--teinte', c.teinte);
   f.style.setProperty('--teinte-claire', c.claire);
   f.style.setProperty('--sur-teinte', c.sur);
-  remplirTete(f, s);
-  remplirDetail(f.querySelector('.panneau-corps'), s);
+  remplirTete(f, fiche);
+  remplirSujet(f.querySelector('.panneau-corps'), fiche);
   f.hidden = true;
   document.body.append(f);
   f.querySelector('.fermer').addEventListener('click', (e) => { e.stopPropagation(); fermerFenetre(id); });
@@ -580,7 +622,21 @@ function creerFenetre(sid) {
   return f;
 }
 
-function ouvrirSignal(sid, depuis = null) {
+// Ouvre la fenêtre d'un sujet ; si on lui passe une actualité, ouvre son sujet et déplie cette actualité.
+function ouvrirSignal(cle, depuis = null) {
+  const sig = etat.fiches.has(cle) ? null : etat.signaux.find((x) => x.id === cle);
+  const sid = sig ? sig.sujet_id : cle;
+  ouvrirSujet(sid, depuis);
+  if (sig) deplier(sid, sig.id);
+}
+function deplier(sid, aid) {
+  const d = elPanneau(`signal-${sid}`)?.querySelector(`details[data-actualite="${CSS.escape(aid)}"]`);
+  if (!d) return;
+  d.open = true;
+  d.scrollIntoView({ block: 'nearest' });
+}
+
+function ouvrirSujet(sid, depuis = null) {
   const id = `signal-${sid}`;
   const f = creerFenetre(sid);
   if (!f) return;
@@ -671,8 +727,9 @@ function majDock() {
   const presentes = new Map($$('.puce-dock', dock).map((d) => [d.dataset.fenetre, d]));
   for (const id of ui.fenetres.filter((x) => ui.reduites.has(x))) {
     if (presentes.has(id)) { presentes.delete(id); continue; }
-    const s = etat.signaux.find((x) => `signal-${x.id}` === id);
-    const titre = s?.titre_fr || 'Signal';
+    const fi = etat.fiches.get(id.slice(7));
+    const s = fi?.tete;
+    const titre = fi?.libelle || 'Sujet';
     const ouvrir = el('button', { type: 'button', class: 'puce-ouvrir', title: titre, 'aria-label': `Rouvrir : ${titre}` }, [
       el('span', { class: 'pastille', 'aria-hidden': 'true' }), el('span', { class: 'puce-titre', text: titre }),
     ]);
@@ -688,18 +745,56 @@ function majDock() {
 }
 
 // En-tête marine du détail : étiquettes, titre, provenance (comme sur la maquette).
-function remplirTete(p, s) {
+function remplirTete(p, f) {
   const t = etat.taxo;
   const tete = p.querySelector('.panneau-tete');
-  const champ = t.champ?.[s.champ_principal]?.libelle || '';
-  const etiquettes = el('div', { class: 'tete-etiquettes' }, [
+  const champ = t.champ?.[f.champ_principal]?.libelle || '';
+  const axe = f.axe && etat.axes[f.axe];
+  tete.prepend(el('div', { class: 'tete-etiquettes' }, [
     el('span', { class: 'c-champ', text: champ }),
-    el('span', { class: qualif(s).cls, text: qualif(s).lib }),
-    s.pepite ? el('span', { class: 'c-pepite', text: 'Pépite' }) : null,
-  ]);
-  tete.prepend(etiquettes);
-  const meta = el('p', { class: 'tete-meta', text: [s.origine.source_nom, s.pays, `détecté le ${dateFr(s.date_detection)}`].filter(Boolean).join(' · ') });
-  tete.append(meta);
+    axe ? el('span', { class: 'puce-tendance', text: axe.statut === 'etabli' ? 'Tendance établie' : axe.statut === 'emergent' ? 'Tendance émergente' : 'À surveiller' }) : null,
+    f.pepite ? el('span', { class: 'c-pepite', text: 'Pépite' }) : null,
+  ]));
+  tete.append(el('p', { class: 'tete-meta', text: [`Sujet · ${pluriel(f.signaux.length, 'actualité', 'actualités')}`, pluriel(f.sources.length, 'source', 'sources'), f.derniere ? `dernière le ${dateFr(f.derniere)}` : null].filter(Boolean).join(' · ') }));
+}
+
+// Corps de la fenêtre d'un sujet : ses mesures, puis une ligne par actualité (source, date, fiabilité, verdict),
+// qui se déplie sur le détail complet de l'actualité et sa double lecture.
+function remplirSujet(corps, f) {
+  const n = f.signaux.length;
+  ajouter(corps,
+    el('div', { class: 'mesures' }, [
+      mesure('Force', f.force, 'imp'),
+      mesure('Écho', f.echo, 'echo', 6, `${f.echo}${f.echo_provisoire ? '*' : ''}`),
+      mesure('Rythme 30 j', f.n30, 'rythme', 5),
+    ]),
+    el('p', { class: 'note', text: `Force : la plus forte importance parmi ses actualités. Écho : sources indépendantes en 30 jours. Rythme : actualités publiées en 30 jours (5 pour une tendance émergente).${f.echo_provisoire ? ' * Écho provisoire : moins de 30 jours d\'historique.' : ''}` }),
+    f.pepite ? el('div', { class: 'encadre pepite', text: `Pépite : sujet encore peu relayé (${pluriel(f.echo, 'source', 'sources')}), mais porté par au moins une actualité importante, fiable et innovante.` }) : null,
+    el('h3', { class: 'actualites-titre', text: `Actualités (${n})` }),
+  );
+  const liste = el('ul', { class: 'actualites' });
+  for (const s of f.signaux) {
+    const q = qualif(s);
+    const corpsA = el('div', { class: 'actualite-corps' });
+    const d = el('details', { class: 'actualite', 'data-actualite': s.id }, [
+      el('summary', {}, [
+        el('span', { class: 'a-titre', text: s.titre_fr }),
+        el('span', { class: 'a-ligne' }, [
+          el('span', { class: 'a-source', text: [s.origine.source_nom, s.pays, dateCourte(datePub(s))].filter(Boolean).join(' · ') }),
+          el('span', { class: `a-fiab${s.fiabilite < 40 ? ' faible' : ''}`, title: `Fiabilité de cette actualité : ${s.fiabilite}/100` }, [jauge(s.fiabilite), el('span', { text: `fiabilité ${s.fiabilite}` })]),
+          el('span', { class: q.cls, text: q.lib }),
+          s.pepite ? el('span', { class: 'c-pepite', text: 'Pépite' }) : null,
+        ]),
+      ]),
+      corpsA,
+    ]);
+    let rempli = false;
+    const remplir = () => { if (!rempli) { rempli = true; remplirDetail(corpsA, s); } };
+    d.addEventListener('toggle', () => { if (d.open) remplir(); });
+    if (n === 1) { d.open = true; remplir(); }
+    liste.append(el('li', {}, [d]));
+  }
+  corps.append(liste);
 }
 
 /* ---------------- Détail d'un signal ---------------- */
@@ -724,10 +819,7 @@ function remplirDetail(corps, s) {
     el('div', { class: 'mesures' }, [
       mesure('Importance', s.importance, 'imp'),
       mesure('Fiabilité', s.fiabilite, 'fiab'),
-      mesure('Écho', s.echo, 'echo', 6, `${s.echo}${s.echo_provisoire ? '*' : ''}`),
     ]),
-    s.echo_provisoire ? el('p', { class: 'note', text: '* Écho provisoire : Sismo a moins de 30 jours d\'historique.' }) : null,
-    s.pepite ? el('div', { class: 'encadre pepite', text: `Pépite : sujet important et appuyé sur une preuve solide, mais peu relayé dans les sources suivies (calcul du ${dateFr(etat.info.date)}).` }) : null,
     el('div', { class: 'd-section' }, [el('h3', { text: 'En bref' }), el('p', { text: s.resume_fr })]),
     s.affirmation ? el('div', { class: 'd-section' }, [el('h3', { text: 'Ce que le signal affirme' }), el('p', { text: s.affirmation })]) : null,
     el('div', { class: 'encadre' }, [el('strong', { text: `${verdict} : ` }), s.verdict_raison]),
@@ -774,15 +866,6 @@ function remplirDetail(corps, s) {
     raisons.append(el('dt', { text: lib }), el('dd', { text: `Importance : ${L[k].raison_importance}` }), el('dd', { text: `Fiabilité : ${L[k].raison_fiabilite}` }), el('dd', { text: `Verdict : ${L[k].verdict_raison}` }));
   }
   ajouter(corps, el('div', { class: 'd-section' }, [el('h3', { text: 'Double lecture' }), table, raisons]));
-
-  // Même sujet
-  const autres = etat.signaux.filter((x) => x.sujet_id === s.sujet_id && x.id !== s.id).slice(0, 8);
-  if (autres.length) {
-    ajouter(corps, el('div', { class: 'd-section' }, [
-      el('h3', { text: `Même sujet (${autres.length})` }),
-      el('ul', { class: 'meme-sujet' }, autres.map((x) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [`${x.titre_fr} `, el('span', { class: 'note', text: `· ${x.origine.source_nom}` })])]))),
-    ]));
-  }
 
   // Historique du signal, puis de son axe
   const hist = el('ol', { class: 'historique' }, (s.historique || []).map((h) => el('li', {}, [el('time', { datetime: h.date, text: dateCourte(h.date) }), h.detail])));
@@ -984,12 +1067,12 @@ function initAmeliorer() {
 
 /* ---------------- Visite guidée ---------------- */
 const ETAPES_VISITE = [
-  { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal repéré dans les sources suivies. Plus il est grand et à gauche (en haut sur téléphone), plus il est important.' },
-  { cible: () => $('.case .c-haut'), titre: 'Les étiquettes', texte: 'Le champ d\'application, puis la nature : un verdict d\'innovation, « Éclairage » pour un résultat de recherche, « Contexte » pour une donnée de situation. Cliquez sur une étiquette pour ne garder que les signaux qui la portent ; recliquez pour l\'enlever.' },
-  { cible: () => $('.case .c-bas'), titre: 'Fiabilité et écho', texte: 'Les barres disent la solidité de la preuve, l\'onde et le chiffre le nombre de sources indépendantes qui en parlent. Important, fiable et peu repris : c\'est une pépite.' },
-  { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le signal dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
-  { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic ouvre le signal dans une fenêtre : déplacez-la par sa barre de titre, réduisez-la dans le dock ou fermez-la pour qu\'elle retourne à sa place. Le lien en bas mène à la source.' },
-  { cible: () => $('.axe-importance:not([hidden])'), titre: 'Faire défiler', texte: 'Les signaux vont du plus au moins important, de gauche à droite. Le curseur montre où vous êtes ; un clic sur la flèche y amène.' },
+  { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les sujets', texte: 'Chaque carreau est un sujet, qui regroupe les actualités repérées dans les sources suivies. Plus il est grand et à gauche (en haut sur téléphone), plus il est fort.' },
+  { cible: () => $('.case .c-haut'), titre: 'Les étiquettes', texte: 'Le champ d\'application, puis la nature : un verdict d\'innovation, « Éclairage » pour un résultat de recherche, « Contexte » pour une donnée de situation. Cliquez sur une étiquette pour ne garder que les sujets qui la portent ; recliquez pour l\'enlever.' },
+  { cible: () => $('.case .c-bas'), titre: 'Actualités et écho', texte: 'La pile donne le nombre d\'actualités du sujet ; l\'onde et le chiffre, le nombre de sources indépendantes qui en parlent. Un sujet peu repris mais porté par une actualité importante et fiable : c\'est une pépite.' },
+  { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le sujet dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
+  { cible: () => $('.case .carreau'), titre: 'Ouvrir un sujet', texte: 'Un clic ouvre le sujet dans une fenêtre : une ligne par actualité, avec sa source, sa date et sa fiabilité ; elle se déplie sur le détail et le lien vers la source. Déplacez la fenêtre par sa barre de titre, réduisez-la dans le dock ou fermez-la.' },
+  { cible: () => $('.axe-importance:not([hidden])'), titre: 'Faire défiler', texte: 'Les sujets vont du plus fort au moins fort, de gauche à droite. Le curseur montre où vous êtes ; un clic sur la flèche y amène.' },
   { cible: () => $('#languettes-gauche'), titre: 'Les réglages', texte: 'Filtres, tendances (les sujets qui montent), synthèse par thématique, fonctionnement et calculs, journal de la dernière passe et accessibilité.' },
   { cible: () => $('#lancer-sismographe'), titre: 'Le sismographe', texte: 'Il enregistre l\'activité du mois, puis dessine la carte des sujets du moment : chaque sujet est un épicentre, d\'autant plus fort qu\'il est important et repris. La carte est recalculée à chaque passe.' },
   { cible: () => $('#languettes-droite [data-panneau="ameliorer"]'), titre: 'Améliorer la détection', texte: 'Proposez un site à suivre : Sismo dit s\'il est déjà suivi, sinon il le vérifie et l\'ajoute à la veille s\'il est pertinent.' },
