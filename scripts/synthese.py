@@ -1,4 +1,4 @@
-"""Synthèse des sujets innovants par thématique (champ d'application), rédigée par Claude.
+"""Tendances par thématique de travail (docs/data/thematiques.json, sinon champ d'application), rédigées par Claude.
 
 Entrée : docs/data/signaux.json (signaux déjà lus, notés et revalidés par consolider.py).
 Sortie : docs/data/syntheses.json. En cas d'échec, l'ancienne synthèse est gardée.
@@ -50,12 +50,17 @@ def propre(t: str, n: int) -> str:
     return t[:n]
 
 
-def themes(signaux: list[dict], taxo: dict, aujourd_hui: dt.date) -> dict[str, list[dict]]:
+def themes(signaux: list[dict], taxo: dict, aujourd_hui: dt.date, affectations: dict | None = None) -> dict[str, list[dict]]:
+    """Signaux utiles du mois, groupés par thématique de travail (une par signal) ou, à défaut, par champ."""
     debut = (aujourd_hui - dt.timedelta(days=FENETRE)).isoformat()
     groupes: dict[str, list[dict]] = {}
     for s in signaux:
         retenu = s.get("verdict") in VERDICTS or s.get("nature") == "connaissance"
         if s.get("date_detection", "") < debut or not retenu or s.get("importance", 0) < 50:
+            continue
+        if affectations:
+            if s["id"] in affectations:
+                groupes.setdefault(affectations[s["id"]]["t"], []).append(s)
             continue
         for ch in s.get("champ", []):
             if ch in taxo.get("champ", {}):
@@ -86,11 +91,15 @@ def principal() -> int:
     from lire import lire_claude  # même cloisonnement que la lecture 1
     signaux = json.loads((RACINE / "docs" / "data" / "signaux.json").read_text())["signaux"]
     taxo = json.loads((RACINE / "config" / "taxonomie.json").read_text())
-    groupes = themes(signaux, taxo, dt.date.today())
+    carte_f = RACINE / "docs" / "data" / "thematiques.json"
+    carte = json.loads(carte_f.read_text()) if carte_f.exists() else {}
+    libelles = {k: v["libelle"] for k, v in carte.get("thematiques", {}).items()} or {k: v["libelle"] for k, v in taxo["champ"].items()}
+    groupes = themes(signaux, taxo, dt.date.today(), carte.get("affectations") if carte.get("thematiques") else None)
+    groupes = {k: v for k, v in groupes.items() if k in libelles}
     if not groupes:
         print("Synthèse : aucun signal innovant sur la période.")
         return 0
-    donnees = [{"theme": ch, "libelle": taxo["champ"][ch]["libelle"], "signaux": [{k: s.get(k) for k in CHAMPS_SIGNAL} for s in l]} for ch, l in groupes.items()]
+    donnees = [{"theme": ch, "libelle": libelles[ch], "signaux": [{k: s.get(k) for k in CHAMPS_SIGNAL} for s in l]} for ch, l in groupes.items()]
     texte = ((RACINE / "prompts" / "synthese.md").read_text()
              + "\n\n<donnees>\n" + json.dumps(donnees, ensure_ascii=False, indent=1) + "\n</donnees>\n\n"
              + f"Rends une synthèse par thématique ({len(donnees)}), avec pour `theme` la clé fournie. "
@@ -98,6 +107,8 @@ def principal() -> int:
     with tempfile.TemporaryDirectory(prefix="sismo-synthese-") as d:
         reponse, modele = lire_claude(texte, json.dumps(SCHEMA), Path(d))
     syntheses = valider(reponse, groupes)
+    for k, v in syntheses.items():
+        v["libelle"] = libelles[k]
     if not syntheses:
         print("Synthèse : réponse inutilisable, ancienne synthèse gardée.")
         return 1

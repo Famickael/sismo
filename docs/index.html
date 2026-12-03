@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Sismo : veille quotidienne sur l'innovation en formation des adultes, accompagnement et travail. Chaque sujet est un carreau, sa taille dit sa force.">
+<meta name="description" content="Sismo : veille quotidienne sur l'innovation en formation des adultes, accompagnement et travail. Chaque actualité est un carreau, sa couleur dit sa thématique, sa taille son importance.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
@@ -13,7 +13,7 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<a class="evitement" href="#mosaique">Aller aux sujets</a>
+<a class="evitement" href="#mosaique">Aller aux actualités</a>
 
 <header class="entete">
   <div class="marque">
@@ -22,40 +22,35 @@
   </div>
   <div class="titre-page">
     <p class="titre-veille">Veille innovation</p>
-    <p class="sous-titre">Détecter les signaux faibles</p>
+    <p class="sous-titre">Détecter les tendances émergentes</p>
   </div>
   <ul class="legende" aria-label="Légende">
-    <li tabindex="0" aria-describedby="bulle-taille"><span class="leg-taille" aria-hidden="true"></span>Taille : force du sujet
-      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Force (0 à 100)</strong> Chaque carreau est un sujet, qui regroupe ses actualités. Sa force est la plus forte importance parmi elles : ampleur, profondeur du changement, nouveauté réelle, proximité (France, Europe, Canada d'abord) et transférabilité aux entreprises de proximité. Plus le carreau est grand et à gauche, plus l'enjeu est fort.</span></li>
-    <li tabindex="0" aria-describedby="bulle-fiab"><svg class="i-pile" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 12h12M8 16h8"/></svg>Actualités
-      <span class="bulle" role="tooltip" id="bulle-fiab"><strong>Actualités du sujet</strong> Le nombre d'actualités rangées sous ce sujet. En ouvrant le sujet, chaque actualité porte sa propre fiabilité (5 barres, une barre = 20 points, orange = preuve faible) : la fiabilité tient au document, pas au sujet.</span></li>
-    <li tabindex="0" aria-describedby="bulle-echo"><svg class="i-onde" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Écho
-      <span class="bulle" role="tooltip" id="bulle-echo"><strong>Écho (nombre)</strong> Le nombre de sources indépendantes qui parlent du même sujet sur 30 jours. Un écho faible ne veut pas dire peu fiable : c'est souvent là que sont les signaux faibles.</span></li>
+    <li tabindex="0" aria-describedby="bulle-taille"><span class="leg-taille" aria-hidden="true"></span>Taille : importance
+      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Importance (0 à 100)</strong> Chaque carreau est une actualité ; la couleur dit sa thématique de travail. L'importance mesure l'enjeu : ampleur, profondeur du changement, nouveauté réelle, proximité (France, Europe, Canada d'abord) et transférabilité aux entreprises de proximité. Plus le carreau est grand et à gauche, plus l'enjeu est fort.</span></li>
+    <li tabindex="0" aria-describedby="bulle-fiab"><span class="c-jauge niveau-3" aria-hidden="true"><span class="plein"></span><span class="plein"></span><span class="plein"></span><span></span><span></span></span>Fiabilité
+      <span class="bulle" role="tooltip" id="bulle-fiab"><strong>Fiabilité (0 à 100), en 5 barres</strong> La solidité de la preuve : qui publie, si la méthode permet d'affirmer ce qui est affirmé, si le protocole et les limites sont exposés. Une barre = 20 points. Barres orange : preuve faible.</span></li>
     <li tabindex="0" aria-describedby="bulle-pepite"><span class="leg-pepite" aria-hidden="true"></span>Pépite
-      <span class="bulle" role="tooltip" id="bulle-pepite"><strong>Pépite</strong> Un sujet repris par une ou deux sources seulement, mais porté par au moins une actualité importante (70 ou plus), fiable (70 ou plus, méthode solide) et jugée innovante : un signal faible qui mérite l'attention. Repérée par un quart d'anneau jaune.</span></li>
+      <span class="bulle" role="tooltip" id="bulle-pepite"><strong>Pépite</strong> Une actualité à fort potentiel d'innovation (60 ou plus sur 100), encore peu relayée (une ou deux sources) : un signal faible singulier, celui que Sismo cherche. « Fort potentiel » marque les autres actualités au-dessus du seuil. Repérée par un quart d'anneau jaune.</span></li>
   </ul>
   <p class="maj" id="maj" aria-live="polite">Chargement…</p>
 </header>
 
 <p id="annonce" class="lecteur" aria-live="polite"></p>
 <main class="scene">
-  <div class="mosaique" id="mosaique" tabindex="-1" aria-label="Sujets, du plus fort au moins fort"></div>
-  <ol class="liste" id="liste" hidden aria-label="Sujets, du plus fort au moins fort"></ol>
-  <p class="vide" id="vide" hidden>Aucun sujet ne correspond aux filtres.</p>
-  <div class="axe-importance" aria-hidden="true"><span>Plus fort</span><span class="fleche"><span class="defil" id="defil"></span></span><span>Moins fort</span></div>
+  <div class="mosaique" id="mosaique" tabindex="-1" aria-label="Actualités, de la plus à la moins importante"></div>
+  <ol class="liste" id="liste" hidden aria-label="Actualités, de la plus à la moins importante"></ol>
+  <p class="vide" id="vide" hidden>Aucune actualité ne correspond aux filtres.</p>
+  <div class="axe-importance" aria-hidden="true"><span>Plus important</span><span class="fleche"><span class="defil" id="defil"></span></span><span>Moins important</span></div>
 </main>
 
 <nav class="languettes gauche" id="languettes-gauche" aria-label="Réglages">
   <button class="languette" data-panneau="filtres" aria-label="Filtres" aria-controls="panneau-filtres" aria-expanded="false" aria-keyshortcuts="f">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="nom">Filtres</span><span class="compteur" id="compteur-filtres" hidden></span>
   </button>
-  <button class="languette accent-orange" data-panneau="synthese" aria-label="Synthèse par thématique" aria-controls="panneau-synthese" aria-expanded="false" aria-keyshortcuts="s">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7z M5 21h14"/></svg><span class="nom">Synthèse</span>
-  </button>
   <button class="languette accent-bleu" data-panneau="methode" aria-label="Fonctionnement" aria-controls="panneau-methode" aria-expanded="false" aria-keyshortcuts="m">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="nom">Fonctionnement</span>
   </button>
-  <button class="languette accent-vert" data-panneau="journal" aria-label="Journal" aria-controls="panneau-journal" aria-expanded="false" aria-keyshortcuts="j">
+  <button class="languette accent-bleu" data-panneau="journal" aria-label="Journal" aria-controls="panneau-journal" aria-expanded="false" aria-keyshortcuts="j">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3H7z M6 5H5v16h14V5h-1 M8.5 11h7 M8.5 15h5"/></svg><span class="nom">Journal</span>
   </button>
   <button class="languette accent-anthracite" data-panneau="accessibilite" aria-label="Accessibilité" aria-controls="panneau-accessibilite" aria-expanded="false" aria-keyshortcuts="a">
@@ -65,6 +60,9 @@
 <nav class="languettes droite" id="languettes-droite" aria-label="Outils">
   <button class="languette verticale sismo-bouton" id="lancer-sismographe" aria-controls="sismographe" aria-keyshortcuts="g">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-5 3 11 3-14 3 12 2-4h4"/></svg><span class="nom">Lancer le sismographe</span>
+  </button>
+  <button class="languette verticale accent-orange" data-panneau="synthese" aria-label="Tendances par thématique" aria-controls="panneau-synthese" aria-expanded="false" aria-keyshortcuts="t">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></svg><span class="nom">Tendances</span>
   </button>
   <button class="languette verticale accent-jaune" data-panneau="ameliorer" aria-label="Améliorer la détection : proposer un site" aria-controls="panneau-ameliorer" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg><span class="nom">Améliorer la détection</span>
@@ -81,15 +79,15 @@
 </aside>
 
 
-<aside class="panneau gauche accent-orange" id="panneau-synthese" role="dialog" aria-modal="false" aria-labelledby="titre-synthese" hidden>
+<aside class="panneau droite accent-orange" id="panneau-synthese" role="dialog" aria-modal="false" aria-labelledby="titre-synthese" hidden>
   <div class="panneau-tete">
-    <h2 id="titre-synthese" tabindex="-1">Synthèse par thématique</h2>
+    <h2 id="titre-synthese" tabindex="-1">Tendances par thématique</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
   </div>
   <div class="panneau-corps texte" id="corps-synthese"></div>
 </aside>
 
-<aside class="panneau gauche accent-vert" id="panneau-journal" role="dialog" aria-modal="false" aria-labelledby="titre-journal" hidden>
+<aside class="panneau gauche accent-bleu" id="panneau-journal" role="dialog" aria-modal="false" aria-labelledby="titre-journal" hidden>
   <div class="panneau-tete">
     <h2 id="titre-journal" tabindex="-1">Journal de la dernière passe</h2>
     <button class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer</span></button>
@@ -122,9 +120,10 @@
         <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
         <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
         <li><strong>Pépite</strong> (anneau jaune dans le coin) : important, fiable, mais encore peu relayé.</li>
-        <li><strong>Épingle</strong> (en haut à droite) : range le sujet dans le dock, en bas de l'écran, pour le lire plus tard.</li>
-        <li><strong>Fenêtres</strong> : un sujet ouvert est une fenêtre, avec une ligne par actualité (source, date, fiabilité) qui se déplie sur son détail ; c'est une fenêtre qu'on déplace par sa barre de titre, qu'on réduit dans le dock ou qu'on ferme.</li>
-        <li><strong>Sismographe</strong> (languette de droite) : il annonce d'abord les filtres sur lesquels il va porter, enregistre l'activité de ces signaux sur 60 jours, dessine la carte des sujets, puis estime les prémices, ces sujets encore peu installés qui pourraient devenir importants. Chaque lancement est propre à vos filtres.</li>
+        <li><strong>Épingle</strong> (en haut à droite) : range le signal dans le dock, en bas de l'écran, pour le lire plus tard.</li>
+        <li><strong>Fenêtres</strong> : un signal ouvert est une fenêtre qu'on déplace par sa barre de titre, qu'on réduit dans le dock ou qu'on ferme.</li>
+        <li><strong>Sismographe</strong> (à droite) : il annonce d'abord les filtres sur lesquels il va porter, puis enregistre les actualités des 60 derniers jours, une ligne par thématique. Chaque actualité y fait une oscillation, d'autant plus ample qu'elle est importante ; les actualités à fort potentiel d'innovation font un pic, qu'on peut ouvrir pour savoir pourquoi. Il marque l'apparition d'une nouvelle thématique ou d'une nouvelle nature d'innovation. Une seconde vue montre la carte des sujets et les prémices.</li>
+        <li><strong>Tendances</strong> (à droite) : pour chaque thématique, l'analyse des grands mouvements du mois, rédigée par Claude.</li>
       </ul>
       <h3>Innovation, éclairage, contexte</h3>
       <p>Tout ce qui est utile n'est pas une innovation. Chaque signal est d'abord qualifié :</p>
@@ -193,14 +192,16 @@
         <li>Pertinence : le signal est gardé si au moins une lecture le juge dans le périmètre, avec la mention « pertinence discutée ».</li>
       </ul>
       <p>L'accord des deux lectures sur un même texte n'est pas une preuve de plus : la fiabilité ne monte pas pour autant.</p>
+      <h3>Le potentiel d'innovation</h3>
+      <p>Pour chaque actualité, sur 100 : 40 % importance, 25 % nouveauté (note des lectures, sur 5), 20 % intensité (rupture 1 ; amélioration 0,7 ; innovation à instruire 0,5 ; connaissance nouvelle 0,4 ; déjà connu ou contexte 0,1 ; effet d'annonce 0), 15 % transférabilité aux entreprises de proximité (sur 5). À partir de 60, c'est un <strong>fort potentiel</strong> et un pic au sismographe, sauf si la preuve est faible (fiabilité sous 40) ou s'il s'agit d'un élément de contexte. Le seuil sera revu quand les sources de pratique auront enrichi la veille.</p>
       <h3>La pépite</h3>
-      <p>Un sujet dont l'écho est de 1 ou 2 sources, et qui compte au moins une actualité d'importance 70 ou plus, de fiabilité 70 ou plus, avec une méthode notée au moins 3 sur 5 et un verdict « rupture » ou « amélioration ».</p>
-      <h3>Sujet et actualités</h3>
-      <p>Chaque carreau est un sujet ; ses actualités sont rangées dessous. La <strong>force</strong> du sujet est la plus forte importance parmi ses actualités ; son <strong>écho</strong> compte les sources indépendantes qui en parlent sur 30 jours ; son <strong>rythme</strong> compte les actualités publiées ces 30 jours. La <strong>fiabilité</strong> reste propre à chaque actualité : elle juge la preuve apportée par un document. Les filtres choisissent les sujets affichés (au moins une actualité y répond) sans changer leurs mesures.</p>
+      <p>Une actualité à fort potentiel d'innovation et encore peu relayée : une ou deux sources indépendantes parlent de son sujet sur 30 jours. C'est le signal faible singulier que Sismo cherche.</p>
+      <h3>Thématiques et natures d'innovation</h3>
+      <p>Les thématiques de travail (par exemple « Accompagnement vers l'emploi ») et les natures d'innovation (par exemple « IA et automatisation », « Dispositif d'accompagnement ») sont proposées par Claude à partir des actualités, et revues chaque lundi. Chaque actualité reçoit une thématique et une nature. Une nouvelle thématique n'apparaît que si plusieurs actualités ne trouvent pas leur place ailleurs : le sismographe la signale, comme l'apparition d'une nouvelle nature.</p>
       <h3>Les tendances</h3>
-      <p>Un sujet devient « à surveiller » avec une pépite, 2 sources en 30 jours ou 3 sources en 90 jours ; une tendance émergente avec 5 signaux issus de 3 sources en 30 jours ; une tendance établie s'il reste au seuil 4 lundis de suite avec des signaux nouveaux sur au moins 2 semaines. Il est archivé après 90 jours sous le seuil. Révision le lundi seulement. Le statut s'affiche sur le carreau du sujet (filtre « Tendances seulement ») ; le détail et l'historique des décisions sont dans sa fenêtre.</p>
+      <p>Pour chaque thématique, Claude résume les grands mouvements du mois à partir des actualités innovantes, à instruire ou éclairantes d'importance 50 ou plus, en citant les actualités sur lesquelles il s'appuie.</p>
       <h3>La taille des carreaux</h3>
-      <p>Les carreaux sont rangés par force décroissante, de gauche à droite. La surface d'un carreau est divisée par deux chaque fois que la force perd 8 points : un sujet à 70 a un carreau deux fois plus grand qu'un sujet à 62.</p>
+      <p>Les carreaux sont rangés par importance décroissante, de gauche à droite. La surface d'un carreau est divisée par deux chaque fois que l'importance perd 8 points : un signal à 70 a un carreau deux fois plus grand qu'un signal à 62.</p>
       <h3>Le sismographe et ses prémices</h3>
       <p>Le sismographe porte sur les signaux retenus par vos filtres. Il place chaque signal à sa date de publication (sinon de détection) sur 60 jours, regroupe les signaux par sujet et estime, pour chaque sujet qui n'est pas déjà une tendance établie, un <strong>potentiel</strong> sur 100 :</p>
       <ul>
@@ -277,8 +278,8 @@
     <h3>Clavier</h3>
     <ul class="raccourcis">
       <li><kbd>Tab</kbd> parcourt les signaux du plus au moins important ; <kbd>←</kbd> <kbd>→</kbd> aussi.</li>
-      <li><kbd>Entrée</kbd> ouvre le sujet.</li>
-      <li><kbd>F</kbd> filtres, <kbd>S</kbd> synthèse, <kbd>M</kbd> fonctionnement, <kbd>J</kbd> journal, <kbd>A</kbd> accessibilité, <kbd>G</kbd> sismographe.</li>
+      <li><kbd>Entrée</kbd> ouvre le signal.</li>
+      <li><kbd>F</kbd> filtres, <kbd>T</kbd> tendances par thématique, <kbd>M</kbd> fonctionnement, <kbd>J</kbd> journal, <kbd>A</kbd> accessibilité, <kbd>G</kbd> sismographe.</li>
       <li>L'épingle d'un carreau le range dans le dock sans l'ouvrir, pour le lire plus tard.</li>
       <li><kbd>Échap</kbd> referme le panneau dans sa languette, ou réduit la fenêtre active dans le dock.</li>
     </ul>
@@ -306,6 +307,10 @@
       <h2 id="sismo-titre" tabindex="-1">Sismographe</h2>
       <p class="sismo-sous-titre" id="sismo-sous-titre"></p>
     </div>
+    <div class="sismo-vues" id="sismo-vues" role="group" aria-label="Vue du sismographe" hidden>
+      <button type="button" data-vue="sismogramme" aria-pressed="true">Sismogramme</button>
+      <button type="button" data-vue="carte" aria-pressed="false">Carte des sujets</button>
+    </div>
     <button type="button" class="bouton-icone sismo-fermer" id="sismo-fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer le sismographe</span></button>
   </header>
   <div class="sismo-accueil" id="sismo-accueil">
@@ -314,7 +319,7 @@
       <h3 id="sismo-accueil-titre">La sismographie va démarrer sur vos filtres</h3>
       <ul class="sismo-filtres" id="sismo-filtres" aria-label="Filtres retenus"></ul>
       <p class="sismo-perimetre" id="sismo-perimetre"></p>
-      <p class="note">Le sismographe enregistre l'activité de ces signaux sur 60 jours, repère les épicentres, puis estime les prémices : les sujets encore peu installés qui pourraient devenir importants.</p>
+      <p class="note">Le sismographe enregistre ces actualités sur 60 jours, une ligne par thématique : les actualités à fort potentiel d'innovation font un pic. Il estime ensuite les prémices, ces sujets encore peu installés qui pourraient devenir importants.</p>
       <div class="sismo-actions">
         <button type="button" class="bouton-jaune" id="sismo-demarrer">Démarrer la sismographie</button>
         <button type="button" class="bouton-texte" id="sismo-modifier">Modifier les filtres</button>
@@ -332,12 +337,14 @@
   </div>
   <p class="lecteur" id="sismo-resume"></p>
   <ul class="sismo-legende" id="sismo-legende" aria-label="Légende du sismographe" hidden>
-    <li><span class="lg-epi" aria-hidden="true"></span>Épicentre : un sujet ; taille = magnitude (importance moyenne, nombre de signaux et de sources)</li>
-    <li><span class="lg-rang" aria-hidden="true">1</span>Prémice repérée, par rang de potentiel</li>
-    <li><span class="lg-ondes" aria-hidden="true"></span>Ondes : une par signal au-delà du premier</li>
-    <li><span class="lg-tendance" aria-hidden="true"></span>Tendance émergente ou établie</li>
-    <li><span class="lg-surveille" aria-hidden="true"></span>À surveiller</li>
-    <li><span class="lg-replique" aria-hidden="true"></span>Réplique : nouveau à la dernière passe</li>
+    <li data-vue="sismogramme"><span class="lg-voie" aria-hidden="true"></span>Une ligne par thématique ; une oscillation par actualité, d'autant plus ample qu'elle est importante</li>
+    <li data-vue="sismogramme"><span class="lg-pic" aria-hidden="true"></span>Pic : fort potentiel d'innovation (cliquer pour savoir pourquoi)</li>
+    <li data-vue="sismogramme"><span class="lg-pepite" aria-hidden="true"></span>Pépite : fort potentiel, encore peu relayé</li>
+    <li data-vue="sismogramme"><span class="lg-evt" aria-hidden="true"></span>Repère : nouvelle thématique ou nouvelle nature d'innovation</li>
+    <li data-vue="carte"><span class="lg-epi" aria-hidden="true"></span>Épicentre : un sujet ; taille = magnitude (importance moyenne, nombre d'actualités et de sources)</li>
+    <li data-vue="carte"><span class="lg-rang" aria-hidden="true">1</span>Prémice repérée, par rang de potentiel</li>
+    <li data-vue="carte"><span class="lg-ondes" aria-hidden="true"></span>Ondes : une par actualité au-delà de la première</li>
+    <li data-vue="carte"><span class="lg-replique" aria-hidden="true"></span>Réplique : nouveau à la dernière passe</li>
   </ul>
 </section>
 

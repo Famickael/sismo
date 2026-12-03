@@ -312,3 +312,30 @@ def test_heure_de_reprise_lue_dans_le_message():
     assert lire.heure_de_reprise("quota dépassé", nuit) == dt.datetime(2026, 12, 3, 3, 5)
     assert lire.heure_de_reprise("try again at 9:10 AM", nuit) is None       # après 6 h 30 : la passe du matin prend le relais
     assert lire.heure_de_reprise("quota dépassé", dt.datetime(2026, 12, 3, 4, 0)) is None  # 3 h 05 déjà passé
+
+
+def test_thematiques_validation_et_evenements():
+    import thematiques as th
+    carte = th.charger.__wrapped__() if hasattr(th.charger, "__wrapped__") else {"thematiques": {}, "natures": {}, "affectations": {}, "evenements": []}
+    rep = {
+        "thematiques": [{"id": f"theme-{i}", "libelle": f"Thème {i}", "description": "d"} for i in range(5)] + [{"id": "Mauvais Id", "libelle": "x", "description": ""}],
+        "natures": [{"id": f"nature-{i}", "libelle": f"Nature {i}", "description": "d"} for i in range(4)],
+        "affectations": [{"signal": f"s{i}", "thematique": f"theme-{i % 5}", "nature": f"nature-{i % 4}"} for i in range(10)]
+                        + [{"signal": "intrus", "thematique": "theme-0", "nature": "nature-0"}],
+    }
+    carte, ev = th.valider(rep, carte, {f"s{i}" for i in range(10)}, True, "2026-12-07")
+    assert len(carte["thematiques"]) == 5 and "intrus" not in carte["affectations"]
+    assert [e["type"] for e in ev] == ["carte_initiale"]
+    assert len({v["couleur"] for v in carte["thematiques"].values()}) == 5
+    # Jour suivant : une nouvelle thématique portée par deux signaux est gardée et signalée ; une portée par un seul est refusée.
+    rep2 = {
+        "thematiques": rep["thematiques"][:5] + [{"id": "nouveau-terrain", "libelle": "Nouveau terrain", "description": "d"}, {"id": "isole", "libelle": "Isolé", "description": "d"}],
+        "natures": rep["natures"],
+        "affectations": [{"signal": "n1", "thematique": "nouveau-terrain", "nature": "nature-0"}, {"signal": "n2", "thematique": "nouveau-terrain", "nature": "nature-1"}],
+    }
+    carte, ev = th.valider(rep2, carte, {"n1", "n2"}, False, "2026-12-08")
+    assert "nouveau-terrain" in carte["thematiques"] and "isole" not in carte["thematiques"]
+    assert [e["type"] for e in ev] == ["nouvelle_thematique"]
+    # Une liste trop courte en révision est refusée.
+    with pytest.raises(ValueError):
+        th.valider({"thematiques": rep["thematiques"][:2], "natures": rep["natures"], "affectations": rep["affectations"]}, carte, {"s1"}, True, "2026-12-14")
