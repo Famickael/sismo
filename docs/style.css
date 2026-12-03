@@ -1061,3 +1061,40 @@ body.avec-dock .sismographe { bottom: 10px; }
 /* v16 : sens de la mosaïque aux deux bouts de la barre de défilement. */
 .axe-bout { flex: 0 0 auto; font-weight: 600; color: var(--marine); white-space: nowrap; }
 .axe-bout.fin { color: var(--texte-doux); font-weight: 500; }
+
+/* ---------- v18 : trois onglets Innovations, Connaissances, Contexte ---------- */
+.onglets-veille { display: flex; align-items: center; gap: .25rem; flex: 0 0 auto; padding: .2rem; border-radius: 999px; background: #F2F3F8; }
+.onglets-veille button { position: relative; display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .85rem; border: 0; border-radius: 999px; background: transparent; color: var(--marine); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.onglets-veille button:hover { background: rgba(17, 17, 86, .07); }
+.onglets-veille button[aria-pressed="true"] { background: var(--marine); color: #fff; }
+.onglets-veille button:focus-visible { outline: 2px solid var(--marine); outline-offset: 2px; }
+.onglets-veille .o-nb { font-size: .72rem; font-weight: 700; opacity: .7; }
+.onglets-veille .o-nb:empty { display: none; }
+.onglets-veille .bulle { left: 0; right: auto; }
+.onglets-veille button:hover .bulle, .onglets-veille button:focus-visible .bulle { opacity: 1; visibility: visible; transform: none; transition-delay: .35s; }
+.o-aide { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; margin: 0 .2rem; border-radius: 50%; background: #fff; color: var(--marine); font-size: .78rem; font-weight: 700; text-decoration: none; }
+.o-aide:focus-visible { outline: 2px solid var(--marine); outline-offset: 2px; }
+.criteres { margin: .4rem 0 0; display: grid; gap: .55rem; }
+.criteres .critere { margin: 0; }
+.criteres dt { font-weight: 700; color: var(--marine); font-size: .85rem; }
+.criteres dd { margin: .1rem 0 0; }
+.criteres dd.note { font-size: .78rem; }
+.criteres .badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+.d-badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; background: var(--jaune); color: var(--marine); font-size: .75rem; font-weight: 700; cursor: help; }
+.apercu .criteres.courts { gap: .3rem; margin: .3rem 0; }
+.apercu .criteres.courts dt { color: var(--jaune); font-size: .75rem; }
+.apercu .criteres.courts dd { font-size: .8rem; }
+@media (max-width: 1280px) { .onglets-veille button { padding: .35rem .6rem; font-size: .78rem; } .onglets-veille .o-nb { display: none; } }
+@media (max-width: 640px) {
+  .onglets-veille { order: 3; flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+  .onglets-veille button { padding: .3rem .5rem; font-size: .72rem; }
+  .onglets-veille .bulle { display: none; }
+}
+.titre-page { flex: 0 0 auto; max-width: none; }
+@media (max-width: 1700px) { .entete { gap: 1rem; } .sous-titre { display: none; } .legende { gap: .8rem; } }
+@media (max-width: 1500px) and (min-width: 641px) {
+  .maj-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .maj-court { display: inline; }
+}
+@media (max-width: 1100px) and (min-width: 641px) { .titre-page { display: none; } }
+.detail .criteres dd { font-size: .9rem; line-height: 1.5; } .detail .criteres dd.note { font-size: .78rem; }

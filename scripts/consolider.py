@@ -82,7 +82,8 @@ def valider_lectures(fichier: Path, schema_item: dict, ids_recolte: set[str], ta
         try:
             jsonschema.validate(lec, schema_item)
         except jsonschema.ValidationError as exc:
-            anomalies.append({"id": str(lec.get("id", "?"))[:20], "anomalie": f"format : {exc.message[:120]}"})
+            identifiant = lec.get("id", "?") if isinstance(lec, dict) else "?"
+            anomalies.append({"id": str(identifiant)[:20], "anomalie": f"format : {exc.message[:120]}"})
             continue
         if lec["id"] not in ids_recolte:
             anomalies.append({"id": lec["id"][:20], "anomalie": "identifiant absent de la récolte"})
@@ -96,6 +97,10 @@ def valider_lectures(fichier: Path, schema_item: dict, ids_recolte: set[str], ta
             lec[dim] = [v for v in dict.fromkeys(lec[dim]) if v in taxo[dim]][:3]
         valides[lec["id"]] = lec
     return valides, propre(brut.get("modele", ""), 80), anomalies + [{"anomalie": e.get("erreur", "")[:200]} for e in brut.get("erreurs", [])]
+
+
+def nettoyer_innovation(bloc: dict) -> dict:
+    return bloc | {k: propre(bloc[k], 200) for k in ("nouveaute", "valeur", "mise_en_oeuvre")}
 
 
 def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) -> dict | None:
@@ -122,6 +127,21 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
     nature = min(natures, key=PRUDENCE_NATURE.index)
     if len(natures) > 1:
         divergences.append("nature")
+    innovation = None
+    blocs = [x["innovation"] for x in lectures if x.get("innovation")]
+    if nature == "innovation" and blocs:
+        innovation = nettoyer_innovation(blocs[0])
+        if len(blocs) == 2:
+            secours = nettoyer_innovation(blocs[1])
+            for champ in ("nouveaute", "valeur", "mise_en_oeuvre"):
+                innovation[champ] = innovation[champ] or secours[champ]
+        for champ in ("maturite", "degre"):
+            if len({b[champ] for b in blocs}) > 1:
+                divergences.append(champ)
+        prudence = ("idee", "experimentation", "deploye")
+        innovation["maturite"] = min((b["maturite"] for b in blocs), key=prudence.index)
+        if len(blocs) != len(lectures) or any(b["degre"] == "incremental" for b in blocs):
+            innovation["degre"] = "incremental"
     # Le verdict d'innovation ne vaut que pour une innovation : sinon il est « sans objet ».
     verdicts = {f"l{i}": x["verdict"] for i, x in ((1, l1), (2, l2)) if x and x.get("nature", "innovation") == "innovation"}
     if nature != "innovation":
@@ -145,6 +165,7 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         "resume_fr": base["resume_fr"],
         "affirmation": base["affirmation"],
         "nature": nature,
+        "innovation": innovation,
         "verdict": verdict,
         "verdict_raison": next((x["verdict_raison"] for x in lectures if x.get("nature", "innovation") == nature and (x["verdict"] == verdict or nature != "innovation")),
                                lectures[0]["verdict_raison"]),
@@ -216,7 +237,8 @@ def calculer_echo(signaux: list[dict], sujets: dict, aujourd_hui: str, premier_j
     provisoire = (jour - dt.date.fromisoformat(premier_jour)).days < FENETRE_ECHO
     for s in signaux:
         echo = len(origines.get(s["sujet_id"], set())) or 1
-        pepite = (s["importance"] >= 70 and s["fiabilite"] >= 70 and s["methode"] >= 3
+        pepite = (s.get("nature", "innovation") == "innovation"
+                  and s["importance"] >= 70 and s["fiabilite"] >= 70 and s["methode"] >= 3
                   and s["verdict"] in ("rupture", "amelioration") and echo <= 2)
         if "echo" in s and (echo != s["echo"] or pepite != s["pepite"]):
             morceaux = []

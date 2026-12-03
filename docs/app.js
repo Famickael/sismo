@@ -23,7 +23,8 @@ const langue = (c) => LANGUES[(c || '').toLowerCase()] || c || 'inconnue';
 
 const etat = {
   signaux: [], sujets: {}, axes: {}, info: {}, taxo: {},
-  filtres: { texte: '', periode: 30, pepites: false, faibles: false, contexte: false, divergences: false, theme: new Set(), natinnov: new Set(), nature: new Set(), verdict: new Set(), champ: new Set(), domaine: new Set(), objet: new Set(), zone: new Set(), axe: new Set(), langue: new Set(), impMin: 0, fiabMin: 0 },
+  onglet: (() => { try { return ['innovation', 'connaissance', 'contexte'].includes(localStorage.getItem('sismo-onglet')) ? localStorage.getItem('sismo-onglet') : 'innovation'; } catch { return 'innovation'; } })(),
+  filtres: { texte: '', periode: 30, pepites: false, faibles: false, divergences: false, theme: new Set(), natinnov: new Set(), nature: new Set(), verdict: new Set(), champ: new Set(), domaine: new Set(), objet: new Set(), zone: new Set(), axe: new Set(), langue: new Set(), impMin: 0, fiabMin: 0 },
   visibles: [],
   tri: (() => { try { return localStorage.getItem('sismo-tri') || 'importance'; } catch { return 'importance'; } })(),
   seuils: null,
@@ -66,56 +67,106 @@ const natureInnovDe = (s) => etat.carte?.affectations?.[s.id]?.n || (etat.carte 
 const infoTheme = (k) => etat.themes?.[k] || { libelle: 'Non classé', couleur: '#8A8FA8' };
 const libNature = (k) => etat.natures?.[k]?.libelle || '';
 
-// Potentiel d'innovation d'un signal (sur 100) : ce qui peut transformer les pratiques.
-// 40 % importance, 25 % nouveauté, 20 % intensité, 15 % transférabilité aux entreprises de proximité.
+// Trois onglets (v18), dans la logique d'un système de management de l'innovation :
+// Innovations (du nouveau qui crée de la valeur et qui est mis en œuvre quelque part), Connaissances (études,
+// données, résultats), Contexte (règles, marché, politiques). Chaque onglet a son propre rangement.
 const SEUIL_FORT = 55;   // pic au sismographe
-const SEUIL_FAIBLE = 38; // en dessous : faible impact, masqué par défaut (sauf pépite)
-const SEUIL_LARGE = 47;  // carreau large dans la mosaïque
+const SEUIL_FAIBLE = 38; // en dessous : faible impact, masqué par défaut (sauf avant-garde)
+const SEUIL_LARGE = 47;
+const ONGLETS = {
+  innovation: { titre: 'Innovations', tri: 'Innovation', plus: 'Plus innovant', moins: 'Moins innovant' },
+  connaissance: { titre: 'Connaissances', tri: 'Importance', plus: 'Plus important', moins: 'Moins important' },
+  contexte: { titre: 'Contexte', tri: 'Importance', plus: 'Plus important', moins: 'Moins important' },
+};
+// Avant le bloc « innovation » des lectures : verdict d'innovation.
 const INTENSITE = { rupture: 1, amelioration: 0.7, a_instruire: 0.5, deja_connu: 0.1, effet_annonce: 0 };
 const LIB_INTENSITE = { rupture: 'rupture', amelioration: 'amélioration', a_instruire: 'innovation à instruire', deja_connu: 'déjà connu', effet_annonce: 'effet d\'annonce' };
+// Bloc « innovation » des lectures : maturité, degré, type.
+const MATURITE = {
+  idee: { lib: 'Idée', poids: 0.35, def: 'Pas encore mise en œuvre : une proposition, un modèle ou un projet.' },
+  experimentation: { lib: 'Expérimentation', poids: 0.75, def: 'Testée quelque part, à petite échelle ou pour une durée limitée.' },
+  deploye: { lib: 'Déployée', poids: 1, def: 'Mise en œuvre durablement, au-delà d\'un test.' },
+};
+const DEGRE = {
+  incremental: { lib: 'Amélioration', poids: 0.5, def: 'Améliore une façon de faire qui existe déjà.' },
+  radical: { lib: 'Rupture', poids: 1, def: 'Change en profondeur la façon de faire.' },
+};
+const TYPE_INNOV = { methode: 'Méthode', dispositif: 'Dispositif', outil: 'Outil', organisation: 'Organisation', metier: 'Métier ou fonction' };
+const natureDe = (s) => s.nature || 'innovation';
+// Libellé court : « Expérimentation · amélioration », « innovation à instruire », « connaissance », « contexte ».
+function libelleDe(s) {
+  const b = blocInnov(s);
+  if (b) return `${MATURITE[b.maturite].lib} · ${(DEGRE[b.degre] || DEGRE.incremental).lib.toLowerCase()}`;
+  const n = natureDe(s);
+  return n === 'innovation' ? (LIB_INTENSITE[s.verdict] || 'innovation') : n === 'connaissance' ? 'connaissance' : 'élément de contexte';
+}
+const blocInnov = (s) => (natureDe(s) === 'innovation' && s.innovation && MATURITE[s.innovation.maturite] ? s.innovation : null);
 function noteLectures(s, k) {
   const v = Object.values(s.lectures || {}).map((x) => x?.notes_importance?.[k]).filter((n) => typeof n === 'number');
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
+// Valeur (sur 100) qui donne la place dans l'onglet, et ses parts, pour l'expliquer dans la fiche.
+function partsDe(s, nouv, transf) {
+  const nature = natureDe(s), n5 = Math.min(5, nouv) / 5, t5 = Math.min(5, transf) / 5, imp = s.importance / 100;
+  const b = blocInnov(s);
+  if (b) {
+    const mat = MATURITE[b.maturite], deg = DEGRE[b.degre] || DEGRE.incremental;
+    return { parts: [
+      [`Maturité : ${mat.lib.toLowerCase()}`, 30, mat.poids], [`Degré : ${deg.lib.toLowerCase()}`, 25, deg.poids],
+      [`Nouveauté ${nouv.toFixed(1)}/5`, 20, n5], [`Importance ${s.importance}/100`, 15, imp],
+      [`Transférabilité aux entreprises de proximité ${transf.toFixed(1)}/5`, 10, t5],
+    ], facteur: s.fiabilite < 20 ? 0.8 : 1, raisonFacteur: 'Preuve très faible (fiabilité sous 20) : compte pour 80 %' };
+  }
+  if (nature === 'innovation') {
+    const intens = INTENSITE[s.verdict] ?? 0.4;
+    return { parts: [
+      [`Intensité : ${LIB_INTENSITE[s.verdict] || 'innovation'}`, 40, intens], [`Nouveauté ${nouv.toFixed(1)}/5`, 30, n5],
+      [`Importance ${s.importance}/100`, 15, imp], [`Transférabilité aux entreprises de proximité ${transf.toFixed(1)}/5`, 15, t5],
+    ], facteur: s.fiabilite < 40 ? 0.65 : 1, raisonFacteur: 'Preuve faible (fiabilité sous 40) : compte pour 65 %' };
+  }
+  const f = s.fiabilite / 100;
+  return nature === 'connaissance'
+    ? { parts: [[`Importance ${s.importance}/100`, 50, imp], [`Nouveauté ${nouv.toFixed(1)}/5`, 30, n5], [`Fiabilité ${s.fiabilite}/100`, 20, f]], facteur: 1 }
+    : { parts: [[`Importance ${s.importance}/100`, 60, imp], [`Nouveauté ${nouv.toFixed(1)}/5`, 20, n5], [`Fiabilité ${s.fiabilite}/100`, 20, f]], facteur: 1 };
+}
 function potentielDe(s) {
   if (s._pot) return s._pot;
-  const nature = s.nature || 'innovation';
+  const nature = natureDe(s);
   const nouv = noteLectures(s, 'nouveaute') ?? s.importance / 20;
   const transf = noteLectures(s, 'transferabilite') ?? 2.5;
-  const intens = nature === 'innovation' ? (INTENSITE[s.verdict] ?? 0.4) : nature === 'connaissance' ? 0.4 : 0.1;
-  const libIntens = nature === 'innovation' ? (LIB_INTENSITE[s.verdict] || 'innovation') : nature === 'connaissance' ? 'connaissance nouvelle' : 'élément de contexte';
-  // Taille du carreau = importance et potentiel d'innovation réunis ; une connaissance (étude, chiffre) pèse 70 %
-  // d'une innovation de même note : Sismo met d'abord en avant ce qui change les pratiques.
-  const brut = 100 * (0.35 * s.importance / 100 + 0.2 * Math.min(5, nouv) / 5 + 0.3 * intens + 0.15 * Math.min(5, transf) / 5);
-  const facteur = nature === 'connaissance' ? 0.7 : 1;
-  const valeur = Math.round(brut * facteur);
-  const sl = etat.seuils || { grand: SEUIL_FORT, large: SEUIL_LARGE, faible: SEUIL_FAIBLE };
-  const fort = valeur >= sl.grand && s.fiabilite >= 40 && nature !== 'contexte';
+  const { parts, facteur, raisonFacteur } = partsDe(s, nouv, transf);
+  const valeur = Math.round(parts.reduce((a, [, poids, v]) => a + poids * v, 0) * facteur);
+  const sl = etat.seuils?.[nature] || { grand: SEUIL_FORT, large: SEUIL_LARGE, faible: SEUIL_FAIBLE };
+  const fort = valeur >= sl.grand && s.fiabilite >= 40;
   const pep = etat.pepites?.[s.id];
   // Notoriété (v14) : à quel point le sujet est déjà connu. Faible nouveauté selon les lectures, écho de plusieurs
-  // sources, verdict « déjà connu ». Elle donne la taille du carreau ; l'intérêt d'innovation (valeur) donne la place.
+  // sources, verdict « déjà connu ». Elle donne la taille du carreau ; la valeur donne la place.
   const notoriete = 0.7 * (4 - Math.min(4, nouv)) / 4 + 0.2 * Math.min(3, (s.echo || 1) - 1) / 3
     + (s.verdict === 'deja_connu' ? 0.1 : 0) + 0.04 * s.importance / 100;
-  const sn = etat.seuilsNot || { grand: 0.6, large: 0.45 };
+  const sn = etat.seuilsNot?.[nature] || { grand: 0.6, large: 0.45 };
   const connu = pep ? 'simple' : notoriete >= sn.grand ? 'grand' : notoriete >= sn.large ? 'large' : 'simple';
-  return (s._pot = { valeur, nouv, transf, intens, libIntens, facteur, fort, notoriete, connu, faible: valeur < sl.faible, pepite: !!pep, angle: pep?.angle || '' });
+  return (s._pot = { valeur, nouv, transf, parts, facteur, raisonFacteur, fort, notoriete, connu, faible: valeur < sl.faible, pepite: !!pep, angle: pep?.angle || '' });
 }
 
-// L'importance se juge sur l'année : les seuils des trois tailles sont des rangs parmi les signaux des 365 derniers
-// jours (hors contexte). Grand : les 12 % les plus forts ; large : les 23 % suivants ; faible impact : les 35 % du bas.
+// Seuils en rangs sur l'année, onglet par onglet. Faible impact : les 35 % du bas (15 % seulement dans
+// l'onglet Innovations, peu nombreuses, pour que les dispositifs de terrain restent visibles).
 function calerSeuils() {
   const debut = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
-  const v = etat.signaux.filter((s) => (s.nature || 'innovation') !== 'contexte' && dateDe(s) >= debut).map((s) => potentielDe(s).valeur).sort((a, b) => b - a);
-  etat.signaux.forEach((s) => { delete s._pot; });
-  if (v.length < 30) return;
-  const rang = (q) => v[Math.min(v.length - 1, Math.floor(v.length * q))];
-  etat.seuils = { grand: rang(0.12), large: rang(0.35), faible: rang(0.65) };
-  // Taille = notoriété, elle aussi en rangs sur l'année : grand pour les 20 % les plus connus, large pour les 30 % suivants.
-  // Rangs pris parmi les signaux affichés par défaut (hors contexte et hors faible impact), pour que les grands carreaux se voient.
-  const n = etat.signaux.filter((s) => (s.nature || 'innovation') !== 'contexte' && dateDe(s) >= debut && (!potentielDe(s).faible || potentielDe(s).pepite)).map((s) => potentielDe(s).notoriete).sort((a, b) => b - a);
-  etat.signaux.forEach((s) => { delete s._pot; });
-  const rn = (q) => n[Math.min(n.length - 1, Math.floor(n.length * q))];
-  etat.seuilsNot = { grand: rn(0.2), large: rn(0.5) };
+  etat.seuils = {}; etat.seuilsNot = {};
+  for (const nature of Object.keys(ONGLETS)) {
+    const du = etat.signaux.filter((s) => natureDe(s) === nature && dateDe(s) >= debut);
+    du.forEach((s) => { delete s._pot; });
+    const v = du.map((s) => potentielDe(s).valeur).sort((a, b) => b - a);
+    du.forEach((s) => { delete s._pot; });
+    if (v.length < 20) continue;
+    const rang = (q) => v[Math.min(v.length - 1, Math.floor(v.length * q))];
+    etat.seuils[nature] = { grand: rang(0.12), large: rang(0.35), faible: rang(nature === 'innovation' ? 0.85 : 0.65) };
+    // Taille = notoriété : grand pour les 20 % les plus connus, large pour les 30 % suivants, parmi les signaux affichés.
+    const n = du.filter((s) => !potentielDe(s).faible || potentielDe(s).pepite).map((s) => potentielDe(s).notoriete).sort((a, b) => b - a);
+    du.forEach((s) => { delete s._pot; });
+    const rn = (q) => n[Math.min(n.length - 1, Math.floor(n.length * q))];
+    if (n.length) etat.seuilsNot[nature] = { grand: rn(0.2), large: rn(0.5) };
+  }
 }
 
 /* ---------------- Filtres ---------------- */
@@ -123,10 +174,24 @@ function filtrer() {
   const f = etat.filtres;
   const limite = new Date(Date.now() - f.periode * 864e5).toISOString().slice(0, 10);
   const q = f.texte.trim().toLowerCase();
+  const liste = etat.signaux.filter((s) => natureDe(s) === etat.onglet && garde(s, f, limite, q));
+  // Deux tris (bouton à côté du défilement) : par intérêt (place), ou par date (la plus récente à gauche).
+  if (etat.tri === 'date') return liste.sort((a, b) => dateDe(b).localeCompare(dateDe(a)) || potentielDe(b).valeur - potentielDe(a).valeur);
+  return melangerParNotoriete(liste);
+}
+// Nombre de signaux de chaque onglet avec les filtres en cours (pastilles des onglets).
+function compterOnglets() {
+  const f = etat.filtres;
+  const limite = new Date(Date.now() - f.periode * 864e5).toISOString().slice(0, 10);
+  const q = f.texte.trim().toLowerCase();
+  const n = { innovation: 0, connaissance: 0, contexte: 0 };
+  for (const s of etat.signaux) if (garde(s, f, limite, q)) n[natureDe(s)] = (n[natureDe(s)] || 0) + 1;
+  return n;
+}
+function garde(s, f, limite, q) {
   const avec = (set, vals) => !set.size || [].concat(vals).some((v) => set.has(v));
-  const liste = etat.signaux.filter((s) =>
+  return (
     s.date_detection >= limite &&
-    (f.contexte || (s.nature || 'innovation') !== 'contexte') &&
     (!f.pepites || potentielDe(s).pepite) && (f.faibles || f.pepites || !potentielDe(s).faible || potentielDe(s).pepite) &&
     avec(f.theme, themeDe(s)) && avec(f.natinnov, natureInnovDe(s)) &&
     (!f.divergences || (s.divergences || []).length) &&
@@ -134,10 +199,7 @@ function filtrer() {
     avec(f.nature, s.nature || 'innovation') && avec(f.verdict, s.verdict) && avec(f.champ, s.champ) && avec(f.domaine, s.domaine) && avec(f.objet, s.objet) &&
     avec(f.zone, s.zone) && avec(f.axe, s.axe || '—') && avec(f.langue, (s.origine.langue || '').toLowerCase()) &&
     (!q || [s.titre_fr, s.resume_fr, s.origine.titre, s.origine.source_nom, s.sujet_libelle, s.pays].join(' ').toLowerCase().includes(q))
-  // Deux tris (bouton à côté du défilement) : par importance (taille), ou par date (la plus récente à gauche).
   );
-  if (etat.tri === 'date') return liste.sort((a, b) => dateDe(b).localeCompare(dateDe(a)) || potentielDe(b).valeur - potentielDe(a).valeur);
-  return melangerParNotoriete(liste);
 }
 
 // Tri Innovation (v17) : les sujets connus et les sujets émergents ne se comparent pas entre eux (les lectures jugent
@@ -211,7 +273,7 @@ function construireFiltres() {
     i.addEventListener('change', () => { f[cle] = i.checked; appliquer(); });
     return el('label', { class: 'interrupteur' }, [i, el('span', { text: lib })]);
   };
-  c.append(inter('Avant-garde seulement (signaux vraiment innovants)', 'pepites'), inter('Inclure les signaux à faible impact', 'faibles'), inter('Inclure les éléments de contexte', 'contexte'));
+  c.append(inter('Avant-garde seulement (signaux vraiment innovants)', 'pepites'), inter('Inclure les signaux à faible impact', 'faibles'));
 
   const nb = (cle) => compter(cle);
   const ord = (obj, n) => Object.entries(obj).map(([k, v]) => [k, typeof v === 'string' ? v : v.libelle, n[k] || 0]).filter((x) => x[2]);
@@ -226,7 +288,7 @@ function construireFiltres() {
 
   const raz = el('button', { type: 'button', class: 'bouton-texte', text: 'Réinitialiser' });
   raz.addEventListener('click', () => {
-    Object.assign(f, { texte: '', periode: 30, pepites: false, faibles: false, contexte: false, divergences: false, impMin: 0, fiabMin: 0 });
+    Object.assign(f, { texte: '', periode: 30, pepites: false, faibles: false, divergences: false, impMin: 0, fiabMin: 0 });
     for (const k of ['theme', 'natinnov', 'nature', 'verdict', 'champ', 'domaine', 'objet', 'zone', 'axe', 'langue']) f[k].clear();
     construireFiltres(); appliquer();
   });
@@ -235,7 +297,7 @@ function construireFiltres() {
 
 function nbFiltresActifs() {
   const f = etat.filtres;
-  return ['theme', 'natinnov', 'nature', 'verdict', 'champ', 'domaine', 'objet', 'zone', 'axe', 'langue'].reduce((n, k) => n + f[k].size, 0) + (f.faibles ? 1 : 0) + (f.contexte ? 1 : 0)
+  return ['theme', 'natinnov', 'nature', 'verdict', 'champ', 'domaine', 'objet', 'zone', 'axe', 'langue'].reduce((n, k) => n + f[k].size, 0) + (f.faibles ? 1 : 0)
     + (f.texte ? 1 : 0) + (f.pepites ? 1 : 0) + (f.divergences ? 1 : 0) + (f.impMin ? 1 : 0) + (f.fiabMin ? 1 : 0) + (f.periode !== 30 ? 1 : 0);
 }
 
@@ -253,8 +315,41 @@ function majCompteur() {
   $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${date({ day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${nb} récolté${n > 1 ? 's' : ''} ce jour-là ; ${etat.signaux.length} signaux dans toute la veille.`);
 }
 
+// Lien vers la page qui explique la logique des trois onglets (système de management de l'innovation).
+// Mickael donnera l'adresse ; tant qu'elle est vide, le « ? » reste caché.
+const LIEN_SMI = '';
+function initOngletsVeille() {
+  const g = $('#onglets-veille');
+  if (!g) return;
+  const url = LIEN_SMI && lienSur(LIEN_SMI);
+  $$('#lien-smi, [data-lien-smi]').forEach((a) => { if (url) { a.href = url; a.hidden = false; } });
+  for (const b of $$('button[data-onglet]', g)) {
+    b.setAttribute('aria-pressed', String(b.dataset.onglet === etat.onglet));
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (etat.onglet === b.dataset.onglet) return;
+      etat.onglet = b.dataset.onglet;
+      try { localStorage.setItem('sismo-onglet', etat.onglet); } catch { /* navigation privée */ }
+      $$('button[data-onglet]', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      appliquer();
+      if ($('#mosaique')) $('#mosaique').scrollLeft = 0;
+      annoncer(`${ONGLETS[etat.onglet].titre} : ${etat.visibles.length} signa${etat.visibles.length > 1 ? 'ux' : 'l'}.`);
+    });
+  }
+}
+function majOnglets() {
+  const n = compterOnglets();
+  for (const b of $$('#onglets-veille button[data-onglet]')) {
+    const nb = b.querySelector('.o-nb');
+    if (nb) nb.textContent = String(n[b.dataset.onglet] || 0);
+    const k = n[b.dataset.onglet] || 0;
+    b.setAttribute('aria-label', `${ONGLETS[b.dataset.onglet].titre}, ${k} signa${k > 1 ? 'ux' : 'l'}`);
+  }
+}
+
 function appliquer() {
   etat.visibles = filtrer();
+  majOnglets();
   const n = nbFiltresActifs(), cpt = $('#compteur-filtres');
   cpt.hidden = !n; cpt.textContent = n;
   majCompteur();
@@ -321,7 +416,7 @@ function carreau(s) {
   const lth = infoTheme(th).libelle, lna = libNature(na);
   const b = el('button', {
     type: 'button', class: `carreau${pot.pepite ? ' pepite' : ''}`, 'data-id': s.id,
-    'aria-label': `${s.titre_fr}. ${lth}${lna ? `, ${lna}` : ''}. Importance et potentiel d'innovation ${pot.valeur}, fiabilité ${s.fiabilite}, signaux en lien : ${lieesDe(s).length}, écho ${s.echo || 1}.${pot.pepite ? ' Avant-garde.' : ''}`,
+    'aria-label': `${s.titre_fr}. ${lth}${lna ? `, ${lna}` : ''}. ${natureDe(s) === 'innovation' ? 'Intérêt d\'innovation' : 'Importance'} ${pot.valeur}, fiabilité ${s.fiabilite}, signaux en lien : ${lieesDe(s).length}, écho ${s.echo || 1}.${pot.pepite ? ' Avant-garde.' : ''}`,
   }, [
     el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
       etiquette('c-champ c-theme', 'theme', th, lth),
@@ -441,7 +536,7 @@ function classeTaille(w, h) {
 // Bouton de tri, discret, à côté du défilement (et en tête du fil sur téléphone).
 function controleTri() {
   const g = el('div', { class: 'tri', role: 'group', 'aria-label': 'Trier les signaux' }, [el('span', { class: 'tri-lib', text: 'Trier' })]);
-  for (const [k, lib] of [['importance', 'Innovation'], ['date', 'Date']]) {
+  for (const [k, lib] of [['importance', ONGLETS[etat.onglet].tri], ['date', 'Date']]) {
     const b = el('button', { type: 'button', 'aria-pressed': String(etat.tri === k), text: lib });
     b.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -450,7 +545,7 @@ function controleTri() {
       try { localStorage.setItem('sismo-tri', k); } catch { /* navigation privée */ }
       appliquer();
       $('#mosaique').scrollLeft = 0;
-      annoncer(k === 'date' ? 'Signaux triés par date, le plus récent d\u2019abord.' : 'Signaux triés par intérêt d\u2019innovation.');
+      annoncer(k === 'date' ? 'Signaux triés par date, le plus récent d\u2019abord.' : `Signaux triés par ${ONGLETS[etat.onglet].tri.toLowerCase()}.`);
     });
     g.append(b);
   }
@@ -472,7 +567,7 @@ function dessiner() {
       return el('li', {}, [w]);
     });
     if (fil && items.length) items.unshift(el('li', { class: 'fil-tri' }, [controleTri()]));
-    if (fil && items.length) items.splice(1, 0, el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: etat.tri === 'date' ? 'Les plus récents d\u2019abord, en grand les plus connus' : 'Les plus innovants d\u2019abord, en grand les plus connus' }));
+    if (fil && items.length) items.splice(1, 0, el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: etat.tri === 'date' ? 'Les plus récents d\u2019abord, en grand les plus connus' : `${etat.onglet === 'innovation' ? 'Les plus innovants' : 'Les plus importants'} d\u2019abord, en grand les plus connus` }));
     liste.replaceChildren(...items);
     marquerOuverts();
     return;
@@ -841,21 +936,37 @@ function remplirTete(p, s) {
   tete.append(el('p', { class: 'tete-meta', text: [s.origine.source_nom, s.pays, dateDe(s) ? `publié le ${dateFr(dateDe(s))}` : null].filter(Boolean).join(' · ') }));
 }
 
-// Pourquoi ce potentiel d'innovation : la décomposition, lisible.
+// Pourquoi cette place dans l'onglet : la décomposition, lisible.
 function explicationPotentiel(s) {
-  const p = potentielDe(s);
+  const p = potentielDe(s), nature = natureDe(s);
+  const titre = nature === 'innovation' ? `Intérêt d'innovation : ${p.valeur}/100` : `Importance pour la veille : ${p.valeur}/100`;
   return el('div', { class: `d-section potentiel${p.fort ? ' fort' : ''}` }, [
-    el('h3', { text: `Importance et potentiel d'innovation : ${p.valeur}/100` }),
+    el('h3', { text: titre }),
     p.pepite ? el('p', { class: 'encadre pepite' }, [el('strong', { text: 'Pourquoi c\'est d\'avant-garde : ' }), p.angle]) : null,
     el('ul', { class: 'potentiel-parts' }, [
-      el('li', { text: `Importance ${s.importance}/100 (35 %)` }),
-      el('li', { text: `Nouveauté ${p.nouv.toFixed(1)}/5 (20 %)` }),
-      el('li', { text: `Intensité : ${p.libIntens} (30 %)` }),
-      el('li', { text: `Transférabilité aux entreprises de proximité ${p.transf.toFixed(1)}/5 (15 %)` }),
-      p.facteur < 1 ? el('li', { text: 'Connaissance plutôt qu\'innovation : compte pour 70 %' }) : null,
+      ...p.parts.map(([lib, poids]) => el('li', { text: `${lib} (${poids} %)` })),
+      p.facteur < 1 ? el('li', { text: p.raisonFacteur }) : null,
     ]),
-    p.faible && !p.pepite ? el('p', { class: 'note', text: 'Faible impact : masquée par défaut (voir Filtres).' }) : null,
+    p.faible && !p.pepite ? el('p', { class: 'note', text: 'Faible impact : masqué par défaut (voir Filtres).' }) : null,
     s.fiabilite < 40 ? el('p', { class: 'note', text: 'Fiabilité sous 40 : pas de pic au sismographe.' }) : null,
+  ]);
+}
+
+// Les trois questions qui font une innovation : qu'est-ce qui est nouveau, quelle valeur pour qui, mis en œuvre où.
+function criteresInnovation(s, { court = false } = {}) {
+  const b = blocInnov(s);
+  if (!b) return null;
+  const mat = MATURITE[b.maturite], deg = DEGRE[b.degre] || DEGRE.incremental;
+  const ligne = (q, r, def) => el('div', { class: 'critere' }, [el('dt', { text: q }), el('dd', { text: r || 'Non précisé par la source.' }), def && !court ? el('dd', { class: 'note', text: def }) : null]);
+  return el('dl', { class: `criteres${court ? ' courts' : ''}` }, [
+    ligne('Qu\'est-ce qui est nouveau ?', b.nouveaute),
+    ligne('Quelle valeur, pour qui ?', b.valeur),
+    ligne('Mis en œuvre où ?', b.mise_en_oeuvre || (b.maturite === 'idee' ? 'Pas encore : c\'est une idée ou un projet.' : '')),
+    court ? null : el('div', { class: 'critere badges' }, [
+      el('span', { class: 'd-badge', title: mat.def, text: mat.lib }),
+      el('span', { class: 'd-badge', title: deg.def, text: deg.lib }),
+      TYPE_INNOV[b.type] ? el('span', { class: 'd-badge', title: 'Le type d\'innovation.', text: TYPE_INNOV[b.type] }) : null,
+    ]),
   ]);
 }
 
@@ -887,7 +998,7 @@ function mesure(lib, val, cls, max = 100, texte) {
 
 const LIB_IMP = { ampleur: 'Ampleur', profondeur: 'Profondeur', nouveaute: 'Nouveauté', proximite: 'Proximité', transferabilite: 'Transférabilité TPE' };
 const LIB_FIA = { provenance: 'Provenance', methode: 'Méthode', transparence: 'Transparence' };
-const LIB_DIV = { importance: 'importance', fiabilite: 'fiabilité', verdict: 'verdict', pertinence: 'pertinence', nature: 'nature' };
+const LIB_DIV = { importance: 'importance', fiabilite: 'fiabilité', verdict: 'verdict', pertinence: 'pertinence', nature: 'nature', maturite: 'maturité', degre: 'degré' };
 
 function remplirDetail(corps, s) {
   const t = etat.taxo;
@@ -903,7 +1014,7 @@ function remplirDetail(corps, s) {
         el('span', { class: 'o-lien', text: 'Lire la source ↗' }), el('span', { class: 'lecteur', text: ' (nouvel onglet)' }),
       ])
     : el('div', { class: 'origine' }, [el('span', { class: 'o-titre', text: o.titre }), el('span', { class: 'o-meta', text: meta })]);
-  const titreInnov = nature === 'innovation' ? 'Pourquoi c\'est innovant' : nature === 'connaissance' ? 'Ce que cela éclaire pour les pratiques' : 'Ce que cela situe';
+  const titreInnov = nature === 'innovation' ? 'Pourquoi c\'est une innovation' : nature === 'connaissance' ? 'Ce que cela éclaire pour les pratiques' : 'Ce qui change autour de nous';
   const ctx = contextesDe(s);
   const liees = lieesDe(s);
   const bouton = (x, avant) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [avant, x.titre_fr])]);
@@ -943,8 +1054,8 @@ function remplirDetail(corps, s) {
     el('div', { class: 'd-section' }, [el('h3', { text: 'En bref' }), el('p', { text: s.resume_fr })]),
     el('div', { class: 'd-section' }, [
       el('h3', { text: titreInnov }),
-      s.affirmation ? el('p', { text: s.affirmation }) : null,
-      el('div', { class: 'encadre' }, [el('strong', { text: `${potentielDe(s).libIntens[0].toUpperCase()}${potentielDe(s).libIntens.slice(1)} : ` }), s.verdict_raison]),
+      blocInnov(s) ? null : s.affirmation ? el('p', { text: s.affirmation }) : null,
+      criteresInnovation(s) || el('div', { class: 'encadre' }, [el('strong', { text: `${libelleDe(s)[0].toUpperCase()}${libelleDe(s).slice(1)} : ` }), s.verdict_raison]),
     ]),
     explicationPotentiel(s),
     el('div', { class: 'd-section' }, [el('h3', { text: 'Source' }), carte]),
@@ -964,6 +1075,11 @@ function remplirDetail(corps, s) {
       ligne('Fiabilité', (x) => x.fiabilite),
       ...Object.keys(LIB_FIA).map((k) => ligne(`· ${LIB_FIA[k]}`, (x) => `${x.notes_fiabilite?.[k] ?? '–'}/5`)),
       ligne('Verdict', (x) => t.verdict?.[x.verdict] || x.verdict),
+      ...(cols.some(([k]) => L[k].innovation) ? [
+        ligne('Maturité', (x) => MATURITE[x.innovation?.maturite]?.lib || '–'),
+        ligne('Degré', (x) => DEGRE[x.innovation?.degre]?.lib || '–'),
+        ligne('Type', (x) => TYPE_INNOV[x.innovation?.type] || '–'),
+      ] : []),
       ligne('Pertinent', (x) => (x.pertinent ? 'oui' : 'non')),
     ]),
   ]);
@@ -1135,11 +1251,12 @@ function initAmeliorer() {
 
 /* ---------------- Visite guidée ---------------- */
 const ETAPES_VISITE = [
+  { cible: () => $('#onglets-veille'), titre: 'Trois onglets', texte: 'Innovations : du nouveau qui crée de la valeur et qui est mis en œuvre quelque part. Connaissances : études et données qui éclairent les pratiques. Contexte : règles, marché et politiques qui changent autour de nous. Survolez un onglet pour sa définition.' },
   { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal. Plus il est grand, plus le sujet est déjà connu ; les plus innovants sont à gauche. Survolez-le un instant pour lire son résumé.' },
   { cible: () => $('.case .c-haut'), titre: 'Thématique et nature', texte: 'La couleur et la première étiquette disent la thématique de travail ; la seconde, la nature de l\'innovation (IA, méthode, dispositif, règle…). Le quart d\'anneau jaune signale l\'avant-garde : un signal vraiment innovant, qui sort de l\'ordinaire. Cliquez sur une étiquette pour filtrer.' },
   { cible: () => $('.case .c-bas'), titre: 'Source et fiabilité', texte: 'La source, puis les barres de fiabilité : la solidité de la preuve apportée par ce document.' },
   { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le signal dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
-  { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, source, pourquoi c\'est innovant et éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
+  { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, ce qui est nouveau, la valeur et où c\'est mis en œuvre, la source et des éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
   { cible: () => $('.axe-importance:not([hidden])'), titre: 'Trier et faire défiler', texte: 'Triez par importance ou par date, sur les 30 derniers jours ; faites défiler vers la droite pour voir la suite.' },
   { cible: () => $('#languettes-gauche .infos'), titre: 'Informations et réglages', texte: 'Fonctionnement (calculs, sources et journal de la dernière mise à jour) et accessibilité.' },
   { cible: () => $('#lancer-sismographe'), titre: 'Le sismographe', texte: 'Une ligne par thématique : chaque signal y fait une oscillation, et les signaux à fort potentiel d\'innovation font un pic. Il signale aussi l\'apparition d\'une nouvelle thématique ou d\'une nouvelle nature d\'innovation.' },
@@ -1242,7 +1359,6 @@ function libellesFiltres() {
   if (f.texte) l.push(`« ${f.texte} »`);
   if (f.pepites) l.push('Avant-garde');
   if (f.faibles) l.push('Signaux à faible impact inclus');
-  if (f.contexte) l.push('Avec les éléments de contexte');
   if (f.divergences) l.push('Lectures divergentes');
   if (f.impMin) l.push(`Importance au moins ${f.impMin}`);
   if (f.fiabMin) l.push(`Fiabilité au moins ${f.fiabMin}`);
@@ -1568,12 +1684,12 @@ function bulleActu(s, g) {
 // Au clic sur un pic : pourquoi ce signal peut avoir un fort impact.
 function detailActu(s) {
   const a = $('#sismo-detail'), p = potentielDe(s), L1 = s.lectures?.l1 || s.lectures?.l2 || {};
-  const parts = [`importance ${s.importance}/100`, `nouveauté ${p.nouv.toFixed(1)}/5`, p.libIntens, `transférabilité ${p.transf.toFixed(1)}/5`, `fiabilité ${s.fiabilite}/100`, `${s.echo || 1} source${(s.echo || 1) > 1 ? 's' : ''} sur ce sujet`];
+  const parts = [`importance ${s.importance}/100`, `nouveauté ${p.nouv.toFixed(1)}/5`, libelleDe(s), `transférabilité ${p.transf.toFixed(1)}/5`, `fiabilité ${s.fiabilite}/100`, `${s.echo || 1} source${(s.echo || 1) > 1 ? 's' : ''} sur ce sujet`];
   a.replaceChildren(
     el('button', { type: 'button', class: 'bouton-icone sismo-detail-fermer', title: 'Fermer', onclick: (e) => { e.stopPropagation(); a.hidden = true; } }, [icone('M6 6l12 12M18 6L6 18', 'i-croix'), el('span', { class: 'lecteur', text: 'Fermer' })]),
     el('p', { class: 'sismo-detail-champ', text: [infoTheme(themeDe(s)).libelle, libNature(natureInnovDe(s)), dateFr(dateDe(s))].filter(Boolean).join(' · ') }),
     el('h3', { text: s.titre_fr }),
-    el('p', { class: `sismo-potentiel${p.fort ? ' fort' : ''}`, text: `Importance et potentiel d'innovation ${p.valeur}/100${p.pepite ? ' · avant-garde' : p.fort ? ' · fort potentiel' : ''}` }),
+    el('p', { class: `sismo-potentiel${p.fort ? ' fort' : ''}`, text: `${natureDe(s) === 'innovation' ? 'Intérêt d\'innovation' : 'Importance pour la veille'} ${p.valeur}/100${p.pepite ? ' · avant-garde' : p.fort ? ' · fort potentiel' : ''}` }),
     p.pepite ? el('p', { class: 'encadre pepite' }, [el('strong', { text: 'Pourquoi c\'est d\'avant-garde : ' }), p.angle]) : null,
     el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: p.fort ? 'Pourquoi un fort potentiel' : 'Ce qu\'apporte ce signal' }), s.verdict_raison || s.affirmation || s.resume_fr]),
     L1.raison_importance ? el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: 'Ce qui fait son importance' }), L1.raison_importance]) : null,
@@ -1753,7 +1869,7 @@ function initApercu() {
     const p = potentielDe(s);
     bulle.replaceChildren(...[
       el('p', { class: 'apercu-titre', text: s.titre_fr }),
-      el('p', { text: s.resume_fr || s.affirmation || '' }),
+      blocInnov(s) ? criteresInnovation(s, { court: true }) : el('p', { text: s.resume_fr || s.affirmation || '' }),
       p.pepite ? el('p', { class: 'apercu-pepite' }, [el('strong', { text: 'Avant-garde : ' }), p.angle]) : null,
       el('p', { class: 'apercu-meta', text: [s.origine?.source_nom, dateDe(s) ? dateFr(dateDe(s)) : null].filter(Boolean).join(' · ') }),
     ].filter(Boolean));
@@ -1793,7 +1909,7 @@ function majDefil() {
   if (suiv) suiv.disabled = x1 >= total - 4;
   const deb = $('#axe-debut'), fin = $('#axe-fin');
   if (!deb || !fin) return;
-  if (etat.tri !== 'date') { deb.textContent = 'Plus innovant'; fin.textContent = 'Moins innovant'; return; }
+  if (etat.tri !== 'date') { deb.textContent = ONGLETS[etat.onglet].plus; fin.textContent = ONGLETS[etat.onglet].moins; return; }
   // Tri par date : dates du premier et du dernier carreau visibles, on voit le temps glisser.
   const vus = [];
   for (const c of m.querySelectorAll('.case[data-date]')) {
@@ -1824,6 +1940,7 @@ function initDefil() {
 function init() {
   initAcces();
   initOnglets();
+  initOngletsVeille();
   initVisite();
   for (const id of ['filtres', 'synthese', 'methode', 'accessibilite', 'ameliorer']) initTiroir(elPanneau(id), id);
   $$('.languettes [data-panneau]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); basculerTiroir(b.dataset.panneau); }));
