@@ -42,7 +42,7 @@
   <div class="mosaique" id="mosaique" tabindex="-1" aria-label="Actualités, de la plus à la moins importante"></div>
   <ol class="liste" id="liste" hidden aria-label="Actualités, de la plus à la moins importante"></ol>
   <p class="vide" id="vide" hidden>Aucune actualité ne correspond aux filtres.</p>
-  <div class="axe-importance" aria-hidden="true"><span>Plus important</span><span class="fleche"><span class="defil" id="defil"></span></span><span>Moins important</span></div>
+  <div class="axe-importance axe-temps" aria-hidden="true"><span id="axe-debut">Plus récent</span><span class="fleche"><span class="defil" id="defil"></span></span><span id="axe-fin">Plus ancien</span></div>
 </main>
 
 <nav class="languettes gauche" id="languettes-gauche" aria-label="Réglages">
@@ -117,7 +117,7 @@
       <p>Chaque signal est décrit sur trois dimensions qui ne se confondent pas : le <strong>champ</strong> (à qui et à quoi cela sert), le <strong>domaine</strong> de connaissance (le mécanisme étudié) et l'<strong>objet</strong> (le moyen qui fait varier la pratique). La charge cognitive est un domaine ; un outil d'IA est un objet.</p>
       <h3>Lire un carreau</h3>
       <ul>
-        <li><strong>Taille et rang</strong> : l'importance, c'est-à-dire l'enjeu du sujet. Les plus importants sont à gauche ; on fait défiler vers la droite.</li>
+        <li><strong>Taille</strong> : l'importance, c'est-à-dire l'enjeu du sujet. <strong>Place</strong> : le temps. Les actualités les plus récentes sont à gauche ; en faisant défiler vers la droite, on remonte le temps.</li>
         <li><strong>Étiquettes</strong> (en haut à gauche) : le champ d'application principal, puis le verdict d'innovation, ou « Éclairage » et « Contexte » pour ce qui n'est pas une innovation. Cliquer sur une étiquette ne garde que les signaux qui la portent ; recliquer l'enlève.</li>
         <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
         <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
@@ -203,7 +203,7 @@
       <h3>Les tendances</h3>
       <p>Pour chaque thématique, Claude résume les grands mouvements du mois à partir des actualités innovantes, à instruire ou éclairantes d'importance 50 ou plus, en citant les actualités sur lesquelles il s'appuie.</p>
       <h3>La taille des carreaux</h3>
-      <p>Les carreaux sont rangés par importance décroissante, de gauche à droite. La surface d'un carreau est divisée par deux chaque fois que l'importance perd 8 points : un signal à 70 a un carreau deux fois plus grand qu'un signal à 62.</p>
+      <p>Les carreaux sont rangés par date de publication, de la plus récente (à gauche) à la plus ancienne (à droite) ; les dates visibles s'affichent sous la mosaïque. La surface d'un carreau est divisée par deux chaque fois que l'importance perd 8 points : un signal à 70 a un carreau deux fois plus grand qu'un signal à 62.</p>
       <h3>Le sismographe et ses prémices</h3>
       <p>Le sismographe porte sur les signaux retenus par vos filtres. Il place chaque signal à sa date de publication (sinon de détection) sur 60 jours, regroupe les signaux par sujet et estime, pour chaque sujet qui n'est pas déjà une tendance établie, un <strong>potentiel</strong> sur 100 :</p>
       <ul>
@@ -351,13 +351,12 @@
 </section>
 
 <div class="visite-offre" id="visite-offre" role="dialog" aria-modal="false" aria-labelledby="visite-offre-titre" hidden>
+  <button type="button" class="visite-fermer" id="visite-jamais" aria-label="Fermer (la visite ne sera plus proposée)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p class="visite-offre-titre" id="visite-offre-titre">Première visite ?</p>
   <p>Découvrez Sismo en une minute : ce que montre l'écran et comment s'en servir.</p>
   <div class="visite-actions">
     <button type="button" class="bouton-jaune" id="visite-commencer">Commencer la visite</button>
-    <button type="button" class="bouton-texte" id="visite-plus-tard">Pas maintenant</button>
   </div>
-  <button type="button" class="lien-discret" id="visite-jamais">Ne plus proposer</button>
 </div>
 
 <div class="visite" id="visite" hidden>
