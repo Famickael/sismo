@@ -66,7 +66,7 @@ const natureInnovDe = (s) => etat.carte?.affectations?.[s.id]?.n || (etat.carte 
 const infoTheme = (k) => etat.themes?.[k] || { libelle: 'Non classé', couleur: '#8A8FA8' };
 const libNature = (k) => etat.natures?.[k]?.libelle || '';
 
-// Potentiel d'innovation d'une actualité (sur 100) : ce qui peut transformer les pratiques.
+// Potentiel d'innovation d'un signal (sur 100) : ce qui peut transformer les pratiques.
 // 40 % importance, 25 % nouveauté, 20 % intensité, 15 % transférabilité aux entreprises de proximité.
 const SEUIL_FORT = 55;   // pic au sismographe
 const SEUIL_FAIBLE = 38; // en dessous : faible impact, masqué par défaut (sauf pépite)
@@ -92,10 +92,16 @@ function potentielDe(s) {
   const sl = etat.seuils || { grand: SEUIL_FORT, large: SEUIL_LARGE, faible: SEUIL_FAIBLE };
   const fort = valeur >= sl.grand && s.fiabilite >= 40 && nature !== 'contexte';
   const pep = etat.pepites?.[s.id];
-  return (s._pot = { valeur, nouv, transf, intens, libIntens, facteur, fort, grand: valeur >= sl.grand, large: valeur >= sl.large, faible: valeur < sl.faible, pepite: !!pep, angle: pep?.angle || '' });
+  // Notoriété (v14) : à quel point le sujet est déjà connu. Faible nouveauté selon les lectures, écho de plusieurs
+  // sources, verdict « déjà connu ». Elle donne la taille du carreau ; l'intérêt d'innovation (valeur) donne la place.
+  const notoriete = 0.7 * (4 - Math.min(4, nouv)) / 4 + 0.2 * Math.min(3, (s.echo || 1) - 1) / 3
+    + (s.verdict === 'deja_connu' ? 0.1 : 0) + 0.04 * s.importance / 100;
+  const sn = etat.seuilsNot || { grand: 0.6, large: 0.45 };
+  const connu = pep ? 'simple' : notoriete >= sn.grand ? 'grand' : notoriete >= sn.large ? 'large' : 'simple';
+  return (s._pot = { valeur, nouv, transf, intens, libIntens, facteur, fort, notoriete, connu, faible: valeur < sl.faible, pepite: !!pep, angle: pep?.angle || '' });
 }
 
-// L'importance se juge sur l'année : les seuils des trois tailles sont des rangs parmi les actualités des 365 derniers
+// L'importance se juge sur l'année : les seuils des trois tailles sont des rangs parmi les signaux des 365 derniers
 // jours (hors contexte). Grand : les 12 % les plus forts ; large : les 23 % suivants ; faible impact : les 35 % du bas.
 function calerSeuils() {
   const debut = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
@@ -104,6 +110,12 @@ function calerSeuils() {
   if (v.length < 30) return;
   const rang = (q) => v[Math.min(v.length - 1, Math.floor(v.length * q))];
   etat.seuils = { grand: rang(0.12), large: rang(0.35), faible: rang(0.65) };
+  // Taille = notoriété, elle aussi en rangs sur l'année : grand pour les 20 % les plus connus, large pour les 30 % suivants.
+  // Rangs pris parmi les signaux affichés par défaut (hors contexte et hors faible impact), pour que les grands carreaux se voient.
+  const n = etat.signaux.filter((s) => (s.nature || 'innovation') !== 'contexte' && dateDe(s) >= debut && (!potentielDe(s).faible || potentielDe(s).pepite)).map((s) => potentielDe(s).notoriete).sort((a, b) => b - a);
+  etat.signaux.forEach((s) => { delete s._pot; });
+  const rn = (q) => n[Math.min(n.length - 1, Math.floor(n.length * q))];
+  etat.seuilsNot = { grand: rn(0.2), large: rn(0.5) };
 }
 
 /* ---------------- Filtres ---------------- */
@@ -184,7 +196,7 @@ function construireFiltres() {
     i.addEventListener('change', () => { f[cle] = i.checked; appliquer(); });
     return el('label', { class: 'interrupteur' }, [i, el('span', { text: lib })]);
   };
-  c.append(inter('Pépites seulement (actualités qui sortent de l\'ordinaire)', 'pepites'), inter('Inclure les actualités à faible impact', 'faibles'), inter('Inclure les éléments de contexte', 'contexte'));
+  c.append(inter('Avant-garde seulement (signaux vraiment innovants)', 'pepites'), inter('Inclure les signaux à faible impact', 'faibles'), inter('Inclure les éléments de contexte', 'contexte'));
 
   const nb = (cle) => compter(cle);
   const ord = (obj, n) => Object.entries(obj).map(([k, v]) => [k, typeof v === 'string' ? v : v.libelle, n[k] || 0]).filter((x) => x[2]);
@@ -212,15 +224,18 @@ function nbFiltresActifs() {
     + (f.texte ? 1 : 0) + (f.pepites ? 1 : 0) + (f.divergences ? 1 : 0) + (f.impMin ? 1 : 0) + (f.fiabMin ? 1 : 0) + (f.periode !== 30 ? 1 : 0);
 }
 
-// Pastille de l'en-tête : date de la dernière mise à jour, puis actualités affichées sur le total de la veille.
+// Pastille de l'en-tête : date de la dernière mise à jour, puis nombre de nouveaux signaux récoltés ce jour-là.
 function majCompteur() {
-  const maj = etat.info.maj ? new Date(etat.info.maj) : null, v = etat.visibles.length, tot = etat.signaux.length;
-  const nb = `${v} affichée${v > 1 ? 's' : ''} sur ${tot}`;
+  const maj = etat.info.maj ? new Date(etat.info.maj) : null;
+  const jour = etat.info.date || etat.signaux.map((s) => s.date_detection).sort().at(-1) || '';
+  const n = etat.signaux.filter((s) => s.date_detection === jour).length;
+  const nb = `${n} nouveau${n > 1 ? 'x' : ''} signa${n > 1 ? 'ux' : 'l'}`;
+  const date = (o) => maj ? maj.toLocaleDateString('fr-FR', o) : '';
   $('#maj')?.replaceChildren(
-    el('span', { class: 'maj-long', text: maj ? `À jour le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} · ${nb} actualités au total` : nb }),
-    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · ${nb}` : nb }),
+    el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${date({ day: 'numeric', month: 'long' })} · ${nb}` : nb }),
+    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${date({ day: 'numeric', month: 'short' })} · ${n} nouveau${n > 1 ? 'x' : ''}` : nb }),
   );
-  $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${maj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${v} actualité${v > 1 ? 's' : ''} affichée${v > 1 ? 's' : ''} avec vos filtres (30 derniers jours par défaut), sur ${tot} dans toute la veille.`);
+  $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${date({ day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${nb} récolté${n > 1 ? 's' : ''} ce jour-là ; ${etat.signaux.length} signaux dans toute la veille.`);
 }
 
 function appliquer() {
@@ -229,7 +244,7 @@ function appliquer() {
   cpt.hidden = !n; cpt.textContent = n;
   majCompteur();
   const r = $('#nb-resultats');
-  if (r) r.textContent = etat.visibles.length > 1 ? `${etat.visibles.length} actualités affichées` : `${etat.visibles.length} actualité affichée`;
+  if (r) r.textContent = etat.visibles.length > 1 ? `${etat.visibles.length} signaux affichés` : `${etat.visibles.length} signal affiché`;
   dessiner();
 }
 
@@ -272,7 +287,7 @@ function qualif(s) {
 }
 function etiquette(cls, cle, val, texte) {
   const actif = ['pepites', 'divergences', 'faibles'].includes(cle) ? etat.filtres[cle] : etat.filtres[cle].has(val);
-  return el('span', { class: `${cls} filtrant${actif ? ' actif' : ''}`, 'data-filtre': cle, 'data-valeur': val, title: actif ? 'Retirer ce filtre' : 'Ne garder que les actualités avec cette étiquette', text: texte });
+  return el('span', { class: `${cls} filtrant${actif ? ' actif' : ''}`, 'data-filtre': cle, 'data-valeur': val, title: actif ? 'Retirer ce filtre' : 'Ne garder que les signaux avec cette étiquette', text: texte });
 }
 function basculerFiltre(cle, val) {
   const f = etat.filtres;
@@ -281,7 +296,7 @@ function basculerFiltre(cle, val) {
   construireFiltres();
   appliquer();
   const n = etat.visibles.length;
-  annoncer(`${n > 1 ? `${n} actualités affichées` : `${n} actualité affichée`}.`);
+  annoncer(`${n > 1 ? `${n} signaux affichés` : `${n} signal affiché`}.`);
 }
 function annoncer(t) { const a = $('#annonce'); if (a) { a.textContent = ''; requestAnimationFrame(() => { a.textContent = t; }); } }
 
@@ -291,7 +306,7 @@ function carreau(s) {
   const lth = infoTheme(th).libelle, lna = libNature(na);
   const b = el('button', {
     type: 'button', class: `carreau${pot.pepite ? ' pepite' : ''}`, 'data-id': s.id,
-    'aria-label': `${s.titre_fr}. ${lth}${lna ? `, ${lna}` : ''}. Importance et potentiel d'innovation ${pot.valeur}, fiabilité ${s.fiabilite}, ${lieesDe(s).length} actualité(s) en lien, écho ${s.echo || 1}.${pot.pepite ? ' Pépite.' : ''}`,
+    'aria-label': `${s.titre_fr}. ${lth}${lna ? `, ${lna}` : ''}. Importance et potentiel d'innovation ${pot.valeur}, fiabilité ${s.fiabilite}, signaux en lien : ${lieesDe(s).length}, écho ${s.echo || 1}.${pot.pepite ? ' Avant-garde.' : ''}`,
   }, [
     el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
       etiquette('c-champ c-theme', 'theme', th, lth),
@@ -302,7 +317,7 @@ function carreau(s) {
     el('span', { class: 'c-bas', 'aria-hidden': 'true' }, [
       el('span', { class: 'c-source', text: [s.origine.source_nom, s.pays].filter(Boolean).join(' · ') }),
       jauge(s.fiabilite),
-      lieesDe(s).length ? el('span', { class: 'c-nb', title: `${lieesDe(s).length} actualité${lieesDe(s).length > 1 ? 's' : ''} en lien` }, [icone(PILE, 'i-pile'), el('span', { text: String(lieesDe(s).length) })]) : null,
+      lieesDe(s).length ? el('span', { class: 'c-nb', title: `${lieesDe(s).length} signa${lieesDe(s).length > 1 ? 'ux' : 'l'} en lien` }, [icone(PILE, 'i-pile'), el('span', { text: String(lieesDe(s).length) })]) : null,
       el('span', { class: 'c-echo', title: `Écho : ${s.echo || 1} source${(s.echo || 1) > 1 ? 's' : ''} indépendante${(s.echo || 1) > 1 ? 's' : ''} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(s.echo || 1) })]),
     ]),
   ]);
@@ -376,7 +391,7 @@ function disposer(valeurs, H, Lmax) {
 // posées dans l'ordre chronologique à la première place libre : la plus récente à gauche, aucun carreau illisible.
 function tailleGrille(s) {
   const p = potentielDe(s);
-  return p.pepite || p.grand ? [2, 2] : p.large ? [2, 1] : [1, 1];
+  return p.connu === 'grand' ? [2, 2] : p.connu === 'large' ? [2, 1] : [1, 1];
 }
 function disposerGrille(tailles, H, Lmax) {
   if (!tailles.length) return { cases: [], largeur: 0 };
@@ -412,7 +427,7 @@ function classeTaille(w, h) {
 
 // Bouton de tri, discret, à côté du défilement (et en tête du fil sur téléphone).
 function controleTri() {
-  const g = el('div', { class: 'tri', role: 'group', 'aria-label': 'Trier les actualités' }, [el('span', { class: 'tri-lib', text: 'Trier' })]);
+  const g = el('div', { class: 'tri', role: 'group', 'aria-label': 'Trier les signaux' }, [el('span', { class: 'tri-lib', text: 'Trier' })]);
   for (const [k, lib] of [['importance', 'Importance'], ['date', 'Date']]) {
     const b = el('button', { type: 'button', 'aria-pressed': String(etat.tri === k), text: lib });
     b.addEventListener('click', (e) => {
@@ -422,7 +437,7 @@ function controleTri() {
       try { localStorage.setItem('sismo-tri', k); } catch { /* navigation privée */ }
       appliquer();
       $('#mosaique').scrollLeft = 0;
-      annoncer(k === 'date' ? 'Actualités triées par date, la plus récente d\u2019abord.' : 'Actualités triées par importance.');
+      annoncer(k === 'date' ? 'Signaux triés par date, le plus récent d\u2019abord.' : 'Signaux triés par intérêt d\u2019innovation.');
     });
     g.append(b);
   }
@@ -444,7 +459,7 @@ function dessiner() {
       return el('li', {}, [w]);
     });
     if (fil && items.length) items.unshift(el('li', { class: 'fil-tri' }, [controleTri()]));
-    if (fil && items.length) items.splice(1, 0, el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: etat.tri === 'date' ? 'Les plus récentes d\u2019abord, en grand les plus importantes' : 'Les plus importantes d\u2019abord' }));
+    if (fil && items.length) items.splice(1, 0, el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: etat.tri === 'date' ? 'Les plus récents d\u2019abord, en grand les plus connus' : 'Les plus innovants d\u2019abord, en grand les plus connus' }));
     liste.replaceChildren(...items);
     marquerOuverts();
     return;
@@ -786,7 +801,7 @@ function majDock() {
   for (const id of ui.fenetres.filter((x) => ui.reduites.has(x))) {
     if (presentes.has(id)) { presentes.delete(id); continue; }
     const s = etat.signaux.find((x) => `signal-${x.id}` === id);
-    const titre = s?.titre_fr || 'Actualité';
+    const titre = s?.titre_fr || 'Signal';
     const ouvrir = el('button', { type: 'button', class: 'puce-ouvrir', title: titre, 'aria-label': `Rouvrir : ${titre}` }, [
       el('span', { class: 'pastille', 'aria-hidden': 'true' }), el('span', { class: 'puce-titre', text: titre }),
     ]);
@@ -808,7 +823,7 @@ function remplirTete(p, s) {
   tete.prepend(el('div', { class: 'tete-etiquettes' }, [
     el('span', { class: 'c-champ', text: infoTheme(themeDe(s)).libelle }),
     na ? el('span', { class: 'puce-natinnov', text: na }) : null,
-    pot.pepite ? el('span', { class: 'c-pepite', text: 'Pépite' }) : null,
+    pot.pepite ? el('span', { class: 'c-pepite', text: 'Avant-garde' }) : null,
   ]));
   tete.append(el('p', { class: 'tete-meta', text: [s.origine.source_nom, s.pays, dateDe(s) ? `publié le ${dateFr(dateDe(s))}` : null].filter(Boolean).join(' · ') }));
 }
@@ -818,7 +833,7 @@ function explicationPotentiel(s) {
   const p = potentielDe(s);
   return el('div', { class: `d-section potentiel${p.fort ? ' fort' : ''}` }, [
     el('h3', { text: `Importance et potentiel d'innovation : ${p.valeur}/100` }),
-    p.pepite ? el('p', { class: 'encadre pepite' }, [el('strong', { text: 'Pourquoi c\'est une pépite : ' }), p.angle]) : null,
+    p.pepite ? el('p', { class: 'encadre pepite' }, [el('strong', { text: 'Pourquoi c\'est d\'avant-garde : ' }), p.angle]) : null,
     el('ul', { class: 'potentiel-parts' }, [
       el('li', { text: `Importance ${s.importance}/100 (35 %)` }),
       el('li', { text: `Nouveauté ${p.nouv.toFixed(1)}/5 (20 %)` }),
@@ -831,7 +846,7 @@ function explicationPotentiel(s) {
   ]);
 }
 
-// Actualités en lien : même sujet d'abord, puis même thématique et même nature d'innovation (hors contexte).
+// Signaux en lien : même sujet d'abord, puis même thématique et même nature d'innovation (hors contexte).
 function lieesDe(s) {
   if (s._liees) return s._liees;
   const th = themeDe(s), na = natureInnovDe(s);
@@ -888,7 +903,7 @@ function remplirDetail(corps, s) {
     explicationPotentiel(s),
     ctx.length ? el('div', { class: 'd-section' }, [
       el('h3', { text: 'Pour situer' }),
-      el('p', { class: 'note', text: 'Des éléments de contexte de la veille qui éclairent cette actualité.' }),
+      el('p', { class: 'note', text: 'Des éléments de contexte de la veille qui éclairent ce signal.' }),
       el('ul', { class: 'meme-sujet' }, ctx.map((x) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [`${x.titre_fr} `, el('span', { class: 'note', text: `· ${x.origine.source_nom}` })])]))),
     ]) : null,
     lieesDe(s).length ? el('div', { class: 'd-section' }, [
@@ -901,7 +916,7 @@ function remplirDetail(corps, s) {
   );
 
   // 2. En savoir plus sur la lecture : notes, double lecture, classement, historique.
-  const plus = el('details', { class: 'en-savoir-plus' }, [el('summary', { text: 'En savoir plus sur la lecture de cette actualité' })]);
+  const plus = el('details', { class: 'en-savoir-plus' }, [el('summary', { text: 'En savoir plus sur la lecture de ce signal' })]);
   const L = s.lectures || {};
   const cols = [['l1', 'Lecture 1 · Claude'], ['l2', 'Lecture 2 · Codex']].filter(([k]) => L[k]);
   const ligne = (lib, f) => el('tr', {}, [el('th', { scope: 'row', text: lib }), ...cols.map(([k]) => el('td', { class: 'n', text: f(L[k]) }))]);
@@ -968,7 +983,7 @@ function construireSynthese() {
         ]))),
       ]))),
       x.limites ? el('p', { class: 'synthese-limites' }, [el('strong', { text: 'Limites : ' }), x.limites]) : null,
-      el('p', { class: 'note', text: `D'après ${x.nb_signaux} actualités d'importance 50 ou plus, sur ${y.fenetre_jours} jours. Rédigé le ${dateFr(y.date)} par Claude à partir des seules actualités citées : à vérifier dans les sources.` }),
+      el('p', { class: 'note', text: `D'après ${x.nb_signaux} signaux d'importance 50 ou plus, sur ${y.fenetre_jours} jours. Rédigé le ${dateFr(y.date)} par Claude à partir des seuls signaux cités : à vérifier dans les sources.` }),
     );
   };
   for (const k of champs) {
@@ -977,7 +992,7 @@ function construireSynthese() {
     puces.append(b);
   }
   c.replaceChildren(
-    el('p', { class: 'intro-sujets', text: 'Ce qui bouge dans chaque thématique ce mois-ci, analysé par Claude. Chaque idée est une innovation (une pratique qui change) ou une connaissance nouvelle (un résultat qui éclaire les pratiques), avec ses actualités.' }),
+    el('p', { class: 'intro-sujets', text: 'Ce qui bouge dans chaque thématique ce mois-ci, analysé par Claude. Chaque idée est une innovation (une pratique qui change) ou une connaissance nouvelle (un résultat qui éclaire les pratiques), avec ses signaux.' }),
     puces, zone,
   );
   montrer(champs[0]);
@@ -992,9 +1007,9 @@ function construireJournal() {
     el('h3', { text: `Mise à jour du ${dateFr(i.date)}` }),
     el('ul', {}, [
       el('li', { text: `Récolte : ${r.elements} éléments nouveaux, ${r.sources_ok} sources lues sur ${r.sources}.` }),
-      el('li', { text: `Lecture 1 (Claude) : ${l.l1?.lus ?? 0} actualités lues.` }),
-      el('li', { text: `Lecture 2 (Codex) : ${l.l2?.lus ?? 0} actualités lues.` }),
-      el('li', { text: `Résultat : ${i.nouveaux} nouvelles actualités retenues, ${i.ecartes} écartées (hors périmètre ou douteuses), ${i.total_affiches} affichées.` }),
+      el('li', { text: `Lecture 1 (Claude) : ${l.l1?.lus ?? 0} signaux lus.` }),
+      el('li', { text: `Lecture 2 (Codex) : ${l.l2?.lus ?? 0} signaux lus.` }),
+      el('li', { text: `Résultat : ${i.nouveaux} nouveaux signaux retenus, ${i.ecartes} écartés (hors périmètre ou douteux), ${i.total_affiches} affichés.` }),
       etat.syntheses?.date ? el('li', { text: `Tendances : rédigées le ${dateFr(etat.syntheses.date)}.` }) : null,
     ]),
   );
@@ -1084,15 +1099,15 @@ function initAmeliorer() {
 
 /* ---------------- Visite guidée ---------------- */
 const ETAPES_VISITE = [
-  { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les actualités', texte: 'Chaque carreau est une actualité. Plus il est grand, plus elle est importante et innovante. Survolez-le un instant pour lire son résumé.' },
-  { cible: () => $('.case .c-haut'), titre: 'Thématique et nature', texte: 'La couleur et la première étiquette disent la thématique de travail ; la seconde, la nature de l\'innovation (IA, méthode, dispositif, règle…). Le quart d\'anneau jaune signale une pépite : une actualité qui sort de l\'ordinaire. Cliquez sur une étiquette pour filtrer.' },
+  { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal. Plus il est grand, plus le sujet est déjà connu ; les plus innovants sont à gauche. Survolez-le un instant pour lire son résumé.' },
+  { cible: () => $('.case .c-haut'), titre: 'Thématique et nature', texte: 'La couleur et la première étiquette disent la thématique de travail ; la seconde, la nature de l\'innovation (IA, méthode, dispositif, règle…). Le quart d\'anneau jaune signale l\'avant-garde : un signal vraiment innovant, qui sort de l\'ordinaire. Cliquez sur une étiquette pour filtrer.' },
   { cible: () => $('.case .c-bas'), titre: 'Source et fiabilité', texte: 'La source, puis les barres de fiabilité : la solidité de la preuve apportée par ce document.' },
-  { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range l\'actualité dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
-  { cible: () => $('.case .carreau'), titre: 'Ouvrir une actualité', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, source, pourquoi c\'est innovant et éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
+  { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le signal dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
+  { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, source, pourquoi c\'est innovant et éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
   { cible: () => $('.axe-importance:not([hidden])'), titre: 'Trier et faire défiler', texte: 'Triez par importance ou par date, sur les 30 derniers jours ; faites défiler vers la droite pour voir la suite.' },
   { cible: () => $('#languettes-gauche .infos'), titre: 'Informations et réglages', texte: 'Fonctionnement (calculs, sources et journal de la dernière mise à jour) et accessibilité.' },
-  { cible: () => $('#lancer-sismographe'), titre: 'Le sismographe', texte: 'Une ligne par thématique : chaque actualité y fait une oscillation, et les actualités à fort potentiel d\'innovation font un pic. Il signale aussi l\'apparition d\'une nouvelle thématique ou d\'une nouvelle nature d\'innovation.' },
-  { cible: () => $('#languettes-gauche [data-panneau="synthese"]'), titre: 'Les tendances', texte: 'Pour chaque thématique, l\'analyse des grands mouvements du mois, rédigée par Claude à partir des actualités.' },
+  { cible: () => $('#lancer-sismographe'), titre: 'Le sismographe', texte: 'Une ligne par thématique : chaque signal y fait une oscillation, et les signaux à fort potentiel d\'innovation font un pic. Il signale aussi l\'apparition d\'une nouvelle thématique ou d\'une nouvelle nature d\'innovation.' },
+  { cible: () => $('#languettes-gauche [data-panneau="synthese"]'), titre: 'Les tendances', texte: 'Pour chaque thématique, l\'analyse des grands mouvements du mois, rédigée par Claude à partir des signaux.' },
   { cible: () => $('#languettes-gauche [data-panneau="ameliorer"]'), titre: 'Améliorer la détection', texte: 'Proposez un site à suivre : Sismo dit s\'il est déjà suivi ; sinon, vous l\'envoyez avec un compte GitHub et il est examiné.' },
 ];
 const visite = { i: 0, actifs: [] };
@@ -1189,8 +1204,8 @@ function libellesFiltres() {
   for (const v of f.axe) l.push(`Sujet : ${etat.sujets[v]?.libelle || etat.axes[v]?.libelle || v}`);
   for (const v of f.langue) l.push(`Langue : ${langue(v)}`);
   if (f.texte) l.push(`« ${f.texte} »`);
-  if (f.pepites) l.push('Pépites');
-  if (f.faibles) l.push('Actualités à faible impact incluses');
+  if (f.pepites) l.push('Avant-garde');
+  if (f.faibles) l.push('Signaux à faible impact inclus');
   if (f.contexte) l.push('Avec les éléments de contexte');
   if (f.divergences) l.push('Lectures divergentes');
   if (f.impMin) l.push(`Importance au moins ${f.impMin}`);
@@ -1237,8 +1252,8 @@ function donneesSismo(base) {
       else {
         const j = rythme ? Math.ceil(Math.max(manque, manqueO * 1.5) / rythme) : Infinity;
         trajectoire = j <= 120
-          ? `Au rythme observé (${dansFenetre} actualité${dansFenetre > 1 ? 's' : ''} en ${SISMO.fenetre} jours), pourrait devenir émergent vers le ${dateFr(isoMoins(fin, -j))}.`
-          : `Rythme encore faible (${dansFenetre} actualité${dansFenetre > 1 ? 's' : ''} en ${SISMO.fenetre} jours) : à guetter, sans échéance prévisible.`;
+          ? `Au rythme observé (${dansFenetre} signa${dansFenetre > 1 ? 'ux' : 'l'} en ${SISMO.fenetre} jours), pourrait devenir émergent vers le ${dateFr(isoMoins(fin, -j))}.`
+          : `Rythme encore faible (${dansFenetre} signa${dansFenetre > 1 ? 'ux' : 'l'} en ${SISMO.fenetre} jours) : à guetter, sans échéance prévisible.`;
       }
     }
     const pourquoi = [];
@@ -1246,8 +1261,8 @@ function donneesSismo(base) {
     if (nouv >= 3.5) pourquoi.push('nouveauté marquée');
     if (l.some((s) => s.verdict === 'rupture')) pourquoi.push('rupture');
     else if (l.some((s) => s.verdict === 'amelioration')) pourquoi.push('amélioration documentée');
-    if (l.some((s) => potentielDe(s).pepite)) pourquoi.push('pépite');
-    if (r14) pourquoi.push(`${r14} actualité${r14 > 1 ? 's' : ''} ces 14 jours`);
+    if (l.some((s) => potentielDe(s).pepite)) pourquoi.push('avant-garde');
+    if (r14) pourquoi.push(`${r14} signa${r14 > 1 ? 'ux' : 'l'} ces 14 jours`);
     pourquoi.push(origines >= 2 ? `${origines} sources indépendantes` : 'une seule source');
     return {
       cle, signaux: l.sort((a, b) => b.importance - a.importance),
@@ -1298,8 +1313,8 @@ function arreterSismo() {
   SISMO.timers.forEach(clearTimeout); SISMO.timers = [];
 }
 
-// Sismogramme : une ligne par thématique, le temps en abscisse. Chaque actualité fait une oscillation
-// d'autant plus ample qu'elle est importante ; une actualité à fort potentiel d'innovation fait un pic.
+// Sismogramme : une ligne par thématique, le temps en abscisse. Chaque signal fait une oscillation
+// d'autant plus ample qu'il est important ; un signal à fort potentiel d'innovation fait un pic.
 // L'apparition d'une thématique ou d'une nature d'innovation est marquée par un repère daté.
 const LIB_EV = { nouvelle_thematique: 'Nouvelle thématique', nouvelle_nature: 'Nouvelle nature d\'innovation', thematique_retiree: 'Thématique retirée', nature_retiree: 'Nature retirée', thematique_renommee: 'Thématique renommée' };
 function tracerGramme(d, W, H, tels) {
@@ -1366,7 +1381,7 @@ function tracerGramme(d, W, H, tels) {
     for (const b of salves) {
       const fort = b.p.fort;
       const cy = fort ? y0 - b.h - 2 : y0 - b.a * 0.75;
-      const pt = svgEl('g', { class: `sismo-actu${fort ? ' pic' : ''}${b.p.pepite ? ' pepite' : ''}`, tabindex: fort ? '0' : '-1', role: 'button', 'aria-label': `${b.s.titre_fr} : importance et potentiel d'innovation ${b.p.valeur}${b.p.pepite ? ', pépite' : fort ? ', fort potentiel' : ''}` });
+      const pt = svgEl('g', { class: `sismo-actu${fort ? ' pic' : ''}${b.p.pepite ? ' pepite' : ''}`, tabindex: fort ? '0' : '-1', role: 'button', 'aria-label': `${b.s.titre_fr} : importance et potentiel d'innovation ${b.p.valeur}${b.p.pepite ? ', avant-garde' : fort ? ', fort potentiel' : ''}` });
       pt.append(svgEl('circle', { cx: b.x, cy, r: fort ? 11 : 7, class: 'sismo-zone' }), svgEl('circle', { cx: b.x, cy, r: fort ? 5.5 : 2.6, class: 'sismo-point' }));
       pt.addEventListener('pointerenter', () => bulleActu(b.s, pt));
       pt.addEventListener('focus', () => bulleActu(b.s, pt));
@@ -1380,7 +1395,7 @@ function tracerGramme(d, W, H, tels) {
     g.append(voie);
     lignes.push(trace);
   });
-  if (!ordre.length) { const t = svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'sismo-date' }); t.textContent = 'Aucune actualité sur 60 jours avec ces filtres.'; g.append(t); }
+  if (!ordre.length) { const t = svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'sismo-date' }); t.textContent = 'Aucun signal sur 60 jours avec ces filtres.'; g.append(t); }
   return { g, lignes, points, gauche, fw, haut, bas };
 }
 
@@ -1395,7 +1410,7 @@ function tracerSismo({ animer }) {
   SISMO.donnees = d;
   const tels = W < 560;
   const nFort = SISMO.base.filter((s) => dateDe(s) >= d.jours[0] && potentielDe(s).fort).length;
-  $('#sismo-resume').textContent = `Sismogramme de ${SISMO.base.length} actualités sur ${SISMO.fenetre} jours, ${nFort} pic${nFort > 1 ? 's' : ''} de fort potentiel d'innovation. Prémices : ${d.premices.map((x) => `${x.libelle} (potentiel du sujet ${x.potentiel})`).join(' ; ') || 'aucune'}.`;
+  $('#sismo-resume').textContent = `Sismogramme de ${SISMO.base.length} signaux sur ${SISMO.fenetre} jours, ${nFort} pic${nFort > 1 ? 's' : ''} de fort potentiel d'innovation. Prémices : ${d.premices.map((x) => `${x.libelle} (potentiel du sujet ${x.potentiel})`).join(' ; ') || 'aucune'}.`;
   const gramme = tracerGramme(d, W, H, tels);
 
   // --- Carte des sujets, par thématique ---
@@ -1424,7 +1439,7 @@ function tracerSismo({ animer }) {
   const noms = svgEl('g', { class: 'sismo-noms', 'aria-hidden': 'true' });
   places.forEach((x, rang) => {
     const coul = infoTheme(x.champ).couleur || '#111156';
-    const g = svgEl('g', { class: `sismo-epi${x.statut ? ` ${x.statut}` : ''}${x.nouveau ? ' nouveau' : ''}${x.rangPremice ? ' premice' : ''}`, tabindex: '0', role: 'button', 'aria-label': `${x.libelle} : ${x.signaux.length} actualités, ${x.origines} source(s), importance moyenne ${x.imp}, potentiel ${x.potentiel}${x.rangPremice ? `, prémice numéro ${x.rangPremice}` : ''}` });
+    const g = svgEl('g', { class: `sismo-epi${x.statut ? ` ${x.statut}` : ''}${x.nouveau ? ' nouveau' : ''}${x.rangPremice ? ' premice' : ''}`, tabindex: '0', role: 'button', 'aria-label': `${x.libelle} : ${x.signaux.length} signaux, ${x.origines} source(s), importance moyenne ${x.imp}, potentiel ${x.potentiel}${x.rangPremice ? `, prémice numéro ${x.rangPremice}` : ''}` });
     g.style.setProperty('--teinte', coul);
     const n = Math.max(0, Math.min(3, x.signaux.length - 1));
     const ondes = [];
@@ -1479,7 +1494,7 @@ function tracerSismo({ animer }) {
 
   // --- Animation : le stylet enregistre toutes les thématiques à la fois, les pics surgissent à leur passage ---
   $('#sismo-premices').replaceChildren(el('p', { class: 'sismo-attente', text: 'Prémices : calcul après l\'enregistrement…' }));
-  etatSismo(`Enregistrement de ${SISMO.base.length} actualité${SISMO.base.length > 1 ? 's' : ''} sur ${SISMO.fenetre} jours, par thématique…`);
+  etatSismo(`Enregistrement de ${SISMO.base.length} signa${SISMO.base.length > 1 ? 'ux' : 'l'} sur ${SISMO.fenetre} jours, par thématique…`);
   const DUREE = 3000;
   gramme.lignes.forEach((tr) => {
     const L = tr.getTotalLength();
@@ -1505,7 +1520,7 @@ function bulleActu(s, g) {
   b.replaceChildren(
     el('strong', { text: s.titre_fr }),
     el('span', { text: `${infoTheme(themeDe(s)).libelle}${libNature(natureInnovDe(s)) ? ` · ${libNature(natureInnovDe(s))}` : ''} · ${dateCourte(dateDe(s))}` }),
-    el('span', { text: `Importance et potentiel ${p.valeur}${p.pepite ? ' · pépite' : p.fort ? ' · fort potentiel' : ''}` }),
+    el('span', { text: `Importance et potentiel ${p.valeur}${p.pepite ? ' · avant-garde' : p.fort ? ' · fort potentiel' : ''}` }),
   );
   b.hidden = false;
   const bw = b.offsetWidth, bh = b.offsetHeight;
@@ -1514,7 +1529,7 @@ function bulleActu(s, g) {
   b.style.left = `${Math.max(8, Math.min(left, scene.width - bw - 8))}px`;
   b.style.top = `${top}px`;
 }
-// Au clic sur un pic : pourquoi cette actualité peut avoir un fort impact.
+// Au clic sur un pic : pourquoi ce signal peut avoir un fort impact.
 function detailActu(s) {
   const a = $('#sismo-detail'), p = potentielDe(s), L1 = s.lectures?.l1 || s.lectures?.l2 || {};
   const parts = [`importance ${s.importance}/100`, `nouveauté ${p.nouv.toFixed(1)}/5`, p.libIntens, `transférabilité ${p.transf.toFixed(1)}/5`, `fiabilité ${s.fiabilite}/100`, `${s.echo || 1} source${(s.echo || 1) > 1 ? 's' : ''} sur ce sujet`];
@@ -1522,12 +1537,12 @@ function detailActu(s) {
     el('button', { type: 'button', class: 'bouton-icone sismo-detail-fermer', title: 'Fermer', onclick: (e) => { e.stopPropagation(); a.hidden = true; } }, [icone('M6 6l12 12M18 6L6 18', 'i-croix'), el('span', { class: 'lecteur', text: 'Fermer' })]),
     el('p', { class: 'sismo-detail-champ', text: [infoTheme(themeDe(s)).libelle, libNature(natureInnovDe(s)), dateFr(dateDe(s))].filter(Boolean).join(' · ') }),
     el('h3', { text: s.titre_fr }),
-    el('p', { class: `sismo-potentiel${p.fort ? ' fort' : ''}`, text: `Importance et potentiel d'innovation ${p.valeur}/100${p.pepite ? ' · pépite' : p.fort ? ' · fort potentiel' : ''}` }),
-    p.pepite ? el('p', { class: 'encadre pepite' }, [el('strong', { text: 'Pourquoi c\'est une pépite : ' }), p.angle]) : null,
-    el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: p.fort ? 'Pourquoi un fort potentiel' : 'Ce qu\'apporte cette actualité' }), s.verdict_raison || s.affirmation || s.resume_fr]),
+    el('p', { class: `sismo-potentiel${p.fort ? ' fort' : ''}`, text: `Importance et potentiel d'innovation ${p.valeur}/100${p.pepite ? ' · avant-garde' : p.fort ? ' · fort potentiel' : ''}` }),
+    p.pepite ? el('p', { class: 'encadre pepite' }, [el('strong', { text: 'Pourquoi c\'est d\'avant-garde : ' }), p.angle]) : null,
+    el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: p.fort ? 'Pourquoi un fort potentiel' : 'Ce qu\'apporte ce signal' }), s.verdict_raison || s.affirmation || s.resume_fr]),
     L1.raison_importance ? el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: 'Ce qui fait son importance' }), L1.raison_importance]) : null,
     el('ul', { class: 'sismo-parts' }, parts.map((t) => el('li', { text: t }))),
-    el('button', { type: 'button', class: 'bouton-jaune', text: 'Ouvrir l\'actualité', onclick: (e) => { e.stopPropagation(); fermerSismographe(); ouvrirSignal(s.id); } }),
+    el('button', { type: 'button', class: 'bouton-jaune', text: 'Ouvrir le signal', onclick: (e) => { e.stopPropagation(); fermerSismographe(); ouvrirSignal(s.id); } }),
   );
   a.hidden = false;
   a.querySelector('h3').tabIndex = -1;
@@ -1544,7 +1559,7 @@ function listePremices(d, animer) {
       el('span', { class: 'premice-rang', 'aria-hidden': 'true', text: String(x.rangPremice) }),
       el('span', { class: 'premice-corps' }, [
         el('strong', { class: 'premice-nom', text: x.libelle }),
-        el('span', { class: 'premice-meta', text: `${infoTheme(x.champ).libelle || ''} · ${x.signaux.length} actualité${x.signaux.length > 1 ? 's' : ''} · ${x.origines} source${x.origines > 1 ? 's' : ''}` }),
+        el('span', { class: 'premice-meta', text: `${infoTheme(x.champ).libelle || ''} · ${x.signaux.length} signa${x.signaux.length > 1 ? 'ux' : 'l'} · ${x.origines} source${x.origines > 1 ? 's' : ''}` }),
         el('span', { class: 'premice-jauge' }, [el('span', { class: 'premice-piste', 'aria-hidden': 'true' }, [barre]), el('span', { class: 'premice-score', text: `Potentiel du sujet ${x.potentiel}/100, ${x.niveau}` })]),
         el('span', { class: 'premice-trajet', text: x.trajectoire }),
         p?.annonce ? el('span', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: `Ce que cela pourrait annoncer${p.horizon && p.horizon !== 'incertain' ? ` · horizon ${p.horizon}` : ''}` }), p.annonce]) : null,
@@ -1567,7 +1582,7 @@ function bulleSismo(x, g) {
   const b = $('#sismo-bulle'), scene = $('#sismo-scene').getBoundingClientRect(), r = g.querySelector('.sismo-coeur').getBoundingClientRect();
   b.replaceChildren(
     el('strong', { text: x.rangPremice ? `${x.rangPremice}. ${x.libelle}` : x.libelle }),
-    el('span', { text: `${x.signaux.length} actualité${x.signaux.length > 1 ? 's' : ''} · ${x.origines} source${x.origines > 1 ? 's' : ''} · importance moyenne ${x.imp} · potentiel ${x.potentiel}` }),
+    el('span', { text: `${x.signaux.length} signa${x.signaux.length > 1 ? 'ux' : 'l'} · ${x.origines} source${x.origines > 1 ? 's' : ''} · importance moyenne ${x.imp} · potentiel ${x.potentiel}` }),
     el('span', { text: [infoTheme(x.champ).libelle, libStatut(x.statut), x.nouveau ? 'nouveau aujourd\'hui' : ''].filter(Boolean).join(' · ') }),
   );
   b.hidden = false;
@@ -1583,7 +1598,7 @@ function detailSismo(x) {
     el('button', { type: 'button', class: 'bouton-icone sismo-detail-fermer', title: 'Fermer', onclick: (e) => { e.stopPropagation(); a.hidden = true; } }, [icone('M6 6l12 12M18 6L6 18', 'i-croix'), el('span', { class: 'lecteur', text: 'Fermer' })]),
     el('p', { class: 'sismo-detail-champ', text: [infoTheme(x.champ).libelle, libStatut(x.statut), x.rangPremice ? `prémice n° ${x.rangPremice}` : ''].filter(Boolean).join(' · ') }),
     el('h3', { text: x.libelle }),
-    el('p', { class: 'note', text: `${x.signaux.length} actualité${x.signaux.length > 1 ? 's' : ''}, ${x.origines} source${x.origines > 1 ? 's' : ''} indépendante${x.origines > 1 ? 's' : ''}, importance moyenne ${x.imp}, potentiel ${x.potentiel}/100.` }),
+    el('p', { class: 'note', text: `${x.signaux.length} signa${x.signaux.length > 1 ? 'ux' : 'l'}, ${x.origines} source${x.origines > 1 ? 's' : ''} indépendante${x.origines > 1 ? 's' : ''}, importance moyenne ${x.imp}, potentiel ${x.potentiel}/100.` }),
     el('p', { class: 'premice-trajet', text: x.trajectoire }),
     p?.annonce ? el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: `Ce que cela pourrait annoncer (lecture de Claude)${p.horizon ? ` · horizon ${p.horizon}` : ''}` }), p.annonce]) : null,
     p?.confirmation ? el('p', { class: 'premice-annonce' }, [el('span', { class: 'premice-lib', text: 'À guetter pour confirmer' }), p.confirmation]) : null,
@@ -1601,39 +1616,47 @@ async function chargerPremices() {
     SISMO.premices = r.ok ? await r.json() : {};
   } catch { SISMO.premices = {}; }
 }
-const heureCourte = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
-// 1. Annonce : la sismographie portera sur les filtres de la personne.
+// Ouverture : la sismographie porte directement sur les filtres de la personne (rappelés dans l'en-tête, avec
+// « Modifier les filtres »). Rouvert avec les mêmes filtres, le sismographe montre le même résultat, sans rejouer.
 function lancerSismographe() {
   if (!etat.signaux.length) return;
   fermerTiroir({ rendreFocus: false });
   SISMO.retour = document.activeElement;
-  arreterSismo();
-  SISMO.base = filtrer();
-  const filtres = libellesFiltres(), n = SISMO.base.length;
-  const nbSujets = new Set(SISMO.base.map((s) => s.sujet_id || s.sujet_cle || s.id)).size;
-  $('#sismo-sous-titre').textContent = filtres.length ? `Sur vos filtres · ${n} actualité${n > 1 ? 's' : ''}` : `Sur l'ensemble de la veille · ${n} actualité${n > 1 ? 's' : ''}`;
-  $('#sismo-accueil-titre').textContent = filtres.length ? 'La sismographie va démarrer sur vos filtres' : 'La sismographie va démarrer sur toute la veille';
-  $('#sismo-filtres').replaceChildren(...(filtres.length ? filtres : ['Aucun filtre : toutes les actualités des 30 derniers jours']).map((t) => el('li', { text: t })));
-  const assez = nbSujets >= 2;
-  $('#sismo-perimetre').textContent = assez
-    ? `${n} actualité${n > 1 ? 's' : ''} et ${nbSujets} sujets seront enregistrés.`
-    : `Trop peu de matière avec ces filtres (${n} actualité${n > 1 ? 's' : ''}, ${nbSujets} sujet). Élargissez-les pour que la sismographie compare des sujets.`;
-  $('#sismo-demarrer').disabled = !assez;
-  $('#sismo-accueil').hidden = false;
-  $('#sismo-resultat').hidden = true;
-  $('#sismo-legende').hidden = true;
-  $('#sismo-vues').hidden = true;
+  const base = filtrer();
+  const cle = JSON.stringify([libellesFiltres(), base.map((s) => s.id)]);
+  const meme = SISMO.cle === cle && !$('#sismo-resultat').hidden;
   const o = $('#sismographe'), bouton = $('#lancer-sismographe');
   o.hidden = false;
   bouton.setAttribute('aria-expanded', 'true');
   document.body.classList.add('sismo-ouvert');
-  chargerPremices();
   // Comme les autres panneaux : il sort de son bouton, dans sa couleur, et y rentre à la fermeture.
   const jeton = (o._jeton = (o._jeton || 0) + 1);
   o.classList.add('en-morph');
-  morph(formeLanguette(bouton, 'gauche'), formeSismo(o)).then(() => { if (o._jeton === jeton) o.classList.remove('en-morph'); });
-  (assez ? $('#sismo-demarrer') : $('#sismo-modifier')).focus({ preventScroll: true });
+  const sortie = morph(formeLanguette(bouton, 'gauche'), formeSismo(o)).then(() => { if (o._jeton === jeton) o.classList.remove('en-morph'); });
+  if (meme) {
+    requestAnimationFrame(() => tracerSismo({ animer: false }));
+    $('#sismo-titre').focus({ preventScroll: true });
+    return;
+  }
+  arreterSismo();
+  SISMO.base = base;
+  SISMO.cle = cle;
+  const n = base.length, nbSujets = new Set(base.map((s) => s.sujet_id || s.sujet_cle || s.id)).size;
+  if (nbSujets < 2) {
+    SISMO.cle = null;
+    $('#sismo-sous-titre').textContent = `${n} signa${n > 1 ? 'ux' : 'l'} avec vos filtres`;
+    $('#sismo-perimetre').textContent = `Trop peu de matière avec ces filtres (${n} signa${n > 1 ? 'ux' : 'l'}, ${nbSujets} sujet). Élargissez-les pour que la sismographie compare des sujets.`;
+    $('#sismo-accueil').hidden = false;
+    $('#sismo-resultat').hidden = true;
+    $('#sismo-legende').hidden = true;
+    $('#sismo-vues').hidden = true;
+    $('#sismo-modifier').focus({ preventScroll: true });
+    return;
+  }
+  $('#sismo-accueil').hidden = true;
+  $('#sismo-resultat').hidden = true;
+  sortie.then(() => { if (o._jeton === jeton) demarrerSismographie(); });
 }
 const formeSismo = (o) => ({ rect: o.getBoundingClientRect(), rayon: estTelephone() ? '24px 24px 0 0' : '0 28px 8px 0', fond: '#FBFAF6', tete: o.querySelector('.sismo-tete').offsetHeight, teinte: '#FBFAF6' });
 const sismoOuvert = () => !$('#sismographe').hidden;
@@ -1641,7 +1664,10 @@ const sismoOuvert = () => !$('#sismographe').hidden;
 async function demarrerSismographie() {
   await chargerPremices();
   const filtres = libellesFiltres(), n = SISMO.base.length;
-  $('#sismo-sous-titre').textContent = `Sismographie du ${dateFr(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10))} à ${heureCourte()} · ${n} actualité${n > 1 ? 's' : ''} · ${filtres.length ? `filtres : ${filtres.join(', ')}` : 'toute la veille'} · données du ${dateFr(etat.info.date)}`;
+  $('#sismo-sous-titre').replaceChildren(
+    `${n} signa${n > 1 ? 'ux' : 'l'} · ${filtres.length ? `vos filtres : ${filtres.join(', ')}` : 'toute la veille, 30 derniers jours'} · `,
+    el('button', { type: 'button', class: 'bouton-lien', text: 'Modifier les filtres', onclick: (e) => { e.stopPropagation(); fermerSismographe({ rendreFocus: false }); ouvrirTiroir('filtres'); } }),
+  );
   $('#sismo-accueil').hidden = true;
   $('#sismo-resultat').hidden = false;
   $('#sismo-legende').hidden = false;
@@ -1666,7 +1692,6 @@ function fermerSismographe({ rendreFocus = true } = {}) {
 function initSismographe() {
   const o = $('#sismographe');
   $('#sismo-fermer').addEventListener('click', fermerSismographe);
-  $('#sismo-demarrer').addEventListener('click', demarrerSismographie);
   $('#sismo-modifier').addEventListener('click', () => { fermerSismographe({ rendreFocus: false }); ouvrirTiroir('filtres'); });
   $$('#sismo-vues button').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); SISMO.vue = b.dataset.vue; tracerSismo({ animer: false }); }));
   o.addEventListener('click', (e) => { e.stopPropagation(); if (!e.target.closest('.sismo-epi, .sismo-actu, .sismo-detail, .premice')) $('#sismo-detail').hidden = true; });
@@ -1693,7 +1718,7 @@ function initApercu() {
     bulle.replaceChildren(...[
       el('p', { class: 'apercu-titre', text: s.titre_fr }),
       el('p', { text: s.resume_fr || s.affirmation || '' }),
-      p.pepite ? el('p', { class: 'apercu-pepite' }, [el('strong', { text: 'Pépite : ' }), p.angle]) : null,
+      p.pepite ? el('p', { class: 'apercu-pepite' }, [el('strong', { text: 'Avant-garde : ' }), p.angle]) : null,
       el('p', { class: 'apercu-meta', text: [s.origine?.source_nom, dateDe(s) ? dateFr(dateDe(s)) : null].filter(Boolean).join(' · ') }),
     ].filter(Boolean));
     bulle.hidden = false;
@@ -1735,7 +1760,7 @@ function majDefil() {
   vus.sort();
   const deb = $('#axe-debut'), fin = $('#axe-fin');
   if (!deb || !fin) return;
-  if (etat.tri !== 'date') { deb.textContent = 'Plus important'; fin.textContent = 'Moins important'; return; }
+  if (etat.tri !== 'date') { deb.textContent = 'Plus innovant'; fin.textContent = 'Moins innovant'; return; }
   deb.textContent = vus.length ? (x0 < 4 ? `Plus récent · ${court(vus.at(-1))}` : court(vus.at(-1))) : 'Plus récent';
   fin.textContent = vus.length ? (x1 >= total - 4 ? `${court(vus[0])} · Plus ancien` : court(vus[0])) : 'Plus ancien';
 }

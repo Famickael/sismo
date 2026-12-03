@@ -1020,3 +1020,12 @@ body.sismo-ouvert .visite-offre { display: none; }
 .sans-animation .sismo-bouton::before, .sans-animation .sismo-bouton::after { animation: none; }
 @media (prefers-reduced-motion: reduce) { .sismo-bouton::before, .sismo-bouton::after { animation: none; } }
 @media (max-width: 640px) { .sismo-tete > div:first-child { flex-basis: calc(100% - 4.5rem); } .sismo-tete > .sismo-fermer { order: 2; } }
+
+/* v14 : sous-titre du sismographe avec lien vers les filtres ; les signaux réduits restent visibles sous le panneau. */
+.bouton-lien { padding: 0; border: 0; background: none; color: var(--marine); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.bouton-lien:focus-visible { outline: 2px solid var(--marine); outline-offset: 2px; border-radius: 3px; }
+body.avec-dock .sismographe { bottom: 84px; }
+@media (max-width: 640px) { body.avec-dock .sismographe { bottom: calc(124px + env(safe-area-inset-bottom)); } }
+/* Légende de la taille (v14) : trois carrés du plus petit au plus grand = notoriété. */
+svg.leg-taille { width: 30px; height: 14px; border: 0; border-radius: 0; fill: none; stroke: var(--marine); stroke-width: 1.6; }
+svg.leg-taille rect:last-child { fill: color-mix(in srgb, var(--marine) 14%, transparent); }
