@@ -263,18 +263,20 @@ function carreau(s) {
   const lth = infoTheme(th).libelle, lna = libNature(na);
   const b = el('button', {
     type: 'button', class: `carreau${pot.pepite ? ' pepite' : pot.fort ? ' fort' : ''}`, 'data-id': s.id,
-    'aria-label': `${s.titre_fr}. ${lth}${lna ? `, ${lna}` : ''}. Importance ${s.importance}, fiabilité ${s.fiabilite}, potentiel d'innovation ${pot.valeur}.${pot.pepite ? ' Pépite.' : pot.fort ? ' Fort potentiel.' : ''}`,
+    'aria-label': `${s.titre_fr}. ${lth}${lna ? `, ${lna}` : ''}. Importance ${s.importance}, fiabilité ${s.fiabilite}, potentiel d'innovation ${pot.valeur}, ${lieesDe(s).length} actualité(s) en lien, écho ${s.echo || 1}.${pot.pepite ? ' Pépite.' : pot.fort ? ' Fort potentiel.' : ''}`,
   }, [
     el('span', { class: 'c-haut', 'aria-hidden': 'true' }, [
       etiquette('c-champ c-theme', 'theme', th, lth),
       lna ? etiquette('puce-natinnov', 'natinnov', na, lna) : null,
-      pot.pepite ? etiquette('c-pepite', 'pepites', '', 'Pépite') : pot.fort ? etiquette('c-fort', 'fort', '', 'Fort potentiel') : null,
+      pot.fort && !pot.pepite ? etiquette('c-fort', 'fort', '', 'Fort potentiel') : null,
     ]),
     el('span', { class: 'c-titre', 'aria-hidden': 'true', text: s.titre_fr }),
     el('span', { class: 'c-resume', 'aria-hidden': 'true', text: s.resume_fr }),
     el('span', { class: 'c-bas', 'aria-hidden': 'true' }, [
       el('span', { class: 'c-source', text: [s.origine.source_nom, s.pays].filter(Boolean).join(' · ') }),
       jauge(s.fiabilite),
+      lieesDe(s).length ? el('span', { class: 'c-nb', title: `${lieesDe(s).length} actualité${lieesDe(s).length > 1 ? 's' : ''} en lien` }, [icone(PILE, 'i-pile'), el('span', { text: String(lieesDe(s).length) })]) : null,
+      el('span', { class: 'c-echo', title: `Écho : ${s.echo || 1} source${(s.echo || 1) > 1 ? 's' : ''} indépendante${(s.echo || 1) > 1 ? 's' : ''} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(s.echo || 1) })]),
     ]),
   ]);
   b.style.setProperty('--teinte', c.teinte);
@@ -290,6 +292,7 @@ function carreau(s) {
   return b;
 }
 
+const PILE = 'M4 8h16M6 12h12M8 16h8';
 const PUNAISE = 'M9 3h6l-1 6 4 4H6l4-4zM12 13v8';
 // Case de la mosaïque : le carreau et son épingle « à lire plus tard », qui le range à droite sans l'ouvrir.
 function caseCarreau(s) {
@@ -742,6 +745,16 @@ function explicationPotentiel(s) {
   ]);
 }
 
+// Actualités en lien : même sujet d'abord, puis même thématique et même nature d'innovation (hors contexte).
+function lieesDe(s) {
+  if (s._liees) return s._liees;
+  const th = themeDe(s), na = natureInnovDe(s);
+  const autres = etat.signaux.filter((x) => x.id !== s.id && (x.nature || 'innovation') !== 'contexte');
+  const meme = autres.filter((x) => x.sujet_id && x.sujet_id === s.sujet_id);
+  const proches = na ? autres.filter((x) => !meme.includes(x) && themeDe(x) === th && natureInnovDe(x) === na) : [];
+  return (s._liees = [...meme, ...proches.sort((a, b) => b.importance - a.importance)]);
+}
+
 // Éléments de contexte qui donnent de la profondeur : même sujet d'abord, puis même thématique.
 function contextesDe(s) {
   if ((s.nature || 'innovation') === 'contexte') return [];
@@ -792,6 +805,13 @@ function remplirDetail(corps, s) {
       el('p', { class: 'note', text: 'Des éléments de contexte de la veille qui éclairent cette actualité.' }),
       el('ul', { class: 'meme-sujet' }, ctx.map((x) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [`${x.titre_fr} `, el('span', { class: 'note', text: `· ${x.origine.source_nom}` })])]))),
     ]) : null,
+    lieesDe(s).length ? el('div', { class: 'd-section' }, [
+      el('h3', { text: `En lien (${lieesDe(s).length})` }),
+      el('p', { class: 'note', text: 'Même sujet, puis même thématique et même nature d\'innovation.' }),
+      el('ul', { class: 'meme-sujet' }, lieesDe(s).slice(0, 8).map((x) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [
+        x.sujet_id === s.sujet_id ? el('span', { class: 'lien-sujet', text: 'Même sujet · ' }) : null, `${x.titre_fr} `, el('span', { class: 'note', text: `· ${x.origine.source_nom}` }),
+      ])]))),
+    ]) : null,
   );
 
   // 2. En savoir plus sur la lecture : notes, double lecture, classement, historique.
@@ -818,7 +838,6 @@ function remplirDetail(corps, s) {
   for (const c of s.champ) dims.append(el('span', { class: 'etiquette-dim', text: `Champ : ${t.champ?.[c]?.libelle || c}` }));
   for (const d of s.domaine) dims.append(el('span', { class: 'etiquette-dim', text: `Domaine : ${t.domaine?.[d] || d}` }));
   for (const d of s.objet) dims.append(el('span', { class: 'etiquette-dim', text: `Objet : ${t.objet?.[d] || d}` }));
-  const autres = etat.signaux.filter((x) => x.sujet_id === s.sujet_id && x.id !== s.id).slice(0, 8);
   const hist = el('ol', { class: 'historique' }, (s.historique || []).map((h) => el('li', {}, [el('time', { datetime: h.date, text: dateCourte(h.date) }), h.detail])));
   ajouter(plus,
     (s.divergences || []).length ? el('p', { class: 'puce-div', text: `≠ Lectures divergentes (${s.divergences.map((d) => LIB_DIV[d] || d).join(', ')})` }) : null,
@@ -832,10 +851,6 @@ function remplirDetail(corps, s) {
     el('div', { class: 'd-section' }, [el('h3', { text: 'Double lecture' }), table, raisons]),
     el('div', { class: 'd-section' }, [el('h3', { text: 'Classement' }), dims,
       el('p', { class: 'note', text: `Thématique : ${infoTheme(themeDe(s)).libelle} · nature de l'innovation : ${libNature(natureInnovDe(s)) || '–'} · sujet : ${s.sujet_libelle}${axe ? ` · sujet repris (${axe.statut === 'etabli' ? 'durablement' : 'plusieurs sources'})` : ''}` })]),
-    autres.length ? el('div', { class: 'd-section' }, [
-      el('h3', { text: `Même sujet (${autres.length})` }),
-      el('ul', { class: 'meme-sujet' }, autres.map((x) => el('li', {}, [el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); ouvrirSignal(x.id); } }, [`${x.titre_fr} `, el('span', { class: 'note', text: `· ${x.origine.source_nom}` })])]))),
-    ]) : null,
     el('div', { class: 'd-section' }, [el('h3', { text: 'Historique' }), hist]),
   );
   corps.append(plus);

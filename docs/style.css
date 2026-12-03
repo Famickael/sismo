@@ -927,3 +927,7 @@ body.sismo-ouvert .visite-offre { display: none; }
 @media (max-width: 640px) { .sismo-vues button { padding: .3rem .55rem; font-size: .72rem; } }
 .sismo-tete > .sismo-vues { flex: 0 0 auto; }
 @media (max-width: 640px) { .sismo-tete { flex-wrap: wrap; } .sismo-tete > div:first-child { flex: 1 1 calc(100% - 3rem); } .sismo-tete > .sismo-vues { order: 3; margin: 0; } }
+.c-nb { display: inline-flex; align-items: center; gap: .2rem; color: var(--marine); font-weight: 700; white-space: nowrap; flex: 0 0 auto; }
+.i-pile { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.carreau.t-s .c-nb, .carreau.t-s .c-echo { display: none; }
+.lien-sujet { font-weight: 700; color: var(--marine); }
