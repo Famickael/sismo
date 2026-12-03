@@ -905,3 +905,9 @@ body.sismo-ouvert .visite-offre { display: none; }
 .actualite-corps { padding: 0 .9rem .9rem; border-top: 1px solid var(--trait, #E1E3EE); }
 .actualite-corps:empty { display: none; }
 .actualite-corps > :first-child { margin-top: .8rem; }
+.c-tendance { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .68rem; font-weight: 700; white-space: nowrap; background: var(--rose); color: #fff; }
+.c-tendance.surveille { background: #FFE3EA; color: #A3002F; }
+.carreau.t-s .c-tendance, .carreau.t-xs .c-tendance { display: none; }
+.statut-sujet { border-left: 4px solid var(--rose); background: #FFF5F7; border-radius: 0 10px 10px 0; padding: .6rem .8rem; margin: .8rem 0; }
+.statut-sujet h3 { margin: 0 0 .3rem; font-size: .95rem; }
+.statut-sujet .mesures { margin: .5rem 0; }
