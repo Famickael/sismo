@@ -3,166 +3,117 @@
  "fenetre_jours": 30,
  "modele": "claude-sonnet-5-5",
  "syntheses": {
-  "travail_changement": {
-   "titre": "Prévention déplacée vers l'organisation du travail",
-   "resume": "Les signaux de cette thématique apportent surtout des connaissances, peu de pratiques nouvelles. Ils convergent sur un point : les difficultés au travail tiennent aux conditions et à l'organisation plus qu'aux individus. Les propositions sur l'IA et le dialogue professionnel sont des cadres encore peu testés.",
+  "accompagnement-emploi": {
+   "titre": "Jeunes, reconversion, insertion : des constats, peu d'innovation",
+   "resume": "Les signaux apportent surtout des connaissances. Elles montrent des jeunes très attachés au travail, dont un tiers veut se réorienter. Elles invitent aussi à lire avec prudence les indicateurs d'insertion des CFA. Une seule piste relève de l'innovation : le chaînage de données administratives pour évaluer les programmes.",
    "points": [
     {
-     "idee": "Connaissance nouvelle : la prévention des atteintes psychologiques passe des consignes et des stratégies individuelles vers l'organisation du travail, le leadership et la culture, avec plus de conseil et de formation. Cette revue de 22 juridictions canadiennes et australiennes décrit des textes, pas des effets.",
+     "idee": "Connaissance nouvelle : les jeunes ont de fortes attentes envers le travail et un tiers souhaite se réorienter, à cause de conditions dégradées et d'un système éducatif rigide. Les pauses dans les études ou l'emploi deviendraient une étape ordinaire de la jeunesse, mais cette lecture, plus fragile, vient d'enquêtes qualitatives.",
      "nature": "connaissance",
      "signaux": [
-      "9efdfbe5ed50eeb0"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : l'usure professionnelle tient surtout aux conditions de travail et appelle des réponses collectives. Les jeunes ont de fortes attentes envers le travail, et un tiers souhaite se réorienter à cause de conditions dégradées. Un leadership participatif est lié à moins d'incertitude chez des conseillers en emploi.",
-     "nature": "connaissance",
-     "signaux": [
-      "8fbaaaf118a7c263",
-      "225e7f2d4bed6911",
-      "676dab0d142e2deb",
-      "5fc106192d06fd27"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : près de la moitié des travailleurs handicapés cachent l'effet de leur état sur le travail, même après l'avoir déclaré. Cela dépend de la culture perçue et de la stabilité du contrat. Un règlement sur la déconnexion agit de façon inégale selon la force du dialogue social, avec une fiabilité limitée (associations seulement).",
-     "nature": "connaissance",
-     "signaux": [
-      "12278c788be03843",
-      "223d29d14841ae7d"
-     ]
-    },
-    {
-     "idee": "Innovation possible : organiser méthodiquement le dialogue professionnel sur la qualité du travail, ou intégrer la santé-sécurité aux sept étapes de vie d'une IA. Ces deux cadres seraient à instruire : résumé sans résultats pour le premier, cadre préliminaire non testé et peu fiable pour le second.",
-     "nature": "innovation",
-     "signaux": [
-      "ab836bcb4719bb01",
-      "6cf7806ab73983fc"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : l'assistant de codage Copilot réduit de 29 % l'embauche technique, surtout de profils juniors centrés sur le code, dans une étude causale sur des multinationales. Cela interroge l'accès des débutants à l'emploi.",
-     "nature": "connaissance",
-     "signaux": [
-      "8aa7485a22aefc1c"
-     ]
-    }
-   ],
-   "limites": "Ces signaux ne permettent pas de dire si ces approches changent concrètement les pratiques dans les très petites entreprises, la plupart portant sur des collectivités, des services publics ou de grandes organisations.",
-   "nb_signaux": 15
-  },
-  "accompagnement": {
-   "titre": "Accompagnement : freins mieux connus, peu d'outils éprouvés",
-   "resume": "Cette thématique apporte surtout des connaissances sur les freins à la formation, à la reconversion et à l'insertion. Les innovations de méthode sont rares et non évaluées. Il faut retenir quelques repères utiles pour concevoir des parcours : l'âge, la classe, le diplôme, la certification et l'esprit critique.",
-   "points": [
-    {
-     "idee": "Connaissance nouvelle : l'âge, la classe sociale et le diplôme freinent la formation des adultes, et « se sentir trop âgé » est le premier obstacle. Un tiers des jeunes actifs veulent se réorienter, et les pauses dans les parcours seraient devenues une étape de la jeunesse, inégalement valorisée (preuve plus faible pour ce dernier point).",
-     "nature": "connaissance",
-     "signaux": [
-      "07ca46c9c93afe76",
       "225e7f2d4bed6911",
       "29f1fafe19cdf8e6"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : une revue de preuves de l'OCDE classe les caractéristiques efficaces des programmes locaux de reconversion selon la solidité des preuves. Elle sert de base pour concevoir des dispositifs.",
+     "idee": "Connaissance nouvelle : les écarts d'insertion entre CFA tiennent surtout à des différences structurelles entre établissements. Chez les entrants en CAP, les apprentis s'insèrent plus souvent en emploi que les autres, les anciens de Segpa moins.",
+     "nature": "connaissance",
+     "signaux": [
+      "4acb473d53e6691c",
+      "56ef711b2b04ae6e"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : une revue de preuves de programmes locaux de reconversion dans l'OCDE classe les caractéristiques efficaces selon la solidité des preuves. Elle sert de repère pour concevoir un dispositif local.",
      "nature": "connaissance",
      "signaux": [
       "e30beb2931e93bbd"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : chez des adultes peu lettrés, les compétences de prompt sont intuitives mais l'esprit critique est faible. L'appui des formateurs devrait porter sur la vérification plus que sur la technique.",
+     "idee": "Connaissance nouvelle : au Canada, 10 % au plus des immigrants économiques visant un métier qualifié obtiennent une certification en quatre ans. Choisir un métier en tension n'y change rien, ce qui appelle un accompagnement actif vers la certification.",
+     "nature": "connaissance",
+     "signaux": [
+      "22c8f3b4e9862ccc"
+     ]
+    },
+    {
+     "idee": "Innovation (amélioration d'une approche existante) : lier des données administratives permet de voir qui les programmes touchent et d'évaluer leurs effets si un groupe de comparaison crédible existe. Les pilotes ne donnent pas de résultats chiffrés dans l'extrait.",
+     "nature": "innovation",
+     "signaux": [
+      "6a95ee40773d63d1"
+     ]
+    }
+   ],
+   "limites": "Ces signaux viennent de contextes variés, dont le Canada et le Royaume-Uni, et ne disent pas ce qui marche auprès des actifs des TPE.",
+   "nb_signaux": 10,
+   "libelle": "Accompagnement vers l'emploi"
+  },
+  "sante-conditions-travail": {
+   "titre": "La prévention se déplace vers l'organisation du travail",
+   "resume": "La prévention des atteintes psychologiques se centre de plus en plus sur l'organisation du travail et moins sur les stratégies individuelles. Les innovations sont des outils de mesure et de diffusion, peu évalués sur leurs effets. Le reste relève de connaissances sur le vécu au travail.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : une revue de 22 juridictions canadiennes et australiennes observe un passage des consignes prescriptives vers la préparation organisationnelle, avec plus de conseil et de formation. La preuve est une cartographie documentaire.",
+     "nature": "connaissance",
+     "signaux": [
+      "9efdfbe5ed50eeb0"
+     ]
+    },
+    {
+     "idee": "Innovation : un questionnaire de 20 items mesure le risque de lésion de stress professionnel, avec une performance proche de deux outils courants, y compris à 12 mois. Il est plus court, donc plus simple à utiliser pour un employeur.",
+     "nature": "innovation",
+     "signaux": [
+      "93363773f84b7dd7"
+     ]
+    },
+    {
+     "idee": "Innovation : un forum de l'IWH viserait les dirigeants de très petites entreprises pour leur transmettre des connaissances de prévention. Son effet n'est pas évalué et la preuve est faible, donc il reste à suivre.",
+     "nature": "innovation",
+     "signaux": [
+      "5ba5e39b7edee971"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : près de la moitié des travailleurs handicapés cachent l'effet de leur état de santé sur le travail, selon la culture perçue et la stabilité du contrat. Des référents handicap visibles et du temps dégagé favorisent la déclaration dans une université étudiée.",
+     "nature": "connaissance",
+     "signaux": [
+      "12278c788be03843",
+      "ce975d6babf9f032"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : chez les professionnels de la petite enfance, l'usure vient surtout des conditions de travail, ce qui appelle des réponses collectives. L'échantillon n'est pas représentatif.",
+     "nature": "connaissance",
+     "signaux": [
+      "8fbaaaf118a7c263"
+     ]
+    }
+   ],
+   "limites": "Ces signaux concernent surtout le Canada et des secteurs publics ou de premiers répondants, et ne permettent pas de conclure pour les TPE et l'artisanat.",
+   "nb_signaux": 14,
+   "libelle": "Santé et conditions de travail"
+  },
+  "ia-competences-numeriques": {
+   "titre": "Former à l'IA : cadres proposés, preuves encore minces",
+   "resume": "Les innovations sont des cadres de compétences et d'évaluation, surtout conceptuels et non testés. Les connaissances montrent que l'esprit critique pèse plus que la technique du prompt et que l'IA peut réduire l'embauche de juniors. Rien n'est encore établi pour les petites entreprises.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : des adultes peu lettrés en Allemagne formulent intuitivement des prompts corrects avec ChatGPT, mais manquent d'esprit critique. Les formateurs auraient intérêt à travailler cet esprit critique plus que la technique.",
      "nature": "connaissance",
      "signaux": [
       "a2ae9fd6e57a9762"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : peu d'immigrants visant un métier qualifié obtiennent une certification (10 % au plus), même en métier en tension. Les travailleurs handicapés ou neurodivergents rencontrent des freins liés à la culture de travail et à la divulgation. L'accompagnement actif et la cohérence entre école et entreprise comptent.",
-     "nature": "connaissance",
-     "signaux": [
-      "22c8f3b4e9862ccc",
-      "db04b5976daa5c55",
-      "12278c788be03843"
-     ]
-    },
-    {
-     "idee": "Innovation à instruire : le chaînage de données administratives pour évaluer les programmes d'insertion, et un guide de mise en œuvre de soutien au stress post-traumatique. Ni l'un ni l'autre ne montre de résultats, et le premier existe déjà. Une approche par les capabilités propose aussi d'évaluer la réussite au-delà du diplôme, mais elle reste conceptuelle et au conditionnel.",
+     "idee": "Innovation à instruire : un cadre à trois niveaux (littératie, innovation, conception) est proposé pour les PME canadiennes. Son usage et ses effets ne sont pas montrés.",
      "nature": "innovation",
      "signaux": [
-      "6a95ee40773d63d1",
-      "ae4fd3f3072dd976",
-      "0e5236b1b6b379ee"
-     ]
-    }
-   ],
-   "limites": "Ces signaux viennent surtout du Canada, du Royaume-Uni et d'Allemagne, et ne disent pas quels outils d'accompagnement fonctionnent auprès des dirigeants de très petites entreprises.",
-   "nb_signaux": 15
-  },
-  "emploi_insertion": {
-   "titre": "Insertion : indicateurs à lire avec prudence",
-   "resume": "Il n'y a presque rien d'innovant dans cette thématique. Les signaux sont des connaissances sur l'insertion, les inégalités d'accès à la formation et les besoins de compétences. Le point le plus utile est la mise en garde sur les indicateurs de performance des CFA.",
-   "points": [
-    {
-     "idee": "Connaissance nouvelle : les écarts d'insertion entre CFA tiennent surtout à des différences structurelles entre établissements, pas à la poursuite d'études. Les indicateurs de comparaison sont à manier avec prudence.",
-     "nature": "connaissance",
-     "signaux": [
-      "4acb473d53e6691c"
+      "5f1bab6ca1586cd3"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : sur 146 000 entrants en CAP en 2021, 54 % poursuivent leurs études et 43 % des autres sont en emploi salarié à six mois, davantage chez les apprentis. Les anciens de Segpa s'insèrent moins.",
-     "nature": "connaissance",
-     "signaux": [
-      "56ef711b2b04ae6e",
-      "225e7f2d4bed6911"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : les ouvriers accèdent inégalement à la formation selon les entreprises, et la formation à distance touche un peu plus d'un tiers des entreprises de moins de 1 000 salariés. Les besoins de compétences vertes sont mal couverts au Royaume-Uni, et les actifs s'y intéressent peu.",
-     "nature": "connaissance",
-     "signaux": [
-      "2deb19b2eae5f65e",
-      "fba96f17750acfb3",
-      "f822d9dca670bf14",
-      "569a583910ec7f5b"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : l'arrivée des plateformes de livraison est associée à une baisse de 4,7 % des infractions, sans preuve d'insertion durable. L'IA réduit l'embauche de juniors, et l'IA explicable ne suffit pas pour les modèles complexes de tri de candidatures.",
-     "nature": "connaissance",
-     "signaux": [
-      "79a9e370298ee62f",
-      "8aa7485a22aefc1c",
-      "6a1fe78ac8fc9569"
-     ]
-    },
-    {
-     "idee": "Innovation à instruire : des patients virtuels par IA en formation linguistique feraient passer l'échec à l'examen B2 de 66,7 % à 25 %. L'échantillon est très petit (25 personnes) et le résultat reste à reproduire.",
-     "nature": "innovation",
-     "signaux": [
-      "9886afc466d00ef9"
-     ]
-    }
-   ],
-   "limites": "Ces signaux, souvent étrangers ou centrés sur de grandes populations, ne permettent pas de conclure sur l'insertion dans les très petites entreprises ni sur des dispositifs nouveaux.",
-   "nb_signaux": 15
-  },
-  "formation_adultes": {
-   "titre": "Formation des adultes : inégalités persistantes, IA à évaluer",
-   "resume": "La participation des adultes à la formation stagne et les inégalités persistent. Les nouveautés pratiques sont des pistes encore peu éprouvées, liées à l'IA et à l'évaluation. Le reste est de la connaissance utile pour cibler les publics.",
-   "points": [
-    {
-     "idee": "Connaissance nouvelle : au Royaume-Uni, 43 % des adultes se forment, contre 40 % en 1996. Les financements publics et employeurs reculent, la formation de loisir et en ligne progresse, et les inégalités de classe, d'âge et de diplôme persistent. Un ciblage des adultes peu diplômés ou âgés reste nécessaire.",
-     "nature": "connaissance",
-     "signaux": [
-      "8339a1ecea41fa5f",
-      "07ca46c9c93afe76"
-     ]
-    },
-    {
-     "idee": "Innovation à instruire : évaluer le processus de production plutôt que la provenance d'un texte, car les détecteurs d'IA sont sensibles à la forme. La proposition est surtout conceptuelle et sa fiabilité est moyenne.",
+     "idee": "Innovation à instruire : pour évaluer, il serait préférable de documenter le processus de production d'un texte plutôt que de chercher sa provenance, car les détecteurs sont sensibles à la forme. La preuve est surtout conceptuelle, avec des essais exploratoires.",
      "nature": "innovation",
      "signaux": [
       "edb4f964a6c45fbd",
@@ -170,37 +121,181 @@
      ]
     },
     {
-     "idee": "Innovation possible : des patients virtuels par IA ajoutés à la formation linguistique réduiraient l'échec à l'examen, mais l'étude est exploratoire et minuscule. Un cadre à trois niveaux de compétences en IA pour les PME serait aussi proposé, sans évaluation visible.",
+     "idee": "Connaissance nouvelle : l'adoption d'un assistant de codage réduit de 29 % l'embauche technique après un an, surtout pour les juniors. Le risque de fermeture des postes d'entrée interroge l'insertion des jeunes.",
+     "nature": "connaissance",
+     "signaux": [
+      "8aa7485a22aefc1c"
+     ]
+    },
+    {
+     "idee": "Innovation : un cadre préliminaire intégrerait la santé-sécurité à sept étapes du cycle de vie d'une IA. Il est conceptuel, non testé et peu fiable à ce stade.",
      "nature": "innovation",
      "signaux": [
-      "9886afc466d00ef9",
-      "5f1bab6ca1586cd3"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : les adultes peu lettrés utilisent ChatGPT de façon intuitive mais avec peu d'esprit critique. Les ouvriers et les petites entreprises accèdent de façon inégale à la formation, et les comparaisons d'insertion des CFA sont trompeuses.",
-     "nature": "connaissance",
-     "signaux": [
-      "a2ae9fd6e57a9762",
-      "2deb19b2eae5f65e",
-      "4acb473d53e6691c",
-      "56ef711b2b04ae6e"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : une revue de l'OCDE classe les caractéristiques efficaces de la reconversion locale. Les compétences vertes manquent, et l'appétence est faible. Une approche de la réussite par les capabilités et une histoire critique de la formation continue invitent à ne pas la mesurer seulement par la certification, avec des preuves plus faibles.",
-     "nature": "connaissance",
-     "signaux": [
-      "e30beb2931e93bbd",
-      "fba96f17750acfb3",
-      "f822d9dca670bf14",
-      "0e5236b1b6b379ee",
-      "569a583910ec7f5b"
+      "6cf7806ab73983fc"
      ]
     }
    ],
-   "limites": "Ces signaux sont majoritairement britanniques ou conceptuels et ne permettent pas de conclure sur l'efficacité de ces approches pour la formation des dirigeants et salariés de très petites entreprises.",
-   "nb_signaux": 15
+   "limites": "Ces signaux ne permettent pas de dire quelles formations à l'IA fonctionnent auprès des actifs des TPE, aucun cadre proposé n'étant évalué.",
+   "nb_signaux": 10,
+   "libelle": "IA et compétences numériques"
+  },
+  "politiques-financement-formation": {
+   "titre": "Formation des adultes : l'accès reste inégal",
+   "resume": "Rien d'innovant dans ces signaux. Ils confirment que la participation des adultes à la formation stagne et que les inégalités d'âge, de classe et de diplôme persistent. Ils éclairent aussi l'accès inégal selon les entreprises et les besoins en compétences vertes.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : au Royaume-Uni, 43 % des adultes se forment, contre 40 % en 1996, alors que les financements publics et employeurs baissent. Se sentir trop âgé est le premier obstacle, et réduire les écarts de classe ajouterait trois millions d'apprenants selon une modélisation.",
+     "nature": "connaissance",
+     "signaux": [
+      "8339a1ecea41fa5f",
+      "07ca46c9c93afe76"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : les ouvriers accèdent inégalement à la formation selon les entreprises, et la formation à distance s'est diffusée dans un peu plus d'un tiers des entreprises de moins de 1 000 salariés. Seuls des résumés sont disponibles.",
+     "nature": "connaissance",
+     "signaux": [
+      "2deb19b2eae5f65e"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : la formation aux métiers verts progresse mais reste insuffisante, et l'appétence des actifs est faible. L'offre et les besoins ne sont pas alignés.",
+     "nature": "connaissance",
+     "signaux": [
+      "f822d9dca670bf14"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : la formation continue a été pensée pour des hommes qualifiés de grandes entreprises, avec une logique d'individualisation et de certification. C'est un point de vue de chercheuse, utile pour repérer les publics oubliés.",
+     "nature": "connaissance",
+     "signaux": [
+      "569a583910ec7f5b"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle, à confirmer : en Allemagne, le lieu de résidence pèserait sur l'accès à l'apprentissage et raccourcir la formation duale pourrait être avantageux. Les résumés sont très courts, sans méthode.",
+     "nature": "connaissance",
+     "signaux": [
+      "9499cb32c11654a4"
+     ]
+    }
+   ],
+   "limites": "Ces signaux viennent surtout du Royaume-Uni et de l'Allemagne et ne renseignent pas sur l'évolution des financements français.",
+   "nb_signaux": 6,
+   "libelle": "Politiques et financement formation"
+  },
+  "organisation-management": {
+   "titre": "Dialogue et management participatif, peu d'innovation prouvée",
+   "resume": "Les innovations repérées sont peu documentées : un dispositif de dialogue sur le travail et des serious games. Les connaissances soutiennent surtout un management participatif et une attention au sens du travail. Il y a peu à retenir de définitif.",
+   "points": [
+    {
+     "idee": "Innovation à instruire : une recherche-intervention de deux ans a organisé le dialogue professionnel entre équipes de terrain et hiérarchie sur le travail bien fait. Le résumé ne donne pas de résultats et la pratique existe déjà en ergonomie.",
+     "nature": "innovation",
+     "signaux": [
+      "ab836bcb4719bb01"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : chez 108 conseillers de Pôle Emploi, seul le leadership participatif est lié à un meilleur fonctionnement psychologique, en réduisant l'incertitude. Le lien est corrélationnel.",
+     "nature": "connaissance",
+     "signaux": [
+      "676dab0d142e2deb"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : un employeur ne pourrait imposer aux salariés de contribuer à l'entraînement d'une IA que sur base contractuelle et sans abus de droit. C'est une analyse juridique du droit japonais.",
+     "nature": "connaissance",
+     "signaux": [
+      "2624fd87ad46f385"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : la gouvernance partagée des Scic pourrait exposer les salariés au surengagement et à la perte de sens. La preuve est faible.",
+     "nature": "connaissance",
+     "signaux": [
+      "b4d61c6090aba21e"
+     ]
+    },
+    {
+     "idee": "Innovation : les serious games associés au design thinking serviraient à expérimenter de nouvelles façons de coopérer. Le texte est conceptuel et la preuve très faible.",
+     "nature": "innovation",
+     "signaux": [
+      "66bf9497e872db40"
+     ]
+    }
+   ],
+   "limites": "Ces signaux concernent des organisations publiques ou de grande taille et ne permettent pas de conclure pour les TPE.",
+   "nb_signaux": 7,
+   "libelle": "Organisation et management"
+  },
+  "marche-emploi-branches": {
+   "titre": "Pénuries vertes et plateformes de livraison : deux repères",
+   "resume": "Aucune innovation dans ces deux signaux, seulement des connaissances. L'un montre un déficit de formation dans les métiers de la décarbonation au Royaume-Uni. L'autre associe l'arrivée des plateformes de livraison en France à une baisse de la délinquance.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : au Royaume-Uni, les secteurs de la décarbonation manquent de formations, avec plus de 43 000 techniciens de véhicules électriques manquants projetés en 2035. Les qualifications d'installation de bornes ont baissé de 61 % depuis 2021/22.",
+     "nature": "connaissance",
+     "signaux": [
+      "fba96f17750acfb3"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : l'implantation d'Uber Eats et Deliveroo est associée à une baisse de 4,7 % des infractions en France. Six nouveaux livreurs sur dix étaient sans emploi, mais l'insertion durable n'est pas établie.",
+     "nature": "connaissance",
+     "signaux": [
+      "79a9e370298ee62f"
+     ]
+    }
+   ],
+   "limites": "Ces signaux ne couvrent ni l'artisanat ni les professions libérales françaises, et le premier concerne le Royaume-Uni.",
+   "nb_signaux": 2,
+   "libelle": "Marché du travail et branches"
+  },
+  "ingenierie-pedagogique": {
+   "titre": "Alternance et simulation : pistes à confirmer",
+   "resume": "Une innovation prometteuse mais fragile : la simulation avec patients virtuels par IA pour la langue professionnelle. Le reste est de la connaissance, surtout sur l'alternance, la réflexivité et la façon de mesurer la réussite d'une formation.",
+   "points": [
+    {
+     "idee": "Innovation à instruire : ajouter des patients virtuels par IA à la formation linguistique ferait passer l'échec au B2 de 66,7 % à 25 % chez des infirmiers étrangers. L'échantillon est de 25 personnes, une réplication est nécessaire.",
+     "nature": "innovation",
+     "signaux": [
+      "9886afc466d00ef9"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : l'articulation entre centre de formation et entreprise reste difficile, et des ingénieries existent pour des apprentissages plus intégratifs. Identité, socialisation et tutorat sont des leviers à travailler.",
+     "nature": "connaissance",
+     "signaux": [
+      "11af13662040f070",
+      "1a9dcb80ff6504fc"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : l'inclusion en éducation des adultes suédoise dépend des cadres institutionnels autant que de la pédagogie des enseignants. Les réponses sont déclaratives, sans mesure d'effet.",
+     "nature": "connaissance",
+     "signaux": [
+      "b74ccd3bd7dd859d"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle, à confirmer : la réussite en formation serait à juger sur les capabilités et les parcours, pas seulement sur le diplôme. Le texte est conceptuel et la preuve faible.",
+     "nature": "connaissance",
+     "signaux": [
+      "0e5236b1b6b379ee"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle, à confirmer : l'expérience ne développerait des compétences que si la réflexivité est organisée, par exemple par l'autoconfrontation. Ces textes sont théoriques et peu fiables.",
+     "nature": "connaissance",
+     "signaux": [
+      "cb5fd38e9e426916",
+      "bd561ef15fa00d0d"
+     ]
+    }
+   ],
+   "limites": "Ces signaux reposent beaucoup sur des textes théoriques ou un très petit échantillon, et ne permettent pas de généraliser les formats proposés.",
+   "nb_signaux": 7,
+   "libelle": "Ingénierie pédagogique et formats"
   }
  }
 }

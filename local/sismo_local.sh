@@ -77,7 +77,10 @@ principal() {
   # 4. Consolidation et publication des données.
   "$VENV/bin/python" scripts/consolider.py || { echec "consolidation"; unset JETON; return 1; }
 
-  # 5. Synthèse des sujets innovants par thématique (Claude, sans outil) ; en cas d'échec on garde la précédente.
+  # 4 bis. Thématiques de travail et natures d'innovation, évolutives (Claude, sans outil) ; révision le lundi.
+  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/thematiques.py || echo "Thématiques en échec : la carte précédente est gardée."
+
+  # 5. Tendances par thématique (Claude, sans outil) ; en cas d'échec on garde la précédente.
   CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/synthese.py || echo "Synthèse en échec : la précédente est gardée."
 
   # 5 bis. Lecture prospective des prémices du sismographe (Claude, sans outil) ; en cas d'échec on garde la précédente.

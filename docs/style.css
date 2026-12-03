@@ -75,7 +75,7 @@ a { color: var(--bleu); }
 }
 .marque-onde { width: 40px; height: 22px; color: var(--jaune); flex: 0 0 auto; }
 .marque h1 { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 1.75rem; line-height: 1; letter-spacing: -.01em; }
-.titre-page { min-width: 0; flex: 0 1 auto; }
+.titre-page { min-width: 0; flex: 0 1 auto; max-width: 40%; }
 .titre-veille { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: var(--marine); white-space: nowrap; }
 .sous-titre { margin: 0; font-size: .82rem; color: var(--texte-doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .legende { display: flex; gap: 1.1rem; margin: 0 0 0 auto; padding: 0; list-style: none; font-size: .76rem; font-weight: 500; color: var(--anthracite); }
@@ -884,30 +884,46 @@ body.sismo-ouvert .visite-offre { display: none; }
   .sismo-detail { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 75vh; border-radius: 22px 22px 0 0; z-index: 90; }
 }
 
-/* v8 : un carreau par sujet, une ligne par actualité */
-.c-nb { display: inline-flex; align-items: center; gap: .2rem; color: var(--marine); font-weight: 700; white-space: nowrap; flex: 0 0 auto; }
-.i-pile { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.carreau.t-s .c-nb { display: none; }
-.puce-tendance { display: inline-block; padding: .15rem .55rem; border-radius: 999px; background: var(--rose, #E5007E); color: #fff; font-size: .72rem; font-weight: 700; }
-.actualites-titre { margin: 1.2rem 0 .5rem; font-size: 1rem; }
-.actualites { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-.actualite { border: 1px solid var(--trait, #E1E3EE); border-radius: 10px; background: #fff; }
-.actualite > summary { list-style: none; cursor: pointer; padding: .6rem .75rem .6rem 2rem; position: relative; display: grid; gap: .3rem; }
-.actualite > summary::-webkit-details-marker { display: none; }
-.actualite > summary::before { content: ''; position: absolute; left: .8rem; top: .95rem; width: .45rem; height: .45rem; border-right: 2px solid var(--marine); border-bottom: 2px solid var(--marine); transform: rotate(-45deg); transition: transform .2s; }
-.actualite[open] > summary::before { transform: rotate(45deg); }
-.actualite > summary:focus-visible { outline: 3px solid var(--marine); outline-offset: 2px; border-radius: 10px; }
-.a-titre { font-weight: 700; font-size: .9rem; line-height: 1.3; }
-.a-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; font-size: .75rem; color: var(--texte-doux); }
-.a-source { min-width: 0; }
-.a-fiab { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; color: var(--texte); }
-.a-fiab.faible { color: #A24A00; }
-.actualite-corps { padding: 0 .9rem .9rem; border-top: 1px solid var(--trait, #E1E3EE); }
-.actualite-corps:empty { display: none; }
-.actualite-corps > :first-child { margin-top: .8rem; }
-.c-tendance { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .68rem; font-weight: 700; white-space: nowrap; background: var(--rose); color: #fff; }
-.c-tendance.surveille { background: #FFE3EA; color: #A3002F; }
-.carreau.t-s .c-tendance, .carreau.t-xs .c-tendance { display: none; }
-.statut-sujet { border-left: 4px solid var(--rose); background: #FFF5F7; border-radius: 0 10px 10px 0; padding: .6rem .8rem; margin: .8rem 0; }
-.statut-sujet h3 { margin: 0 0 .3rem; font-size: .95rem; }
-.statut-sujet .mesures { margin: .5rem 0; }
+/* v9 : actualités, potentiel d'innovation, sismogramme par thématique */
+.c-theme { max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.puce-natinnov { display: inline-block; padding: .12rem .5rem; border-radius: 999px; background: #EEF0F7; color: var(--marine); font-size: .68rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; max-width: 40%; }
+.c-fort { display: inline-block; padding: .12rem .5rem; border-radius: 999px; background: #FFE3EA; color: #A3002F; font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.carreau.t-s .puce-natinnov, .carreau.t-m .puce-natinnov, .carreau.t-s .c-fort { display: none; }
+.carreau.fort { box-shadow: 0 0 0 2px #FFB3C6, 0 5px 10px rgba(0,0,0,.12); }
+.potentiel h3 { margin-bottom: .3rem; }
+.potentiel-parts { margin: 0 0 .5rem; padding-left: 1.1rem; font-size: .85rem; display: grid; gap: .15rem; }
+.potentiel.fort h3 { color: #A3002F; }
+.en-savoir-plus { margin-top: 1.4rem; border-top: 1px solid var(--trait); padding-top: .6rem; }
+.en-savoir-plus > summary { cursor: pointer; color: var(--texte-doux); font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.en-savoir-plus > summary::-webkit-details-marker { display: none; }
+.en-savoir-plus > summary::before { content: '+ '; }
+.en-savoir-plus[open] > summary::before { content: '− '; }
+.en-savoir-plus[open] > summary { margin-bottom: .8rem; }
+.sismo-vues { flex: 0 0 auto; width: max-content; justify-self: end; display: inline-flex; background: #EEF0F7; border-radius: 999px; padding: 3px; margin-left: auto; margin-right: .6rem; align-self: center; }
+.sismo-vues button { border: 0; background: transparent; border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .8rem; font-weight: 600; color: var(--marine); cursor: pointer; }
+.sismo-vues button[aria-pressed="true"] { background: var(--marine); color: #fff; }
+.sismo-voie-axe { stroke: #E3E5EF; stroke-width: 1; }
+.sismo-voie-trace { fill: none; stroke: var(--teinte); stroke-width: 1.6; stroke-linejoin: round; }
+.sismo-voie-nom { fill: var(--marine); font-size: 12px; font-weight: 700; }
+.sismo-avant { fill: #fff; opacity: .78; }
+.sismo-actu { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.sismo-actu .sismo-zone { fill: transparent; }
+.sismo-actu .sismo-point { fill: var(--teinte); stroke: #fff; stroke-width: 1; }
+.sismo-actu.pic .sismo-point { fill: var(--rose); stroke-width: 2; }
+.sismo-actu.pepite .sismo-point { fill: var(--jaune); stroke: var(--rose); stroke-width: 2.5; }
+.sismo-actu:hover .sismo-point, .sismo-actu:focus-visible .sismo-point { stroke: var(--marine); stroke-width: 2.5; }
+.sismo-actu:focus-visible { outline: none; }
+.sismo-evt-ligne { stroke: var(--rose); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.sismo-evt-nom { fill: #A3002F; font-size: 11px; font-weight: 700; }
+.sismo-potentiel { font-weight: 700; color: var(--marine); font-size: .9rem; }
+.sismo-potentiel.fort { color: #A3002F; }
+.sismo-parts { list-style: none; padding: 0; margin: .4rem 0 .8rem; display: flex; flex-wrap: wrap; gap: .3rem; }
+.sismo-parts li { background: #EEF0F7; border-radius: 999px; padding: .15rem .55rem; font-size: .72rem; color: var(--marine); }
+.lg-voie, .lg-pic, .lg-pepite, .lg-evt { display: inline-block; width: 14px; height: 14px; margin-right: .4rem; vertical-align: -2px; }
+.lg-voie { border-bottom: 2px solid var(--cyan); height: 8px; }
+.lg-pic { border-radius: 50%; background: var(--rose); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--rose); width: 10px; height: 10px; }
+.lg-pepite { border-radius: 50%; background: var(--jaune); border: 2.5px solid var(--rose); width: 10px; height: 10px; }
+.lg-evt { border-left: 2px dashed var(--rose); width: 2px; }
+@media (max-width: 640px) { .sismo-vues button { padding: .3rem .55rem; font-size: .72rem; } }
+.sismo-tete > .sismo-vues { flex: 0 0 auto; }
+@media (max-width: 640px) { .sismo-tete { flex-wrap: wrap; } .sismo-tete > div:first-child { flex: 1 1 calc(100% - 3rem); } .sismo-tete > .sismo-vues { order: 3; margin: 0; } }
