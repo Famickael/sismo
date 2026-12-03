@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-03T02:05:07+00:00",
+ "maj": "2026-12-03T06:13:13+00:00",
  "date": "2026-12-03",
  "premier_jour": "2026-12-02",
  "jours_recolte": [
@@ -7,39 +7,39 @@
   "2026-12-03"
  ],
  "recolte": {
-  "elements": 207,
-  "navigateur": true,
-  "sources_ok": 31,
+  "elements": 18,
+  "navigateur": false,
+  "sources_ok": 14,
   "sources": 35,
   "journal": [
    {
     "source": "centre-inffo",
     "statut": "echec",
-    "erreur": "HTTPSConnectionPool(host='www.centre-inffo.fr', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.centre-inffo.fr', port=443) at 0x73c5722a0d40>"
+    "erreur": "HTTPSConnectionPool(host='www.centre-inffo.fr', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.centre-inffo.fr', port=443) at 0x10bb68590>, '"
    },
    {
     "source": "conversation-fr-education",
     "statut": "ok",
     "n": 14,
-    "lus": 25
+    "lus": 24
    },
    {
     "source": "conversation-fr-economie",
     "statut": "ok",
-    "n": 16,
-    "lus": 25
+    "n": 15,
+    "lus": 24
    },
    {
     "source": "thot-cursus",
     "statut": "ok",
-    "n": 20,
-    "lus": 60
+    "n": 4,
+    "lus": 24
    },
    {
     "source": "conversation-ca",
     "statut": "ok",
     "n": 8,
-    "lus": 25
+    "lus": 24
    },
    {
     "source": "learning-work",
@@ -51,13 +51,13 @@
     "source": "conversation-uk",
     "statut": "ok",
     "n": 14,
-    "lus": 25
+    "lus": 24
    },
    {
     "source": "edsurge",
     "statut": "ok",
-    "n": 19,
-    "lus": 50
+    "n": 12,
+    "lus": 24
    },
    {
     "source": "npj-scilearn",
@@ -79,8 +79,8 @@
    {
     "source": "rela",
     "statut": "ok",
-    "n": 60,
-    "lus": 60
+    "n": 24,
+    "lus": 24
    },
    {
     "source": "erwachsenenbildung-at",
@@ -91,134 +91,115 @@
    {
     "source": "openalex",
     "statut": "ok",
-    "n": 367,
-    "lus": 367
+    "n": 88,
+    "lus": 88
    },
    {
     "source": "hal",
     "statut": "ok",
-    "n": 80,
-    "lus": 80
+    "n": 21,
+    "lus": 21
    },
    {
     "source": "arxiv",
     "statut": "ok",
-    "n": 75,
-    "lus": 75
+    "n": 18,
+    "lus": 18
    },
    {
     "source": "centre-inffo",
-    "statut": "echec",
-    "erreur": "Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://www.centre-inffo.fr/site-droit-formation/actualites-droit\", waiting until \"domcontentloaded\"\n",
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "cereq",
-    "statut": "ok",
-    "n": 8,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "dares",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "anact",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "strategie",
-    "statut": "ok",
-    "n": 5,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "injep",
-    "statut": "echec",
-    "erreur": "Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://injep.fr/publications/\", waiting until \"domcontentloaded\"\n",
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "icea",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "fsc-ccf",
-    "statut": "ok",
-    "n": 6,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "cedefop",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "eurofound",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "epale",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "oecd-education",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "die-bonn",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "bibb",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "nvl",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "cipd",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "inapp",
-    "statut": "ok",
-    "n": 0,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "oci",
-    "statut": "ok",
-    "n": 8,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    },
    {
     "source": "iwh",
-    "statut": "ok",
-    "n": 8,
-    "via": "navigateur"
+    "statut": "non_lu",
+    "erreur": "navigateur non demandé"
    }
   ]
  },
@@ -226,31 +207,18 @@
   "l1": {
    "lecteur": "Claude (Anthropic)",
    "modele": "claude-sonnet-5-5",
-   "lus": 207,
+   "lus": 18,
    "anomalies": []
   },
   "l2": {
    "lecteur": "Codex (OpenAI)",
    "modele": "codex gpt-6.2-astra",
-   "lus": 170,
-   "anomalies": [
-    {
-     "anomalie": "Codex : code 1 tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 5:52 AM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://ch"
-    },
-    {
-     "anomalie": "Codex : code 1 tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 5:52 AM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://ch"
-    },
-    {
-     "anomalie": "non tenté : crédits épuisés"
-    },
-    {
-     "anomalie": "non tenté : crédits épuisés"
-    }
-   ]
+   "lus": 18,
+   "anomalies": []
   }
  },
- "nouveaux": 101,
- "ecartes": 106,
+ "nouveaux": 5,
+ "ecartes": 13,
  "injections_suspectees": [],
- "total_affiches": 162
+ "total_affiches": 167
 }

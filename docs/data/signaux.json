@@ -1857,6 +1857,109 @@
    "axe": ""
   },
   {
+   "id": "6a1fe78ac8fc9569",
+   "titre_fr": "Explications d'IA et exigences de la justice européenne face aux décisions automatisées",
+   "resume_fr": "L'article déduit quatre exigences de l'arrêt de la Cour de justice de l'UE sur le droit à l'explication d'une décision automatisée. Il les confronte à des exemples d'explications locales post hoc. Pour les modèles simples elles suffisent ; pour les modèles complexes elles sont infidèles, peu intelligibles et ne permettent pas toujours de contester. Cela concerne les employeurs qui utilisent des outils de tri de candidatures. La preuve est un raisonnement juridique et technique sur cas illustratifs.",
+   "affirmation": "Les méthodes d'IA explicable ne satisfont aux exigences de la CJUE sur le droit à l'explication que pour des modèles simples, pas pour des modèles complexes.",
+   "nature": "connaissance",
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire les limites des outils d'IA dans le recrutement : l'obligation d'explication favorise des modèles simples et des procédures de contestation.",
+   "importance": 63,
+   "fiabilite": 60,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Droit à l'explication d'une décision automatisée, exemple du tri de candidatures : touche l'accès à l'emploi.",
+     "importance": 53,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire les limites des outils d'IA dans le recrutement : l'obligation d'explication favorise des modèles simples et des procédures de contestation.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Concerne tout recruteur utilisant des algorithmes dans l'UE, mais l'effet pratique pour les petites entreprises reste indirect.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Prépublication arXiv d'universitaires, argumentation sur exemples, sans revue à comité de lecture à ce stade."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le droit de comprendre et de contester une décision entièrement automatisée concerne notamment les candidats écartés lors d’un recrutement.",
+     "importance": 73,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’étude donne aux recruteurs des critères pour examiner si un candidat peut comprendre la raison de son rejet et la contester.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 4,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Les critères européens touchent à la capacité d’un candidat à exercer un recours et peuvent guider les petites entreprises qui choisissent un outil de recrutement.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La prépublication relie quatre critères juridiques à des exemples techniques, mais la compréhension des explications par de vrais candidats reste à vérifier."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "ia",
+    "reglementation_financement"
+   ],
+   "zone": "europe",
+   "pays": "Union européenne",
+   "sujet_cle": "explication-decision-automatisee-recrutement",
+   "sujet_libelle": "Droit à l'explication des décisions automatisées",
+   "origine": {
+    "titre": "When EU courts ask for explanations, is XAI fit for purpose?",
+    "url": "https://arxiv.org/abs/2612.04020v1",
+    "source_nom": "arXiv (informatique et société, interaction humain-machine)",
+    "source_id": "arxiv",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-02",
+    "auteurs": "Mara Seyfert, Vongai Mitchell Makuwaza, Gunnar König, Timo Freiesleben, Emmanouil Bougiakiotis, Michèle Finck",
+    "domaine_editorial": "arxiv.org"
+   },
+   "date_detection": "2026-12-03",
+   "historique": [
+    {
+     "date": "2026-12-03",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 63, fiabilité 60, verdict sans_objet ; divergences : importance"
+    }
+   ],
+   "sujet_id": "automatisee-decision-explication-recrutement",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "2deb19b2eae5f65e",
    "titre_fr": "Céreq : formation des ouvriers, formation en ligne et Territoires zéro chômeur",
    "resume_fr": "Cette page liste des publications récentes du Céreq. Elles portent sur les inégalités d'accès des ouvriers à la formation, le pilotage de la formation en entreprise et son passage en ligne, et l'expérimentation Territoires zéro chômeur de longue durée. Ce sont des études statistiques et qualitatives d'un organisme public, mais seuls les résumés sont visibles ici.",
@@ -4215,6 +4318,111 @@
    "axe": ""
   },
   {
+   "id": "2624fd87ad46f385",
+   "titre_fr": "Un employeur peut-il entraîner une IA sur les compétences des salariés ? Éclairage du droit japonais",
+   "resume_fr": "L'article, fondé sur le droit japonais du travail, définit un intérêt du salarié à ne pas être « appris » par l'IA. Il propose un cadre en deux temps : base contractuelle de l'instruction, puis absence d'abus de droit, évalué par deux matrices. Il examine aussi si le désapprentissage machine peut servir de réparation juridique. La preuve est une analyse juridique doctrinale, sans données empiriques.",
+   "affirmation": "Un employeur ne peut imposer aux salariés de contribuer à l'entraînement d'une IA que sur base contractuelle et sans abus de droit, évalué par deux matrices comparant investissements et préjudices.",
+   "nature": "connaissance",
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire les risques de déqualification quand les savoir-faire sont numérisés pour l'IA et les critères juridiques pour négocier ces usages.",
+   "importance": 58,
+   "fiabilite": 60,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Encadrement juridique de l'usage des compétences et traits des salariés pour entraîner une IA : travail et métiers en mutation.",
+     "importance": 54,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire les risques de déqualification quand les savoir-faire sont numérisés pour l'IA et les critères juridiques pour négocier ces usages.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 4,
+      "proximite": 1,
+      "transferabilite": 2
+     },
+     "raison_importance": "Question émergente touchant de nombreux métiers, mais ancrée dans le droit japonais, peu transposable directement.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Prépublication académique avec cadre argumenté, sans validation empirique ni relecture avérée."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La numérisation des savoir-faire soulève une question concrète de pouvoir de direction et de protection des compétences dont dépend l’emploi des salariés.",
+     "importance": 63,
+     "fiabilite": 60,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "La grille précise les questions à poser avant d’exiger la coopération d’un salarié, mais son apport dans une décision réelle reste à établir.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 4,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "La reproduction d’un geste professionnel touche à la valeur de l’expertise, y compris artisanale, mais l’usage de la grille hors du Japon exige une adaptation juridique.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Cette prépublication explicite les étapes du raisonnement juridique, mais l’extrait ne présente aucune application de la grille à un litige tranché."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "nature"
+   ],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "ia",
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "monde",
+   "pays": "Japon",
+   "sujet_cle": "entrainement-ia-competences-salaries",
+   "sujet_libelle": "Entraîner une IA sur les compétences des salariés",
+   "origine": {
+    "titre": "Can Employers Train AI on Workers' Skills and Physical Traits? Insights from Japanese Law on Managerial Prerogative, Restoration, and Machine Unlearning",
+    "url": "https://arxiv.org/abs/2612.03035v1",
+    "source_nom": "arXiv (informatique et société, interaction humain-machine)",
+    "source_id": "arxiv",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-02",
+    "auteurs": "Yuki Okamura, Tomoya Yamashita, Miho Ikeda, Masanobu Kii",
+    "domaine_editorial": "arxiv.org"
+   },
+   "date_detection": "2026-12-03",
+   "historique": [
+    {
+     "date": "2026-12-03",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 58, fiabilité 60, verdict sans_objet ; divergences : nature"
+    }
+   ],
+   "sujet_id": "competences-entrainement-ia-salaries",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "1a9dcb80ff6504fc",
    "titre_fr": "Apports de la psychologie sociale à l'alternance",
    "resume_fr": "Synthèse de la littérature psychosociale sur l'alternance : représentations, catégorisation sociale, identité. Elle propose des pistes de recherche sur la socialisation organisationnelle, le changement organisationnel, le mentorat et le tutorat. Il s'agit d'une revue théorique, sans nouvelle donnée.",
@@ -5965,6 +6173,110 @@
     }
    ],
    "sujet_id": "citoyennete-organisationnelle-valeurs",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "95695d34db7e3041",
+   "titre_fr": "Insertion professionnelle et adaptation socio-culturelle des migrants azerbaïdjanais à Vienne",
+   "resume_fr": "Étude à partir d'enquête et d'entretiens sur les migrants azerbaïdjanais à Vienne. L'emploi apparaît comme facteur d'intégration, avec un effet des cours de langue et de la formation. Les personnes en emploi ordinaire développent des réseaux plus larges que celles des secteurs segmentés. La preuve est descriptive, sans comparaison détaillée.",
+   "affirmation": "L'emploi accélère l'intégration des migrants à Vienne, et les formations linguistiques et professionnelles renforcent l'inclusion, surtout en emploi ordinaire plutôt que dans des secteurs ethniquement segmentés.",
+   "nature": "connaissance",
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle que langue et formation professionnelle soutiennent l'insertion, et que les secteurs segmentés la ralentissent.",
+   "importance": 54,
+   "fiabilite": 48,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Insertion professionnelle de migrants adultes et rôle des formations linguistiques et professionnelles.",
+     "importance": 49,
+     "fiabilite": 50,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle que langue et formation professionnelle soutiennent l'insertion, et que les secteurs segmentés la ralentissent.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Confirme des mécanismes connus d'intégration par l'emploi en Europe, sur une population ciblée.",
+     "notes_fiabilite": {
+      "provenance": 2,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Dépôt Zenodo, enquête et entretiens peu détaillés."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude relie le type d’emploi occupé par des adultes migrants à Vienne aux relations sociales qu’ils peuvent y développer.",
+     "importance": 59,
+     "fiabilite": 46,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour apprécier un parcours d’insertion, l’étude invite à examiner les relations que le poste permet de nouer au-delà de l’accès à l’emploi.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Ce terrain européen documente, pour un groupe local, le lien entre secteur d’emploi et occasions de nouer des contacts, une dimension que les acteurs de l’insertion peuvent examiner jusque dans les petites entreprises.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le dépôt sur Zenodo identifie les auteurs sans attester une évaluation éditoriale, et le résumé mentionne questionnaires et entretiens sans préciser l’effectif, le recrutement ni la prise en compte des différences initiales entre groupes."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Autriche",
+   "sujet_cle": "insertion-migrants-emploi",
+   "sujet_libelle": "Insertion professionnelle des migrants",
+   "origine": {
+    "titre": "Labour market integration and its impact on the socio-cultural adaptation of immigrants: the case of azerbaijani migrants in Vienna",
+    "url": "https://doi.org/10.5281/zenodo.24461354",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-03",
+    "auteurs": "Ruslan Rahimli, Manuela Hargassner-Delpos, Fakhriya Abdullayeva",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-03",
+   "historique": [
+    {
+     "date": "2026-12-03",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 54, fiabilité 48, verdict sans_objet"
+    }
+   ],
+   "sujet_id": "emploi-insertion-migrants",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -14141,6 +14453,111 @@
    "axe": ""
   },
   {
+   "id": "2bc965c5df203ac8",
+   "titre_fr": "Diagnostiquer et intervenir : futurs enseignants en informatique dans une simulation VR avec élèves simulés par IA",
+   "resume_fr": "Douze futurs enseignants en informatique ont mené trois conversations de débogage avec des élèves simulés par IA en réalité virtuelle. L'analyse qualitative de 36 scénarios montre un répertoire surtout interventif (63 % des codages), des diagnostics qui s'espacent et la moitié des scénarios terminés sans vérifier l'effet. L'écart entre répertoire déclaré et pratiqué est mis en évidence. Preuve : petit échantillon, entretiens et codage qualitatif.",
+   "affirmation": "En simulation VR avec élèves simulés par IA, des futurs enseignants interviennent plus qu'ils ne diagnostiquent et vérifient rarement l'effet de leur intervention.",
+   "nature": "connaissance",
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire l'intérêt des simulations pour rendre visibles les écarts entre pratique déclarée et réelle, et la nécessité de former à vérifier l'effet d'une intervention.",
+   "importance": 22,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation professionnelle d'enseignants par simulation en réalité virtuelle avec élèves simulés par IA : technologie et geste professionnel d'adultes en formation.",
+     "importance": 43,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire l'intérêt des simulations pour rendre visibles les écarts entre pratique déclarée et réelle, et la nécessité de former à vérifier l'effet d'une intervention.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Montre l'intérêt d'interlocuteurs simulés pour observer des gestes professionnels, mais public étroit et échantillon de 12.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Prépublication, méthode qualitative décrite adaptée à la question, petit échantillon."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "L’étude concerne des futurs enseignants en formation initiale, sans lien explicite avec la formation continue, la reprise d’études ou l’insertion professionnelle.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’observation renseigne sur la place de la vérification dans les gestes de futurs enseignants.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Population hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Signal hors périmètre, preuve non évaluée."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "immersion_simulation",
+    "ia"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "simulation-vr-diagnostic-pedagogique",
+   "sujet_libelle": "Simulation VR et diagnostic pédagogique",
+   "origine": {
+    "titre": "Enacted Diagnostic-Interventive Activities of Pre-Service Computer Science Teachers in a Debugging Simulation",
+    "url": "https://arxiv.org/abs/2612.02721v1",
+    "source_nom": "arXiv (informatique et société, interaction humain-machine)",
+    "source_id": "arxiv",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-01",
+    "auteurs": "Maurice Kempf, Steffen Jaschke, Sven Jacobs",
+    "domaine_editorial": "arxiv.org"
+   },
+   "date_detection": "2026-12-03",
+   "historique": [
+    {
+     "date": "2026-12-03",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 22, fiabilité 0, verdict sans_objet ; divergences : pertinence, importance, fiabilite"
+    }
+   ],
+   "sujet_id": "diagnostic-pedagogique-simulation-vr",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "3c3aff061bd6cb26",
    "titre_fr": "En Ontario, cinq syndicats de l’éducation prévoient un vote sur un mandat de grève",
    "resume_fr": "Après l’expiration de leurs conventions collectives fin août 2026, cinq syndicats ont prévu de consulter leurs membres en novembre sur un mandat de grève. Les négociations portent notamment sur le calendrier des affectations, les fonds de formation professionnelle et la sous-traitance, sujets sur lesquels la province souhaite davantage de contrôle. Une chercheuse en relations du travail, également enseignante, présente la coordination des votes comme un moyen de peser sur les discussions. Au moment de l’article, l’issue des votes et des négociations reste ouverte.",
@@ -14762,6 +15179,110 @@
    "echo_provisoire": true,
    "axe": "",
    "nature": "contexte"
+  },
+  {
+   "id": "01c5d27dab6a12e9",
+   "titre_fr": "Coopération entre chercheurs et collectivités sur la sobriété et l’économie circulaire à Grenoble",
+   "resume_fr": "Un programme européen a associé six équipes de doctorants et de jeunes chercheurs à des municipalités pour mettre des connaissances scientifiques au service de projets locaux. Le cas de Grenoble porte sur la coopération entre domaines d’activité autour de la sobriété et de l’économie circulaire. L’extrait documente la constitution des partenariats, mais laisse ouverte la question de leur effet sur le travail quotidien des équipes grenobloises.",
+   "affirmation": "Le programme a associé six équipes de recherche à des municipalités pour travailler sur leurs priorités, sans préciser comment cette coopération a modifié les pratiques antérieures à Grenoble.",
+   "nature": "contexte",
+   "verdict": "sans_objet",
+   "verdict_raison": "Hors périmètre.",
+   "importance": 18,
+   "fiabilite": 0,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Projet de courtage de connaissances sur la transition écologique dans des municipalités, sans lien avec le travail ou la formation d'adultes.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué, hors périmètre."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le programme organise le travail conjoint de chercheurs en début de carrière et de collectivités autour de problèmes rencontrés par les municipalités.",
+     "importance": 36,
+     "fiabilite": 48,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "Le partenariat a été constitué, mais il manque un exemple de décision ou de pratique que cette coopération aurait modifiée à Grenoble.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le cas grenoblois illustre un mode de coopération ciblé dont le transfert à une petite entreprise suppose un partenaire de recherche.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le programme de recherche décrit ses propres partenariats et leur nombre, mais l’extrait ne détaille ni les activités ni les résultats du binôme grenoblois."
+    }
+   },
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence",
+    "importance",
+    "fiabilite",
+    "nature"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [],
+   "objet": [
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "cooperation recherche collectivites",
+   "sujet_libelle": "Coopération entre recherche et collectivités",
+   "origine": {
+    "titre": "Transversalité pour la circularité et la sobriété à Grenoble",
+    "url": "https://hal.science/hal-04981893",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-03",
+    "auteurs": "Valentin Aubois-Liogier, Danijel Baturina, Timothy Marcroft, Laura Nießen",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-03",
+   "historique": [
+    {
+     "date": "2026-12-03",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 18, fiabilité 0, verdict sans_objet ; divergences : pertinence, importance, fiabilite, nature"
+    }
+   ],
+   "sujet_id": "collectivites-cooperation-recherche",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "517a1f25225e4782",
@@ -18060,6 +18581,56 @@
    "libelle": "IA de codage et embauche des profils juniors",
    "cles": [
     "ia-embauche-juniors-programmation"
+   ],
+   "cree_le": "2026-12-03",
+   "origines_30j": [
+    "arxiv.org"
+   ]
+  },
+  "emploi-insertion-migrants": {
+   "libelle": "Insertion professionnelle des migrants",
+   "cles": [
+    "insertion-migrants-emploi"
+   ],
+   "cree_le": "2026-12-03",
+   "origines_30j": [
+    "doi.org"
+   ]
+  },
+  "collectivites-cooperation-recherche": {
+   "libelle": "Coopération entre recherche et collectivités",
+   "cles": [
+    "cooperation recherche collectivites"
+   ],
+   "cree_le": "2026-12-03",
+   "origines_30j": [
+    "hal.science"
+   ]
+  },
+  "automatisee-decision-explication-recrutement": {
+   "libelle": "Droit à l'explication des décisions automatisées",
+   "cles": [
+    "explication-decision-automatisee-recrutement"
+   ],
+   "cree_le": "2026-12-03",
+   "origines_30j": [
+    "arxiv.org"
+   ]
+  },
+  "competences-entrainement-ia-salaries": {
+   "libelle": "Entraîner une IA sur les compétences des salariés",
+   "cles": [
+    "entrainement-ia-competences-salaries"
+   ],
+   "cree_le": "2026-12-03",
+   "origines_30j": [
+    "arxiv.org"
+   ]
+  },
+  "diagnostic-pedagogique-simulation-vr": {
+   "libelle": "Simulation VR et diagnostic pédagogique",
+   "cles": [
+    "simulation-vr-diagnostic-pedagogique"
    ],
    "cree_le": "2026-12-03",
    "origines_30j": [
