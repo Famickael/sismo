@@ -124,7 +124,7 @@ function filtrer() {
   const limite = new Date(Date.now() - f.periode * 864e5).toISOString().slice(0, 10);
   const q = f.texte.trim().toLowerCase();
   const avec = (set, vals) => !set.size || [].concat(vals).some((v) => set.has(v));
-  return etat.signaux.filter((s) =>
+  const liste = etat.signaux.filter((s) =>
     s.date_detection >= limite &&
     (f.contexte || (s.nature || 'innovation') !== 'contexte') &&
     (!f.pepites || potentielDe(s).pepite) && (f.faibles || f.pepites || !potentielDe(s).faible || potentielDe(s).pepite) &&
@@ -135,9 +135,24 @@ function filtrer() {
     avec(f.zone, s.zone) && avec(f.axe, s.axe || '—') && avec(f.langue, (s.origine.langue || '').toLowerCase()) &&
     (!q || [s.titre_fr, s.resume_fr, s.origine.titre, s.origine.source_nom, s.sujet_libelle, s.pays].join(' ').toLowerCase().includes(q))
   // Deux tris (bouton à côté du défilement) : par importance (taille), ou par date (la plus récente à gauche).
-  ).sort(etat.tri === 'date'
-    ? (a, b) => dateDe(b).localeCompare(dateDe(a)) || potentielDe(b).valeur - potentielDe(a).valeur
-    : (a, b) => potentielDe(b).valeur - potentielDe(a).valeur || dateDe(b).localeCompare(dateDe(a)));
+  );
+  if (etat.tri === 'date') return liste.sort((a, b) => dateDe(b).localeCompare(dateDe(a)) || potentielDe(b).valeur - potentielDe(a).valeur);
+  return melangerParNotoriete(liste);
+}
+
+// Tri Innovation (v17) : les sujets connus et les sujets émergents ne se comparent pas entre eux (les lectures jugent
+// moins importants les sujets déjà connus). Chaque taille (grand = connu, large, simple = émergent) est classée à part,
+// du plus au moins innovant, puis les trois files sont entremêlées en proportion : tout à gauche, les meilleurs de
+// chaque file, de grands carreaux connus à côté de petits carreaux émergents.
+function melangerParNotoriete(liste) {
+  const files = { grand: [], large: [], simple: [] };
+  for (const s of liste) files[potentielDe(s).connu].push(s);
+  const cle = new Map();
+  for (const f of Object.values(files)) {
+    f.sort((a, b) => potentielDe(b).valeur - potentielDe(a).valeur || dateDe(b).localeCompare(dateDe(a)));
+    f.forEach((s, i) => cle.set(s.id, (i + 0.5) / f.length));
+  }
+  return liste.sort((a, b) => cle.get(a.id) - cle.get(b.id) || potentielDe(b).valeur - potentielDe(a).valeur);
 }
 
 function compter(cle) {
