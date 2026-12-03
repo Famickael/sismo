@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#111156">
 <title>Sismo · veille innovation</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=18">
-<script type="module" src="app.js?v=18"></script>
+<link rel="stylesheet" href="style.css?v=19">
+<script type="module" src="app.js?v=19"></script>
 </head>
 <body>
 <a class="evitement" href="#mosaique">Aller aux signaux</a>
@@ -26,13 +26,15 @@
   </div>
   <ul class="legende" aria-label="Légende">
     <li tabindex="0" aria-describedby="bulle-taille"><svg class="leg-taille" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="10" width="5" height="5" rx="1"/><rect x="9" y="7" width="8" height="8" rx="1.5"/><rect x="20" y="3" width="12" height="12" rx="2"/></svg>Notoriété
-      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Notoriété</strong> Plus le carreau est grand, plus le sujet est déjà connu. Les signaux les plus innovants sont à gauche : un petit carreau à gauche, c'est un sujet encore peu connu mais très innovant. Les signaux à faible impact sont masqués (Filtres pour les afficher).</span></li>
+      <span class="bulle" role="tooltip" id="bulle-taille"><strong>Notoriété</strong> Plus le carreau est grand, plus le sujet est déjà connu : jugé peu nouveau par les lectures, ou repris par plusieurs sources. Un signal d'avant-garde a toujours un petit carreau.</span></li>
     <li tabindex="0" aria-describedby="bulle-fiab"><span class="c-jauge niveau-3" aria-hidden="true"><span class="plein"></span><span class="plein"></span><span class="plein"></span><span></span><span></span></span>Fiabilité
       <span class="bulle" role="tooltip" id="bulle-fiab"><strong>Fiabilité (0 à 100), en 5 barres</strong> La solidité de la preuve : qui publie, si la méthode permet d'affirmer ce qui est affirmé, si le protocole et les limites sont exposés. Une barre = 20 points. Barres orange : preuve faible.</span></li>
-    <li tabindex="0" aria-describedby="bulle-liens"><svg class="i-pile" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 12h12M8 16h8"/></svg><svg class="i-onde" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Liens et écho
-      <span class="bulle" role="tooltip" id="bulle-liens"><strong>En lien, écho</strong> La pile : le nombre de signaux en lien, listés dans la carte. L'onde : le nombre de sources indépendantes qui parlent du même sujet sur 30 jours ; un écho faible peut annoncer un sujet naissant.</span></li>
+    <li tabindex="0" aria-describedby="bulle-liens"><svg class="i-pile" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 12h12M8 16h8"/></svg>En lien
+      <span class="bulle" role="tooltip" id="bulle-liens"><strong>En lien</strong> Le nombre d'autres signaux en lien avec celui-ci : même sujet d'abord, puis même thématique et même nature d'innovation. Leur liste est dans l'onglet « En lien » de la fiche.</span></li>
+    <li tabindex="0" aria-describedby="bulle-echo"><svg class="i-onde" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg>Écho
+      <span class="bulle" role="tooltip" id="bulle-echo"><strong>Écho</strong> Le nombre de sources indépendantes qui ont parlé du même sujet ces 30 derniers jours. 1 : une seule source en parle.</span></li>
     <li tabindex="0" aria-describedby="bulle-pepite"><span class="leg-pepite" aria-hidden="true"></span>Avant-garde
-      <span class="bulle" role="tooltip" id="bulle-pepite"><strong>Avant-garde</strong> Un signal vraiment innovant, qui sort de l'ordinaire même parmi les innovations : un angle neuf sur l'année, une thématique qui émerge ou une approche singulière. Claude en choisit au plus huit chaque jour ; la carte dit pourquoi.</span></li>
+      <span class="bulle" role="tooltip" id="bulle-pepite"><strong>Avant-garde</strong> Un signal vraiment innovant, qui sort de l'ordinaire même parmi les innovations : un angle neuf sur l'année, une thématique qui émerge ou une approche singulière. Claude en choisit au plus huit sur l'année, revus chaque jour ; la fiche dit pourquoi.</span></li>
   </ul>
   <p class="maj" id="maj" aria-live="polite">Chargement…</p>
 </header>
@@ -110,7 +112,7 @@
       <p>Chaque signal reçoit une <strong>thématique</strong> de travail (sa couleur) et une <strong>nature d'innovation</strong> (son étiquette), proposées par Claude et revues chaque lundi.</p>
       <h3>Lire un carreau</h3>
       <ul>
-        <li><strong>Taille</strong> : la notoriété ; plus le carreau est grand, plus le sujet est déjà connu. <strong>Place</strong> : par défaut, les plus innovants à gauche (importance et potentiel d'innovation) ; triés par date (bouton « Trier » en bas, « Innovation » ou « Date »), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
+        <li><strong>Taille</strong> : la notoriété ; plus le carreau est grand, plus le sujet est déjà connu. <strong>Place</strong> : en tri Innovation (par défaut), les plus innovants à gauche (importance et potentiel d'innovation). Les sujets connus et les sujets émergents sont classés chacun de leur côté puis entremêlés : tout à gauche, les meilleurs de chaque groupe, grands carreaux connus et petits carreaux émergents ; triés par date (bouton « Trier » en bas, « Innovation » ou « Date »), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
         <li><strong>Couleur et étiquettes</strong> (en haut à gauche) : la thématique de travail, puis la nature de l'innovation. Cliquer sur une étiquette ne garde que les signaux qui la portent ; recliquer l'enlève.</li>
         <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
         <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
@@ -188,7 +190,7 @@
       </ul>
       <p>L'accord des deux lectures sur un même texte n'est pas une preuve de plus : la fiabilité ne monte pas pour autant.</p>
       <h3>Importance et potentiel d'innovation (la place)</h3>
-      <p>Pour chaque signal, sur 100 : 35 % importance, 20 % nouveauté (note des lectures, sur 5), 30 % intensité (rupture 1 ; amélioration 0,7 ; innovation à instruire 0,5 ; connaissance nouvelle 0,4 ; déjà connu 0,1 ; effet d'annonce 0), 15 % transférabilité aux entreprises de proximité (sur 5). Une étude ou un chiffre compte pour 70 %, car Sismo met d'abord en avant ce qui change les pratiques. Ce score range les signaux : les plus forts à gauche. Il se juge sur l'année : parmi les signaux des 365 derniers jours, les 12 % les plus forts font un pic au sismographe si la fiabilité atteint 40 ; les 35 % du bas sont jugés à faible impact et masqués par défaut.</p>
+      <p>Pour chaque signal, sur 100 : 35 % importance, 20 % nouveauté (note des lectures, sur 5), 30 % intensité (rupture 1 ; amélioration 0,7 ; innovation à instruire 0,5 ; connaissance nouvelle 0,4 ; déjà connu 0,1 ; effet d'annonce 0), 15 % transférabilité aux entreprises de proximité (sur 5). Une étude ou un chiffre compte pour 70 %, car Sismo met d'abord en avant ce qui change les pratiques. Ce score range les signaux : les plus forts à gauche. Les lectures jugent moins importants les sujets déjà connus ; pour ne pas repousser tous les grands carreaux à droite, chaque taille est classée à part, puis les trois files sont entremêlées en proportion. Il se juge sur l'année : parmi les signaux des 365 derniers jours, les 12 % les plus forts font un pic au sismographe si la fiabilité atteint 40 ; les 35 % du bas sont jugés à faible impact et masqués par défaut.</p>
       <h3>Notoriété (la taille)</h3>
       <p>À quel point le sujet est déjà connu : 70 % la nouveauté inversée (un sujet jugé peu nouveau par les lectures est connu), 20 % l'écho (plusieurs sources indépendantes en parlent), 10 % un verdict « déjà connu ». Parmi les signaux des 365 derniers jours, les 20 % les plus connus ont un grand carreau, les 30 % suivants un carreau large, les autres un carreau simple. Un signal d'avant-garde a toujours un carreau simple : il n'est pas encore connu. Aujourd'hui, presque tous les sujets n'ont qu'une source : la notoriété repose donc surtout sur la nouveauté jugée par les lectures.</p>
       <h3>L'avant-garde</h3>

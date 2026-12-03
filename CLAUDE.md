@@ -87,7 +87,8 @@ Usage visé : ouvrir Sismo et voir vite les actualités importantes (la taille) 
 
 ### Taille = notoriété, place = intérêt d'innovation, « Avant-garde » (v14, 3 décembre 2026, décision de Mickael sur la maquette Figma, variante 1)
 
-- **Place** (tri Importance, par défaut) : le score « importance et potentiel d'innovation » ci-dessus (`potentielDe().valeur`), les plus innovants à gauche. Il sert aussi au seuil de faible impact et aux pics du sismographe.
+- **Place** (tri « Innovation », par défaut) : le score « importance et potentiel d'innovation » ci-dessus (`potentielDe().valeur`), les plus innovants à gauche. Il sert aussi au seuil de faible impact et aux pics du sismographe. **v17** : les lectures jugent moins importants les sujets déjà connus (corrélation place / notoriété −0,6), ce qui repoussait tous les grands carreaux à droite. Chaque taille (grand, large, simple) est donc classée à part, puis les trois files sont entremêlées en proportion (`melangerParNotoriete`) : tout à gauche, les meilleurs de chaque groupe.
+- **Légende** : un picto, une définition (Notoriété, Fiabilité, En lien, Écho, Avant-garde) ; ne pas fusionner deux entrées.
 - **Taille = notoriété** : 70 % nouveauté inversée (lectures), 20 % écho, 10 % verdict « déjà connu » (+ 4 % d'importance pour départager). Rangs sur l'année parmi les signaux affichés par défaut : grand 20 %, large 30 % suivants, simple le reste. Un signal d'avant-garde a toujours un carreau simple. Légende : picto de trois carrés croissants, « Notoriété ». Limite : l'écho vaut 1 presque partout, la notoriété repose surtout sur la nouveauté.
 - **« Avant-garde »** remplace le mot « pépite » à l'écran (le code et les données gardent `pepite`).
 - **« Signaux »** remplace « actualités » dans toute l'interface : un résultat de recherche n'est pas une actualité.
