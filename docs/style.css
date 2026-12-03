@@ -19,7 +19,7 @@
   --interligne: 1.45;
   --espacement: normal;
   --entete-h: 72px;
-  --languette-l: 58px; /* marge droite de la scène (languettes verticales) */
+  --languette-l: 16px; /* marge droite de la scène (tous les boutons sont à gauche depuis la v11) */
   --rail-l: 46px;    /* largeur des languettes de gauche */
   --panneau-l: min(460px, calc(100vw - var(--rail-l) - 12px));
   --rayon: 8px;
@@ -948,3 +948,40 @@ body.sismo-ouvert .visite-offre { display: none; }
 .carreau.t-s .c-haut { display: none; }
 .carreau.t-s, .carreau.t-xs { border-top: 4px solid var(--teinte); }
 .encadre.pepite strong { color: var(--marine); }
+
+/* v11 : tous les boutons à gauche, en deux blocs (outils ; informations et réglages). */
+.groupe-languettes { display: flex; flex-direction: column; gap: 10px; }
+.languettes.gauche { gap: 36px; }
+@media (max-width: 640px) {
+  .groupe-languettes, .groupe-languettes.infos { display: contents; }
+  .languettes.gauche { gap: 0; }
+  .languettes.gauche .languette { width: min(50px, 14vw); }
+}
+
+/* Tri : bouton discret, grisé, à côté du défilement. */
+.tri-place { pointer-events: auto; flex: 0 0 auto; }
+.tri { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: #ECEDF3; }
+.tri-lib { padding: 0 .45rem 0 .55rem; font-size: .68rem; color: var(--texte-doux); }
+.tri button { border: 0; background: transparent; color: var(--texte-doux); font: inherit; font-size: .7rem; font-weight: 600; padding: .18rem .6rem; border-radius: 999px; cursor: pointer; }
+.tri button[aria-pressed="true"] { background: #fff; color: var(--marine); box-shadow: 0 1px 3px rgba(17, 17, 86, .15); }
+.tri button:hover:not([aria-pressed="true"]) { color: var(--marine); }
+.liste .fil-tri { list-style: none; display: flex; justify-content: flex-start; }
+.axe-importance { bottom: 2px; }
+
+/* Aperçu au survol d'un carreau. */
+.apercu { position: fixed; z-index: 70; width: min(340px, calc(100vw - 20px)); padding: .8rem .95rem; border-radius: 10px 10px 22px 10px; background: var(--marine); color: #fff; box-shadow: var(--ombre); pointer-events: none; font-size: .82rem; line-height: 1.45; animation: apercu-entree 160ms ease-out both; }
+.apercu p { margin: 0 0 .45rem; }
+.apercu p:last-child { margin-bottom: 0; }
+.apercu-titre { font-family: var(--police-titre); font-weight: 700; font-size: .92rem; color: var(--jaune); }
+.apercu-pepite strong { color: var(--jaune); }
+.apercu-meta { font-size: .72rem; opacity: .75; }
+@keyframes apercu-entree { from { opacity: 0; transform: translateY(4px); } }
+.sans-animation .apercu { animation: none; }
+/* Grands carreaux : la thématique et la nature se lisent en entier quand la place le permet. */
+.carreau.t-xl .c-theme, .carreau.t-l .c-theme { max-width: 62%; }
+.carreau.t-xl .puce-natinnov, .carreau.t-l .puce-natinnov { max-width: 48%; }
+/* Écrans moyens : la légende garde sa place, la date de mise à jour se raccourcit. */
+@media (max-width: 1400px) {
+  .maj-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .maj-court { display: inline; }
+}
