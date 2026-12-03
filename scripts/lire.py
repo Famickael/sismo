@@ -92,14 +92,39 @@ def lire_codex(texte: str, schema: str, dossier: Path) -> tuple[dict, str]:
 LIMITE = re.compile(r"limit|quota|usage|rate|credit|crédit|429|overloaded", re.I)
 
 
-def attendre_credits() -> bool:
-    """Veille de nuit (SISMO_ATTENDRE_CREDIT=oui) : crédits épuisés avant 3 h → on attend 3 h 05, heure de remise à zéro.
-    Une seule attente par lancement ; après 3 h, on n'attend plus."""
+REPRISE = re.compile(r"(?:try again at|resets?(?: at)?|réessayez à|réinitialis\w* à)\s*(\d{1,2})(?:[:h](\d{2}))?\s*([ap])?\.?m?\b", re.I)
+REPRISE_PAR_DEFAUT = (3, 5)   # remise à zéro annoncée des crédits Claude
+DERNIERE_REPRISE = (6, 30)    # au-delà, la passe de 7 h 07 prendra le relais
+
+
+def heure_de_reprise(message: str, maintenant: dt.datetime) -> dt.datetime | None:
+    """Heure à laquelle relancer, lue dans le message d'erreur (« try again at 5:52 AM », « resets 3am »),
+    sinon 3 h 05. None si cette heure tombe après 6 h 30 ou est déjà passée."""
+    m = REPRISE.search(message or "")
+    if m:
+        h, mn = int(m.group(1)), int(m.group(2) or 0)
+        if m.group(3):
+            h = h % 12 + (12 if m.group(3).lower() == "p" else 0)
+        if h > 23 or mn > 59:
+            return None
+        cible = maintenant.replace(hour=h, minute=mn, second=0, microsecond=0) + dt.timedelta(minutes=3)
+    else:
+        cible = maintenant.replace(hour=REPRISE_PAR_DEFAUT[0], minute=REPRISE_PAR_DEFAUT[1], second=0, microsecond=0)
+    butoir = maintenant.replace(hour=DERNIERE_REPRISE[0], minute=DERNIERE_REPRISE[1], second=0, microsecond=0)
+    if cible <= maintenant or cible > butoir:
+        return None
+    return cible
+
+
+def attendre_credits(message: str = "") -> bool:
+    """Veille de nuit (SISMO_ATTENDRE_CREDIT=oui) : crédits épuisés → on attend l'heure de reprise propre
+    au modèle (lue dans son message), au plus tard 6 h 30. Une seule attente par lancement."""
     if os.environ.get("SISMO_ATTENDRE_CREDIT") != "oui" or getattr(attendre_credits, "fait", False):
         return False
     maintenant = dt.datetime.now()
-    cible = maintenant.replace(hour=3, minute=5, second=0, microsecond=0)
-    if maintenant >= cible:
+    cible = heure_de_reprise(message, maintenant)
+    if cible is None:
+        print("  crédits épuisés : reprise trop tardive ou inconnue, on n'attend pas", flush=True)
         return False
     attendre_credits.fait = True
     print(f"  crédits épuisés : attente jusqu'à {cible:%H:%M}", flush=True)
@@ -136,7 +161,7 @@ def principal() -> int:
                 try:
                     reponse, modele = lire(consigne(lot), schema, Path(d))
                 except Exception as exc:
-                    if not (LIMITE.search(str(exc)) and attendre_credits()):
+                    if not (LIMITE.search(str(exc)) and attendre_credits(str(exc))):
                         raise
                     reponse, modele = lire(consigne(lot), schema, Path(d))
                 modeles.add(modele)
