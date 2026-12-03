@@ -1,12 +1,13 @@
 {
- "maj": "2026-12-02T07:45:57+00:00",
- "date": "2026-12-02",
+ "maj": "2026-12-03T02:05:07+00:00",
+ "date": "2026-12-03",
  "premier_jour": "2026-12-02",
  "jours_recolte": [
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-03"
  ],
  "recolte": {
-  "elements": 80,
+  "elements": 207,
   "navigateur": true,
   "sources_ok": 31,
   "sources": 35,
@@ -14,31 +15,31 @@
    {
     "source": "centre-inffo",
     "statut": "echec",
-    "erreur": "HTTPSConnectionPool(host='www.centre-inffo.fr', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.centre-inffo.fr', port=443) at 0x7bfc602905c0>"
+    "erreur": "HTTPSConnectionPool(host='www.centre-inffo.fr', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.centre-inffo.fr', port=443) at 0x73c5722a0d40>"
    },
    {
     "source": "conversation-fr-education",
     "statut": "ok",
     "n": 14,
-    "lus": 24
+    "lus": 25
    },
    {
     "source": "conversation-fr-economie",
     "statut": "ok",
-    "n": 15,
-    "lus": 24
+    "n": 16,
+    "lus": 25
    },
    {
     "source": "thot-cursus",
     "statut": "ok",
-    "n": 7,
-    "lus": 24
+    "n": 20,
+    "lus": 60
    },
    {
     "source": "conversation-ca",
     "statut": "ok",
-    "n": 7,
-    "lus": 24
+    "n": 8,
+    "lus": 25
    },
    {
     "source": "learning-work",
@@ -49,14 +50,14 @@
    {
     "source": "conversation-uk",
     "statut": "ok",
-    "n": 13,
-    "lus": 24
+    "n": 14,
+    "lus": 25
    },
    {
     "source": "edsurge",
     "statut": "ok",
-    "n": 12,
-    "lus": 24
+    "n": 19,
+    "lus": 50
    },
    {
     "source": "npj-scilearn",
@@ -67,20 +68,19 @@
    {
     "source": "frontiers-education",
     "statut": "ok",
-    "n": 6,
+    "n": 7,
     "lus": 20
    },
    {
     "source": "cjsae-rceea",
-    "statut": "ok",
-    "n": 8,
-    "lus": 8
+    "statut": "echec",
+    "erreur": "flux illisible : <unknown>:2:0: syntax error"
    },
    {
     "source": "rela",
     "statut": "ok",
-    "n": 24,
-    "lus": 24
+    "n": 60,
+    "lus": 60
    },
    {
     "source": "erwachsenenbildung-at",
@@ -91,19 +91,20 @@
    {
     "source": "openalex",
     "statut": "ok",
-    "n": 88,
-    "lus": 88
+    "n": 367,
+    "lus": 367
    },
    {
     "source": "hal",
     "statut": "ok",
-    "n": 20,
-    "lus": 20
+    "n": 80,
+    "lus": 80
    },
    {
     "source": "arxiv",
-    "statut": "echec",
-    "erreur": "403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=cat%3Acs.CY+AND+abs%3Alearning&sortBy=submittedDate&sortOrder=descending&max_results=6"
+    "statut": "ok",
+    "n": 75,
+    "lus": 75
    },
    {
     "source": "centre-inffo",
@@ -132,7 +133,7 @@
    {
     "source": "strategie",
     "statut": "ok",
-    "n": 8,
+    "n": 5,
     "via": "navigateur"
    },
    {
@@ -150,7 +151,7 @@
    {
     "source": "fsc-ccf",
     "statut": "ok",
-    "n": 8,
+    "n": 6,
     "via": "navigateur"
    },
    {
@@ -180,13 +181,13 @@
    {
     "source": "die-bonn",
     "statut": "ok",
-    "n": 6,
+    "n": 0,
     "via": "navigateur"
    },
    {
     "source": "bibb",
     "statut": "ok",
-    "n": 3,
+    "n": 0,
     "via": "navigateur"
    },
    {
@@ -225,18 +226,31 @@
   "l1": {
    "lecteur": "Claude (Anthropic)",
    "modele": "claude-sonnet-5-5",
-   "lus": 80,
+   "lus": 207,
    "anomalies": []
   },
   "l2": {
    "lecteur": "Codex (OpenAI)",
    "modele": "codex gpt-6.2-astra",
-   "lus": 80,
-   "anomalies": []
+   "lus": 170,
+   "anomalies": [
+    {
+     "anomalie": "Codex : code 1 tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 5:52 AM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://ch"
+    },
+    {
+     "anomalie": "Codex : code 1 tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 5:52 AM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://ch"
+    },
+    {
+     "anomalie": "non tenté : crédits épuisés"
+    },
+    {
+     "anomalie": "non tenté : crédits épuisés"
+    }
+   ]
   }
  },
- "nouveaux": 55,
- "ecartes": 25,
+ "nouveaux": 101,
+ "ecartes": 106,
  "injections_suspectees": [],
- "total_affiches": 61
+ "total_affiches": 162
 }
