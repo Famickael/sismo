@@ -21,11 +21,14 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 LOT = 10
+MAX_PARALLELES = 8  # lecteurs simultanés au plus (veille élargie)
 DUREE_MAX = 900  # secondes par lot
 CHAMPS_DONNEES = ("id", "titre", "source_nom", "type_source", "zone", "langue", "date_pub", "auteurs", "texte")
 
@@ -138,6 +141,8 @@ def principal() -> int:
     ap.add_argument("lecteur", choices=["claude", "codex"])
     ap.add_argument("--entree", default=str(RACINE / "travail" / "recolte.json"))
     ap.add_argument("--max", type=int, default=0, help="limiter le nombre de signaux (essais)")
+    ap.add_argument("--paralleles", type=int, default=int(os.environ.get("SISMO_PARALLELES", "1")),
+                    help=f"lots lus en même temps, chacun dans son processus cloisonné (au plus {MAX_PARALLELES})")
     args = ap.parse_args()
 
     elements = json.loads(Path(args.entree).read_text())["elements"]
@@ -149,13 +154,15 @@ def principal() -> int:
     schema = (RACINE / "config" / "schema_lecture.json").read_text()
     lire = lire_claude if args.lecteur == "claude" else lire_codex
     lectures, erreurs, modeles = [], [], set()
+    verrou = threading.Lock()
+    echecs_limite = [0]  # crédits épuisés deux fois de suite : inutile d'insister, les restants seront reproposés
 
-    limite_atteinte = 0
-    for debut in range(0, len(elements), LOT):
-        lot = elements[debut: debut + LOT]
-        if limite_atteinte >= 2:  # crédits épuisés : inutile d'insister, les signaux restants seront reproposés
-            erreurs.append({"lot": debut // LOT + 1, "erreur": "non tenté : crédits épuisés"})
-            continue
+    def lire_lot(n: int, lot: list[dict]) -> None:
+        if echecs_limite[0] >= 2:
+            with verrou:
+                erreurs.append({"lot": n, "erreur": "non tenté : crédits épuisés"})
+            return
+        # Chaque lot a son propre dossier vide et son propre processus cloisonné : rien n'est partagé entre lots.
         with tempfile.TemporaryDirectory(prefix="sismo-") as d:
             try:
                 try:
@@ -164,15 +171,28 @@ def principal() -> int:
                     if not (LIMITE.search(str(exc)) and attendre_credits(str(exc))):
                         raise
                     reponse, modele = lire(consigne(lot), schema, Path(d))
-                modeles.add(modele)
                 attendus = {it["id"] for it in lot}
                 recues = [x for x in reponse.get("lectures", []) if isinstance(x, dict) and x.get("id") in attendus]
-                lectures += recues
-                print(f"  lot {debut // LOT + 1} : {len(recues)}/{len(lot)} lectures ({modele})", flush=True)
+                with verrou:
+                    modeles.add(modele)
+                    lectures.extend(recues)
+                    echecs_limite[0] = 0
+                print(f"  lot {n} : {len(recues)}/{len(lot)} lectures ({modele})", flush=True)
             except Exception as exc:  # un lot en échec n'arrête pas les autres
-                erreurs.append({"lot": debut // LOT + 1, "erreur": str(exc)[:400]})
-                limite_atteinte = limite_atteinte + 1 if LIMITE.search(str(exc)) else 0
-                print(f"  lot {debut // LOT + 1} : échec {str(exc)[:200]}", flush=True)
+                with verrou:
+                    erreurs.append({"lot": n, "erreur": str(exc)[:400]})
+                    echecs_limite[0] = echecs_limite[0] + 1 if LIMITE.search(str(exc)) else 0
+                print(f"  lot {n} : échec {str(exc)[:200]}", flush=True)
+
+    lots = [(debut // LOT + 1, elements[debut: debut + LOT]) for debut in range(0, len(elements), LOT)]
+    paralleles = max(1, min(args.paralleles, MAX_PARALLELES))
+    if paralleles == 1:
+        for n, lot in lots:
+            lire_lot(n, lot)
+    else:
+        with ThreadPoolExecutor(max_workers=paralleles) as pool:
+            list(pool.map(lambda x: lire_lot(*x), lots))
+    lectures.sort(key=lambda x: x.get("id", ""))
 
     numero = "1" if args.lecteur == "claude" else "2"
     sortie = RACINE / "travail" / f"lecture{numero}.json"

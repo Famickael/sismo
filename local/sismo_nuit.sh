@@ -8,7 +8,7 @@
 #   seront reproposés aux passes suivantes.
 # - Ne marque pas la passe du jour comme faite : la passe de 7 h 07 a lieu normalement (elle attend si la nuit tourne encore).
 #
-# Lancement : bash local/sismo_nuit.sh [fenetre] [par_source] [total]
+# Lancement : [SISMO_PARALLELES=4] bash local/sismo_nuit.sh [fenetre] [par_source] [total]
 
 principal() {
   set -uo pipefail
@@ -55,10 +55,17 @@ principal() {
           || security find-generic-password -s veille-x -a CLAUDE_CODE_OAUTH_TOKEN -w 2>/dev/null) \
     || { echo "ÉCHEC : jeton Claude absent"; return 1; }
   export SISMO_ATTENDRE_CREDIT=oui
-  echo "--- $(date '+%H:%M') lecture 1 (Claude)"
-  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/lire.py claude || echo "Lecture 1 en échec."
-  echo "--- $(date '+%H:%M') lecture 2 (Codex)"
-  "$VENV/bin/python" scripts/lire.py codex || echo "Lecture 2 en échec."
+  # Les deux lectures tournent en même temps, chacune avec plusieurs lots en parallèle (SISMO_PARALLELES,
+  # 4 par défaut) ; chaque lot reste dans son propre processus cloisonné, sans outil ni réseau.
+  export SISMO_PARALLELES="${SISMO_PARALLELES:-4}"
+  echo "--- $(date '+%H:%M') lectures 1 (Claude) et 2 (Codex) en parallèle, $SISMO_PARALLELES lots à la fois chacune"
+  CLAUDE_CODE_OAUTH_TOKEN="$JETON" "$VENV/bin/python" scripts/lire.py claude > travail/lecture1.log 2>&1 &
+  local P1=$!
+  "$VENV/bin/python" scripts/lire.py codex > travail/lecture2.log 2>&1 &
+  local P2=$!
+  wait "$P1" || echo "Lecture 1 en échec."
+  wait "$P2" || echo "Lecture 2 en échec."
+  cat travail/lecture1.log travail/lecture2.log
   [ -s travail/lecture1.json ] || [ -s travail/lecture2.json ] || { echo "ÉCHEC : aucune lecture"; unset JETON; return 1; }
 
   # 4. Consolidation, synthèse, prémices.

@@ -339,3 +339,33 @@ def test_thematiques_validation_et_evenements():
     # Une liste trop courte en révision est refusée.
     with pytest.raises(ValueError):
         th.valider({"thematiques": rep["thematiques"][:2], "natures": rep["natures"], "affectations": rep["affectations"]}, carte, {"s1"}, True, "2026-12-14")
+
+
+def test_lectures_paralleles(tmp_path, monkeypatch):
+    """Plusieurs lots lus en même temps : chaque lot une fois, toutes les lectures gardées, ordre stable."""
+    import re
+    import threading
+    import time
+    sys.path.insert(0, str(RACINE / "scripts"))
+    import lire
+    fils = set()
+
+    def faux(texte, schema, dossier):
+        fils.add(threading.current_thread().name)
+        time.sleep(0.05)
+        return {"lectures": [{"id": i} for i in re.findall(r'"id": "([^"]+)"', texte)]}, "faux"
+
+    (tmp_path / "prompts").mkdir()
+    (tmp_path / "prompts" / "lecture.md").write_text("consigne")
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "schema_lecture.json").write_text("{}")
+    (tmp_path / "travail").mkdir()
+    entree = tmp_path / "r.json"
+    entree.write_text(json.dumps({"elements": [{"id": f"x{i:03}", "titre": "t", "texte": "z"} for i in range(35)]}))
+    monkeypatch.setattr(lire, "lire_claude", faux)
+    monkeypatch.setattr(lire, "RACINE", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["lire", "claude", "--entree", str(entree), "--paralleles", "3"])
+    assert lire.principal() == 0
+    sortie = json.loads((tmp_path / "travail" / "lecture1.json").read_text())
+    assert [x["id"] for x in sortie["lectures"]] == [f"x{i:03}" for i in range(35)]
+    assert len(fils) > 1
