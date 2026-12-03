@@ -1097,3 +1097,4 @@ body.avec-dock .sismographe { bottom: 10px; }
   .maj-court { display: inline; }
 }
 @media (max-width: 1100px) and (min-width: 641px) { .titre-page { display: none; } }
+.detail .criteres dd { font-size: .9rem; line-height: 1.5; } .detail .criteres dd.note { font-size: .78rem; }

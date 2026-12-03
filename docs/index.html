@@ -121,7 +121,7 @@
       <p>Chaque signal reçoit une <strong>thématique</strong> de travail (sa couleur) et une <strong>nature d'innovation</strong> (son étiquette), proposées par Claude et revues chaque lundi.</p>
       <h3>Lire un carreau</h3>
       <ul>
-        <li><strong>Taille</strong> : la notoriété ; plus le carreau est grand, plus le sujet est déjà connu. <strong>Place</strong> : en tri Innovation (par défaut), les plus innovants à gauche (importance et potentiel d'innovation). Les sujets connus et les sujets émergents sont classés chacun de leur côté puis entremêlés : tout à gauche, les meilleurs de chaque groupe, grands carreaux connus et petits carreaux émergents ; triés par date (bouton « Trier » en bas, « Innovation » ou « Date »), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
+        <li><strong>Taille</strong> : la notoriété ; plus le carreau est grand, plus le sujet est déjà connu. <strong>Place</strong> : en tri Innovation (Importance dans les onglets Connaissances et Contexte), les plus intéressants à gauche. Les sujets connus et les sujets émergents sont classés chacun de leur côté puis entremêlés : tout à gauche, les meilleurs de chaque groupe, grands carreaux connus et petits carreaux émergents ; triés par date (bouton « Trier » en bas, « Innovation » ou « Date »), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
         <li><strong>Couleur et étiquettes</strong> (en haut à gauche) : la thématique de travail, puis la nature de l'innovation. Cliquer sur une étiquette ne garde que les signaux qui la portent ; recliquer l'enlève.</li>
         <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
         <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
@@ -131,14 +131,20 @@
         <li><strong>Sismographe</strong> : 60 jours de signaux, une ligne par thématique, selon vos filtres. Les signaux à fort potentiel font un pic, à ouvrir pour savoir pourquoi ; les signaux d'avant-garde sont marqués, comme l'apparition d'une nouvelle thématique. Une seconde vue montre la carte des sujets et les prémices.</li>
         <li><strong>Tendances</strong> : pour chaque thématique, l'analyse des grands mouvements du mois, rédigée par Claude.</li>
       </ul>
-      <h3>Innovation, éclairage, contexte</h3>
-      <p>Tout ce qui est utile n'est pas une innovation. Chaque signal est d'abord qualifié :</p>
+      <h3>Trois onglets : Innovations, Connaissances, Contexte</h3>
+      <p>Tout ce qui est utile n'est pas une innovation. Sismo suit la logique d'un système de management de l'innovation : repérer des innovations à transférer, des connaissances qui éclairent les besoins, et le contexte qui change autour de nous. <a data-lien-smi href="#" target="_blank" rel="noopener noreferrer" hidden>En savoir plus sur cette logique</a></p>
       <dl class="verdicts">
-        <dt><span class="puce-nature innovation">Innovation</span></dt><dd>Une pratique, un outil, un dispositif, une organisation ou une règle qui change la manière de faire. Elle reçoit un verdict d'innovation.</dd>
-        <dt><span class="puce-nature connaissance">Éclairage</span></dt><dd>Un résultat de recherche ou d'étude qui éclaire les pratiques sans en proposer une nouvelle.</dd>
-        <dt><span class="puce-nature contexte">Contexte</span></dt><dd>Une donnée de situation : budget, statistique, marché du travail, loi en débat.</dd>
+        <dt><span class="puce-nature innovation">Innovations</span></dt><dd>Du nouveau, ou du modifié, qui crée de la valeur pour quelqu'un et qui est mis en œuvre quelque part, ou au moins expérimenté : une méthode, un dispositif, un outil, une organisation, un métier. Chaque fiche répond à trois questions : qu'est-ce qui est nouveau, quelle valeur et pour qui, où c'est mis en œuvre.</dd>
+        <dt><span class="puce-nature connaissance">Connaissances</span></dt><dd>Des études, des données et des résultats qui éclairent les besoins et les pratiques, sans proposer une nouvelle façon de faire.</dd>
+        <dt><span class="puce-nature contexte">Contexte</span></dt><dd>Ce qui change autour de nous : règles, marché, politiques publiques, financements, et les façons de s'y conformer.</dd>
       </dl>
-      <h3>Le verdict d'innovation (innovations seulement)</h3>
+      <h3>Maturité, degré et type d'une innovation</h3>
+      <dl class="verdicts">
+        <dt>Maturité</dt><dd><strong>Idée</strong> : pas encore mise en œuvre (une proposition, un modèle, un projet). <strong>Expérimentation</strong> : testée quelque part, à petite échelle ou pour une durée limitée. <strong>Déployée</strong> : mise en œuvre durablement.</dd>
+        <dt>Degré</dt><dd><strong>Amélioration</strong> : améliore une façon de faire qui existe. <strong>Rupture</strong> : change en profondeur la façon de faire.</dd>
+        <dt>Type</dt><dd>Méthode, dispositif, outil, organisation, métier ou fonction.</dd>
+      </dl>
+      <h3>Le verdict d'innovation (ancien classement, gardé pour les signaux pas encore relus)</h3>
       <dl class="verdicts">
         <dt><span class="puce-verdict rupture">Rupture</span></dt><dd>Change la manière de faire, pas seulement l'outil.</dd>
         <dt><span class="puce-verdict amelioration">Amélioration</span></dt><dd>Un bénéfice documenté sur une pratique existante.</dd>
@@ -198,8 +204,14 @@
         <li>Pertinence : le signal est gardé si au moins une lecture le juge dans le périmètre, avec la mention « pertinence discutée ».</li>
       </ul>
       <p>L'accord des deux lectures sur un même texte n'est pas une preuve de plus : la fiabilité ne monte pas pour autant.</p>
-      <h3>Importance et potentiel d'innovation (la place)</h3>
-      <p>Pour chaque signal, sur 100 : 35 % importance, 20 % nouveauté (note des lectures, sur 5), 30 % intensité (rupture 1 ; amélioration 0,7 ; innovation à instruire 0,5 ; connaissance nouvelle 0,4 ; déjà connu 0,1 ; effet d'annonce 0), 15 % transférabilité aux entreprises de proximité (sur 5). Une étude ou un chiffre compte pour 70 %, car Sismo met d'abord en avant ce qui change les pratiques. Ce score range les signaux : les plus forts à gauche. Les lectures jugent moins importants les sujets déjà connus ; pour ne pas repousser tous les grands carreaux à droite, chaque taille est classée à part, puis les trois files sont entremêlées en proportion. Il se juge sur l'année : parmi les signaux des 365 derniers jours, les 12 % les plus forts font un pic au sismographe si la fiabilité atteint 40 ; les 35 % du bas sont jugés à faible impact et masqués par défaut.</p>
+      <h3>La place, onglet par onglet</h3>
+      <p>Chaque onglet a son propre rangement, sur 100 :</p>
+      <ul>
+        <li><strong>Innovations</strong> : 30 % la maturité (déployée 1, expérimentation 0,75, idée 0,35), 25 % le degré (rupture 1, amélioration 0,5), 20 % la nouveauté (note des lectures, sur 5), 15 % l'importance, 10 % la transférabilité aux entreprises de proximité (sur 5). Une preuve très faible (fiabilité sous 20) compte pour 80 %. La fiabilité pèse peu ici : un dispositif de terrain est souvent raconté par une association ou un communiqué, sans étude, et il mérite d'être vu.</li>
+        <li><strong>Connaissances</strong> : 50 % l'importance, 30 % la nouveauté, 20 % la fiabilité, car pour une étude la solidité de la preuve compte.</li>
+        <li><strong>Contexte</strong> : 60 % l'importance, 20 % la nouveauté, 20 % la fiabilité.</li>
+      </ul>
+      <p>Les plus forts sont à gauche. Les lectures jugent moins importants les sujets déjà connus ; pour ne pas repousser tous les grands carreaux à droite, chaque taille est classée à part, puis les trois files sont entremêlées en proportion. Le rang se juge sur l'année, dans chaque onglet : les 12 % les plus forts font un pic au sismographe si la fiabilité atteint 40 ; les signaux du bas (15 % des innovations, 35 % des connaissances et du contexte) sont jugés à faible impact et masqués par défaut.</p>
       <h3>Notoriété (la taille)</h3>
       <p>À quel point le sujet est déjà connu : 70 % la nouveauté inversée (un sujet jugé peu nouveau par les lectures est connu), 20 % l'écho (plusieurs sources indépendantes en parlent), 10 % un verdict « déjà connu ». Parmi les signaux des 365 derniers jours, les 20 % les plus connus ont un grand carreau, les 30 % suivants un carreau large, les autres un carreau simple. Un signal d'avant-garde a toujours un carreau simple : il n'est pas encore connu. Aujourd'hui, presque tous les sujets n'ont qu'une source : la notoriété repose donc surtout sur la nouveauté jugée par les lectures.</p>
       <h3>L'avant-garde</h3>

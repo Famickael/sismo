@@ -1251,11 +1251,12 @@ function initAmeliorer() {
 
 /* ---------------- Visite guidée ---------------- */
 const ETAPES_VISITE = [
+  { cible: () => $('#onglets-veille'), titre: 'Trois onglets', texte: 'Innovations : du nouveau qui crée de la valeur et qui est mis en œuvre quelque part. Connaissances : études et données qui éclairent les pratiques. Contexte : règles, marché et politiques qui changent autour de nous. Survolez un onglet pour sa définition.' },
   { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal. Plus il est grand, plus le sujet est déjà connu ; les plus innovants sont à gauche. Survolez-le un instant pour lire son résumé.' },
   { cible: () => $('.case .c-haut'), titre: 'Thématique et nature', texte: 'La couleur et la première étiquette disent la thématique de travail ; la seconde, la nature de l\'innovation (IA, méthode, dispositif, règle…). Le quart d\'anneau jaune signale l\'avant-garde : un signal vraiment innovant, qui sort de l\'ordinaire. Cliquez sur une étiquette pour filtrer.' },
   { cible: () => $('.case .c-bas'), titre: 'Source et fiabilité', texte: 'La source, puis les barres de fiabilité : la solidité de la preuve apportée par ce document.' },
   { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le signal dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
-  { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, source, pourquoi c\'est innovant et éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
+  { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, ce qui est nouveau, la valeur et où c\'est mis en œuvre, la source et des éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
   { cible: () => $('.axe-importance:not([hidden])'), titre: 'Trier et faire défiler', texte: 'Triez par importance ou par date, sur les 30 derniers jours ; faites défiler vers la droite pour voir la suite.' },
   { cible: () => $('#languettes-gauche .infos'), titre: 'Informations et réglages', texte: 'Fonctionnement (calculs, sources et journal de la dernière mise à jour) et accessibilité.' },
   { cible: () => $('#lancer-sismographe'), titre: 'Le sismographe', texte: 'Une ligne par thématique : chaque signal y fait une oscillation, et les signaux à fort potentiel d\'innovation font un pic. Il signale aussi l\'apparition d\'une nouvelle thématique ou d\'une nouvelle nature d\'innovation.' },
