@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#111156">
 <title>Sismo · veille innovation</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=16">
-<script type="module" src="app.js?v=16"></script>
+<link rel="stylesheet" href="style.css?v=17">
+<script type="module" src="app.js?v=17"></script>
 </head>
 <body>
 <a class="evitement" href="#mosaique">Aller aux signaux</a>
@@ -42,7 +42,7 @@
   <div class="mosaique" id="mosaique" tabindex="-1" aria-label="Signaux"></div>
   <ol class="liste" id="liste" hidden aria-label="Signaux"></ol>
   <p class="vide" id="vide" hidden>Aucun signal ne correspond aux filtres.</p>
-  <div class="axe-importance"><div class="tri-place" id="tri-bureau"></div><span id="axe-debut" aria-hidden="true">Plus innovant</span><span class="fleche" aria-hidden="true"><span class="defil" id="defil"></span></span><span id="axe-fin" aria-hidden="true">Moins innovant</span></div>
+  <div class="axe-importance"><div class="tri-place" id="tri-bureau"></div><button type="button" class="defil-btn" id="defil-prec" aria-label="Faire défiler vers la gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="fleche" aria-hidden="true"><span class="defil" id="defil"></span></span><button type="button" class="defil-btn" id="defil-suiv" aria-label="Faire défiler vers la droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="axe-info" id="axe-info" aria-live="polite"></span></div>
 </main>
 
 <nav class="languettes gauche" id="languettes-gauche" aria-label="Outils et réglages">
@@ -110,7 +110,7 @@
       <p>Chaque signal reçoit une <strong>thématique</strong> de travail (sa couleur) et une <strong>nature d'innovation</strong> (son étiquette), proposées par Claude et revues chaque lundi.</p>
       <h3>Lire un carreau</h3>
       <ul>
-        <li><strong>Taille</strong> : la notoriété ; plus le carreau est grand, plus le sujet est déjà connu. <strong>Place</strong> : par défaut, les plus innovants à gauche (importance et potentiel d'innovation) ; triés par date (bouton « Trier » en bas), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
+        <li><strong>Taille</strong> : la notoriété ; plus le carreau est grand, plus le sujet est déjà connu. <strong>Place</strong> : par défaut, les plus innovants à gauche (importance et potentiel d'innovation) ; triés par date (bouton « Trier » en bas, « Innovation » ou « Date »), les plus récents sont à gauche et on remonte le temps en faisant défiler. Les signaux à faible impact sont masqués.</li>
         <li><strong>Couleur et étiquettes</strong> (en haut à gauche) : la thématique de travail, puis la nature de l'innovation. Cliquer sur une étiquette ne garde que les signaux qui la portent ; recliquer l'enlève.</li>
         <li><strong>Barres</strong> (en bas) : la fiabilité, en cinq crans.</li>
         <li><strong>Onde et chiffre</strong> : l'écho, le nombre de sources indépendantes qui parlent du même sujet.</li>
