@@ -7119,7 +7119,7 @@
    "affirmation": "Quatre vérifications sur Job Bank permettent au client de transformer un salaire vu sur les réseaux en décision de formation argumentée.",
    "nature": "connaissance",
    "verdict": "sans_objet",
-   "verdict_raison": "Lire les données du marché du travail est une pratique de conseil déjà courante ; le guide la structure en quatre étapes sans preuve d'effet, donc la nouveauté est difficile à établir.",
+   "verdict_raison": "Consulter les fiches métiers et les données régionales avec le client est une pratique courante de l'orientation ; le guide la restructure sans preuve d'effet.",
    "importance": 58,
    "fiabilite": 45,
    "methode": 1,
@@ -7219,6 +7219,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict deja_connu → sans_objet ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → connaissance, verdict sans_objet → sans_objet ; écarté des innovations (déjà connu)"
     }
    ],
    "sujet_id": "information-marche-orientation-travail",
@@ -12611,9 +12616,9 @@
    "titre_fr": "ArtBiz : ressources gratuites pour former les créatifs à l'entrepreneuriat",
    "resume_fr": "ArtBiz fournit cinq modules (plan d'affaires, marketing, gestion financière, cadre juridique, e-commerce durable) pour artistes et indépendants. Les contenus ont été pilotés auprès de professionnels et sont disponibles en quatre langues. Aucune évaluation d'effet n'est décrite.",
    "affirmation": "Un projet Erasmus+ propose cinq modules et une plateforme gratuite en quatre langues pour renforcer les compétences entrepreneuriales d'adultes créatifs.",
-   "nature": "connaissance",
+   "nature": "contexte",
    "verdict": "sans_objet",
-   "verdict_raison": "Des ressources de formation à l'entrepreneuriat existent déjà ; le texte ne montre ni spécificité démontrée ni effet.",
+   "verdict_raison": "Lancement de ressources de formation Erasmus+ gratuites à l'entrepreneuriat pour créatifs, utilisables comme contenus par des structures de formation, sans effet évalué.",
    "importance": 52,
    "fiabilite": 34,
    "methode": 1,
@@ -12713,6 +12718,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict deja_connu → sans_objet ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → contexte, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "creatifs-entrepreneuriat-formation",
@@ -16158,9 +16168,9 @@
    "titre_fr": "Cours d'informatique et application d'anglais professionnel gratuits sous licence libre",
    "resume_fr": "Un acteur de Waltrop (Allemagne) publie des contenus de formation sous licence libre. Les structures de conseil, les Volkshochschulen et les bibliothèques peuvent les diffuser et les adapter. Les contenus comprennent un permis informatique et de l'anglais des affaires. Aucune évaluation ni preuve d'effet n'est présentée.",
    "affirmation": "Un éditeur allemand met sous licence libre un permis informatique et un contenu d'anglais professionnel que conseillers, centres de formation et bibliothèques peuvent réutiliser et adapter.",
-   "nature": "connaissance",
+   "nature": "contexte",
    "verdict": "sans_objet",
-   "verdict_raison": "Des contenus libres sont mis à disposition, mais le texte ne montre ni usage ni effet, et la nouveauté par rapport aux ressources libres existantes n'est pas établie.",
+   "verdict_raison": "Annonce de contenus de formation (informatique, anglais) sous licence libre, réutilisables par des structures de conseil et de formation ; offre de ressources sans preuve d'effet.",
    "importance": 47,
    "fiabilite": 20,
    "methode": 0,
@@ -16259,6 +16269,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict deja_connu → sans_objet ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → contexte, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "adultes-educatives-libres-ressources",
@@ -16636,7 +16651,7 @@
    "affirmation": "Une analyse en entonnoir permet de suivre le parcours des participants et de repérer où ils abandonnent.",
    "nature": "connaissance",
    "verdict": "sans_objet",
-   "verdict_raison": "Le texte ne décrit ni résultats ni mise en oeuvre ; l'analyse de parcours existe déjà, la nouveauté ne peut être établie.",
+   "verdict_raison": "Rappelle une technique de suivi des étapes d'un programme pour repérer où les participants décrochent, utile au pilotage des parcours, sans résultats.",
    "importance": 46,
    "fiabilite": 35,
    "methode": 1,
@@ -16733,6 +16748,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict deja_connu → sans_objet ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → connaissance, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "analyse-engagement-entonnoir",
@@ -16753,7 +16773,7 @@
    "affirmation": "Un pré-parcours mêlant ateliers, activités de groupe, atelier sur les droits du travail et sorties prépare des cohortes de jeunes à l'insertion.",
    "nature": "connaissance",
    "verdict": "sans_objet",
-   "verdict_raison": "Simple compte rendu sans évaluation ; les pré-parcours collectifs existent déjà, l'apport propre n'est pas démontré.",
+   "verdict_raison": "Compte rendu de pré-parcours d'insertion de jeunes en entreprise d'insertion, qui illustre une pratique d'accueil de cohortes sans évaluation ni nouveauté établie.",
    "importance": 46,
    "fiabilite": 34,
    "methode": 1,
@@ -16852,6 +16872,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict deja_connu → sans_objet ; écarté des innovations (nouveauté 1.0/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → connaissance, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "insertion-jeunes-parcours-pre",
@@ -16870,9 +16895,9 @@
    "titre_fr": "Groupe de travail régional sur l'accès à l'IAE depuis l'hébergement",
    "resume_fr": "En Auvergne-Rhône-Alpes, professionnels de l'IAE, de l'hébergement et des services de l'État ont travaillé sur les conditions d'accès à l'IAE des personnes hébergées. Les questions portent sur diagnostic socioprofessionnel et coopérations. Une circulaire de novembre renforce l'actualité du sujet. Aucun résultat n'est présenté.",
    "affirmation": "Un groupe de travail réunit acteurs de l'hébergement et de l'IAE pour identifier facteurs clés et freins d'accès à l'IAE depuis l'hébergement d'urgence.",
-   "nature": "connaissance",
+   "nature": "contexte",
    "verdict": "sans_objet",
-   "verdict_raison": "Le groupe de travail n'a présenté aucun résultat ; impossible de dire si cela change réellement l'accès.",
+   "verdict_raison": "Éclaire les freins d'accès à l'IAE depuis l'hébergement d'urgence et l'actualité réglementaire (circulaire de novembre) ; aucun résultat présenté.",
    "importance": 46,
    "fiabilite": 34,
    "methode": 1,
@@ -16969,6 +16994,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict sans_objet → sans_objet ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → contexte, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "acces-hebergement-iae",
@@ -17458,9 +17488,9 @@
    "titre_fr": "Handbook Germany : plateforme d'information pour les personnes nouvellement arrivées",
    "resume_fr": "Plateforme destinée aux personnes récemment arrivées en Allemagne, avec forum et recherche d'offres d'accompagnement. Aucun résultat d'usage n'est fourni. Utile pour l'orientation et l'insertion, mais l'impact n'est pas établi.",
    "affirmation": "Une plateforme numérique centralise informations, forum et moteur de recherche d'offres de conseil pour les nouveaux arrivants en Allemagne.",
-   "nature": "connaissance",
-   "verdict": "sans_objet",
-   "verdict_raison": "Aucun résultat d'usage ; les portails d'information pour migrants existent déjà, l'apport n'est pas établi.",
+   "nature": "innovation",
+   "verdict": "a_instruire",
+   "verdict_raison": "Les portails d'information pour migrants existent déjà et le texte ne fournit ni usage ni résultat pour trancher sur l'apport réel.",
    "importance": 46,
    "fiabilite": 10,
    "methode": 0,
@@ -17556,6 +17586,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict a_instruire → sans_objet ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → innovation, verdict sans_objet → a_instruire. Innovation : outil, incremental, deploye."
     }
    ],
    "sujet_id": "information-migrants-plateforme",
@@ -17563,7 +17598,16 @@
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
-   "innovation": null,
+   "innovation": {
+    "chez_nous": "Concerne les publics migrants et les référents de parcours ; suppose un annuaire d'offres à jour et du multilinguisme. Impact non établi.",
+    "question": "Nos publics nouvellement arrivés trouvent-ils facilement une porte d'entrée unique vers l'information et le conseil ?",
+    "nouveaute": "Une plateforme unique centralise informations, forum et recherche d'offres de conseil pour les nouveaux arrivants, au lieu de sources dispersées.",
+    "valeur": "Les personnes nouvellement arrivées s'orientent plus facilement vers l'information et le conseil.",
+    "mise_en_oeuvre": "Plateforme numérique en Allemagne ; date de lancement et usages non précisés.",
+    "degre": "incremental",
+    "maturite": "deploye",
+    "type": "outil"
+   },
    "nouveaute": 1.5,
    "trace": {
     "requalification": "c4adeb434267"
@@ -24747,9 +24791,9 @@
    "titre_fr": "« Selbstbestimmt Frau sein » : projet éducatif pour femmes en Styrie orientale",
    "resume_fr": "Une maison des femmes en Autriche mène de mars à décembre 2026 un projet pour renforcer les femmes en zone rurale. Le texte annonce des premiers retours d'expérience mais n'en donne pas le détail. Aucune preuve d'effet n'est visible.",
    "affirmation": "Un projet 2026 renforce et met en réseau des femmes rurales, avec de premiers retours sur réussites et difficultés.",
-   "nature": "connaissance",
+   "nature": "contexte",
    "verdict": "sans_objet",
-   "verdict_raison": "Le texte annonce des retours d'expérience sans détailler la méthode ni les effets ; impossible de dire si c'est nouveau par rapport aux actions habituelles.",
+   "verdict_raison": "Annonce d'un projet 2026 de renforcement de femmes rurales en Autriche ; retours non détaillés, aucune preuve d'effet.",
    "importance": 33,
    "fiabilite": 28,
    "methode": 1,
@@ -24843,6 +24887,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict a_instruire → sans_objet ; écarté des innovations (nouveauté 1.0/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → contexte, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "adultes-education-femmes-rurales",
@@ -26733,9 +26782,9 @@
    "titre_fr": "Un cadre en sept étapes pour transformer les preuves en action à Memphis",
    "resume_fr": "Le texte présente un cadre en sept parties qui vise à faire servir les données et l'évaluation aux décisions locales d'emploi. Il décrit les trois premiers projets du partenariat. Aucun résultat n'est donné dans l'extrait. On ne peut pas juger de l'apport par rapport aux démarches d'évaluation existantes.",
    "affirmation": "Le partenariat MemWorks applique un cadre en sept parties pour transformer des preuves en action dans l'emploi et la formation, avec trois premiers projets.",
-   "nature": "connaissance",
-   "verdict": "sans_objet",
-   "verdict_raison": "Le texte décrit un cadre et trois projets sans résultat, et ne permet pas de savoir s'il apporte plus que les démarches d'évaluation existantes.",
+   "nature": "innovation",
+   "verdict": "a_instruire",
+   "verdict_raison": "Sans résultats, on ne peut pas juger l'apport par rapport aux démarches d'évaluation existantes.",
    "importance": 30,
    "fiabilite": 33,
    "methode": 1,
@@ -26832,6 +26881,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict a_instruire → sans_objet ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → innovation, verdict sans_objet → a_instruire. Innovation : methode, incremental, experimentation."
     }
    ],
    "sujet_id": "action-emploi-local-preuves-vers",
@@ -26839,7 +26893,16 @@
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
-   "innovation": null,
+   "innovation": {
+    "chez_nous": "Concerne partenariats locaux emploi-formation (PLIE, missions locales) ; suppose des données partagées et une capacité d'évaluation. Résultats absents.",
+    "question": "Nos partenaires locaux partagent-ils assez de données pour décider ensemble à partir de preuves ?",
+    "nouveaute": "Un cadre en sept parties fait servir données et évaluation aux décisions locales d'emploi et de formation.",
+    "valeur": "Les acteurs locaux de l'emploi décident à partir de preuves.",
+    "mise_en_oeuvre": "Partenariat MemWorks à Memphis ; trois premiers projets décrits, sans résultats.",
+    "degre": "incremental",
+    "maturite": "experimentation",
+    "type": "methode"
+   },
    "nouveaute": 1.5,
    "trace": {
     "requalification": "c4adeb434267"
@@ -32783,7 +32846,7 @@
    "affirmation": "Des enseignants de six pays ont retravaillé entre pairs l’intégration de la citoyenneté à leurs cours professionnels, sans mesure du changement par rapport à leurs pratiques antérieures.",
    "nature": "connaissance",
    "verdict": "sans_objet",
-   "verdict_raison": "Le compte rendu décrit des échanges entre pairs sans mesure de changement ni lien établi avec les résultats ; impossible de trancher.",
+   "verdict_raison": "Compte rendu d'échanges entre enseignants en formation professionnelle sur la citoyenneté ; il illustre un travail entre pairs sans montrer d'effet.",
    "importance": 46,
    "fiabilite": 44,
    "methode": 0,
@@ -32881,6 +32944,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict sans_objet → sans_objet, importance 23 → 46, fiabilité 0 → 44 ; écarté des innovations (nouveauté 1.0/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → connaissance, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "enseignants-formation-pairs",
@@ -33837,9 +33905,9 @@
    "titre_fr": "À Grenoble, un atelier d’insertion en projet au programme de la mobilisation du 17 novembre",
    "resume_fr": "La mobilisation nationale contre la privation durable d’emploi prévoit des rencontres locales en novembre 2026. À Grenoble, le programme du 17 novembre annonce une discussion sur des activités artisanales et des services à la population pour un atelier d’insertion en projet. Le programme renseigne sur la préparation de l’atelier, dont l’ouverture et les recrutements restent à documenter.",
    "affirmation": "Le programme grenoblois du 17 novembre 2026 prévoit de discuter des activités possibles d’un atelier d’insertion, au stade de sa préparation.",
-   "nature": "connaissance",
+   "nature": "contexte",
    "verdict": "sans_objet",
-   "verdict_raison": "Le programme annonce seulement une discussion sur un atelier en projet ; on ne sait pas ce qu'il aurait de nouveau par rapport aux ateliers d'insertion existants.",
+   "verdict_raison": "Annonce d'un programme local de rencontres à Grenoble évoquant un atelier d'insertion en projet : elle éclaire la préparation d'une structure d'insertion, sans décrire de pratique nouvelle ni de résultat.",
    "importance": 40,
    "fiabilite": 70,
    "methode": 0,
@@ -33936,6 +34004,11 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → connaissance, verdict sans_objet → sans_objet, importance 20 → 40, fiabilité 0 → 70 ; écarté des innovations (nouveauté 1.0/5 : pratique déjà courante)"
+    },
+    {
+     "date": "2026-12-03",
+     "evenement": "requalification",
+     "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → contexte, verdict sans_objet → sans_objet"
     }
    ],
    "sujet_id": "ateliers-insertion-locale",

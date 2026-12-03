@@ -52,14 +52,15 @@ def renoter(signal: dict) -> None:
     signal["divergences"] = div
 
 
-def appliquer(signal: dict, x: dict, aujourd_hui: str, trace: str) -> None:
+def appliquer(signal: dict, x: dict, aujourd_hui: str, trace: str, seuil: bool = True) -> None:
     avant = (signal.get("nature", "non renseignée"), signal.get("verdict"), signal.get("importance"), signal.get("fiabilite"))
     renoter(signal)
     nature, bloc = x["nature"], (nettoyer_innovation(x["innovation"]) if x["innovation"] else None)
     verdict = x["verdict"] if nature == "innovation" else "sans_objet"
     if nature == "innovation" and verdict == "sans_objet":
         verdict = "a_instruire"
-    ecart = ecart_innovation(signal.get("nouveaute", 5), verdict) if nature == "innovation" else None
+    # Sans seuil : la note de nouveauté vient d'une consigne plus ancienne, seuls « déjà connu » et « effet d'annonce » écartent.
+    ecart = ecart_innovation(signal.get("nouveaute", 5) if seuil else 5, verdict) if nature == "innovation" else None
     if ecart or not bloc:
         nature, bloc, verdict = (ecart[0] if ecart else ("connaissance" if nature == "innovation" else nature)), None, "sans_objet"
     signal.update(nature=nature, innovation=bloc, verdict=verdict, verdict_raison=propre(x["verdict_raison"], 400))
@@ -80,11 +81,15 @@ def appliquer(signal: dict, x: dict, aujourd_hui: str, trace: str) -> None:
         raise ValueError(f"{signal['id']} incohérent après requalification : {', '.join(pbs)}")
 
 
-def requalifier(chemin: Path, essai: int | None, tous: bool = False) -> None:
+def requalifier(chemin: Path, essai: int | None, tous: bool = False, reprendre: bool = False) -> None:
     initial = chemin.read_bytes()
     donnees = json.loads(initial)
-    candidats = [s for s in donnees["signaux"] if tous or "innovation" not in s
-                 or (s.get("nature") == "innovation" and s["innovation"] is None)]
+    if reprendre:  # signaux écartés des innovations par le seul seuil de nouveauté (notes de l'ancienne consigne)
+        candidats = [s for s in donnees["signaux"] if s.get("historique") and s["historique"][-1]["evenement"] == "requalification"
+                     and "écarté des innovations (nouveauté" in s["historique"][-1]["detail"]]
+    else:
+        candidats = [s for s in donnees["signaux"] if tous or "innovation" not in s
+                     or (s.get("nature") == "innovation" and s["innovation"] is None)]
     candidats = candidats[:essai]
     if not candidats:
         print("Rien à requalifier.")
@@ -125,7 +130,7 @@ def requalifier(chemin: Path, essai: int | None, tous: bool = False) -> None:
             if x["injection_suspectee"]:
                 print(f"{signal['id']} écarté de la requalification (injection suspectée).")
                 continue
-            appliquer(signal, x, aujourd_hui, trace)
+            appliquer(signal, x, aujourd_hui, trace, seuil=not reprendre)
             if essai is not None:
                 print(json.dumps({k: signal[k] for k in ("id", "titre_fr", "nature", "verdict", "innovation")}, ensure_ascii=False))
         if essai is None:
@@ -147,7 +152,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--essai", type=int, help="afficher N résultats sans modifier les données")
     ap.add_argument("--tous", action="store_true", help="relire tous les signaux publiés")
+    ap.add_argument("--reprendre-ecartes", action="store_true",
+                    help="relire, sans seuil de nouveauté, les signaux écartés des innovations par ce seul seuil")
     args = ap.parse_args()
     if args.essai is not None and args.essai < 1:
         ap.error("--essai attend un entier positif")
-    requalifier(RACINE / "docs/data/signaux.json", args.essai, args.tous)
+    requalifier(RACINE / "docs/data/signaux.json", args.essai, args.tous, args.reprendre_ecartes)
