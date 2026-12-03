@@ -12,7 +12,8 @@ import requalifier_innovation as migration
 
 DOCUMENT = json.loads((RACINE / "config/schema_lecture.json").read_text())
 BLOC = {"nouveaute": "Un tutorat en atelier.", "valeur": "Un retour immédiat pour l’apprenti.",
-        "mise_en_oeuvre": "", "degre": "radical", "maturite": "deploye", "type": "metier"}
+        "mise_en_oeuvre": "", "degre": "radical", "maturite": "deploye", "type": "metier",
+        "chez_nous": "Un organisme de formation avec des tuteurs disponibles.", "question": "Nos tuteurs ont-ils le temps ?"}
 
 
 def test_schema_des_nouvelles_lectures():
@@ -43,7 +44,8 @@ def test_fusion_prudente_et_textes(maturite):
     s = consolider.fusionner(brut(), lecture() | {"innovation": premier}, lecture() | {"innovation": second}, "2026-12-03")
     assert s["innovation"] == {"nouveaute": consolider.propre(premier["nouveaute"], 200),
                                "valeur": "Pour les apprentis.", "mise_en_oeuvre": "À Lille.", "type": "metier",
-                               "maturite": maturite, "degre": "incremental"}
+                               "maturite": maturite, "degre": "incremental",
+                               "chez_nous": BLOC["chez_nous"], "question": BLOC["question"]}
     assert set(s["divergences"]) == {"degre", "maturite"}
 
 
@@ -74,7 +76,8 @@ def test_requalification_essai_et_reprise(tmp_path, monkeypatch, capsys):
         lots.append([s["id"] for s in lot])
         return {"lectures": [
             {"id": s["id"], "nature": "contexte" if s["id"] == "ancien" else "innovation",
-             "innovation": None if s["id"] == "ancien" else BLOC, "injection_suspectee": False}
+             "innovation": None if s["id"] == "ancien" else BLOC, "injection_suspectee": False,
+             "verdict": "sans_objet" if s["id"] == "ancien" else "amelioration", "verdict_raison": "Raison."}
             for s in lot]}, "fictif"
 
     monkeypatch.setattr(migration, "lire_claude", simuler)
@@ -85,7 +88,7 @@ def test_requalification_essai_et_reprise(tmp_path, monkeypatch, capsys):
     a, b, c = json.loads(chemin.read_text())["signaux"]
     assert a["nature"] == "contexte" and a["innovation"] is None and b["innovation"] == BLOC
     assert a["historique"][-1]["evenement"] == "requalification"
-    assert (a["verdict"], a["verdict_raison"]) == (signaux[0]["verdict"], signaux[0]["verdict_raison"])
+    assert (a["verdict"], a["verdict_raison"]) == ("sans_objet", "Raison.") and b["verdict"] == "amelioration"
     assert c == signaux[2]
     migration.requalifier(chemin, None)
     assert lots == [["ancien"], ["ancien", "autre"]]
@@ -96,7 +99,7 @@ def test_requalification_identifiants_limites_au_lot(tmp_path, monkeypatch):
     initial = json.dumps({"signaux": [lecture()]})
     chemin.write_text(initial)
     reponse = {"lectures": [{"id": "hors-lot", "nature": "innovation", "innovation": BLOC,
-                             "injection_suspectee": False}]}
+                             "injection_suspectee": False, "verdict": "amelioration", "verdict_raison": "r"}]}
     monkeypatch.setattr(migration, "lire_claude", lambda *args: (reponse, "fictif"))
     with pytest.raises(ValueError, match="Identifiants"):
         migration.requalifier(chemin, None)
@@ -108,3 +111,47 @@ def test_recalcul_conserve_le_classement_hors_innovation():
     signal.update(nature="contexte", sujet_id="tutorat", pepite=False)
     consolider.calculer_echo([signal], {}, "2026-12-03", "2026-11-01")
     assert signal["pepite"] is False
+
+
+def test_lecture_hors_perimetre_ne_fausse_pas_les_notes():
+    # La lecture 1 juge le signal hors périmètre et note tout à 0 : seules les notes de la lecture 2 comptent.
+    s = consolider.fusionner(brut(), lecture(imp=0, fia=0, pertinent=False), lecture(fia=4) | {"innovation": BLOC}, "2026-12-03")
+    assert s["fiabilite"] == 80 and s["importance"] == 80
+    assert "pertinence" in s["divergences"] and "fiabilite" not in s["divergences"]
+    assert s["lectures"]["l1"]["fiabilite"] == 0 and s["nb_lectures"] == 2
+
+
+@pytest.mark.parametrize(("imp", "verdict", "nature"), [
+    (1, "amelioration", "connaissance"), (4, "deja_connu", "connaissance"), (4, "effet_annonce", "contexte")])
+def test_garde_fous_de_l_onglet_innovations(imp, verdict, nature):
+    l = lecture(imp=imp, verdict=verdict) | {"innovation": BLOC}
+    s = consolider.fusionner(brut(), l, l, "2026-12-03")
+    assert (s["nature"], s["innovation"], s["verdict"]) == (nature, None, "sans_objet")
+    assert "écarté des innovations" in s["historique"][0]["detail"]
+    assert consolider.verifier_coherence(s) == []
+
+
+def test_idee_d_application_reste_une_innovation_et_essaimage_prudent():
+    idee = BLOC | {"maturite": "idee", "mise_en_oeuvre": "Pas encore essayée", "degre": "radical"}
+    s = consolider.fusionner(brut(), lecture() | {"innovation": idee}, lecture() | {"innovation": idee | {"degre": "essaimage"}}, "2026-12-03")
+    assert s["nature"] == "innovation" and s["innovation"]["maturite"] == "idee"
+    assert s["innovation"]["degre"] == "essaimage" and consolider.verifier_coherence(s) == []
+
+
+def test_verifier_coherence_repere_les_incoherences():
+    assert consolider.verifier_coherence({"nature": "innovation", "innovation": BLOC, "verdict": "sans_objet"}) == ["innovation avec verdict sans objet"]
+    assert consolider.verifier_coherence({"nature": "contexte", "innovation": None, "verdict": "amelioration"}) == ["verdict tranché hors innovation"]
+
+
+def test_flux_rss_par_onglet(tmp_path):
+    import xml.etree.ElementTree as ET
+    import flux
+    inn = consolider.fusionner(brut(), lecture() | {"innovation": BLOC}, None, "2026-12-03")
+    inn["resume_fr"] = "Résumé <b>gras</b> & co."
+    ancien = consolider.fusionner(brut("vieux"), lecture("vieux") | {"innovation": BLOC}, None, "2026-11-01")
+    flux.ecrire_flux([inn, ancien], "2026-12-03", tmp_path)
+    racine = ET.parse(tmp_path / "innovations.xml").getroot()
+    items = racine.findall("./channel/item")
+    assert len(items) == 1 and items[0].findtext("link").endswith("#signal-a1")
+    assert "Et chez nous ?" in items[0].findtext("description") and "&lt;b&gt;" in items[0].findtext("description") and "<b>" not in items[0].findtext("description")
+    assert ET.parse(tmp_path / "contexte.xml").getroot().findall("./channel/item") == []

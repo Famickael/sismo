@@ -29,7 +29,7 @@ concurrency:
 jobs:
   recolte:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,3 +60,35 @@ jobs:
             travail/propositions.json
           if-no-files-found: warn
           retention-days: 3
+
+  alerte:
+    needs: recolte
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: recolte
+      - name: Tenir à jour le ticket Sources muettes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          jq -r '.date as $jour | .journal | unique_by(.source)[] |
+            select(.date_controle == $jour and .jours_vides >= 2) |
+            select(.source | test("^[a-z0-9-]+$")) |
+            "- \(.source) — \(.jours_vides) jours consécutifs"' recolte.json > sources.txt
+          ticket=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq '.[] | select(.title == "Sources muettes" and (.pull_request | not)) | [.number, .state] | @tsv')
+          read -r numero statut <<< "$(head -n 1 <<< "$ticket")"
+          if [[ -s sources.txt ]]; then
+            if [[ -z "$numero" ]]; then
+              gh issue create -R "$GITHUB_REPOSITORY" --title "Sources muettes" --body-file sources.txt
+            else
+              gh issue edit "$numero" -R "$GITHUB_REPOSITORY" --body-file sources.txt
+              if [[ "$statut" == closed ]]; then gh issue reopen "$numero" -R "$GITHUB_REPOSITORY"; fi
+            fi
+          elif [[ "$statut" == open ]]; then
+            gh issue close "$numero" -R "$GITHUB_REPOSITORY"
+          fi

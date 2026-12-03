@@ -31,8 +31,10 @@ const etat = {
 };
 
 /* ---------------- Chargement ---------------- */
+// Les données changent une fois par jour : une version par heure suffit (le navigateur garde le reste en cache).
+const VERSION_DONNEES = Math.floor(Date.now() / 36e5).toString(36);
 async function charger() {
-  const lire = async (f) => { const r = await fetch(`data/${f}?v=${Date.now().toString(36).slice(0, -3)}`); if (!r.ok) throw new Error(f); return r.json(); };
+  const lire = async (f) => { const r = await fetch(`data/${f}?v=${VERSION_DONNEES}`); if (!r.ok) throw new Error(f); return r.json(); };
   try {
     const [s, a, i, t, y, th, pp] = await Promise.all([lire('signaux.json'), lire('axes.json').catch(() => ({ axes: {} })), lire('etat.json').catch(() => ({})), lire('taxonomie.json'), lire('syntheses.json').catch(() => null), lire('thematiques.json').catch(() => ({})), lire('pepites.json').catch(() => ({}))]);
     etat.syntheses = y;
@@ -51,7 +53,9 @@ async function charger() {
   initAmeliorer();
   appliquer();
   majDefil();
-  proposerVisite();
+  restaurerDock();
+  if (!ouvrirDepuisLien()) proposerVisite();
+  addEventListener('hashchange', ouvrirDepuisLien);
 }
 
 /* ---------------- Thématiques, natures d'innovation, potentiel ---------------- */
@@ -90,8 +94,14 @@ const MATURITE = {
 const DEGRE = {
   incremental: { lib: 'Amélioration', poids: 0.5, def: 'Améliore une façon de faire qui existe déjà.' },
   radical: { lib: 'Rupture', poids: 1, def: 'Change en profondeur la façon de faire.' },
+  essaimage: { lib: 'Essaimage', poids: 0.5, def: 'Reprend une pratique déjà éprouvée ailleurs, sur un nouveau territoire ou pour un nouveau public.' },
 };
-const TYPE_INNOV = { methode: 'Méthode', dispositif: 'Dispositif', outil: 'Outil', organisation: 'Organisation', metier: 'Métier ou fonction' };
+const TYPE_INNOV = {
+  methode: ['Méthode', 'Une nouvelle façon de faire.'], dispositif: ['Dispositif', 'Un parcours ou un programme organisé.'],
+  outil: ['Outil', 'Un instrument, numérique ou non.'], organisation: ['Organisation', 'Une nouvelle répartition du travail ou des rôles.'],
+  metier: ['Métier ou fonction', 'Un nouveau métier ou une nouvelle fonction.'], service: ['Service', 'Une nouvelle offre rendue aux personnes.'],
+  financement: ['Financement', 'Un nouveau modèle économique ou de financement.'],
+};
 const natureDe = (s) => s.nature || 'innovation';
 // Libellé court : « Expérimentation · amélioration », « innovation à instruire », « connaissance », « contexte ».
 function libelleDe(s) {
@@ -102,7 +112,8 @@ function libelleDe(s) {
 }
 const blocInnov = (s) => (natureDe(s) === 'innovation' && s.innovation && MATURITE[s.innovation.maturite] ? s.innovation : null);
 function noteLectures(s, k) {
-  const v = Object.values(s.lectures || {}).map((x) => x?.notes_importance?.[k]).filter((n) => typeof n === 'number');
+  // Une lecture qui juge le signal hors périmètre note tout à 0 : elle ne compte pas.
+  const v = Object.values(s.lectures || {}).filter((x) => x?.pertinent !== false).map((x) => x?.notes_importance?.[k]).filter((n) => typeof n === 'number');
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
 // Valeur (sur 100) qui donne la place dans l'onglet, et ses parts, pour l'expliquer dans la fiche.
@@ -112,16 +123,16 @@ function partsDe(s, nouv, transf) {
   if (b) {
     const mat = MATURITE[b.maturite], deg = DEGRE[b.degre] || DEGRE.incremental;
     return { parts: [
-      [`Maturité : ${mat.lib.toLowerCase()}`, 30, mat.poids], [`Degré : ${deg.lib.toLowerCase()}`, 25, deg.poids],
-      [`Nouveauté ${nouv.toFixed(1)}/5`, 20, n5], [`Importance ${s.importance}/100`, 15, imp],
-      [`Transférabilité aux entreprises de proximité ${transf.toFixed(1)}/5`, 10, t5],
+      [`Nouveauté ${nouv.toFixed(1)}/5`, 35, n5], [`Degré : ${deg.lib.toLowerCase()}`, 20, deg.poids],
+      [`Importance ${s.importance}/100`, 20, imp], [`Maturité : ${mat.lib.toLowerCase()}`, 15, mat.poids],
+      [`Transférabilité aux structures de proximité ${transf.toFixed(1)}/5`, 10, t5],
     ], facteur: s.fiabilite < 20 ? 0.8 : 1, raisonFacteur: 'Preuve très faible (fiabilité sous 20) : compte pour 80 %' };
   }
   if (nature === 'innovation') {
     const intens = INTENSITE[s.verdict] ?? 0.4;
     return { parts: [
       [`Intensité : ${LIB_INTENSITE[s.verdict] || 'innovation'}`, 40, intens], [`Nouveauté ${nouv.toFixed(1)}/5`, 30, n5],
-      [`Importance ${s.importance}/100`, 15, imp], [`Transférabilité aux entreprises de proximité ${transf.toFixed(1)}/5`, 15, t5],
+      [`Importance ${s.importance}/100`, 15, imp], [`Transférabilité aux structures de proximité ${transf.toFixed(1)}/5`, 15, t5],
     ], facteur: s.fiabilite < 40 ? 0.65 : 1, raisonFacteur: 'Preuve faible (fiabilité sous 40) : compte pour 65 %' };
   }
   const f = s.fiabilite / 100;
@@ -132,27 +143,24 @@ function partsDe(s, nouv, transf) {
 function potentielDe(s) {
   if (s._pot) return s._pot;
   const nature = natureDe(s);
-  const nouv = noteLectures(s, 'nouveaute') ?? s.importance / 20;
+  const nouv = s.nouveaute ?? noteLectures(s, 'nouveaute') ?? s.importance / 20;
   const transf = noteLectures(s, 'transferabilite') ?? 2.5;
   const { parts, facteur, raisonFacteur } = partsDe(s, nouv, transf);
   const valeur = Math.round(parts.reduce((a, [, poids, v]) => a + poids * v, 0) * facteur);
   const sl = etat.seuils?.[nature] || { grand: SEUIL_FORT, large: SEUIL_LARGE, faible: SEUIL_FAIBLE };
   const fort = valeur >= sl.grand && s.fiabilite >= 40;
   const pep = etat.pepites?.[s.id];
-  // Notoriété (v14) : à quel point le sujet est déjà connu. Faible nouveauté selon les lectures, écho de plusieurs
-  // sources, verdict « déjà connu ». Elle donne la taille du carreau ; la valeur donne la place.
-  const notoriete = 0.7 * (4 - Math.min(4, nouv)) / 4 + 0.2 * Math.min(3, (s.echo || 1) - 1) / 3
-    + (s.verdict === 'deja_connu' ? 0.1 : 0) + 0.04 * s.importance / 100;
-  const sn = etat.seuilsNot?.[nature] || { grand: 0.6, large: 0.45 };
-  const connu = pep ? 'simple' : notoriete >= sn.grand ? 'grand' : notoriete >= sn.large ? 'large' : 'simple';
-  return (s._pot = { valeur, nouv, transf, parts, facteur, raisonFacteur, fort, notoriete, connu, faible: valeur < sl.faible, pepite: !!pep, angle: pep?.angle || '' });
+  // Taille (v19) : l'intérêt dans l'onglet. Grand pour les 12 % les plus forts de l'année, large pour les 23 % suivants ;
+  // un signal d'avant-garde a au moins un carreau large.
+  const taille = valeur >= sl.grand ? 'grand' : valeur >= sl.large || pep ? 'large' : 'simple';
+  return (s._pot = { valeur, nouv, transf, parts, facteur, raisonFacteur, fort, taille, faible: valeur < sl.faible, pepite: !!pep, angle: pep?.angle || '' });
 }
 
 // Seuils en rangs sur l'année, onglet par onglet. Faible impact : les 35 % du bas (15 % seulement dans
 // l'onglet Innovations, peu nombreuses, pour que les dispositifs de terrain restent visibles).
 function calerSeuils() {
   const debut = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
-  etat.seuils = {}; etat.seuilsNot = {};
+  etat.seuils = {};
   for (const nature of Object.keys(ONGLETS)) {
     const du = etat.signaux.filter((s) => natureDe(s) === nature && dateDe(s) >= debut);
     du.forEach((s) => { delete s._pot; });
@@ -161,11 +169,6 @@ function calerSeuils() {
     if (v.length < 20) continue;
     const rang = (q) => v[Math.min(v.length - 1, Math.floor(v.length * q))];
     etat.seuils[nature] = { grand: rang(0.12), large: rang(0.35), faible: rang(nature === 'innovation' ? 0.85 : 0.65) };
-    // Taille = notoriété : grand pour les 20 % les plus connus, large pour les 30 % suivants, parmi les signaux affichés.
-    const n = du.filter((s) => !potentielDe(s).faible || potentielDe(s).pepite).map((s) => potentielDe(s).notoriete).sort((a, b) => b - a);
-    du.forEach((s) => { delete s._pot; });
-    const rn = (q) => n[Math.min(n.length - 1, Math.floor(n.length * q))];
-    if (n.length) etat.seuilsNot[nature] = { grand: rn(0.2), large: rn(0.5) };
   }
 }
 
@@ -177,7 +180,7 @@ function filtrer() {
   const liste = etat.signaux.filter((s) => natureDe(s) === etat.onglet && garde(s, f, limite, q));
   // Deux tris (bouton à côté du défilement) : par intérêt (place), ou par date (la plus récente à gauche).
   if (etat.tri === 'date') return liste.sort((a, b) => dateDe(b).localeCompare(dateDe(a)) || potentielDe(b).valeur - potentielDe(a).valeur);
-  return melangerParNotoriete(liste);
+  return liste.sort((a, b) => potentielDe(b).valeur - potentielDe(a).valeur || dateDe(b).localeCompare(dateDe(a)));
 }
 // Nombre de signaux de chaque onglet avec les filtres en cours (pastilles des onglets).
 function compterOnglets() {
@@ -200,21 +203,6 @@ function garde(s, f, limite, q) {
     avec(f.zone, s.zone) && avec(f.axe, s.axe || '—') && avec(f.langue, (s.origine.langue || '').toLowerCase()) &&
     (!q || [s.titre_fr, s.resume_fr, s.origine.titre, s.origine.source_nom, s.sujet_libelle, s.pays].join(' ').toLowerCase().includes(q))
   );
-}
-
-// Tri Innovation (v17) : les sujets connus et les sujets émergents ne se comparent pas entre eux (les lectures jugent
-// moins importants les sujets déjà connus). Chaque taille (grand = connu, large, simple = émergent) est classée à part,
-// du plus au moins innovant, puis les trois files sont entremêlées en proportion : tout à gauche, les meilleurs de
-// chaque file, de grands carreaux connus à côté de petits carreaux émergents.
-function melangerParNotoriete(liste) {
-  const files = { grand: [], large: [], simple: [] };
-  for (const s of liste) files[potentielDe(s).connu].push(s);
-  const cle = new Map();
-  for (const f of Object.values(files)) {
-    f.sort((a, b) => potentielDe(b).valeur - potentielDe(a).valeur || dateDe(b).localeCompare(dateDe(a)));
-    f.forEach((s, i) => cle.set(s.id, (i + 0.5) / f.length));
-  }
-  return liste.sort((a, b) => cle.get(a.id) - cle.get(b.id) || potentielDe(b).valeur - potentielDe(a).valeur);
 }
 
 function compter(cle) {
@@ -305,14 +293,14 @@ function nbFiltresActifs() {
 function majCompteur() {
   const maj = etat.info.maj ? new Date(etat.info.maj) : null;
   const jour = etat.info.date || etat.signaux.map((s) => s.date_detection).sort().at(-1) || '';
-  const n = etat.signaux.filter((s) => s.date_detection === jour).length;
-  const nb = `${n} nouveau${n > 1 ? 'x' : ''} signa${n > 1 ? 'ux' : 'l'}`;
+  const n = etat.signaux.filter((s) => s.date_detection === jour && (!potentielDe(s).faible || potentielDe(s).pepite)).length;
+  const nb = `${n} nouveauté${n > 1 ? 's' : ''} à lire`;
   const date = (o) => maj ? maj.toLocaleDateString('fr-FR', o) : '';
   $('#maj')?.replaceChildren(
     el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${date({ day: 'numeric', month: 'long' })} · ${nb}` : nb }),
     el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${date({ day: 'numeric', month: 'short' })} · ${n} nouveau${n > 1 ? 'x' : ''}` : nb }),
   );
-  $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${date({ day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${nb} récolté${n > 1 ? 's' : ''} ce jour-là ; ${etat.signaux.length} signaux dans toute la veille.`);
+  $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${date({ day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${nb} ce jour-là, dans les trois onglets (hors signaux à faible impact) ; ${etat.signaux.length} signaux dans toute la veille. Triez par date pour les voir d'abord.`);
 }
 
 // Lien vers la page qui explique la logique des trois onglets (système de management de l'innovation).
@@ -327,15 +315,20 @@ function initOngletsVeille() {
     b.setAttribute('aria-pressed', String(b.dataset.onglet === etat.onglet));
     b.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (etat.onglet === b.dataset.onglet) return;
-      etat.onglet = b.dataset.onglet;
-      try { localStorage.setItem('sismo-onglet', etat.onglet); } catch { /* navigation privée */ }
-      $$('button[data-onglet]', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      appliquer();
-      if ($('#mosaique')) $('#mosaique').scrollLeft = 0;
-      annoncer(`${ONGLETS[etat.onglet].titre} : ${etat.visibles.length} signa${etat.visibles.length > 1 ? 'ux' : 'l'}.`);
+      b.classList.add('sans-bulle'); // la définition ne doit pas cacher les carreaux après le clic
+      changerOnglet(b.dataset.onglet);
     });
+    b.addEventListener('mouseleave', () => b.classList.remove('sans-bulle'));
   }
+}
+function changerOnglet(onglet, { annonce = true } = {}) {
+  if (!ONGLETS[onglet] || etat.onglet === onglet) return;
+  etat.onglet = onglet;
+  try { localStorage.setItem('sismo-onglet', etat.onglet); } catch { /* navigation privée */ }
+  $$('#onglets-veille button[data-onglet]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.onglet === onglet)));
+  appliquer();
+  if ($('#mosaique')) $('#mosaique').scrollLeft = 0;
+  if (annonce) annoncer(`${ONGLETS[etat.onglet].titre} : ${etat.visibles.length} signa${etat.visibles.length > 1 ? 'ux' : 'l'}.`);
 }
 function majOnglets() {
   const n = compterOnglets();
@@ -373,7 +366,8 @@ const ONDE = 'M2 12h3l3-8 4 16 3-8h7';
 function texteSur(hex) {
   const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
   const L = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  return L > 0.18 ? '#111156' : '#FFFFFF';
+  const ratio = (l2) => (Math.max(L, l2) + 0.05) / (Math.min(L, l2) + 0.05);
+  return ratio(1) >= 4.5 ? '#FFFFFF' : ratio(0.0158) >= 4.5 ? '#111156' : '#000000';
 }
 function couleurs(s) {
   const c = infoTheme(themeDe(s)).couleur || '#4EB3C5';
@@ -499,7 +493,7 @@ function disposer(valeurs, H, Lmax) {
 // posées dans l'ordre chronologique à la première place libre : la plus récente à gauche, aucun carreau illisible.
 function tailleGrille(s) {
   const p = potentielDe(s);
-  return p.connu === 'grand' ? [2, 2] : p.connu === 'large' ? [2, 1] : [1, 1];
+  return p.taille === 'grand' ? [2, 2] : p.taille === 'large' ? [2, 1] : [1, 1];
 }
 function disposerGrille(tailles, H, Lmax) {
   if (!tailles.length) return { cases: [], largeur: 0 };
@@ -552,11 +546,21 @@ function controleTri() {
   return g;
 }
 
+// Onglet vide : si d'autres onglets ont des résultats (recherche, filtres), proposer d'y aller.
+function remplirVide(vide) {
+  const n = compterOnglets();
+  const ailleurs = Object.keys(ONGLETS).filter((k) => k !== etat.onglet && n[k]);
+  vide.replaceChildren(el('span', { text: `Aucun signal dans ${ONGLETS[etat.onglet].titre} avec ces filtres.` }),
+    ...ailleurs.map((k) => el('button', { type: 'button', class: 'vide-aller', text: `${n[k]} dans ${ONGLETS[k].titre} →`,
+      onclick: (e) => { e.stopPropagation(); changerOnglet(k); } })));
+}
+
 function dessiner() {
   const mos = $('#mosaique'), liste = $('#liste'), vide = $('#vide');
   const modeListe = document.documentElement.classList.contains('mode-liste');
   const fil = !modeListe && estTelephone();
   vide.hidden = etat.visibles.length > 0;
+  if (!vide.hidden) remplirVide(vide);
   mos.hidden = modeListe || fil; liste.hidden = !(modeListe || fil);
   liste.classList.toggle('fil', fil);
   $('.axe-importance').hidden = modeListe || fil;
@@ -567,7 +571,7 @@ function dessiner() {
       return el('li', {}, [w]);
     });
     if (fil && items.length) items.unshift(el('li', { class: 'fil-tri' }, [controleTri()]));
-    if (fil && items.length) items.splice(1, 0, el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: etat.tri === 'date' ? 'Les plus récents d\u2019abord, en grand les plus connus' : `${etat.onglet === 'innovation' ? 'Les plus innovants' : 'Les plus importants'} d\u2019abord, en grand les plus connus` }));
+    if (fil && items.length) items.splice(1, 0, el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: etat.tri === 'date' ? 'Les plus récents d\u2019abord, en grand les plus intéressants' : `${etat.onglet === 'innovation' ? 'Les plus innovants' : 'Les plus importants'} d\u2019abord, et en grand` }));
     liste.replaceChildren(...items);
     marquerOuverts();
     return;
@@ -810,7 +814,7 @@ function creerFenetre(sid) {
   f.querySelector('.fermer').addEventListener('click', (e) => { e.stopPropagation(); fermerFenetre(id); });
   f.querySelector('.reduire').addEventListener('click', (e) => { e.stopPropagation(); reduireFenetre(id); });
   f.addEventListener('click', (e) => e.stopPropagation());
-  f.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); reduireFenetre(id); } });
+  f.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); fermerFenetre(id); } });
   rendreDeplacable(f);
   ui.fenetres.push(id);
   while (ui.fenetres.length > MAX_FENETRES) fermerFenetre(ui.fenetres.find((x) => x !== id), { animer: false });
@@ -903,6 +907,18 @@ function rangerPlusTard(sid, carreauEl) {
   }
 }
 
+function restaurerDock() {
+  let ids = [];
+  try { ids = JSON.parse(localStorage.getItem('sismo-dock') || '[]'); } catch { /* */ }
+  ui.restauration = true;
+  for (const sid of [].concat(ids).slice(0, MAX_FENETRES)) {
+    if (typeof sid === 'string' && etat.signaux.some((x) => x.id === sid) && creerFenetre(sid)) ui.reduites.add(`signal-${sid}`);
+  }
+  ui.restauration = false;
+  majDock();
+  marquerOuverts();
+}
+
 function majDock() {
   const dock = $('#dock');
   const presentes = new Map($$('.puce-dock', dock).map((d) => [d.dataset.fenetre, d]));
@@ -922,6 +938,9 @@ function majDock() {
   presentes.forEach((d) => d.remove());
   dock.hidden = !ui.reduites.size;
   document.body.classList.toggle('avec-dock', !!ui.reduites.size);
+  if (!ui.restauration) {
+    try { localStorage.setItem('sismo-dock', JSON.stringify(ui.fenetres.filter((x) => ui.reduites.has(x)).map((x) => x.slice(7)))); } catch { /* navigation privée */ }
+  }
 }
 
 // En-tête marine du détail : étiquettes, titre, provenance (comme sur la maquette).
@@ -961,12 +980,20 @@ function criteresInnovation(s, { court = false } = {}) {
   return el('dl', { class: `criteres${court ? ' courts' : ''}` }, [
     ligne('Qu\'est-ce qui est nouveau ?', b.nouveaute),
     ligne('Quelle valeur, pour qui ?', b.valeur),
-    ligne('Mis en œuvre où ?', b.mise_en_oeuvre || (b.maturite === 'idee' ? 'Pas encore : c\'est une idée ou un projet.' : '')),
+    ligne('Mis en œuvre où ?', b.mise_en_oeuvre || (b.maturite === 'idee' ? 'Pas encore essayée : c\'est une idée d\'application.' : '')),
+    court || !b.chez_nous ? null : el('div', { class: 'critere chez-nous' }, [el('dt', { text: 'Et chez nous ?' }), el('dd', { text: b.chez_nous }),
+      b.question ? el('dd', { class: 'question', text: b.question }) : null]),
     court ? null : el('div', { class: 'critere badges' }, [
-      el('span', { class: 'd-badge', title: mat.def, text: mat.lib }),
-      el('span', { class: 'd-badge', title: deg.def, text: deg.lib }),
-      TYPE_INNOV[b.type] ? el('span', { class: 'd-badge', title: 'Le type d\'innovation.', text: TYPE_INNOV[b.type] }) : null,
+      badge('Maturité', mat.lib, mat.def), badge('Degré', deg.lib, deg.def),
+      TYPE_INNOV[b.type] ? badge('Type', ...TYPE_INNOV[b.type]) : null,
     ]),
+  ]);
+}
+// Pastille avec sa définition en bulle, au survol, au clavier et au toucher (pas un simple title).
+function badge(axe, lib, def) {
+  const id = `bd-${Math.random().toString(36).slice(2, 8)}`;
+  return el('span', { class: 'd-badge', tabindex: '0', 'aria-describedby': id }, [
+    el('span', { class: 'd-axe', text: `${axe} : ` }), lib, el('span', { class: 'bulle', role: 'tooltip', id, text: def }),
   ]);
 }
 
@@ -1000,6 +1027,39 @@ const LIB_IMP = { ampleur: 'Ampleur', profondeur: 'Profondeur', nouveaute: 'Nouv
 const LIB_FIA = { provenance: 'Provenance', methode: 'Méthode', transparence: 'Transparence' };
 const LIB_DIV = { importance: 'importance', fiabilite: 'fiabilité', verdict: 'verdict', pertinence: 'pertinence', nature: 'nature', maturite: 'maturité', degre: 'degré' };
 
+const FLUX = { innovation: 'flux/innovations.xml', connaissance: 'flux/connaissances.xml', contexte: 'flux/contexte.xml' };
+function boutonPartage(s) {
+  const zone = el('div', { class: 'partage-zone', hidden: true });
+  const b = el('button', { type: 'button', class: 'partager', 'aria-expanded': 'false' }, ['Partager ce signal']);
+  b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const url = `${location.origin}${location.pathname}#signal-${s.id}`;
+    if (estTelephone() && navigator.share) {
+      try { await navigator.share({ title: s.titre_fr, url }); return; } catch { /* annulé : on montre le lien */ }
+    }
+    const champ = el('input', { type: 'text', readonly: true, value: url, 'aria-label': 'Lien vers ce signal' });
+    const etatCopie = el('span', { class: 'note', role: 'status' });
+    const flux = new URL(FLUX[natureDe(s)], location.href).href;
+    zone.replaceChildren(champ, etatCopie, el('p', { class: 'note' }, [
+      `Pour recevoir chaque semaine les meilleurs signaux de l'onglet ${ONGLETS[natureDe(s)].titre}, abonnez votre lecteur de flux à : `,
+      el('a', { href: flux, target: '_blank', rel: 'noopener noreferrer', text: 'flux RSS' }), '.']));
+    zone.hidden = false; b.setAttribute('aria-expanded', 'true');
+    champ.select();
+    try { await navigator.clipboard.writeText(url); etatCopie.textContent = 'Lien copié.'; } catch { etatCopie.textContent = 'Copiez le lien ci-dessus.'; }
+  });
+  return el('div', { class: 'partage' }, [b, zone]);
+}
+
+// Lien direct (#signal-…) : ouvre la fiche dans son onglet.
+function ouvrirDepuisLien() {
+  const m = location.hash.match(/^#signal-([a-z0-9]{6,40})$/);
+  const s = m && etat.signaux.find((x) => x.id === m[1]);
+  if (!s) return false;
+  changerOnglet(natureDe(s), { annonce: false });
+  ouvrirSignal(s.id);
+  return true;
+}
+
 function remplirDetail(corps, s) {
   const t = etat.taxo;
   const nature = s.nature || 'innovation';
@@ -1014,6 +1074,7 @@ function remplirDetail(corps, s) {
         el('span', { class: 'o-lien', text: 'Lire la source ↗' }), el('span', { class: 'lecteur', text: ' (nouvel onglet)' }),
       ])
     : el('div', { class: 'origine' }, [el('span', { class: 'o-titre', text: o.titre }), el('span', { class: 'o-meta', text: meta })]);
+  const partage = boutonPartage(s);
   const titreInnov = nature === 'innovation' ? 'Pourquoi c\'est une innovation' : nature === 'connaissance' ? 'Ce que cela éclaire pour les pratiques' : 'Ce qui change autour de nous';
   const ctx = contextesDe(s);
   const liees = lieesDe(s);
@@ -1058,7 +1119,7 @@ function remplirDetail(corps, s) {
       criteresInnovation(s) || el('div', { class: 'encadre' }, [el('strong', { text: `${libelleDe(s)[0].toUpperCase()}${libelleDe(s).slice(1)} : ` }), s.verdict_raison]),
     ]),
     explicationPotentiel(s),
-    el('div', { class: 'd-section' }, [el('h3', { text: 'Source' }), carte]),
+    el('div', { class: 'd-section' }, [el('h3', { text: 'Source' }), carte, partage]),
     blocOnglets,
   );
 
@@ -1078,7 +1139,7 @@ function remplirDetail(corps, s) {
       ...(cols.some(([k]) => L[k].innovation) ? [
         ligne('Maturité', (x) => MATURITE[x.innovation?.maturite]?.lib || '–'),
         ligne('Degré', (x) => DEGRE[x.innovation?.degre]?.lib || '–'),
-        ligne('Type', (x) => TYPE_INNOV[x.innovation?.type] || '–'),
+        ligne('Type', (x) => TYPE_INNOV[x.innovation?.type]?.[0] || '–'),
       ] : []),
       ligne('Pertinent', (x) => (x.pertinent ? 'oui' : 'non')),
     ]),
@@ -1167,7 +1228,7 @@ function construireJournal() {
   );
   const echecs = [...new Map((r.journal || []).filter((j) => j.statut !== 'ok').map((j) => [j.source, j])).values()];
   if (echecs.length) {
-    c.append(el('h3', { text: 'Sources non lues aujourd\'hui' }), el('ul', {}, echecs.map((j) => el('li', { text: `${j.source} : ${j.statut === 'non_lu' ? 'non lue aujourd\'hui, nouvel essai demain' : 'échec de lecture'}` }))));
+    c.append(el('h3', { text: 'Sources non lues aujourd\'hui' }), el('ul', {}, echecs.map((j) => el('li', { text: `${j.source} : ${j.statut === 'non_lu' ? 'non lue aujourd\'hui, nouvel essai demain' : j.statut === 'vide' ? `aucun article nouveau${j.jours_vides > 1 ? ` (${j.jours_vides} jours de suite)` : ''}` : j.statut === 'desactive' ? `désactivée (${j.erreur || 'source inaccessible'})` : 'échec de lecture'}` }))));
   }
   if ((i.injections_suspectees || []).length) {
     c.append(el('p', { class: 'note', text: `${i.injections_suspectees.length} page(s) écartée(s) car leur contenu semblait douteux.` }));
@@ -1252,7 +1313,7 @@ function initAmeliorer() {
 /* ---------------- Visite guidée ---------------- */
 const ETAPES_VISITE = [
   { cible: () => $('#onglets-veille'), titre: 'Trois onglets', texte: 'Innovations : du nouveau qui crée de la valeur et qui est mis en œuvre quelque part. Connaissances : études et données qui éclairent les pratiques. Contexte : règles, marché et politiques qui changent autour de nous. Survolez un onglet pour sa définition.' },
-  { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal. Plus il est grand, plus le sujet est déjà connu ; les plus innovants sont à gauche. Survolez-le un instant pour lire son résumé.' },
+  { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal. Les plus intéressants sont à gauche, en grand. Survolez-le un instant pour lire son résumé.' },
   { cible: () => $('.case .c-haut'), titre: 'Thématique et nature', texte: 'La couleur et la première étiquette disent la thématique de travail ; la seconde, la nature de l\'innovation (IA, méthode, dispositif, règle…). Le quart d\'anneau jaune signale l\'avant-garde : un signal vraiment innovant, qui sort de l\'ordinaire. Cliquez sur une étiquette pour filtrer.' },
   { cible: () => $('.case .c-bas'), titre: 'Source et fiabilité', texte: 'La source, puis les barres de fiabilité : la solidité de la preuve apportée par ce document.' },
   { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le signal dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
@@ -1764,7 +1825,7 @@ function detailSismo(x) {
 async function chargerPremices() {
   if (SISMO.premices) return;
   try {
-    const r = await fetch(`data/premices.json?v=${Date.now().toString(36).slice(0, -3)}`);
+    const r = await fetch(`data/premices.json?v=${VERSION_DONNEES}`);
     SISMO.premices = r.ok ? await r.json() : {};
   } catch { SISMO.premices = {}; }
 }
@@ -1817,7 +1878,7 @@ async function demarrerSismographie() {
   await chargerPremices();
   const filtres = libellesFiltres(), n = SISMO.base.length;
   $('#sismo-sous-titre').replaceChildren(
-    `${n} signa${n > 1 ? 'ux' : 'l'} · ${filtres.length ? `vos filtres : ${filtres.join(', ')}` : 'toute la veille, 30 derniers jours'} · `,
+    `${n} signa${n > 1 ? 'ux' : 'l'} · ${filtres.length ? `vos filtres : ${filtres.join(', ')}` : `toute la veille, ${SISMO.fenetre} derniers jours`} · `,
     el('button', { type: 'button', class: 'bouton-lien', text: 'Modifier les filtres', onclick: (e) => { e.stopPropagation(); fermerSismographe({ rendreFocus: false }); ouvrirTiroir('filtres'); } }),
   );
   $('#sismo-accueil').hidden = true;
@@ -1962,7 +2023,7 @@ function init() {
     else if (e.key === 'Escape') {
       if (sismoOuvert()) fermerSismographe();
       else if (ui.tiroir) fermerTiroir();
-      else { const f = $('.fenetre.active:not([hidden])'); if (f) reduireFenetre(f.id.slice(8)); }
+      else { const f = $('.fenetre.active:not([hidden])'); if (f) fermerFenetre(f.id.slice(8)); }
     }
     else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.classList.contains('carreau')) {
       const tous = $$('.carreau', e.target.closest('.plan, .liste'));

@@ -89,8 +89,9 @@ def test_verdict_le_plus_prudent():
     assert s["verdict"] == "amelioration"
     s = c.fusionner(brut(), lecture(verdict="a_instruire"), lecture(verdict="a_instruire"), "2026-12-02")
     assert s["verdict"] == "a_instruire"
+    # « Déjà connu » n'est pas une innovation : le signal passe en connaissance.
     s = c.fusionner(brut(), lecture(verdict="deja_connu"), lecture(verdict="a_instruire"), "2026-12-02")
-    assert s["verdict"] == "deja_connu"
+    assert s["nature"] == "connaissance" and s["verdict"] == "sans_objet" and s["innovation"] is None
 
 
 def test_nature_hors_innovation_rend_le_verdict_sans_objet():

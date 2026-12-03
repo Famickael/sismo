@@ -18,19 +18,24 @@ import urllib.parse
 
 LIENS_PAR_SOURCE = 8
 PAGES_MAX = 70
-DELAI_MS = 20000
+DELAI_MS = 45000
 TEXTE_MAX = 4000
 
-EXTRAIRE_LIENS = """() => Array.from(document.querySelectorAll('main a[href], article a[href], a[href]'))
-  .map(a => ({href: a.href, texte: (a.innerText || '').trim()}))"""
+EXTRAIRE_LIENS = """selecteur => Array.from(document.querySelectorAll(selecteur), a => {
+  const labels = (a.getAttribute('aria-labelledby') || '').split(/\\s+/)
+    .map(id => document.getElementById(id)).filter(el => el && el !== a);
+  return {href: a.href, texte: (a.innerText || '').trim(),
+    libelle: labels.map(el => el.innerText).join(' ').trim()
+      || a.getAttribute('aria-label') || a.title || ''};
+})"""
 
-EXTRAIRE_ARTICLE = """() => {
+EXTRAIRE_ARTICLE = """selecteur => {
   const meta = n => (document.querySelector(`meta[property="${n}"], meta[name="${n}"]`) || {}).content || '';
   const t = document.querySelector('time[datetime]');
-  const zone = document.querySelector('article') || document.querySelector('main') || document.body;
+  const zone = document.querySelector(selecteur) || document.querySelector('main') || document.body;
   zone.querySelectorAll('nav, header, footer, aside, script, style, form, [aria-hidden="true"]').forEach(n => n.remove());
   return {
-    titre: meta('og:title') || document.title || '',
+    titre: meta('og:title'), titre_document: document.title || '', site: meta('og:site_name'),
     date: meta('article:published_time') || meta('date') || meta('DC.date') || (t ? t.getAttribute('datetime') : ''),
     description: meta('og:description') || meta('description') || '',
     texte: (zone.innerText || '').slice(0, 8000),
@@ -41,7 +46,7 @@ EXTRAIRE_ARTICLE = """() => {
 def domaine_racine(url: str) -> str:
     hote = urllib.parse.urlsplit(url).hostname or ""
     parties = hote.split(".")
-    return ".".join(parties[-3:]) if parties[-2:-1] in (["gouv"], ["europa"], ["qc"], ["co"], ["gc"]) else ".".join(parties[-2:])
+    return ".".join(parties[-3:]) if parties[-2:-1] in (["gouv"], ["europa"], ["qc"], ["co"], ["gc"], ["asso"]) else ".".join(parties[-2:])
 
 
 def autorise(url: str, racine: str) -> bool:
@@ -50,14 +55,40 @@ def autorise(url: str, racine: str) -> bool:
     return p.scheme in ("http", "https") and (hote == racine or hote.endswith("." + racine))
 
 
+LIBELLES_GENERIQUES = {
+    "", "article", "voir", "lire la suite", "lire la suite sur", "en savoir plus",
+    "lire l article", "lire l étude", "read more", "learn more", "weiterlesen",
+    "voir plus", "plus", "suite",
+}
+
+
+def normaliser(valeur: str) -> str:
+    return " ".join(re.findall(r"\w+", valeur.casefold()))
+
+
+def titre_utile(texte: str, source: dict, site: str = "") -> bool:
+    noms = re.split(r" / |, | \(", source.get("nom", "")) + [site]
+    marques = {normaliser(n) for n in noms} | {normaliser(source.get("nom", ""))}
+    parties = re.split(r"\s*[|•]\s*|\s+[-–—/]\s+", texte)
+    return any(normaliser(partie) not in LIBELLES_GENERIQUES | marques for partie in parties)
+
+
+def titre_article(article: dict, libelle: str, source: dict) -> str:
+    return next((t for t in (article["titre"], article["titre_document"], libelle)
+                 if titre_utile(t, source, article["site"])), "")
+
+
 def lien_retenu(href: str, texte: str, source: dict, racine: str) -> bool:
     """Lien candidat vers un article : même site, pas une page de liste filtrée (paramètres « ? »),
     pas un fichier, et, si la source donne un « motif_lien », une adresse qui y correspond."""
-    if len(texte) < 30 and not source.get("motif_lien"):
+    if not titre_utile(texte, source) or (len(texte) < 30 and not source.get("motif_lien")):
         return False
     if not autorise(href, racine) or href.rstrip("/") == source["url"].rstrip("/"):
         return False
-    if urllib.parse.urlsplit(href).query or re.search(r"\.(pdf|zip|docx?|xlsx?)$", href, re.I):
+    requete = urllib.parse.urlsplit(href).query
+    if requete and requete != source.get("parametre_article"):
+        return False
+    if re.search(r"\.(pdf|zip|docx?|xlsx?)$", href, re.I):
         return False
     motif = source.get("motif_lien")
     return not motif or bool(re.search(motif, urllib.parse.urlsplit(href).path))
@@ -70,7 +101,13 @@ def lire_sources(sources: list[dict], vus: set[str]) -> tuple[list[dict], list[d
     with sync_playwright() as pw:
         nav = pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-extensions", "--disable-gpu"])
         try:
-            for s in sources:
+            for index, s in enumerate(sources):
+                # Réserver des navigations aux sources suivantes, même lors d’un rattrapage.
+                budget = (PAGES_MAX - pages) // (len(sources) - index)
+                if budget < 2:
+                    journal.append({"source": s["id"], "statut": "non_lu", "erreur": "budget de pages épuisé"})
+                    continue
+                fin = pages + budget
                 racine = domaine_racine(s["url"])
                 ctx = nav.new_context(accept_downloads=False, java_script_enabled=True, locale="fr-FR",
                                       service_workers="block", permissions=[])
@@ -78,7 +115,7 @@ def lire_sources(sources: list[dict], vus: set[str]) -> tuple[list[dict], list[d
                 def filtrer(route, req, racine=racine):
                     if req.resource_type in ("image", "media", "font") or not autorise(req.url, racine):
                         return route.abort()
-                    if req.method != "GET" and req.resource_type == "document":
+                    if req.method != "GET":
                         return route.abort()
                     return route.continue_()
 
@@ -87,33 +124,59 @@ def lire_sources(sources: list[dict], vus: set[str]) -> tuple[list[dict], list[d
                 page.on("dialog", lambda d: d.dismiss())
                 lus = 0
                 try:
-                    page.goto(s["url"], timeout=DELAI_MS, wait_until="domcontentloaded")
                     pages += 1
-                    liens, deja = [], set()
-                    for l in page.evaluate(EXTRAIRE_LIENS):
+                    reponse = page.goto(s["url"], timeout=DELAI_MS, wait_until="domcontentloaded")
+                    if not reponse or not reponse.ok:
+                        raise ValueError(f"liste inaccessible (HTTP {reponse.status if reponse else '?'})")
+                    selecteur = s.get("selecteur_liens", "a[href]")
+                    if s.get("attendre_liens"):
+                        page.locator(selecteur).first.wait_for(state="attached", timeout=DELAI_MS)
+                    liens = {}
+                    for l in page.evaluate(EXTRAIRE_LIENS, selecteur):
                         href = l["href"].split("#")[0]
-                        if href not in deja and lien_retenu(href, l["texte"], s, racine):
-                            deja.add(href)
-                            liens.append(href)
-                    for href in liens:
-                        if lus >= LIENS_PAR_SOURCE or pages >= PAGES_MAX:
+                        if s.get("liens_https") and href.startswith("http://"):
+                            href = "https://" + href[7:]
+                        texte = l["texte"]
+                        if normaliser(texte) in LIBELLES_GENERIQUES:
+                            texte = l["libelle"]
+                        if lien_retenu(href, texte, s, racine):
+                            liens.setdefault(href, texte)
+                    motifs = {"déjà vus": 0, "navigation en échec": 0, "page écartée": 0}
+                    for href, libelle in liens.items():
+                        if lus >= LIENS_PAR_SOURCE or pages >= fin:
                             break
                         if hashlib.sha1(href.lower().encode()).hexdigest()[:16] in vus:
+                            motifs["déjà vus"] += 1
                             continue
                         try:
-                            page.goto(href, timeout=DELAI_MS, wait_until="domcontentloaded")
                             pages += 1
-                            a = page.evaluate(EXTRAIRE_ARTICLE)
+                            reponse = page.goto(href, timeout=DELAI_MS, wait_until="domcontentloaded")
+                            if not reponse or not reponse.ok:
+                                motifs["navigation en échec"] += 1
+                                continue
+                            if not lien_retenu(page.url, libelle, s, racine):
+                                motifs["page écartée"] += 1
+                                continue
+                            if s.get("attendre_article"):
+                                page.locator(s["attendre_article"]).first.wait_for(state="attached", timeout=DELAI_MS)
+                            a = page.evaluate(EXTRAIRE_ARTICLE, s.get("selecteur_article", "article"))
                         except Exception:
+                            motifs["navigation en échec"] += 1
                             continue
                         texte = (a["description"] + " " + a["texte"]).strip()[:TEXTE_MAX]
-                        if len(texte) < 200:
+                        titre = titre_article(a, libelle, s)
+                        if not titre or len(texte) < 200:
+                            motifs["page écartée"] += 1
                             continue
                         m = re.search(r"\d{4}-\d{2}-\d{2}", a["date"] or "")
-                        resultats.append({"source_id": s["id"], "titre": a["titre"], "url": href,
+                        resultats.append({"source_id": s["id"], "titre": titre, "url": href,
                                           "texte": texte, "date_pub": m.group(0) if m else ""})
                         lus += 1
-                    journal.append({"source": s["id"], "statut": "ok", "n": lus, "via": "navigateur"})
+                    entree = {"source": s["id"], "statut": "ok" if lus else "vide", "n": lus, "via": "navigateur"}
+                    if not lus:
+                        entree["erreur"] = (", ".join(f"{n} {raison}" for raison, n in motifs.items() if n)
+                                            or "aucun lien d’article admissible sur la liste")
+                    journal.append(entree)
                 except Exception as exc:
                     journal.append({"source": s["id"], "statut": "echec", "erreur": str(exc)[:200], "via": "navigateur"})
                 finally:
