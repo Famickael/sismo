@@ -77,13 +77,13 @@ Codex proposait 10 pour la proximité et 25 pour la transférabilité ; la proxi
 
 Score = somme(note / 5 × poids).
 
-### Pépite
+### Taille et pépite (v10, 3 décembre 2026, décision de Mickael)
 
-Depuis la v9 (3 décembre 2026) : **fort potentiel d'innovation et peu relayé** (écho de 1 ou 2 origines). Ce que Mickael cherche : un signal faible mais singulier. Calcul côté page (`potentielDe` dans docs/app.js) :
+Usage visé : ouvrir Sismo et voir vite les actualités importantes (la taille) ; chercher une idée neuve (les pépites) ; apprendre sur une thématique (Tendances) ; avoir une vraie vision (Sismographe).
 
-- **Potentiel d'innovation** (0 à 100) = 40 % importance + 25 % nouveauté (moyenne des lectures, sur 5) + 20 % intensité (rupture 1 ; amélioration 0,7 ; à instruire 0,5 ; connaissance 0,4 ; déjà connu ou contexte 0,1 ; effet d'annonce 0) + 15 % transférabilité TPE (sur 5).
-- **Fort potentiel** : 60 ou plus, fiabilité au moins 40, hors contexte. Seuil à revoir quand les sources de pratique auront enrichi le corpus (au 3 décembre, 7 actualités sur 162 le dépassent, aucune ne dépasse 70).
-- Le champ `pepite` écrit par consolider.py (ancienne règle : importance et fiabilité 70, méthode 3, rupture ou amélioration) ne sert plus qu'au statut « à surveiller » d'axes.py.
+- **Taille = importance et potentiel d'innovation réunis** (calcul côté page, `potentielDe` dans docs/app.js) : 35 % importance + 20 % nouveauté (moyenne des lectures, sur 5) + 30 % intensité (rupture 1 ; amélioration 0,7 ; à instruire 0,5 ; connaissance 0,4 ; déjà connu 0,1 ; effet d'annonce 0) + 15 % transférabilité TPE (sur 5), × 0,7 pour une connaissance. Trois tailles sur une grille régulière (grand 2×2 à partir de 55 ou pépite, large 2×1 à partir de 47, simple). Sous 38 : faible impact, masqué par défaut (Filtres : « Inclure les actualités à faible impact »). 55 et fiabilité ≥ 40 : pic au sismographe. Raison : l'importance contenait déjà nouveauté et transférabilité, l'ancien potentiel recopiait l'importance (corrélation 0,97).
+- **Pépite = sujet qui sort de l'ordinaire, même parmi les innovations** : angle neuf sur l'année, thématique qui émerge, approche singulière et transposable. Choisie par Claude (`scripts/pepites.py`, prompts/pepites.md), au plus 8, avec une phrase « angle » affichée dans la carte (« Pourquoi c'est une pépite »). Sortie docs/data/pepites.json. Quart d'anneau jaune, pas d'étiquette sur le carreau.
+- Le champ `pepite` écrit par consolider.py (ancienne règle) ne sert plus qu'au statut « à surveiller » d'axes.py.
 
 ### Nature du signal (décidée le 2 décembre 2026)
 
@@ -126,6 +126,7 @@ Chaque signal garde l'historique de ses notes (date, lecture, valeurs, raison), 
 | Sites proposés : lecture des pages (`scripts/propositions.py recolter`) | GitHub Actions, même étape que la récolte | Aucune | Aucun ; API publique des tickets, sans jeton |
 | Sites proposés : avis et réponse (`scripts/propositions.py traiter`) | Mac mini | Claude, même cloisonnement que la lecture 1 ; il ne reçoit que le texte des pages, jamais le texte libre du ticket | Jeton Claude ; `gh` pour répondre au ticket |
 | Thématiques de travail et natures d'innovation (`scripts/thematiques.py`) | Mac mini, après la consolidation | Claude Sonnet, même cloisonnement ; identifiants au format fixé, signaux limités au lot, 4 à 10 éléments par liste, une nouveauté par jour au plus et seulement si deux signaux la portent ; révision complète le lundi | Jeton Claude seulement |
+| Pépites (`scripts/pepites.py`) | Mac mini, après les thématiques | Claude Sonnet, même cloisonnement ; au plus 8 pépites, identifiants revalidés ; en cas d'échec, les précédentes sont gardées | Jeton Claude seulement |
 | Lecture prospective des prémices (`scripts/premices.py`) | Mac mini, après la synthèse | Claude Sonnet, même cloisonnement ; identifiants limités aux sujets candidats, horizon en liste fermée, longueurs plafonnées | Jeton Claude seulement |
 | Synthèse par thématique (`scripts/synthese.py`) | Mac mini, après la consolidation | Claude Sonnet, même cloisonnement que la lecture 1 ; réponse revalidée (identifiants limités à la thématique, longueurs plafonnées) | Jeton Claude seulement |
 | Page | GitHub Pages, dossier `docs/` | Aucune | Aucun |
