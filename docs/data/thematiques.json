@@ -1,5 +1,5 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "revise_le": "2026-12-03",
  "thematiques": {
   "accompagnement-emploi": {
@@ -118,10 +118,6 @@
    "t": "sante-conditions-travail",
    "n": "regle-financement"
   },
-  "2deb19b2eae5f65e": {
-   "t": "politiques-financement-formation",
-   "n": "donnees-mesure"
-  },
   "56ef711b2b04ae6e": {
    "t": "accompagnement-emploi",
    "n": "donnees-mesure"
@@ -148,10 +144,6 @@
   },
   "2e5c1bd2a50be7af": {
    "t": "accompagnement-emploi",
-   "n": "regle-financement"
-  },
-  "1bf0e95e51f5e072": {
-   "t": "politiques-financement-formation",
    "n": "regle-financement"
   },
   "9c83d4dcab7ef39c": {
@@ -189,10 +181,6 @@
   "bb012089318dc550": {
    "t": "organisation-management",
    "n": "organisation-travail"
-  },
-  "70eb860fe5c49fa5": {
-   "t": "accompagnement-emploi",
-   "n": "donnees-mesure"
   },
   "bccefbfe68dc478b": {
    "t": "organisation-management",
@@ -254,10 +242,6 @@
    "t": "sante-conditions-travail",
    "n": "organisation-travail"
   },
-  "df3c93401f230d4a": {
-   "t": "ia-competences-numeriques",
-   "n": "ia-automatisation"
-  },
   "676dab0d142e2deb": {
    "t": "organisation-management",
    "n": "organisation-travail"
@@ -265,10 +249,6 @@
   "35e0b2646ad3103b": {
    "t": "sante-conditions-travail",
    "n": "donnees-mesure"
-  },
-  "ce975d6babf9f032": {
-   "t": "sante-conditions-travail",
-   "n": "dispositif-accompagnement"
   },
   "5ba5e39b7edee971": {
    "t": "sante-conditions-travail",
@@ -286,16 +266,8 @@
    "t": "sante-conditions-travail",
    "n": "donnees-mesure"
   },
-  "c1333ff95b02bf77": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
-  },
   "6a95ee40773d63d1": {
    "t": "accompagnement-emploi",
-   "n": "donnees-mesure"
-  },
-  "9499cb32c11654a4": {
-   "t": "politiques-financement-formation",
    "n": "donnees-mesure"
   },
   "4e5ad5d97dd9b648": {
@@ -310,21 +282,9 @@
    "t": "sante-conditions-travail",
    "n": "donnees-mesure"
   },
-  "2abdcaa4c80f3969": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
-  },
   "788a71ddf1422c8e": {
    "t": "politiques-financement-formation",
    "n": "donnees-mesure"
-  },
-  "054c2c5364a51301": {
-   "t": "ia-competences-numeriques",
-   "n": "ia-automatisation"
-  },
-  "9426e691a39e6759": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
   },
   "24f8aaaf0bd9f98b": {
    "t": "politiques-financement-formation",
@@ -334,31 +294,11 @@
    "t": "politiques-financement-formation",
    "n": "regle-financement"
   },
-  "3abdcb46b458aabf": {
-   "t": "politiques-financement-formation",
-   "n": "donnees-mesure"
-  },
   "507eb9c1b66e7048": {
    "t": "ingenierie-pedagogique",
    "n": "outil-numerique"
   },
-  "65cab5a560439626": {
-   "t": "marche-emploi-branches",
-   "n": "donnees-mesure"
-  },
   "612c2312e7f6e744": {
-   "t": "marche-emploi-branches",
-   "n": "donnees-mesure"
-  },
-  "51644ac817fef46f": {
-   "t": "accompagnement-emploi",
-   "n": "regle-financement"
-  },
-  "051239149a8930f5": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
-  },
-  "36568a6c963f6dbc": {
    "t": "marche-emploi-branches",
    "n": "donnees-mesure"
   },
@@ -398,29 +338,13 @@
    "t": "marche-emploi-branches",
    "n": "donnees-mesure"
   },
-  "87dc6db695e242d3": {
-   "t": "politiques-financement-formation",
-   "n": "regle-financement"
-  },
   "59314c742d1fec43": {
    "t": "politiques-financement-formation",
    "n": "regle-financement"
   },
-  "059e88390791c16c": {
-   "t": "accompagnement-emploi",
-   "n": "dispositif-accompagnement"
-  },
   "0be820f89a4594ed": {
    "t": "politiques-financement-formation",
    "n": "donnees-mesure"
-  },
-  "0076339951a4fd0f": {
-   "t": "sante-conditions-travail",
-   "n": "dispositif-accompagnement"
-  },
-  "55c40f35d5a09b5b": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
   },
   "517a1f25225e4782": {
    "t": "marche-emploi-branches",
@@ -430,16 +354,8 @@
    "t": "ingenierie-pedagogique",
    "n": "methode-pedagogique"
   },
-  "70fa139e15659589": {
-   "t": "ingenierie-pedagogique",
-   "n": "outil-numerique"
-  },
   "703461d9655c4083": {
    "t": "marche-emploi-branches",
-   "n": "donnees-mesure"
-  },
-  "a4ab5eb231cb377a": {
-   "t": "organisation-management",
    "n": "donnees-mesure"
   },
   "ba955c796f5acbb4": {
@@ -990,10 +906,6 @@
    "t": "education-adultes-citoyenne",
    "n": "dispositif-accompagnement"
   },
-  "8171c275fd4b5579": {
-   "t": "sante-conditions-travail",
-   "n": "organisation-travail"
-  },
   "7b854c8310d4dfbf": {
    "t": "marche-emploi-branches",
    "n": "donnees-mesure"
@@ -1017,10 +929,6 @@
   "d7f109293ba0fa55": {
    "t": "education-adultes-citoyenne",
    "n": "simulation-jeu"
-  },
-  "c53fea00b51f6252": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
   },
   "2ad274c788da9df1": {
    "t": "accompagnement-emploi",
@@ -1058,17 +966,9 @@
    "t": "accompagnement-emploi",
    "n": "outil-numerique"
   },
-  "fddd21c67c289a89": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
-  },
   "6a576ed3b9392a4b": {
    "t": "marche-emploi-branches",
    "n": "donnees-mesure"
-  },
-  "d1d3be262e6fbcd5": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
   },
   "e015b4dfed7d8bcf": {
    "t": "ia-competences-numeriques",
@@ -1077,10 +977,6 @@
   "c19e959f7ea49044": {
    "t": "accompagnement-emploi",
    "n": "dispositif-accompagnement"
-  },
-  "abba61fbdfe71c7d": {
-   "t": "sante-conditions-travail",
-   "n": "organisation-travail"
   },
   "655daa3a46e69853": {
    "t": "accompagnement-emploi",
@@ -1102,10 +998,6 @@
    "t": "ia-competences-numeriques",
    "n": "outil-numerique"
   },
-  "4bce7fc3b3e25e79": {
-   "t": "sante-conditions-travail",
-   "n": "organisation-travail"
-  },
   "b8c8afd3dba8063b": {
    "t": "marche-emploi-branches",
    "n": "donnees-mesure"
@@ -1126,17 +1018,9 @@
    "t": "ia-competences-numeriques",
    "n": "ia-automatisation"
   },
-  "a6e649e91a281a8d": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
-  },
   "f5431ff42871a453": {
    "t": "marche-emploi-branches",
    "n": "donnees-mesure"
-  },
-  "2f378b3448e5f97a": {
-   "t": "accompagnement-emploi",
-   "n": "regle-financement"
   },
   "5fd847d9bb531a4c": {
    "t": "marche-emploi-branches",
@@ -1161,10 +1045,6 @@
   "1da6215a715b8be4": {
    "t": "education-adultes-citoyenne",
    "n": "donnees-mesure"
-  },
-  "c2844be652bc6a72": {
-   "t": "accompagnement-emploi",
-   "n": "dispositif-accompagnement"
   },
   "2f1b05006acb2db1": {
    "t": "ingenierie-pedagogique",
@@ -1237,10 +1117,6 @@
   "d8d2ca392b8a1083": {
    "t": "ia-competences-numeriques",
    "n": "ia-automatisation"
-  },
-  "5b3daba48e01e94f": {
-   "t": "organisation-management",
-   "n": "organisation-travail"
   },
   "60893447a80bad01": {
    "t": "ia-competences-numeriques",
@@ -1490,10 +1366,6 @@
    "t": "education-adultes-citoyenne",
    "n": "methode-pedagogique"
   },
-  "01eeaac517554ba2": {
-   "t": "organisation-management",
-   "n": "donnees-mesure"
-  },
   "b24b61655144a321": {
    "t": "politiques-financement-formation",
    "n": "regle-financement"
@@ -1518,10 +1390,6 @@
    "t": "politiques-financement-formation",
    "n": "regle-financement"
   },
-  "ac9b003bb56b2dde": {
-   "t": "marche-emploi-branches",
-   "n": "donnees-mesure"
-  },
   "54354d3a71a8b644": {
    "t": "politiques-financement-formation",
    "n": "regle-financement"
@@ -1529,6 +1397,286 @@
   "38edf62b3424f752": {
    "t": "accompagnement-emploi",
    "n": "dispositif-accompagnement"
+  },
+  "8f14fb30563a6bd4": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "da6d774eb81f23d6": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "e8ea2745656fc8c6": {
+   "t": "ia-competences-numeriques",
+   "n": "donnees-mesure"
+  },
+  "2a0f6e9bc146c78d": {
+   "t": "ia-competences-numeriques",
+   "n": "donnees-mesure"
+  },
+  "91c600a02762755e": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "79d70faf9faf13fe": {
+   "t": "sante-conditions-travail",
+   "n": "organisation-travail"
+  },
+  "0c482188bd79c1e3": {
+   "t": "ia-competences-numeriques",
+   "n": "outil-numerique"
+  },
+  "9c0a3115f896a4ea": {
+   "t": "ingenierie-pedagogique",
+   "n": "simulation-jeu"
+  },
+  "aa5c1e2e7e03c720": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "69545eb99b16f3ba": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "608d464c6df7e61e": {
+   "t": "sante-conditions-travail",
+   "n": "donnees-mesure"
+  },
+  "46e4f8c525b23bb7": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "d3dee2a69fef23b6": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "f6d6cd2b4fc20cc9": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "16644b1b53e522e3": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "d541c745987ca00d": {
+   "t": "ia-competences-numeriques",
+   "n": "methode-pedagogique"
+  },
+  "4c5de56a15843f8e": {
+   "t": "ia-competences-numeriques",
+   "n": "methode-pedagogique"
+  },
+  "f34bcb842d7046c5": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "6d06f5931b6e29fd": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "b2a7bc06609efe35": {
+   "t": "ingenierie-pedagogique",
+   "n": "donnees-mesure"
+  },
+  "74185d36d5ef2b08": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "bcc26a3bc1b9a072": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "78543505433b2290": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "c6b6b6c887390e04": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "d8ccce7bdd68927b": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "fbd05d7925a622cc": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "92abcf47bebcadae": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "67447f08a3318790": {
+   "t": "accompagnement-emploi",
+   "n": "methode-pedagogique"
+  },
+  "5515febc221c6b5f": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "57431b5ad2e0e86b": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "0c6d5ce6ab94a8ff": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "47b6e8812de9676b": {
+   "t": "sante-conditions-travail",
+   "n": "donnees-mesure"
+  },
+  "4062580c9a6dccae": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "4e37fd70eb9266ee": {
+   "t": "accompagnement-emploi",
+   "n": "ia-automatisation"
+  },
+  "df9cf00a417fa09e": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "8a6c3e1a976e15b0": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "26e0da6d0f5b0717": {
+   "t": "sante-conditions-travail",
+   "n": "outil-numerique"
+  },
+  "4db8cd657b033e82": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "24fa1beec3b43a36": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "ce74d98b5055e667": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "4d6eae2344ac2012": {
+   "t": "marche-emploi-branches",
+   "n": "organisation-travail"
+  },
+  "4f1bf6ef4ec08c1a": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "9fc7100dcceb2945": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "0dee0ec3d05e54a7": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "052b29dc4b184bb6": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "0885a8d27163ead4": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "526c5ab02ea41165": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "3ebbdbc1fb61660f": {
+   "t": "sante-conditions-travail",
+   "n": "regle-financement"
+  },
+  "2659eccdf4607a46": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "6079a0a35fe7fa16": {
+   "t": "organisation-management",
+   "n": "donnees-mesure"
+  },
+  "b64bb05b1f7f9947": {
+   "t": "accompagnement-emploi",
+   "n": "regle-financement"
+  },
+  "011cbf54028ad4b6": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "acbb0d3671248bd8": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "675074d92c21ed40": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "adf10a35f49ada95": {
+   "t": "accompagnement-emploi",
+   "n": "regle-financement"
+  },
+  "c34190fd2d91c74c": {
+   "t": "sante-conditions-travail",
+   "n": "dispositif-accompagnement"
+  },
+  "422cabc5370a061d": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "e7aba1cefa201766": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "c0bfb1e87a204202": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "798360abad587479": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "5024b76d17a687eb": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "2c13fa922e57c3d2": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "c7ea560e67b0a869": {
+   "t": "education-adultes-citoyenne",
+   "n": "organisation-travail"
+  },
+  "746dad46619e1088": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "e0a2722cc11c78cc": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "bb6848b69d0616be": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "7686d7f246464ff1": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "a54b109d128f6e0f": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "8525c6b549d3bee4": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "303605e2a05c776b": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
   }
  },
  "evenements": [
