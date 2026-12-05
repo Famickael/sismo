@@ -79,7 +79,7 @@ principal() {
   fi
   unset JETON
 
-  git add docs/data
+  git add docs/data docs/flux
   if ! git diff --cached --quiet; then
     git -c user.name="Sismo (passe automatique)" -c user.email="296390398+Famickael@users.noreply.github.com" commit -q -m "Veille de nuit du $DATE"
     for i in 1 2 3 4; do
