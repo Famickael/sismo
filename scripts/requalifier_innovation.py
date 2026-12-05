@@ -18,7 +18,7 @@ import jsonschema
 
 from consolider import (ECART_DIVERGENCE, RACINE, ecart_innovation, nettoyer_innovation, propre,
                         verifier_coherence)
-from lire import LOT, lire_claude, schema_pour_lecteur
+from lire import LOT, encadrer, lire_claude, schema_pour_lecteur
 
 CHAMPS = ("id", "nature", "innovation", "verdict", "verdict_raison", "injection_suspectee")
 
@@ -106,7 +106,7 @@ def requalifier(chemin: Path, essai: int | None, tous: bool = False, reprendre: 
     def lire_lot(lot: list[dict], essais: int = 2) -> dict:
         """Lit un lot ; en cas de réponse incomplète, réessaie, puis coupe le lot en deux."""
         extraits = [{k: s.get(k) for k in ("id", "titre_fr", "affirmation", "resume_fr")} for s in lot]
-        texte = consigne + "\n<donnees>\n" + json.dumps(extraits, ensure_ascii=False) + "\n</donnees>"
+        texte = consigne + "\n" + encadrer(extraits, None)
         for _ in range(essais):
             with tempfile.TemporaryDirectory(prefix="sismo-innovation-") as dossier:
                 reponse, _m = lire_claude(texte, schema_pour_lecteur(schema), Path(dossier))

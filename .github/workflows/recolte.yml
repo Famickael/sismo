@@ -37,11 +37,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # Pas de cache pip : cette tâche exécute du contenu hostile (pages web) ; un cache qu'elle pourrait
+          # écrire serait rechargé par les récoltes suivantes.
       - name: Dépendances et Chromium
         run: |
           pip install -r requirements.txt playwright==1.65.3
           python -m playwright install --with-deps chromium
+      - name: Bac à sable de Chromium
+        # Ubuntu 24.04 interdit les espaces de noms non privilégiés dont le bac à sable de Chromium a besoin.
+        # Sans ce réglage, le navigateur se lance sans bac à sable et le dit dans le journal de la passe.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || echo "Réglage indisponible."
       - name: Récolte (flux, API de la recherche, navigateur cloisonné)
         env:
           FENETRE: ${{ inputs.fenetre || '10' }}
@@ -51,6 +56,9 @@ jobs:
           case "$FENETRE$PAR_SOURCE$TOTAL" in *[!0-9]*) echo "Paramètres non numériques"; exit 1;; esac
           python scripts/recolte.py --navigateur --fenetre "$FENETRE" --par-source "$PAR_SOURCE" --total "$TOTAL" 
       - name: Sites proposés par les lecteurs (API publique, sans jeton ; texte des pages seulement)
+        # Les adresses viennent d'inconnus : cette étape est bornée et ne peut pas faire perdre la récolte du jour.
+        timeout-minutes: 10
+        continue-on-error: true
         run: python scripts/propositions.py recolter || echo "Propositions non récoltées."
       - uses: actions/upload-artifact@v4
         with:
@@ -64,8 +72,9 @@ jobs:
   alerte:
     needs: recolte
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
-      issues: write
+      issues: write           # seul droit de cette tâche ; elle ne lit de l'artefact que des identifiants et des nombres
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -75,10 +84,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -r '.date as $jour | .journal | unique_by(.source)[] |
-            select(.date_controle == $jour and .jours_vides >= 2) |
-            select(.source | test("^[a-z0-9-]+$")) |
-            "- \(.source) — \(.jours_vides) jours consécutifs"' recolte.json > sources.txt
+          # L'artefact vient de la tâche qui lit le web : rien n'en est recopié sans contrôle de type et de forme
+          # (un « jours_vides » en texte libre aurait été écrit tel quel dans le ticket).
+          jq -r '(.date | strings) as $jour |
+            [.journal[]? | objects |
+             select((.source | type) == "string" and (.source | test("^[a-z0-9-]{1,60}\\z"))) |
+             select((.jours_vides | type) == "number" and .jours_vides >= 2 and .jours_vides <= 9999 and .date_controle == $jour)] |
+            unique_by(.source) | .[:150][] |
+            "- \(.source) — \(.jours_vides | floor) jours consécutifs"' recolte.json > sources.txt
           ticket=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" \
             --jq '.[] | select(.title == "Sources muettes" and (.pull_request | not)) | [.number, .state] | @tsv')
           read -r numero statut <<< "$(head -n 1 <<< "$ticket")"

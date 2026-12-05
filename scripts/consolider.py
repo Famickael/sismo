@@ -7,6 +7,9 @@ docs/data/vus.json, docs/data/archives/AAAA-MM.json.
 
 Le script ne fait confiance à aucune lecture : chaque réponse est revalidée (format, listes fermées,
 bornes, longueurs) ; les liens viennent toujours de la récolte, jamais d'une lecture.
+Il ne fait pas davantage confiance à la récolte, écrite par la machine qui lit le web : identifiants, adresses,
+dates et langues sont revalidés, le nom et le type de la source viennent de config/sources.json, et le journal
+publié est réduit à des champs connus.
 """
 from __future__ import annotations
 
@@ -83,6 +86,78 @@ def domaine_editorial(url: str) -> str:
     if len(parties) > 2 and parties[-2] in ("gouv", "europa", "qc", "co", "ac", "gc"):
         return ".".join(parties[-3:])
     return ".".join(parties[-2:])
+
+
+STATUTS_JOURNAL = ("ok", "vide", "echec", "desactive", "non_lu")
+JOURNAL_MAX = 400
+
+
+def date_valide(valeur) -> str:
+    """La date AAAA-MM-JJ si elle existe au calendrier, sinon chaîne vide."""
+    if isinstance(valeur, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", valeur):
+        try:
+            return dt.date.fromisoformat(valeur).isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+def adresse_web(url) -> bool:
+    """Adresse http(s) bien formée, sans espace ni caractère actif, de longueur raisonnable."""
+    if not isinstance(url, str) or not 0 < len(url) <= 2000 or re.search(r"[\s<>\"'`\\\x00-\x1f\x7f]", url):
+        return False
+    try:
+        p = urllib.parse.urlsplit(url)
+    except ValueError:
+        return False
+    return p.scheme in ("http", "https") and bool(p.hostname)
+
+
+def entier(valeur, maximum: int = 100_000) -> int | None:
+    return valeur if isinstance(valeur, int) and not isinstance(valeur, bool) and 0 <= valeur <= maximum else None
+
+
+def valider_recolte(recolte, sources: dict[str, dict]) -> tuple[dict[str, dict], list[dict], bool, int]:
+    """Relit travail/recolte.json sans rien croire sur parole. Rend (éléments par identifiant, journal, navigateur
+    utilisé, nombre d'éléments rejetés). Un élément est rejeté si son identifiant ou son adresse est mal formé ou
+    si sa source n'est pas dans config/sources.json ; le nom et le type de la source sont repris de la configuration."""
+    if not isinstance(recolte, dict):
+        return {}, [], False, 0
+    bruts, rejetes = {}, 0
+    elements = recolte.get("elements")
+    for e in elements if isinstance(elements, list) else []:
+        source = sources.get(e.get("source_id")) if isinstance(e, dict) and isinstance(e.get("source_id"), str) else None
+        if (source is None or not isinstance(e.get("id"), str) or not re.fullmatch(r"[a-z0-9]{1,40}", e["id"]) or e["id"] in bruts
+                or not adresse_web(e.get("url")) or not isinstance(e.get("titre"), str) or not propre(e["titre"], 300)):
+            rejetes += 1
+            continue
+        langue = e.get("langue") if isinstance(e.get("langue"), str) else ""
+        if not re.fullmatch(r"[A-Za-z]{2,5}(?:-[A-Za-z0-9]{2,8})?", langue):
+            langue = source.get("langue", "") if isinstance(source.get("langue", ""), str) else ""
+        bruts[e["id"]] = {
+            "id": e["id"], "titre": e["titre"], "url": e["url"], "source_id": e["source_id"],
+            "source_nom": propre(source.get("nom", e["source_id"]), 120), "type_source": propre(source.get("type", ""), 40),
+            "langue": langue.lower(), "date_pub": date_valide(e.get("date_pub")),
+            "auteurs": e["auteurs"] if isinstance(e.get("auteurs"), str) else "",
+        }
+    journal = []
+    lignes = recolte.get("journal")
+    for j in (lignes if isinstance(lignes, list) else [])[:JOURNAL_MAX]:
+        if (not isinstance(j, dict) or not isinstance(j.get("source"), str) or j["source"] not in sources
+                or not isinstance(j.get("statut"), str) or j["statut"] not in STATUTS_JOURNAL):
+            continue
+        ligne = {"source": j["source"], "statut": j["statut"]}
+        for cle in ("n", "lus", "jours_vides"):
+            if cle in j and entier(j[cle]) is not None:
+                ligne[cle] = j[cle]
+        if "erreur" in j:
+            ligne["erreur"] = propre(j["erreur"], 200)
+        if j.get("via") == "navigateur":
+            ligne["via"] = "navigateur"
+        if "date_controle" in j:
+            ligne["date_controle"] = date_valide(j["date_controle"]) or None
+        journal.append(ligne)
+    return bruts, journal, recolte.get("navigateur") is True, rejetes
 
 
 def jetons(cle: str) -> set[str]:
@@ -339,17 +414,24 @@ def archiver(signaux: list[dict]) -> None:
         ecrire_json(archive, deja)
 
 
+def jour_valide(valeur: str) -> str:
+    """Option --date : une vraie date AAAA-MM-JJ (elle sert de nom de fichier d'archive et de borne de calcul)."""
+    if not date_valide(valeur):
+        raise argparse.ArgumentTypeError("date attendue au format AAAA-MM-JJ")
+    return valeur
+
+
 def principal() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--date", default=dt.date.today().isoformat(), type=jour_valide)
     ap.add_argument("--reviser-axes", action="store_true", help="forcer la révision des axes")
     args = ap.parse_args()
     aujourd_hui = args.date
 
     taxo = lire_json(RACINE / "config" / "taxonomie.json", {}, tolerant=False)
     schema_item = lire_json(RACINE / "config" / "schema_lecture.json", {}, tolerant=False)["properties"]["lectures"]["items"]
-    recolte = lire_json(TRAVAIL / "recolte.json", {"elements": [], "journal": []})
-    bruts = {e["id"]: e for e in recolte["elements"]}
+    sources = {s["id"]: s for s in lire_json(RACINE / "config" / "sources.json", {"sources": []}, tolerant=False)["sources"]}
+    bruts, journal, navigateur, rejetes = valider_recolte(lire_json(TRAVAIL / "recolte.json", {}), sources)
     l1, modele1, anomalies1 = valider_lectures(TRAVAIL / "lecture1.json", schema_item, set(bruts), taxo)
     l2, modele2, anomalies2 = valider_lectures(TRAVAIL / "lecture2.json", schema_item, set(bruts), taxo)
 
@@ -410,13 +492,12 @@ def principal() -> int:
     vus["ids"] = {k: v for k, v in vus["ids"].items() if v >= limite_vus}
     ecrire_json(DONNEES / "vus.json", vus)
 
-    journal = recolte.get("journal", [])
     ecrire_json(DONNEES / "etat.json", {
         "maj": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "date": aujourd_hui,
         "premier_jour": premier_jour,
         "jours_recolte": jours,
-        "recolte": {"elements": len(bruts), "navigateur": recolte.get("navigateur", False),
+        "recolte": {"elements": len(bruts), "rejetes": rejetes, "navigateur": navigateur,
                     "sources_ok": sum(1 for j in journal if j["statut"] == "ok"), "sources": len(journal),
                     "journal": journal},
         "lectures": {
@@ -426,6 +507,8 @@ def principal() -> int:
         "nouveaux": len(nouveaux), "ecartes": ecartes, "injections_suspectees": injections[:20],
         "total_affiches": len(signaux),
     })
+    if rejetes:
+        print(f"Récolte : {rejetes} élément(s) rejeté(s) (identifiant, adresse ou source non conformes).")
     print(f"Consolidation : {len(nouveaux)} nouveaux signaux, {ecartes} écartés, {len(injections)} injection(s) suspectée(s), "
           f"{len(signaux)} affichés, {len(actifs)} axe(s) actif(s)")
     return 0

@@ -14,7 +14,6 @@ est déjà suivi.
 from __future__ import annotations
 
 import datetime as dt
-import ipaddress
 import json
 import os
 import re
@@ -51,21 +50,36 @@ def domaine(url: str) -> str:
     return h[4:] if h.startswith("www.") else h
 
 
+def adresse_admise(url) -> bool:
+    """Adresse web d'un site public nommé : http(s), nom de domaine (ni adresse IP, ni nom local), sans
+    identifiants ni port particulier, de longueur raisonnable. La résolution du nom est contrôlée à la lecture."""
+    if not isinstance(url, str) or not 0 < len(url) <= 500 or re.search(r"[\s<>\"'`\\\x00-\x1f]", url):
+        return False
+    try:
+        p = urllib.parse.urlsplit(url)
+        port = p.port
+    except ValueError:
+        return False
+    try:
+        h = (p.hostname or "").encode("idna").decode("ascii").lower()  # nom accentué : forme ASCII (xn--…)
+    except UnicodeError:
+        return False
+    if p.scheme not in ("http", "https") or p.username is not None or port not in (None, 80, 443):
+        return False
+    if not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23}", h):
+        return False  # ni adresse IP (le dernier label commence par une lettre), ni nom sans point
+    return not h.endswith((".local", ".internal", ".localhost", ".lan", ".home", ".corp", ".arpa", ".test", ".invalid"))
+
+
 def adresse_proposee(corps: str) -> str:
     """Première adresse web publique du ticket, ou chaîne vide."""
     m = re.search(r"https?://[^\s<>\"')\]]+", corps or "")
     if not m:
         return ""
     url = m.group(0).rstrip(".,;")
-    p = urllib.parse.urlsplit(url)
-    h = p.hostname or ""
-    if p.scheme not in ("http", "https") or "." not in h or h.endswith((".local", ".internal")) or h == "localhost":
+    if not adresse_admise(url):
         return ""
-    try:
-        ipaddress.ip_address(h)
-        return ""  # pas d'adresse IP brute
-    except ValueError:
-        pass
+    p = urllib.parse.urlsplit(url)
     return urllib.parse.urlunsplit((p.scheme, p.netloc.lower(), p.path or "/", "", ""))
 
 
@@ -96,30 +110,63 @@ def publier() -> None:
 
 
 # ---------------- Récolte (GitHub Actions, sans secret) ----------------
+def meme_site(dom: str, reference: str) -> bool:
+    """Vrai si `dom` est le domaine de référence ou l'un de ses sous-domaines (« blog.exemple.fr » pour
+    « exemple.fr »), jamais un domaine qui finit seulement par les mêmes lettres (« faux-exemple.fr »)."""
+    return bool(dom) and bool(reference) and (dom == reference or dom.endswith("." + reference))
+
+
+BALISE = re.compile(r"<(title|meta|link)\b([^<>]{0,2000})>", re.I)
+
+
+def entete_html(texte: str) -> tuple[str, str, str]:
+    """Titre, description et adresse du flux annoncés par une page. La page vient d'un inconnu : chaque recherche
+    est bornée (balise de 2 000 caractères au plus, 5 000 balises), pour qu'une page piégée (« <title> » ou
+    « <meta » répétés sur 1 Mo) ne bloque pas la récolte pendant des minutes."""
+    titre = description = flux = ""
+    for n, m in enumerate(BALISE.finditer(texte)):
+        if n >= 5000 or (titre and description and flux):
+            break
+        nom, attributs = m.group(1).lower(), m.group(2)
+        if nom == "title" and not titre:
+            titre = texte[m.end():m.end() + 300].split("<", 1)[0]
+        elif nom == "meta" and not description and re.search(r"\bname=[\"']description[\"']", attributs, re.I):
+            c = re.search(r"\bcontent=[\"']([^\"']*)", attributs, re.I)
+            description = c.group(1) if c else ""
+        elif nom == "link" and not flux and re.search(r"application/(rss|atom)\+xml", attributs, re.I):
+            h = re.search(r"\bhref=[\"']([^\"']+)", attributs, re.I)
+            flux = h.group(1) if h else ""
+    return titre, description, flux
+
+
 def lire_site(url: str) -> dict:
-    import feedparser
-    from recolte import get, nettoyer
-    r = get(url, stream=True)
-    brut = r.raw.read(1_000_000, decode_content=True)
-    texte = brut.decode(r.encoding or "utf-8", errors="replace")
+    """Lit la page proposée et son flux. Les adresses sont choisies par des inconnus : `get` refuse les hôtes
+    non publics et contrôle chaque redirection ; la page lue doit rester sur le site proposé."""
+    from recolte import analyser_flux, get, nettoyer
+    r = get(url, octets_max=1_000_000, tronquer=True)
+    if not (meme_site(domaine(r.url), domaine(url)) or meme_site(domaine(url), domaine(r.url))):
+        raise ValueError("redirection vers un autre site")
+    brut = r.content
+    try:
+        texte = brut.decode(r.encoding or "utf-8", errors="replace")
+    except LookupError:  # encodage annoncé inconnu
+        texte = brut.decode("utf-8", errors="replace")
     sortie = {"titre": "", "description": "", "flux": "", "extraits": []}
-    flux = feedparser.parse(brut)
+    flux = analyser_flux(brut)
     if flux.entries:
         sortie["flux"] = url
     else:
-        m = re.search(r"<title[^>]*>(.*?)</title>", texte, re.S | re.I)
-        sortie["titre"] = nettoyer(m.group(1), 200) if m else ""
-        m = re.search(r"<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']*)", texte, re.I)
-        sortie["description"] = nettoyer(m.group(1), 400) if m else ""
-        for lien in re.findall(r"<link[^>]+>", texte, re.I):
-            if re.search(r"application/(rss|atom)\+xml", lien, re.I):
-                h = re.search(r"href=[\"']([^\"']+)", lien, re.I)
-                if h:
-                    sortie["flux"] = urllib.parse.urljoin(url, h.group(1))
-                    break
-        if sortie["flux"] and domaine(sortie["flux"]) != domaine(url) and not domaine(sortie["flux"]).endswith(domaine(url)):
+        sortie["titre"], sortie["description"], lien_flux = entete_html(texte)
+        sortie["titre"], sortie["description"] = nettoyer(sortie["titre"], 200), nettoyer(sortie["description"], 400)
+        if lien_flux:
+            sortie["flux"] = urllib.parse.urljoin(r.url, lien_flux)
+        if sortie["flux"] and not (adresse_admise(sortie["flux"]) and meme_site(domaine(sortie["flux"]), domaine(url))):
             sortie["flux"] = ""  # flux hébergé ailleurs : vérification à la main
-        flux = feedparser.parse(get(sortie["flux"]).content) if sortie["flux"] else None
+        flux = None
+        if sortie["flux"]:
+            f = get(sortie["flux"])
+            # Un flux qui redirige hors du site n'est pas inscrit : c'est son adresse qui sera relue chaque jour.
+            flux = analyser_flux(f.content) if meme_site(domaine(f.url), domaine(url)) else None
     if flux is not None and flux.entries:
         sortie["titre"] = sortie["titre"] or nettoyer(flux.feed.get("title", ""), 200)
         sortie["extraits"] = [{"titre": nettoyer(e.get("title", ""), 200), "resume": nettoyer(e.get("summary", ""), 300)}
@@ -162,8 +209,74 @@ def recolter() -> int:
 
 # ---------------- Traitement (Mac mini) ----------------
 def propre(t: str, n: int) -> str:
-    t = re.sub(r"https?://\S+|[<>@`\x00-\x1f]", "", str(t or "")).strip()
-    return t[:n]
+    """Texte sûr pour un commentaire GitHub publié sous le compte du propriétaire : ni lien (GitHub rend aussi
+    cliquable un « www.… »), ni mention, ni référence à un ticket, ni balise ou mise en forme active."""
+    t = re.sub(r"(?:https?://|www\.)\S+|[<>@`#\[\]|\x00-\x1f\x7f]|!\(", "", str(t or ""))
+    return re.sub(r"\s+", " ", t).strip()[:n]
+
+
+def valider_propositions(brutes, suivis: dict[str, str]) -> list[dict]:
+    """Relit travail/propositions.json, écrit par la machine qui lit le web : rien n'y est cru sur parole.
+    Numéro de ticket entier (jamais une adresse, que `gh` suivrait vers un autre dépôt), adresses admises et
+    cohérentes entre elles, site déjà suivi recalculé ici, textes nettoyés et plafonnés."""
+    sortie, numeros = [], set()
+    for p in brutes if isinstance(brutes, list) else []:
+        if not isinstance(p, dict):
+            continue
+        n = p.get("issue")
+        if isinstance(n, bool) or not isinstance(n, int) or not 0 < n < 10**9 or n in numeros:
+            continue
+        numeros.add(n)
+        url = p.get("url")
+        if url and not (adresse_admise(url) and adresse_proposee(url) == url):
+            continue  # adresse que la récolte n'aurait pas pu produire : artefact altéré, on n'y touche pas
+        v = {"issue": n, "url": url or "", "domaine": domaine(url) if url else "", "deja_suivi": "",
+             "erreur": propre(p.get("erreur"), 80), "titre": "", "description": "", "flux": "", "extraits": []}
+        if not url:
+            v["erreur"] = v["erreur"] or "aucune adresse web lisible"
+        elif (nom := deja_suivi(v["domaine"], suivis)):
+            v["deja_suivi"], v["erreur"] = nom, ""
+        elif not v["erreur"]:
+            flux = p.get("flux")
+            if flux and adresse_admise(flux) and meme_site(domaine(flux), v["domaine"]):
+                v["flux"] = flux
+            v["titre"], v["description"] = texte_site(p.get("titre"), 200), texte_site(p.get("description"), 400)
+            extraits = p.get("extraits")
+            v["extraits"] = [{"titre": texte_site(e.get("titre"), 200), "resume": texte_site(e.get("resume"), 300)}
+                             for e in (extraits if isinstance(extraits, list) else [])[:8] if isinstance(e, dict)]
+        sortie.append(v)
+        if len(sortie) >= PAR_PASSE:
+            break
+    return sortie
+
+
+def texte_site(t, n: int) -> str:
+    """Texte d'un site proposé, tel qu'il sera montré à Claude : sans caractères de contrôle ni chevrons."""
+    return re.sub(r"\s+", " ", re.sub(r"[<>\x00-\x1f\x7f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]", " ", str(t or ""))).strip()[:n]
+
+
+def valider_avis(reponse, permis: set[int]) -> dict[int, dict]:
+    """Avis de Claude revalidés un par un contre le schéma (types, listes fermées, aucun champ en plus) :
+    une réponse hors format ne peut ni faire planter la passe ni écrire une valeur libre dans config/sources.json."""
+    import jsonschema
+    schema_avis = SCHEMA["properties"]["avis"]["items"]
+    liste = reponse.get("avis") if isinstance(reponse, dict) else None
+    avis = {}
+    for a in liste if isinstance(liste, list) else []:
+        try:
+            jsonschema.validate(a, schema_avis)
+        except jsonschema.ValidationError:
+            continue
+        if isinstance(a["issue"], bool) or a["issue"] not in permis or a["issue"] in avis:
+            continue
+        avis[a["issue"]] = a
+    return avis
+
+
+def code_langue(valeur) -> str:
+    """Code de langue à deux ou trois lettres ; toute autre réponse devient « fr », comme une réponse vide."""
+    code = str(valeur or "").strip().lower()
+    return code if re.fullmatch(r"[a-z]{2,3}", code) else "fr"
 
 
 def identifiant_libre(dom: str, sources: list[dict]) -> str:
@@ -196,7 +309,7 @@ def decider(props: list[dict], avis: dict[int, dict], sources: list[dict], aujou
                             f"Merci ! Ce site paraît pertinent ({propre(a['raison'], 300)}), mais il n'a pas de flux lisible automatiquement : il sera ajouté à la main."})
         else:
             sources.append({"id": identifiant_libre(p["domaine"], sources), "nom": propre(a["nom"], 80) or p["domaine"],
-                            "zone": a["zone"], "langue": propre(a["langue"], 5).lower() or "fr", "type": a["type"],
+                            "zone": a["zone"], "langue": code_langue(a["langue"]), "type": a["type"],
                             "mode": "rss", "url": p["flux"], "page": p["url"], "proposee": {"issue": n, "le": aujourd_hui}})
             actions.append({"issue": n, "fermer": True, "message":
                             f"Merci ! Ce site est ajouté à la veille dès la prochaine récolte. Raison : {propre(a['raison'], 300)}"})
@@ -205,24 +318,27 @@ def decider(props: list[dict], avis: dict[int, dict], sources: list[dict], aujou
 
 def traiter() -> int:
     chemin = RACINE / "travail" / "propositions.json"
-    props = json.loads(chemin.read_text())["propositions"] if chemin.exists() else []
+    fichier = RACINE / "config" / "sources.json"
+    conf = json.loads(fichier.read_text())
+    try:
+        brutes = json.loads(chemin.read_text()) if chemin.exists() else {}
+    except ValueError:  # JSON ou encodage illisible
+        brutes = {}
+    props = valider_propositions(brutes.get("propositions") if isinstance(brutes, dict) else None, domaines_suivis(conf["sources"]))
     if not props:
         print("Propositions : aucune.")
         return 0
-    fichier = RACINE / "config" / "sources.json"
-    conf = json.loads(fichier.read_text())
     a_juger = [p for p in props if not p.get("deja_suivi") and not p.get("erreur")]
     avis = {}
     if a_juger:
-        from lire import lire_claude
+        from lire import encadrer, lire_claude
         donnees = [{k: p.get(k) for k in ("issue", "domaine", "titre", "description", "extraits")} | {"flux": bool(p.get("flux"))} for p in a_juger]
         texte = ((RACINE / "prompts" / "proposition.md").read_text()
-                 + "\n<donnees>\n" + json.dumps(donnees, ensure_ascii=False, indent=1) + "\n</donnees>\n")
+                 + "\n" + encadrer(donnees) + "\n")
         try:
             with tempfile.TemporaryDirectory(prefix="sismo-proposition-") as d:
                 reponse, _ = lire_claude(texte, json.dumps(SCHEMA), Path(d))
-            permis = {p["issue"] for p in a_juger}
-            avis = {a["issue"]: a for a in reponse.get("avis", []) if a.get("issue") in permis}
+            avis = valider_avis(reponse, {p["issue"] for p in a_juger})
         except Exception as exc:  # noqa: BLE001
             print(f"Propositions : avis indisponible ({exc}).")
     actions = decider(props, avis, conf["sources"], dt.date.today().isoformat())
@@ -232,7 +348,7 @@ def traiter() -> int:
         print(json.dumps(actions, ensure_ascii=False, indent=1))
         return 0
     for a in actions:
-        n = str(a["issue"])
+        n = str(int(a["issue"]))
         subprocess.run(["gh", "issue", "comment", n, "-R", DEPOT, "--body", a["message"]], check=False)
         if a.get("etiquette"):
             subprocess.run(["gh", "issue", "edit", n, "-R", DEPOT, "--add-label", a["etiquette"]], check=False)

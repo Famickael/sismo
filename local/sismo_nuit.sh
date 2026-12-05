@@ -32,6 +32,17 @@ principal() {
   rm -rf travail && mkdir travail
 
   # 1. Récolte élargie dans GitHub Actions.
+  # Une récolte n'est acceptée que si elle vient du dépôt lui-même : lancée par l'horaire ou à la main, sur un
+  # commit de main. Une pull request, qu'un inconnu peut ouvrir avec son propre recolte.yml, produit aussi une
+  # passe « recolte.yml » réussie et un artefact « recolte » : elle ne doit jamais être prise pour la récolte du jour.
+  recolte_de_confiance() {
+    local infos
+    infos=$(gh run view "$1" -R "$REPO" --json event,headSha -q '.event + " " + .headSha' 2>/dev/null) || return 1
+    case "${infos%% *}" in schedule|workflow_dispatch) ;; *) return 1 ;; esac
+    git fetch -q origin main 2>/dev/null  # main a pu avancer depuis le début de la passe
+    git merge-base --is-ancestor "${infos##* }" origin/main 2>/dev/null
+  }
+
   local DEBUT RUN i
   DEBUT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   gh workflow run recolte.yml -R "$REPO" -f fenetre="$FENETRE" -f par_source="$PAR_SOURCE" -f total="$TOTAL" \
@@ -45,7 +56,8 @@ principal() {
   [ -n "$RUN" ] || { echo "ÉCHEC : récolte introuvable"; return 1; }
   echo "Récolte GitHub Actions : passe $RUN"
   gh run watch "$RUN" -R "$REPO" --exit-status --interval 30 >/dev/null || { echo "ÉCHEC : récolte en erreur"; return 1; }
-  gh run download "$RUN" -R "$REPO" -n recolte -D travail >/dev/null && [ -s travail/recolte.json ] \
+  recolte_de_confiance "$RUN" || { echo "ÉCHEC : récolte refusée, la passe $RUN ne vient pas de la branche main du dépôt"; return 1; }
+  gh run download "$RUN" -R "$REPO" -n recolte -D travail >/dev/null && [ -f travail/recolte.json ] && [ -s travail/recolte.json ] \
     || { echo "ÉCHEC : artefact absent"; return 1; }
   "$VENV/bin/python" -c "import json;d=json.load(open('travail/recolte.json'));print(len(d['elements']),'éléments récoltés')"
 

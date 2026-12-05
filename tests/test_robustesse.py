@@ -159,6 +159,9 @@ def depot(tmp_path, monkeypatch):
     for chemin in ("config/taxonomie.json", "config/schema_lecture.json", "prompts/lecture.md"):
         (tmp_path / chemin).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(RACINE / chemin, tmp_path / chemin)
+    # La récolte n'est acceptée que pour des sources connues : nom et type viennent de cette liste.
+    (tmp_path / "config" / "sources.json").write_text(json.dumps({"sources": [
+        {"id": "exemple", "nom": "Exemple", "zone": "france", "langue": "fr", "type": "institution", "mode": "rss", "url": "https://www.exemple.fr/flux"}]}))
     monkeypatch.setattr(c, "RACINE", tmp_path)
     monkeypatch.setattr(c, "DONNEES", tmp_path / "docs" / "data")
     monkeypatch.setattr(c, "TRAVAIL", tmp_path / "travail")
