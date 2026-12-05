@@ -56,6 +56,9 @@ jobs:
           case "$FENETRE$PAR_SOURCE$TOTAL" in *[!0-9]*) echo "Paramètres non numériques"; exit 1;; esac
           python scripts/recolte.py --navigateur --fenetre "$FENETRE" --par-source "$PAR_SOURCE" --total "$TOTAL" 
       - name: Sites proposés par les lecteurs (API publique, sans jeton ; texte des pages seulement)
+        # Les adresses viennent d'inconnus : cette étape est bornée et ne peut pas faire perdre la récolte du jour.
+        timeout-minutes: 10
+        continue-on-error: true
         run: python scripts/propositions.py recolter || echo "Propositions non récoltées."
       - uses: actions/upload-artifact@v4
         with:

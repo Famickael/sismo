@@ -504,3 +504,19 @@ def test_navigateur_reel_rien_ne_sort_du_domaine(monkeypatch):
     assert [r["url"].rsplit("/", 1)[1] for r in resultats] == ["article-ok"] and journal[0]["statut"] == "ok"
     assert {c for h, c in vus if h == "source.test"} >= {"/liste", "/article-ok", "/article-redir-autre", "/article-redir-ip", "/sous-ressource"}
     assert [x for x in vus if x[0] != "source.test"] == []
+
+
+def test_proposition_page_piegee_lue_en_temps_borne():
+    """« <title> » ou « <meta » répétés sur 1 Mo coûtaient plusieurs minutes par page (recherche quadratique) :
+    cinq tickets suffisaient à faire dépasser le délai de la récolte."""
+    import time
+    import propositions as pr
+    page = ('<html><head><TITLE lang="fr">Mon site &amp; moi</TITLE>\n<meta charset="utf-8">'
+            '<meta content="ignoré" name="autre"><meta name="description" content="Une description">'
+            '<link rel="stylesheet" href="/s.css"><link rel="alternate" type="application/atom+xml" href="/atom.xml"></head>')
+    assert pr.entete_html(page) == ("Mon site &amp; moi", "Une description", "/atom.xml")
+    assert pr.entete_html("<p>Rien</p>") == ("", "", "")
+    debut = time.perf_counter()
+    for brique in ("<title>", "<meta ", "<link ", "<meta name='description' ", "<title", "<link type='application/rss+xml' "):
+        pr.entete_html(brique * (1_000_000 // len(brique)))
+    assert time.perf_counter() - debut < 20

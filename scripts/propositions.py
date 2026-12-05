@@ -116,6 +116,29 @@ def meme_site(dom: str, reference: str) -> bool:
     return bool(dom) and bool(reference) and (dom == reference or dom.endswith("." + reference))
 
 
+BALISE = re.compile(r"<(title|meta|link)\b([^<>]{0,2000})>", re.I)
+
+
+def entete_html(texte: str) -> tuple[str, str, str]:
+    """Titre, description et adresse du flux annoncés par une page. La page vient d'un inconnu : chaque recherche
+    est bornée (balise de 2 000 caractères au plus, 5 000 balises), pour qu'une page piégée (« <title> » ou
+    « <meta » répétés sur 1 Mo) ne bloque pas la récolte pendant des minutes."""
+    titre = description = flux = ""
+    for n, m in enumerate(BALISE.finditer(texte)):
+        if n >= 5000 or (titre and description and flux):
+            break
+        nom, attributs = m.group(1).lower(), m.group(2)
+        if nom == "title" and not titre:
+            titre = texte[m.end():m.end() + 300].split("<", 1)[0]
+        elif nom == "meta" and not description and re.search(r"\bname=[\"']description[\"']", attributs, re.I):
+            c = re.search(r"\bcontent=[\"']([^\"']*)", attributs, re.I)
+            description = c.group(1) if c else ""
+        elif nom == "link" and not flux and re.search(r"application/(rss|atom)\+xml", attributs, re.I):
+            h = re.search(r"\bhref=[\"']([^\"']+)", attributs, re.I)
+            flux = h.group(1) if h else ""
+    return titre, description, flux
+
+
 def lire_site(url: str) -> dict:
     """Lit la page proposée et son flux. Les adresses sont choisies par des inconnus : `get` refuse les hôtes
     non publics et contrôle chaque redirection ; la page lue doit rester sur le site proposé."""
@@ -133,16 +156,10 @@ def lire_site(url: str) -> dict:
     if flux.entries:
         sortie["flux"] = url
     else:
-        m = re.search(r"<title[^>]*>(.*?)</title>", texte, re.S | re.I)
-        sortie["titre"] = nettoyer(m.group(1), 200) if m else ""
-        m = re.search(r"<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']*)", texte, re.I)
-        sortie["description"] = nettoyer(m.group(1), 400) if m else ""
-        for lien in re.findall(r"<link[^>]+>", texte, re.I):
-            if re.search(r"application/(rss|atom)\+xml", lien, re.I):
-                h = re.search(r"href=[\"']([^\"']+)", lien, re.I)
-                if h:
-                    sortie["flux"] = urllib.parse.urljoin(r.url, h.group(1))
-                    break
+        sortie["titre"], sortie["description"], lien_flux = entete_html(texte)
+        sortie["titre"], sortie["description"] = nettoyer(sortie["titre"], 200), nettoyer(sortie["description"], 400)
+        if lien_flux:
+            sortie["flux"] = urllib.parse.urljoin(r.url, lien_flux)
         if sortie["flux"] and not (adresse_admise(sortie["flux"]) and meme_site(domaine(sortie["flux"]), domaine(url))):
             sortie["flux"] = ""  # flux hébergé ailleurs : vérification à la main
         flux = None
