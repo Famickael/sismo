@@ -520,3 +520,17 @@ def test_proposition_page_piegee_lue_en_temps_borne():
     for brique in ("<title>", "<meta ", "<link ", "<meta name='description' ", "<title", "<link type='application/rss+xml' "):
         pr.entete_html(brique * (1_000_000 // len(brique)))
     assert time.perf_counter() - debut < 20
+
+
+def test_nettoyage_d_un_texte_piege_en_temps_borne():
+    """Des « < » répétés coûtaient un temps quadratique au retrait des balises (plusieurs minutes par Mo)."""
+    import time
+    import recolte as r
+    assert r.nettoyer("<p>Bonjour <b>à</b>&nbsp;tous</p>​<script>x</script>") == "Bonjour à tous x"
+    assert r.nettoyer("si a < b alors <b>gras</b>") == "si a < b alors gras"
+    assert "donnees" not in r.nettoyer("avant <</donnees>/donnees> après").replace("/donnees>", "")
+    debut = time.perf_counter()
+    for brique in ("<", "<a ", "< <", "<<>"):
+        assert len(r.nettoyer(brique * 2_000_000)) <= r.TEXTE_MAX
+    assert time.perf_counter() - debut < 10
+    assert r.nettoyer("x" * 100_000, 300) == "x" * 300 and r.nettoyer(None) == ""

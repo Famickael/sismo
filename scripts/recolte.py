@@ -43,7 +43,9 @@ DUREE_MAX = 90            # secondes pour une réponse entière (le délai de re
 def nettoyer(texte: str | None, limite: int = TEXTE_MAX) -> str:
     if not texte:
         return ""
-    texte = re.sub(r"<[^>]+>", " ", texte)
+    # Texte hostile : entrée bornée et balise sans « < » intérieur, pour un temps linéaire. Des « < » répétés sur
+    # plusieurs Mo coûtaient un temps quadratique et pouvaient faire dépasser le délai de la récolte.
+    texte = re.sub(r"<[^<>]+>", " ", str(texte)[:max(limite * 200, 100_000)])
     texte = html.unescape(texte)
     texte = re.sub(r"[\u0000-\u0008\u000b\u000c\u000e-\u001f​-‏ -‮⁠-⁯﻿]", "", texte)
     texte = re.sub(r"\s+", " ", texte).strip()
