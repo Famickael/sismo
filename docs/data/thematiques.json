@@ -1,5 +1,5 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "revise_le": "2026-12-03",
  "thematiques": {
   "accompagnement-emploi": {
@@ -1677,6 +1677,82 @@
   "303605e2a05c776b": {
    "t": "ingenierie-pedagogique",
    "n": "methode-pedagogique"
+  },
+  "b7d4a98556093d7a": {
+   "t": "marche-emploi-branches",
+   "n": "regle-financement"
+  },
+  "ffd1963c88a96084": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "e92ee31692863dda": {
+   "t": "sante-conditions-travail",
+   "n": "regle-financement"
+  },
+  "5fd6c97eb91ec9a8": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "65e1eb65f9890a3c": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "0d2cfba7ebea9a36": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "4ad93db27d1a9323": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "5484dca8266817e5": {
+   "t": "organisation-management",
+   "n": "regle-financement"
+  },
+  "75ddde977a75c2c0": {
+   "t": "marche-emploi-branches",
+   "n": "regle-financement"
+  },
+  "c80106e3533d2ffa": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "66808bd76999670b": {
+   "t": "ia-competences-numeriques",
+   "n": "outil-numerique"
+  },
+  "2be36bfc198823c4": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "08bd011d6ef9778e": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "de569e81d33f66f5": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "a493eabe014e15bd": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "ff0b1270483e76d6": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "c704ec8ad109e6c9": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "b9c1675c2ae0786d": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "ed6e6f7bef0f16d3": {
+   "t": "ingenierie-pedagogique",
+   "n": "dispositif-accompagnement"
   }
  },
  "evenements": [

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "signaux": [
   {
    "id": "225e7f2d4bed6911",
@@ -236,6 +236,230 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "b7d4a98556093d7a",
+   "titre_fr": "Cumul emploi-retraite : un régime selon trois paliers d'âge au 1er janvier 2027",
+   "resume_fr": "Deux décrets pris en application de la LFSS 2026 fixent un nouveau régime de cumul emploi-retraite. Avant l'âge légal, la pension est réduite du montant des revenus d'activité. Entre l'âge légal et 67 ans, la pension est réduite de 50 % des revenus au-delà de 7 000 € par an. À partir de 67 ans, le cumul est intégral.",
+   "affirmation": "Deux décrets de novembre 2026 remplacent les cumuls intégral et plafonné par un régime à trois paliers d'âge à partir du 1er janvier 2027.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Aide à informer les seniors sur les effets du cumul sur leur pension selon l'âge.",
+   "importance": 75,
+   "fiabilite": 71,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Règles du cumul emploi-retraite, politique de l'emploi touchant les travailleurs seniors et les conseillers.",
+     "importance": 63,
+     "fiabilite": 66,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Aide à informer les seniors sur les effets du cumul sur leur pension selon l'âge.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Règle nationale touchant les seniors et les employeurs, utile aux conseillers.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Synthèse juridique d'une organisation professionnelle appuyée sur des décrets publiés."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La réforme modifie le revenu que peut attendre un retraité qui poursuit ou reprend un emploi.",
+     "importance": 87,
+     "fiabilite": 76,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Un conseiller peut situer le projet de reprise d’emploi dans la tranche d’âge qui détermine la réduction éventuelle de pension.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 4,
+      "nouveaute": 4,
+      "proximite": 5,
+      "transferabilite": 5
+     },
+     "raison_importance": "Cette réforme nationale change le calcul du revenu disponible et les repères mobilisables en entretien avec un retraité qui envisage de travailler.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’organisation professionnelle identifie deux décrets, leur date de publication, les paliers d’âge et le seuil annuel qui fondent sa lecture."
+    }
+   },
+   "nouveaute": 3.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "travail_changement",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "cumul-emploi-retraite",
+   "sujet_libelle": "Réforme du cumul emploi-retraite",
+   "origine": {
+    "titre": "Réforme du cumul emploi-retraite à partir du 1er janvier 2027 : des régimes différents en fonction de l’âge",
+    "url": "https://www.unml.info/actualites/nos-actualites/reforme-du-cumul-emploi-retraite-a-partir-du-1er-janvier-2027-des-regimes-differents-en-fonction-de-lage/",
+    "source_nom": "Union nationale des Missions Locales",
+    "source_id": "unml",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "2026-12-04",
+    "auteurs": "Fabien Lesnes",
+    "domaine_editorial": "unml.info"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 75, fiabilité 71, verdict sans_objet ; divergences : importance"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "cumul-emploi-retraite",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ffd1963c88a96084",
+   "titre_fr": "Analyse du programme Emile : mobilité résidentielle et insertion",
+   "resume_fr": "Un rapport financé par la Dares étudie le programme Emile, qui accompagne des ménages franciliens mal-logés vers l'emploi et le logement hors d'Île-de-France. L'enquête de 2021 à 2024 combine entretiens, observations auprès d'une centaine de personnes et d'une trentaine de professionnels, et analyse statistique de la base administrative. Elle révèle une forte attrition entre inscriptions et installations et des chances inégales d'avancement. Les inégalités du marché du travail francilien se reproduisent dans les territoires d'accueil.",
+   "affirmation": "Une enquête évalue un programme d'accompagnement à la mobilité vers l'emploi et le logement et montre une forte attrition et la reproduction d'inégalités.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il montre où un accompagnement mêlant emploi et logement perd ses publics et reproduit des inégalités, utile pour concevoir ou ajuster un parcours.",
+   "importance": 74,
+   "fiabilite": 84,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Évaluation d'un programme d'accompagnement vers l'emploi et le logement pour des ménages précaires.",
+     "importance": 76,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il montre où un accompagnement mêlant emploi et logement perd ses publics et reproduit des inégalités, utile pour concevoir ou ajuster un parcours.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 4,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Éclaire l'accompagnement global emploi-logement et ses limites pour les structures d'insertion en France.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Recherche financée par la Dares, méthodes mixtes sur plusieurs années, limites peu détaillées dans le résumé."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’évaluation examine un accompagnement global vers l’emploi et le logement, depuis l’inscription des ménages jusqu’à leur parcours après installation.",
+     "importance": 72,
+     "fiabilite": 90,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’évaluation montre l’intérêt de suivre aussi les ménages qui n’arrivent pas jusqu’au déménagement et d’examiner l’emploi réellement occupé après l’installation.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 4,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Sur une dizaine de territoires français, l’enquête relie les pertes de participants en cours de parcours aux questions d’emploi et de logement que rencontrent aussi les équipes d’insertion.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 5,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Cette recherche financée par la Dares associe une base exhaustive des inscrits à quatre années d’enquête auprès d’environ cent personnes accompagnées et trente professionnels, mais l’extrait ne chiffre pas les sorties."
+    }
+   },
+   "nouveaute": 2.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "mobilite-residentielle-insertion-emile",
+   "sujet_libelle": "Mobilité résidentielle et insertion (programme Emile)",
+   "origine": {
+    "titre": "Analyse d'un programme d'accompagnement à la mobilité pour l'insertion",
+    "url": "https://hal.science/hal-05894329v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "Violaine Girard, Sophie Bernard, Eleonora Elguezabal, François Féliu, Élie Guéraut, Gilles Laferté",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 74, fiabilité 84, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "emile-insertion-mobilite-residentielle",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "8f14fb30563a6bd4",
@@ -4016,6 +4240,117 @@
    }
   },
   {
+   "id": "e92ee31692863dda",
+   "titre_fr": "Harcèlement moral : des faits répétés de même nature peuvent le caractériser",
+   "resume_fr": "Une responsable commerciale a été sollicitée 279 fois en moins d'un an pendant ses congés et son activité partielle, puis déclarée inapte après des troubles anxiodépressifs. La cour d'appel avait vu un fait unique. Le texte fourni, tronqué, ne donne pas la décision finale mais l'intitulé indique que des faits répétés peuvent être de même nature.",
+   "affirmation": "Selon le litige rapporté, la cour d'appel a écarté le harcèlement en voyant un fait unique dans 279 sollicitations, et la salariée conteste cette lecture.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle aux managers et équipes que la répétition d'actes de même nature suffit à caractériser un harcèlement.",
+   "importance": 64,
+   "fiabilite": 60,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Jurisprudence sur le harcèlement moral, qualité de vie et santé au travail.",
+     "importance": 59,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle aux managers et équipes que la répétition d'actes de même nature suffit à caractériser un harcèlement.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Concerne tous les employeurs et illustre la sollicitation hors temps de travail.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Commentaire juridique sérieux mais texte tronqué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La qualification de sollicitations répétées hors des périodes travaillées concerne les pratiques managériales et la santé au travail.",
+     "importance": 70,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour analyser une alerte, la fréquence et les circonstances de sollicitations similaires comptent dans l’examen de la répétition des faits.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 5
+     },
+     "raison_importance": "Le cas français précise comment examiner des contacts professionnels répétés, une situation que les équipes de proximité peuvent documenter.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La note décrit le constat et le raisonnement de la cour d’appel, mais la conclusion juridique annoncée dans le titre est absente de l’extrait."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "politiques_droit",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "harcelement-moral-jurisprudence",
+   "sujet_libelle": "Harcèlement moral et jurisprudence",
+   "origine": {
+    "titre": "Harcèlement moral : les faits répétés peuvent être de même nature",
+    "url": "https://www.unml.info/actualites/nos-actualites/harcelement-moral-les-faits-repetes-peuvent-etre-de-meme-nature/",
+    "source_nom": "Union nationale des Missions Locales",
+    "source_id": "unml",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "2026-12-04",
+    "auteurs": "Fabien Lesnes",
+    "domaine_editorial": "unml.info"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 64, fiabilité 60, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "harcelement-jurisprudence-moral",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "ab836bcb4719bb01",
    "titre_fr": "Dialogue professionnel sur la qualité du travail : vers une écologie du travail ?",
    "resume_fr": "Une recherche-intervention de deux ans dans une collectivité territoriale a conçu et expérimenté une organisation du dialogue professionnel sur le travail bien fait. Elle vise à faire franchir les frontières de l'organisation aux équipes de terrain et à l'encadrement. L'auteur discute les perspectives pour une écologie du travail. Il s'agit d'un résumé de communication, sans résultats chiffrés.",
@@ -5687,6 +6022,117 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "5fd6c97eb91ec9a8",
+   "titre_fr": "De l'aide sociale à l'emploi : pourquoi le placement échoue en Allemagne",
+   "resume_fr": "Enquête de 2025 auprès d'allocataires du Bürgergeld depuis au moins un an, avec échantillon tiré par l'institut de recherche de l'agence pour l'emploi. Elle montre des offres inadaptées, des candidatures rares et des chances de succès faibles, malgré une certaine disposition aux concessions. Elle suggère que l'initiative et un accompagnement ciblé améliorent les parcours. Éclaire les pratiques de médiation vers l'emploi.",
+   "affirmation": "Chez les allocataires de longue durée de 25 à 50 ans, les offres des Jobcenter correspondent souvent mal, peu postulent, et l'initiative personnelle et un soutien ciblé aident à retrouver un emploi.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Montre qu'un meilleur ciblage des offres et un appui à la candidature sont des leviers pour les accompagnants.",
+   "importance": 62,
+   "fiabilite": 67,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Enquête sur l'échec de l'accès à l'emploi de bénéficiaires de longue durée de la Grundsicherung en Allemagne : retour à l'emploi et accompagnement.",
+     "importance": 66,
+     "fiabilite": 70,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Montre qu'un meilleur ciblage des offres et un appui à la candidature sont des leviers pour les accompagnants.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Constats utiles à la médiation vers l'emploi des publics éloignés, en contexte européen proche.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Instituts de recherche, échantillon public et période d'enquête précisés, commanditaire fondation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête distingue plusieurs difficultés du retour à l’emploi de personnes accompagnées par les services allemands de l’emploi.",
+     "importance": 58,
+     "fiabilite": 64,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Un conseiller peut distinguer une offre mal ajustée d’une difficulté à candidater ou à obtenir un emploi après candidature.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Distinguer la pertinence de l’offre, le dépôt d’une candidature et son issue aide les équipes d’insertion à situer les difficultés dans un parcours courant.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Les instituts enquêteurs, la fondation commanditaire, la période et l’organisme chargé de l’échantillonnage sont identifiés, mais l’extrait omet l’effectif et les taux de candidature et de succès."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "retour-emploi-chomeurs-longue-duree",
+   "sujet_libelle": "Retour à l'emploi des chômeurs de longue durée",
+   "origine": {
+    "titre": "Aus der Grundsicherung in den Job",
+    "url": "https://doi.org/10.11586/2026146",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "2026-12-02",
+    "auteurs": "Bernhard Boockmann, Heidrun Braun, Andrea Kirchmann, Christin Schafstädt",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 62, fiabilité 67, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "chomeurs-duree-emploi-longue-retour",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "c93207dec7b2adcd",
@@ -7730,6 +8176,118 @@
    "axe": ""
   },
   {
+   "id": "65e1eb65f9890a3c",
+   "titre_fr": "IA générative médiée par l'enseignant en alphabétisation d'adultes migrants en Italie",
+   "resume_fr": "Étude exploratoire d'un enseignant de centre provincial d'éducation des adultes italien qui utilise l'IA générative pour préparer des supports d'italien langue seconde. Elle analyse vingt documents : consignes, présentations, fiches et adaptations multilingues. La médiation enseignante apparaît dans la formulation des consignes, le choix, la différenciation et l'usage en classe. Le cas unique limite la portée des résultats.",
+   "affirmation": "Une étude de cas documentaire sur un enseignant montre que la médiation enseignante intervient dès la rédaction des consignes à l'IA, pas seulement après.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il montre que le formateur reste acteur central de l'usage de l'IA, dès la conception des consignes, pour différencier les supports.",
+   "importance": 59,
+   "fiabilite": 79,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation d'adultes migrants en alphabétisation, usage de l'IA générative par un enseignant.",
+     "importance": 54,
+     "fiabilite": 74,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il montre que le formateur reste acteur central de l'usage de l'IA, dès la conception des consignes, pour différencier les supports.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cas unique, mais pratique transposable aux formateurs d'adultes en langue et en différenciation.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Revue à comité de lecture, corpus décrit, mais cas unique exploratoire sans effet mesuré."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le cas porte sur la préparation de supports d’alphabétisation pour des adultes migrants dont les parcours scolaires et les niveaux en italien diffèrent.",
+     "importance": 64,
+     "fiabilite": 84,
+     "nature": "innovation",
+     "verdict": "amelioration",
+     "verdict_raison": "Les documents montrent que l’enseignant a pu décliner des supports en plusieurs langues ou niveaux de difficulté, sans établir de gain d’apprentissage.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Le cas italien décrit une modification concrète de la préparation des cours qu’une équipe d’alphabétisation peut reprendre, même si un seul enseignant a été étudié.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’étude publiée en revue détaille les vingt documents et les consignes conservées pour seize d’entre eux, ce qui permet d’examiner la conception des supports dans ce cas unique."
+    }
+   },
+   "nouveaute": 3.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "nature"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "ia",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Italie",
+   "sujet_cle": "ia-generative-alphabetisation-adultes",
+   "sujet_libelle": "IA générative et alphabétisation d'adultes migrants",
+   "origine": {
+    "titre": "Teacher-mediated generative AI in Italian L2 Literacy for adults: an exploratory documentary case study in CPIA",
+    "url": "https://www.frontiersin.org/articles/10.3389/feduc.2026.1974400",
+    "source_nom": "Frontiers in Education",
+    "source_id": "frontiers-education",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-04",
+    "auteurs": "Daniela Marzano, Alessio Fioravanti, Carlo Maria Medaglia, Antonella Senese, Luca Mucciarone, Michael Messina",
+    "domaine_editorial": "frontiersin.org"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 59, fiabilité 79, verdict sans_objet ; divergences : nature"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "adultes-alphabetisation-generative-ia",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "676dab0d142e2deb",
    "titre_fr": "Leadership participatif, incertitude et besoins psychologiques des conseillers de Pôle Emploi",
    "resume_fr": "Une enquête auprès de 108 conseillers de Pôle Emploi relie perception du leadership, incertitude, émotions et besoins psychologiques. Seul le leadership participatif est associé positivement au bien-être au travail. Cet effet passe par une baisse de l'incertitude en période de changement. Le devis est corrélationnel par questionnaire, ce qui limite toute conclusion causale.",
@@ -8555,6 +9113,117 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "0d2cfba7ebea9a36",
+   "titre_fr": "Entretien professionnel absent : le salarié doit prouver son préjudice",
+   "resume_fr": "Dans un arrêt du 4 novembre 2026, la chambre sociale rejette la demande d'une salariée qui n'avait jamais eu d'entretien professionnel entre 2014 et 2020. Le manquement de l'employeur ne suffit pas : il faut démontrer un préjudice. L'arrêt prolonge l'abandon progressif du préjudice nécessaire.",
+   "affirmation": "La Cour de cassation juge que l'absence d'entretien professionnel n'ouvre pas à elle seule droit à réparation et que le salarié doit prouver son préjudice.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle que l'obligation d'entretien professionnel reste, mais que la sanction dépend de la preuve du préjudice.",
+   "importance": 58,
+   "fiabilite": 71,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Jurisprudence sur l'entretien professionnel, obligation liée à la formation et à l'évolution des salariés.",
+     "importance": 59,
+     "fiabilite": 66,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle que l'obligation d'entretien professionnel reste, mais que la sanction dépend de la preuve du préjudice.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Concerne tous les employeurs, avec une portée contentieuse plus que pratique.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Commentaire d'organisation professionnelle d'un arrêt identifié."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La décision précise les conditions d’indemnisation d’un salarié privé d’entretiens consacrés à son parcours professionnel.",
+     "importance": 56,
+     "fiabilite": 76,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour accompagner une demande de réparation, il importe de documenter les conséquences concrètes des entretiens omis sur le parcours du salarié.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "L’arrêt applique une jurisprudence existante à une situation que peuvent rencontrer les salariés et les structures qui les accompagnent en France.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "La note professionnelle identifie la juridiction, la date, la période en litige et le motif du rejet de la demande."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "travail_changement",
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "entretien-professionnel-jurisprudence",
+   "sujet_libelle": "Entretien professionnel et jurisprudence",
+   "origine": {
+    "titre": "L’absence d’entretien professionnel ne cause pas forcément un préjudice au salarié",
+    "url": "https://www.unml.info/actualites/nos-actualites/labsence-dentretien-professionnel-ne-cause-pas-forcement-un-prejudice-au-salarie/",
+    "source_nom": "Union nationale des Missions Locales",
+    "source_id": "unml",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "2026-12-04",
+    "auteurs": "Fabien Lesnes",
+    "domaine_editorial": "unml.info"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 58, fiabilité 71, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "entretien-jurisprudence-professionnel",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "5c8668a7b2d99e09",
@@ -9462,6 +10131,11 @@
      "date": "2026-12-04",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature contexte, importance 58, fiabilité 47, verdict sans_objet"
+    },
+    {
+     "date": "2026-12-05",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "trace": {
@@ -9472,7 +10146,7 @@
     }
    },
    "sujet_id": "financement-formation-iae",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -11283,6 +11957,118 @@
    }
   },
   {
+   "id": "4ad93db27d1a9323",
+   "titre_fr": "En 2025, 66 500 personnes ont obtenu le BAFA en France",
+   "resume_fr": "Le nombre de BAFA délivrés passe de 52 360 en 2024 à 66 500 en 2025. L’ouverture des inscriptions dès 16 ans en 2022 a modifié la composition des promotions : les mineurs représentent 40 % des titulaires en 2025, contre 11 % en 2022. L’INJEP précise qu’une partie des jurys de fin 2024 s’est tenue début 2025, ce qui amplifie la hausse annuelle.",
+   "affirmation": "Depuis l’ouverture des inscriptions à 16 ans, la part des mineurs parmi les titulaires du BAFA est passée de 11 % en 2022 à 40 % en 2025, tandis que le report de jurys amplifie la hausse du nombre de brevets délivrés en 2025.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Les organismes peuvent situer la place des adultes dans les promotions et tenir compte du calendrier des jurys pour interpréter l’évolution des effectifs.",
+   "importance": 56,
+   "fiabilite": 84,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "BAFA : animation de jeunes, formation de très jeunes (16 ans), hors périmètre de la formation des adultes.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La statistique couvre un parcours de formation à l’animation dont la majorité des titulaires en 2025 sont majeurs.",
+     "importance": 56,
+     "fiabilite": 84,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les organismes peuvent situer la place des adultes dans les promotions et tenir compte du calendrier des jurys pour interpréter l’évolution des effectifs.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La réforme française modifie le profil d’âge d’un public nombreux, avec un intérêt surtout pour les organismes qui forment ou orientent vers l’animation.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’INJEP fournit des effectifs et des comparaisons datées, explique le décalage des jurys et signale un erratum, sans isoler quantitativement l’effet de la réforme."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "acces-formation-animation",
+   "sujet_libelle": "Accès à la formation en animation",
+   "origine": {
+    "titre": "Plus de 60 000 BAFA délivrés en lien avec l’abaissement de l’âge à l’inscription",
+    "url": "https://injep.fr/publication/plus-de-60-000-bafa-delivres-en-lien-avec-labaissement-de-lage-a-linscription/",
+    "source_nom": "INJEP",
+    "source_id": "injep",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "2026-11-25",
+    "auteurs": "Katy Bousquet",
+    "domaine_editorial": "injep.fr"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 56, fiabilité 84, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "acces-animation-formation",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "93363773f84b7dd7",
    "titre_fr": "Un outil de 20 questions validé pour mesurer le risque de lésion de stress professionnel",
    "resume_fr": "Une étude valide un questionnaire court d'évaluation du risque psychosocial des organisations. Son score est lié à l'épuisement et à la détresse, y compris un an plus tard. Il performe comme deux outils établis, d'où un intérêt de simplicité pour les employeurs.",
@@ -12687,6 +13473,118 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "5484dca8266817e5",
+   "titre_fr": "Les cinq chantiers RH à préparer pour 2027, selon un éditeur de logiciels RH",
+   "resume_fr": "Un podcast présente l'analyse d'un directeur commercial d'éditeur de logiciels RH sur cinq chantiers pour 2027. Le premier, la transparence salariale, oblige les entreprises à retrouver la trace de décisions de rémunération anciennes et à corriger les écarts. Le texte fourni est tronqué et ne cite aucune donnée. Le propos repose sur des convictions d'un acteur commercial.",
+   "affirmation": "Un dirigeant commercial d'éditeur RH affirme que cinq chantiers, dont la transparence salariale, sont à préparer en 2027 par les directions RH.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il éclaire l'impact de la transparence salariale sur la gestion RH, sans preuve.",
+   "importance": 56,
+   "fiabilite": 31,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Chantiers RH (transparence salariale, etc.) liés au travail en entreprise, mais propos d'un éditeur de logiciels.",
+     "importance": 42,
+     "fiabilite": 28,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il éclaire l'impact de la transparence salariale sur la gestion RH, sans preuve.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Obligation touchant de nombreuses entreprises, mais propos généraux, peu transposables aux TPE et structures d'insertion.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Presse spécialisée, mais opinion d'un éditeur de logiciels sans données, texte tronqué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La transparence salariale engage les RH et les managers dans l’explication des écarts de rémunération aux salariés.",
+     "importance": 69,
+     "fiabilite": 34,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le signal éclaire une difficulté concrète pour les RH qui doivent expliquer une décision salariale après le départ de son auteur.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "L’enjeu touche de nombreux employeurs français et ajoute au repérage des écarts un travail de reconstitution des décisions, également pertinent en petite structure.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La presse spécialisée identifie la fonction commerciale de l’invité, dont l’analyse repose ici sur une situation hypothétique."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "transparence-salariale-chantiers-rh",
+   "sujet_libelle": "Transparence salariale et chantiers RH 2027",
+   "origine": {
+    "titre": "PODCAST | Alexandre Nedeljkovitch – Les 5 chantiers RH à préparer pour 2027 (ép25)",
+    "url": "https://www.parlonsrh.com/podcast-alexandre-nedeljkovitch-les-5-chantiers-rh-a-preparer-pour-2027-ep25/",
+    "source_nom": "Parlons RH",
+    "source_id": "parlons-rh",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-04",
+    "auteurs": "Stéphane Varisellaz",
+    "domaine_editorial": "parlonsrh.com"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 56, fiabilité 31, verdict sans_objet ; divergences : importance"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "chantiers-rh-salariale-transparence",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "c549d5a1fea06119",
@@ -15893,6 +16791,118 @@
    }
   },
   {
+   "id": "75ddde977a75c2c0",
+   "titre_fr": "Missions locales : le nouveau SMIC dépasse le minimum conventionnel de la cotation 6",
+   "resume_fr": "Dans les missions locales, l’indice minimal de 375 points associé à la cotation 6 correspond à 1 878,75 euros bruts mensuels, avec un point à 5,01 euros. Selon l’organisation professionnelle, la hausse du SMIC au 1er décembre rend ce minimum insuffisant. L’extrait permet de vérifier le calcul conventionnel, mais ne donne pas le montant du nouveau SMIC.",
+   "affirmation": "Selon l’organisation de branche, le minimum mensuel de 1 878,75 euros bruts calculé pour la cotation 6 passe sous le SMIC revalorisé au 1er décembre.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Les missions locales disposent du montant conventionnel à comparer au plancher légal pour les salariés de cotation 6.",
+   "importance": 53,
+   "fiabilite": 60,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Grille salariale interne à la branche des Missions Locales, sans effet sur les pratiques d'accompagnement.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le signal concerne directement la rémunération des salariés classés en cotation 6 dans les missions locales.",
+     "importance": 53,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les missions locales disposent du montant conventionnel à comparer au plancher légal pour les salariés de cotation 6.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La hausse appelle une vérification concrète des paies en mission locale pour une cotation précise de la grille de branche.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’organisation de branche détaille l’indice et la valeur du point, mais la coupure de l’extrait empêche de chiffrer l’écart avec le nouveau SMIC."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "politiques_droit",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "minima-salariaux-missions-locales",
+   "sujet_libelle": "Minima salariaux des missions locales",
+   "origine": {
+    "titre": "Revalorisation du SMIC au 1er décembre : l’indice professionnel minimum de la cotation 6 devient caduc !",
+    "url": "https://www.unml.info/actualites/nos-actualites/revalorisation-du-smic-au-1er-decembre-lindice-professionnel-minimum-de-la-cotation-6-devient-caduc/",
+    "source_nom": "Union nationale des Missions Locales",
+    "source_id": "unml",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "2026-12-04",
+    "auteurs": "Fabien Lesnes",
+    "domaine_editorial": "unml.info"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 53, fiabilité 60, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "locales-minima-missions-salariaux",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "51df7e864120e84d",
    "titre_fr": "Principes de pratique issus des théories de carrière : guide pour praticiens",
    "resume_fr": "Le projet analyse les points de pratique de 43 chapitres d'un ouvrage de référence. Il en tire des principes que les praticiens peuvent appliquer et relier aux théories. Il est mené par des chercheuses australiennes et canadiennes. Aucun résultat d'effet n'est présenté. Le titre évoque l'enfance mais le contenu décrit concerne les praticiens.",
@@ -17403,6 +18413,118 @@
     }
    },
    "sujet_id": "besoins-branche-formation-textile",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "c80106e3533d2ffa",
+   "titre_fr": "Former à l'égalité : la formation des adultes comme instrument d'action publique",
+   "resume_fr": "Un dossier de recherche étudie le développement depuis les années 2000 de formations d'adultes destinées à sensibiliser à une cause. Il prend l'exemple des violences faites aux femmes dans la magistrature, l'enseignement supérieur, les transports publics et le journalisme. Il analyse la promotion, la mise en œuvre et la réception de ces formations. Le résumé ne précise pas les résultats.",
+   "affirmation": "La formation aux violences faites aux femmes est analysée comme instrument cognitif d'action publique dans quatre secteurs professionnels.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il aide à comprendre comment les formations de sensibilisation sont reçues et mises en œuvre en milieu professionnel.",
+   "importance": 52,
+   "fiabilite": 53,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Analyse de la formation des adultes comme instrument d'action publique dans plusieurs secteurs professionnels.",
+     "importance": 52,
+     "fiabilite": 58,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il aide à comprendre comment les formations de sensibilisation sont reçues et mises en œuvre en milieu professionnel.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Terrain français et multisectoriel, mais secteurs éloignés des structures d'insertion.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Archive de recherche, analyse qualitative annoncée mais résumé court sans détail de méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le dossier étudie la mise en œuvre et la réception de formations destinées aux professionnels de quatre secteurs.",
+     "importance": 51,
+     "fiabilite": 48,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le dossier donne aux concepteurs trois questions distinctes : qui porte la formation, comment elle se déroule et comment les professionnels la reçoivent.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’étude française porte sur un usage ancien de la formation dans des métiers variés et fournit des questions transposables sur la réception des actions de sensibilisation.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La notice de recherche identifie les autrices, les secteurs et les dimensions étudiées, mais renseigne peu le recueil des données et les constats empiriques."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "travail_changement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit",
+    "psycho_sociale_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "formation-sensibilisation-egalite",
+   "sujet_libelle": "Formation de sensibilisation à l'égalité",
+   "origine": {
+    "titre": "Former à l'égalité",
+    "url": "https://hal.science/hal-05895475v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "Pauline Delage, Gwenaëlle Perrier",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 52, fiabilité 53, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "egalite-formation-sensibilisation",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -19402,6 +20524,117 @@
    }
   },
   {
+   "id": "66808bd76999670b",
+   "titre_fr": "Dix outils d'IA pour explorer les parcours professionnels",
+   "resume_fr": "Une revue canadienne met à jour une liste d'outils d'IA pour l'exploration de carrière : évaluations, analyse du marché du travail, aide à la recherche d'emploi. Elle s'adresse aux professionnels de l'orientation dont les clients utilisent déjà l'IA. Certains outils sont commerciaux, d'autres réservés aux organisations partenaires. Aucune évaluation d'efficacité n'est décrite.",
+   "affirmation": "Une liste commentée de dix plateformes d'IA d'orientation aide les professionnels de carrière à intégrer l'IA dans leur pratique, sans les recommander.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il donne un panorama des outils d'IA que les bénéficiaires utilisent déjà, utile pour cadrer une pratique d'accompagnement.",
+   "importance": 50,
+   "fiabilite": 34,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Outils d'IA pour l'orientation et l'exploration de carrière, utilisés par les professionnels de l'accompagnement.",
+     "importance": 53,
+     "fiabilite": 34,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il donne un panorama des outils d'IA que les bénéficiaires utilisent déjà, utile pour cadrer une pratique d'accompagnement.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Utile aux conseillers, mais simple répertoire d'outils, majoritairement anglophones et non évalués.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Presse spécialisée qui précise l'absence d'endossement, sans évaluation des outils."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’inventaire porte sur des outils que les conseillers et les adultes peuvent utiliser pour explorer des métiers et préparer une recherche d’emploi.",
+     "importance": 46,
+     "fiabilite": 50,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’inventaire aide le conseiller à vérifier qui peut accéder à un outil et de quel marché du travail proviennent ses suggestions.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cette mise à jour intéresse de nombreux conseillers, mais l’accès aux outils et la pertinence locale des données conditionnent leur usage.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La publication spécialisée précise les fonctions et plusieurs restrictions d’usage, sans détailler de tests comparatifs ni les critères de sélection."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [],
+   "objet": [
+    "ia",
+    "outil_numerique"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "ia-orientation-professionnelle",
+   "sujet_libelle": "IA pour l'orientation professionnelle",
+   "origine": {
+    "titre": "10 AI tools for career exploration",
+    "url": "https://careerwise.ceric.ca/2026/12/04/ai-tools-for-career-exploration/",
+    "source_nom": "CareerWise (CERIC)",
+    "source_id": "careerwise",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-12-04",
+    "auteurs": "Rachel So",
+    "domaine_editorial": "ceric.ca"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 50, fiabilité 34, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "ia-orientation-professionnelle",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "dbff788316c031d0",
    "titre_fr": "Le blurring : brouillage entre vie personnelle et professionnelle",
    "resume_fr": "Fiche de vocabulaire RH définissant le blurring. Elle l'associe au télétravail et aux outils numériques, avec des effets possibles sur la santé et les équipes. Le texte vulgarise sans apporter d'observation nouvelle visible.",
@@ -20221,6 +21454,118 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "2be36bfc198823c4",
+   "titre_fr": "Comment les entreprises de logement conduisent leurs projets de numérisation",
+   "resume_fr": "Le rapport analyse onze entretiens professionnels sur la mise en œuvre de projets numériques dans le secteur du logement. Les auteurs relèvent l’intérêt de préciser le bénéfice attendu, d’ajuster le degré de numérisation à cet objectif et de procéder par essais successifs. Ils utilisent le cycle de planification, d’action, de vérification et d’ajustement pour analyser le passage de l’essai à l’usage courant.",
+   "affirmation": "À partir de onze entretiens, les auteurs identifient la définition du bénéfice attendu et l’expérimentation progressive comme des conditions favorables à l’intégration durable des outils numériques.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Les entretiens éclairent les décisions à prendre entre le choix d’un objectif, l’essai d’un outil et son intégration dans le travail courant.",
+   "importance": 49,
+   "fiabilite": 60,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Stratégie de numérisation d'entreprises du logement, sans lien avec le travail réel, la formation ou l'insertion.",
+     "importance": 0,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Rapport d'équipe de recherche, onze entretiens."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les entretiens portent sur la conduite du changement et l’intégration durable d’outils numériques dans les pratiques des entreprises de logement.",
+     "importance": 49,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les entretiens éclairent les décisions à prendre entre le choix d’un objectif, l’essai d’un outil et son intégration dans le travail courant.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 4
+     },
+     "raison_importance": "La démarche concerne un secteur et peut aider une petite structure à organiser ses essais numériques, mais le pays des entreprises interrogées reste indéterminé.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Le rapport signé précise le nombre d’entretiens, les questions et le cadre d’analyse, mais l’extrait renseigne peu sur la sélection des entreprises et les résultats de chaque projet."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "ergonomie_design"
+   ],
+   "objet": [
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "conduite-changement-numerique",
+   "sujet_libelle": "Conduite du changement numérique",
+   "origine": {
+    "titre": "Stufen, Umsetzung und Best-Practice-Beispiele der Digitalisierung. 2. Teilbericht",
+    "url": "https://doi.org/10.5281/zenodo.24585477",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "2026-11-27",
+    "auteurs": "Tobias Froese, Lina Reifegerste, Severin Beucker",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 49, fiabilité 60, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "changement-conduite-numerique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "8a6c3e1a976e15b0",
@@ -22114,6 +23459,120 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "08bd011d6ef9778e",
+   "titre_fr": "La formation professionnelle au centre d'une Europe renouvelée : compte rendu de conférence",
+   "resume_fr": "Compte rendu d'une conférence européenne sur la formation professionnelle. La Commission avance que trois emplois sur cinq dépendent de compétences professionnelles. La stratégie vise des systèmes plus agiles, une coopération renforcée avec les entreprises et plus de mobilité. L'IA et la reconnaissance des compétences sont cités comme défis, sans données détaillées.",
+   "affirmation": "Lors d'une conférence à Barcelone, des responsables européens présentent une stratégie de formation professionnelle en trois priorités, avec la formation professionnelle comme voie privilégiée vers l'emploi.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il éclaire l'orientation des politiques européennes de formation professionnelle et de reconnaissance des compétences.",
+   "importance": 48,
+   "fiabilite": 34,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Stratégie européenne de formation professionnelle, compétences et emploi.",
+     "importance": 46,
+     "fiabilite": 34,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il éclaire l'orientation des politiques européennes de formation professionnelle et de reconnaissance des compétences.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Cadre politique large, mais effets concrets sur les structures de proximité non décrits.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Organisation professionnelle rapportant des propos, chiffres institutionnels non sourcés précisément."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les priorités européennes relient formation professionnelle, besoins en compétences des entreprises et reconnaissance des qualifications lors des mobilités.",
+     "importance": 51,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le compte rendu situe deux enjeux pour les organismes de formation : travailler avec les employeurs et rendre les qualifications utilisables au-delà des frontières.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Les priorités concernent les systèmes de formation européens, mais leur traduction dans le travail quotidien d’un organisme local reste peu précisée.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’organisation professionnelle identifie les intervenants, le lieu et la date, sans détailler le calcul des chiffres cités."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Union européenne",
+   "sujet_cle": "strategie-europeenne-formation-professionnelle",
+   "sujet_libelle": "Stratégie européenne pour la formation professionnelle",
+   "origine": {
+    "titre": "VET at the Centre of a Renewed Europe",
+    "url": "https://efvet.org/vet-at-the-centre-of-a-renewed-europe/",
+    "source_nom": "EfVET (prestataires de formation professionnelle, Europe)",
+    "source_id": "efvet",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-04",
+    "auteurs": "Jaime Rivas",
+    "domaine_editorial": "efvet.org"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 48, fiabilité 34, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "europeenne-formation-professionnelle-strategie",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "1e7149df059e8f99",
@@ -29751,6 +31210,117 @@
    "axe": ""
   },
   {
+   "id": "de569e81d33f66f5",
+   "titre_fr": "Tchéquie : de l'expérimentation aux comptes individuels de formation",
+   "resume_fr": "La Tchéquie élabore une approche inspirée des comptes individuels de formation. Le texte fourni se limite à cette phrase et ne précise ni public, ni financement, ni résultats. On ne peut juger de l'effet sur les pratiques.",
+   "affirmation": "La Tchéquie développe depuis quelques années une approche inspirée des comptes individuels de formation, sans que le texte en détaille la preuve.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire les évolutions européennes des droits individuels à la formation, comparables au CPF.",
+   "importance": 40,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Comptes individuels de formation, politique de formation des adultes.",
+     "importance": 43,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire les évolutions européennes des droits individuels à la formation, comparables au CPF.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Sujet de politique de formation proche du CPF français, mais contenu non décrit.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Agence européenne, mais une seule phrase sans données."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les comptes individuels de formation concernent les modalités d’accès des adultes à la formation.",
+     "importance": 36,
+     "fiabilite": 42,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le signal situe une orientation de politique de formation dont les conseillers ne connaissent pas encore les conditions d’accès.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "L’adaptation tchèque d’un modèle existant concerne potentiellement l’accès à la formation, mais les droits envisagés et le public couvert restent inconnus.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Le Cedefop situe les travaux sur plusieurs années sans décrire les essais, leurs bénéficiaires ou leurs résultats."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "europe",
+   "pays": "Tchéquie",
+   "sujet_cle": "comptes-individuels-formation",
+   "sujet_libelle": "Comptes individuels de formation",
+   "origine": {
+    "titre": "Czechia: From Experiment to Opportunity – Towards Individual Learning Accounts",
+    "url": "https://www.cedefop.europa.eu/en/news/czechia-experiment-opportunity-towards-individual-learning-accounts",
+    "source_nom": "Cedefop",
+    "source_id": "cedefop",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-04",
+    "auteurs": "",
+    "domaine_editorial": "cedefop.europa.eu"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 40, fiabilité 22, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "comptes-formation-individuels",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "cf56980dccd70bc6",
    "titre_fr": "IA agentique : enjeux, effets sur l'emploi et déploiement en entreprise",
    "resume_fr": "Une émission de radio libre réunit deux formateurs-développeurs pour dépasser l'effet de mode autour de l'IA agentique. Elle aborde la maturité technique, l'exposition des métiers, l'évolution des compétences et le déploiement en entreprise, ainsi que la souveraineté. Le texte fourni n'est qu'un sommaire, sans donnée ni preuve détaillée.",
@@ -31246,6 +32816,119 @@
    },
    "sujet_id": "insertion-partenariats-territoriaux",
    "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "a493eabe014e15bd",
+   "titre_fr": "Revue du web RH : recrutement par IA, épuisement des managers et surcharge",
+   "resume_fr": "Cette revue de presse RH évoque des candidats américains passant des entretiens avec des recruteurs virtuels et un possible épuisement des managers lié à l'IA. Elle aborde aussi les heures de travail et un litige prud'homal. Le texte est un sommaire, sans données ni méthode.",
+   "affirmation": "Une revue hebdomadaire rapporte des anecdotes RH : entretiens avec recruteurs virtuels, « bot-out » des managers, différenciation face à l'IA, heures supplémentaires.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Signale des thèmes émergents (recruteurs IA, fatigue liée à l'IA) à documenter par des sources plus solides.",
+   "importance": 38,
+   "fiabilite": 23,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Revue d'actualités RH touchant recrutement par IA, épuisement des managers et temps de travail.",
+     "importance": 26,
+     "fiabilite": 18,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signale des thèmes émergents (recruteurs IA, fatigue liée à l'IA) à documenter par des sources plus solides.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 1
+     },
+     "raison_importance": "Sommaire d'actualités sans détail, terrain surtout américain.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Presse spécialisée mais simple sommaire sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La revue de presse évoque l’expérience des candidats confrontés à un recruteur virtuel et les effets possibles de l’IA sur le travail des managers.",
+     "importance": 50,
+     "fiabilite": 28,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le signal attire l’attention des conseillers sur un format d’entretien que les candidats peuvent rencontrer, sans établir quelle préparation les aiderait.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’interlocuteur change dès le premier entretien, mais le terrain américain est peu décrit et la fréquence de cette situation reste inconnue.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La presse spécialisée illustre la tendance par une anecdote sans préciser l’échantillon, la période de comparaison ou les résultats de recrutement."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "ia"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "ia-recrutement-epuisement-managers",
+   "sujet_libelle": "IA, recrutement et épuisement des managers",
+   "origine": {
+    "titre": "Revue du web #617 : la revanche de la Gen Z, un jour sans fin et nom d’un petit bonhomme !",
+    "url": "https://www.parlonsrh.com/revue-du-web-617-la-revanche-de-la-gen-z-un-jour-sans-fin-et-nom-dun-petit-bonhomme/",
+    "source_nom": "Parlons RH",
+    "source_id": "parlons-rh",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-04",
+    "auteurs": "Stéphane Varisellaz",
+    "domaine_editorial": "parlonsrh.com"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 38, fiabilité 23, verdict sans_objet ; divergences : importance"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "epuisement-ia-managers-recrutement",
+   "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -35241,6 +36924,115 @@
    }
   },
   {
+   "id": "ff0b1270483e76d6",
+   "titre_fr": "Pays-Bas : une réforme du financement de l'enseignement professionnel face à la baisse des effectifs",
+   "resume_fr": "Le signal annonce que l'enseignement professionnel du second cycle aux Pays-Bas sera bientôt financé différemment, dans un contexte de baisse du nombre d'élèves. Le texte fourni ne décrit ni le mécanisme, ni le calendrier, ni les effets attendus. Il s'agit d'une information institutionnelle brève, sans preuve.",
+   "affirmation": "Le financement de l'enseignement professionnel secondaire néerlandais va changer de mode de calcul, sans que le texte en précise les modalités ni les résultats.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Signale un changement de cadre de financement de la formation professionnelle chez un voisin européen, à suivre pour comparer les modèles.",
+   "importance": 36,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Réforme du financement de la formation professionnelle initiale du secondaire (VET) aux Pays-Bas ; lien limité avec les adultes mais politique de formation professionnelle.",
+     "importance": 36,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signale un changement de cadre de financement de la formation professionnelle chez un voisin européen, à suivre pour comparer les modèles.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Réforme de financement nationale, mal décrite, centrée sur le public jeune et peu transposable directement.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Agence européenne fiable mais texte d'une phrase sans détail."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "La réforme concerne l’enseignement professionnel secondaire supérieur, sans lien explicite avec la formation continue des adultes.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Aucune conséquence pour la formation des adultes n’est décrite.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le public adulte du périmètre n’est pas identifié.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Signal hors périmètre, non évalué."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "europe",
+   "pays": "Pays-Bas",
+   "sujet_cle": "financement-formation-professionnelle",
+   "sujet_libelle": "Financement de la formation professionnelle",
+   "origine": {
+    "titre": "Netherlands: VET funding reform addresses declining student numbers",
+    "url": "https://www.cedefop.europa.eu/en/news/netherlands-vet-funding-reform-addresses-declining-student-numbers",
+    "source_nom": "Cedefop",
+    "source_id": "cedefop",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-04",
+    "auteurs": "",
+    "domaine_editorial": "cedefop.europa.eu"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 36, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "4a6e8da8b9de79c4",
    "titre_fr": "Revue du web RH : loud working, récupération mentale, seniors, absentéisme",
    "resume_fr": "Cette revue de presse RH rassemble plusieurs actualités : le loud working, les vertus supposées des jeux vidéo, la récupération mentale, le recrutement de seniors et un chiffre sur l'absentéisme. Le texte fourni ne détaille aucune étude ni résultat. Il sert surtout de point d'entrée vers d'autres sources.",
@@ -35593,6 +37385,117 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "c704ec8ad109e6c9",
+   "titre_fr": "Économie de la connaissance et développement des compétences en Inde",
+   "resume_fr": "L'article analyse, sur données secondaires et documents de politique publique, Skill India, Digital India et la politique nationale d'éducation 2020. Il souligne des limites structurelles et des inégalités régionales. Il recommande de combiner réformes, implication des entreprises et inclusion. Aucune évaluation d'effet n'est décrite.",
+   "affirmation": "Les programmes indiens de compétences butent sur l'inadéquation des compétences, la qualité des formations, les liens faibles avec l'industrie et les inégalités d'accès au numérique.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle que l'écart compétences-emploi et le lien formation-entreprise sont des difficultés communes des politiques de formation.",
+   "importance": 35,
+   "fiabilite": 44,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Analyse des politiques de formation et d'employabilité de la main-d'œuvre en Inde, au sens de la formation professionnelle.",
+     "importance": 29,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle que l'écart compétences-emploi et le lien formation-entreprise sont des difficultés communes des politiques de formation.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 1
+     },
+     "raison_importance": "Large population concernée mais constats classiques sur un contexte peu transposable.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Revue économique, analyse de données secondaires peu détaillée."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’article examine l’accès à la formation professionnelle et l’adéquation des compétences aux besoins des employeurs en Inde.",
+     "importance": 41,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le diagnostic invite à examiner ensemble l’accès matériel à la formation et la participation des employeurs à son contenu.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le diagnostic national touche l’accès aux compétences et les relations avec les employeurs, avec peu de précisions sur les pratiques locales.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’article paraît dans une revue académique identifiée et nomme les politiques examinées, mais l’extrait ne précise ni les séries de données ni les critères de comparaison régionale."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "monde",
+   "pays": "Inde",
+   "sujet_cle": "politiques-competences-inde",
+   "sujet_libelle": "Politiques de compétences en Inde",
+   "origine": {
+    "titre": "Knowledge Economy And Skill Development in India: Opportunities, Challenges and Policy Implications",
+    "url": "https://doi.org/10.71086/iaje/v13i4/iaje1338",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-04",
+    "auteurs": "P.M. Jeena",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 35, fiabilité 44, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "competences-politiques",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "83bb0b162a8e8eb6",
@@ -36408,6 +38311,115 @@
     }
    },
    "sujet_id": "ettt-insertion-temporaire-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "b9c1675c2ae0786d",
+   "titre_fr": "CareerWise Weekly : carrières multiples, santé mentale, immigrants surqualifiés",
+   "resume_fr": "Simple sommaire de liens d'une lettre canadienne sur l'orientation. Il évoque les carrières multiples, l'approche tenant compte du traumatisme, la requalification par les employeurs et la surqualification des nouveaux arrivants. Aucun contenu détaillé ni preuve n'est fourni.",
+   "affirmation": "Une lettre hebdomadaire recense des articles sur les transitions de carrière, la requalification et la surqualification des nouveaux arrivants au Canada.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il signale des thèmes d'actualité de l'orientation à explorer dans les articles sources.",
+   "importance": 34,
+   "fiabilite": 23,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Sommaire d'articles sur carrière, reconversion, requalification et insertion de personnes immigrantes au Canada.",
+     "importance": 30,
+     "fiabilite": 18,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il signale des thèmes d'actualité de l'orientation à explorer dans les articles sources.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Sommaire sans contenu analysable.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Presse spécialisée, mais liste de titres sans méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Plusieurs sujets du sommaire concernent directement les transitions professionnelles et l’accès des nouveaux arrivants à un emploi correspondant à leurs qualifications.",
+     "importance": 38,
+     "fiabilite": 28,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La sélection invite à examiner l’adéquation entre l’emploi occupé par une personne nouvellement arrivée et les qualifications qu’elle possède.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Les thèmes touchent plusieurs catégories de travailleurs au Canada, mais le sommaire décrit peu de gestes que les conseillers pourraient reprendre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La publication spécialisée rassemble des titres sans exposer les enquêtes qui étayent leurs constats."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion",
+    "travail_changement"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "veille-orientation-canada",
+   "sujet_libelle": "Veille orientation et emploi au Canada",
+   "origine": {
+    "titre": "CareerWise Weekly: Portfolio careers | Men’s mental health | Overqualified newcomers – Dec. 1, 2026",
+    "url": "https://careerwise.ceric.ca/2026/12/01/careerwise-weekly-portfolio-careers-mens-mental-health-overqualified-newcomers-dec-1-2026/",
+    "source_nom": "CareerWise (CERIC)",
+    "source_id": "careerwise",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-12-01",
+    "auteurs": "CareerWise Weekly",
+    "domaine_editorial": "ceric.ca"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 34, fiabilité 23, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "canada-emploi-orientation-veille",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -42286,6 +44298,116 @@
    }
   },
   {
+   "id": "ed6e6f7bef0f16d3",
+   "titre_fr": "Lettonie : un programme suisse-letton pour renforcer l'apprentissage en milieu de travail",
+   "resume_fr": "Le ministère letton de l'Éducation a accueilli la deuxième réunion du comité de pilotage d'un programme de coopération avec la Suisse sur l'apprentissage en situation de travail. Le texte disponible est tronqué et ne donne ni les actions, ni les résultats. Il relève de l'annonce d'événement.",
+   "affirmation": "Le comité de pilotage du programme de coopération suisse-letton sur l'apprentissage en milieu de travail s'est réuni pour la deuxième fois le 4 novembre.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Montre l'appui d'un modèle suisse d'alternance à un pays voisin, sans détail exploitable à ce stade.",
+   "importance": 26,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Programme de coopération sur l'apprentissage en milieu de travail (alternance), pertinent pour la formation professionnelle.",
+     "importance": 36,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Montre l'appui d'un modèle suisse d'alternance à un pays voisin, sans détail exploitable à ce stade.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Réunion de pilotage sans contenu décrit, intérêt d'inspiration seulement.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Source institutionnelle mais texte tronqué sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le programme porte sur l’apprentissage en milieu de travail, même si l’âge des bénéficiaires et le rôle des entreprises restent à préciser.",
+     "importance": 15,
+     "fiabilite": 58,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La réunion renseigne sur le suivi institutionnel du programme, dont les pratiques de tutorat restent à documenter.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le programme se déroule sur un terrain européen, mais son public et ses modalités pédagogiques restent inconnus.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le Cedefop précise la date de la réunion et le ministère qui l’a accueillie, mais l’extrait s’interrompt avant le compte rendu des travaux."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Lettonie",
+   "sujet_cle": "apprentissage-milieu-travail-cooperation",
+   "sujet_libelle": "Coopération sur l'apprentissage en milieu de travail",
+   "origine": {
+    "titre": "Latvia: Swiss-Latvian programme advances work-based learning",
+    "url": "https://www.cedefop.europa.eu/en/news/latvia-swiss-latvian-programme-advances-work-based-learning",
+    "source_nom": "Cedefop",
+    "source_id": "cedefop",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-04",
+    "auteurs": "",
+    "domaine_editorial": "cedefop.europa.eu"
+   },
+   "date_detection": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 26, fiabilité 22, verdict sans_objet ; divergences : importance, fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "apprentissage-cooperation-milieu-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "d635a4f542693ca7",
    "titre_fr": "Bilan des Journées nationales d'action contre l'illettrisme 2026",
    "resume_fr": "Le signal annonce la publication d'un bilan des journées nationales contre l'illettrisme. Le texte reçu ne contient aucune information sur les actions, les publics ou les résultats. Aucune appréciation du contenu n'est possible.",
@@ -47237,9 +49359,7 @@
     "metier-bibliothecaire-polyvalence"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "cursus.edu"
-   ]
+   "origines_30j": []
   },
   "competences-debutants-experts-ia": {
    "libelle": "IA, débutants et experts : valeur de l'expérience",
@@ -47247,9 +49367,7 @@
     "ia-debutants-experts-competences"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "cursus.edu"
-   ]
+   "origines_30j": []
   },
   "facilitateur-ia-identite": {
    "libelle": "Identité des facilitateurs et IA",
@@ -48019,7 +50137,8 @@
   "canada-emploi-orientation-veille": {
    "libelle": "Veille orientation et emploi au Canada",
    "cles": [
-    "veille-orientation-emploi-canada"
+    "veille-orientation-emploi-canada",
+    "veille-orientation-canada"
    ],
    "cree_le": "2026-12-03",
    "origines_30j": [
@@ -48620,9 +50739,7 @@
     "innumerisme-troubles-dys-adultes"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "anlci.gouv.fr"
-   ]
+   "origines_30j": []
   },
   "adultes-pilotage-supports-vulnerables": {
    "libelle": "Test de supports pour adultes vulnérables",
@@ -48630,9 +50747,7 @@
     "pilotage-supports-adultes-vulnerables"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "eaea.org"
-   ]
+   "origines_30j": []
   },
   "collaboration-conference-ia": {
    "libelle": "Collaboration à l'ère de l'IA (événement)",
@@ -48693,10 +50808,13 @@
   "competences-politiques": {
    "libelle": "Politiques de développement des compétences",
    "cles": [
-    "politiques-des-competences"
+    "politiques-des-competences",
+    "politiques-competences-inde"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": []
+   "origines_30j": [
+    "doi.org"
+   ]
   },
   "adultes-education-europe-plaidoyer": {
    "libelle": "Plaidoyer européen pour l'éducation des adultes",
@@ -49068,9 +51186,7 @@
     "exposition-ia-conditions-travail"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "arxiv.org"
-   ]
+   "origines_30j": []
   },
   "batiment-employeurs-main-oeuvre": {
    "libelle": "Employeurs et main-d'œuvre du bâtiment",
@@ -49207,10 +51323,12 @@
   "financement-formation-iae": {
    "libelle": "Financement de la formation dans l'IAE",
    "cles": [
-    "financement-formation-iae"
+    "financement-formation-iae",
+    "financement-formation-professionnelle"
    ],
    "cree_le": "2026-12-04",
    "origines_30j": [
+    "cedefop.europa.eu",
     "federationsolidarite.org"
    ]
   },
@@ -49691,6 +51809,166 @@
     "apprentissage-tout-au-long-vie"
    ],
    "cree_le": "2026-12-04",
+   "origines_30j": [
+    "doi.org"
+   ]
+  },
+  "apprentissage-cooperation-milieu-travail": {
+   "libelle": "Coopération sur l'apprentissage en milieu de travail",
+   "cles": [
+    "apprentissage-milieu-travail-cooperation"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "cedefop.europa.eu"
+   ]
+  },
+  "comptes-formation-individuels": {
+   "libelle": "Comptes individuels de formation",
+   "cles": [
+    "comptes-individuels-formation"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "cedefop.europa.eu"
+   ]
+  },
+  "cumul-emploi-retraite": {
+   "libelle": "Réforme du cumul emploi-retraite",
+   "cles": [
+    "cumul-emploi-retraite"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "unml.info"
+   ]
+  },
+  "entretien-jurisprudence-professionnel": {
+   "libelle": "Entretien professionnel et jurisprudence",
+   "cles": [
+    "entretien-professionnel-jurisprudence"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "unml.info"
+   ]
+  },
+  "harcelement-jurisprudence-moral": {
+   "libelle": "Harcèlement moral et jurisprudence",
+   "cles": [
+    "harcelement-moral-jurisprudence"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "unml.info"
+   ]
+  },
+  "locales-minima-missions-salariaux": {
+   "libelle": "Minima salariaux des missions locales",
+   "cles": [
+    "minima-salariaux-missions-locales"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "unml.info"
+   ]
+  },
+  "epuisement-ia-managers-recrutement": {
+   "libelle": "IA, recrutement et épuisement des managers",
+   "cles": [
+    "ia-recrutement-epuisement-managers"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "parlonsrh.com"
+   ]
+  },
+  "chantiers-rh-salariale-transparence": {
+   "libelle": "Transparence salariale et chantiers RH 2027",
+   "cles": [
+    "transparence-salariale-chantiers-rh"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "parlonsrh.com"
+   ]
+  },
+  "ia-orientation-professionnelle": {
+   "libelle": "IA pour l'orientation professionnelle",
+   "cles": [
+    "ia-orientation-professionnelle"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "ceric.ca"
+   ]
+  },
+  "europeenne-formation-professionnelle-strategie": {
+   "libelle": "Stratégie européenne pour la formation professionnelle",
+   "cles": [
+    "strategie-europeenne-formation-professionnelle"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "efvet.org"
+   ]
+  },
+  "acces-animation-formation": {
+   "libelle": "Accès à la formation en animation",
+   "cles": [
+    "acces-formation-animation"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "injep.fr"
+   ]
+  },
+  "egalite-formation-sensibilisation": {
+   "libelle": "Formation de sensibilisation à l'égalité",
+   "cles": [
+    "formation-sensibilisation-egalite"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "hal.science"
+   ]
+  },
+  "emile-insertion-mobilite-residentielle": {
+   "libelle": "Mobilité résidentielle et insertion (programme Emile)",
+   "cles": [
+    "mobilite-residentielle-insertion-emile"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "hal.science"
+   ]
+  },
+  "adultes-alphabetisation-generative-ia": {
+   "libelle": "IA générative et alphabétisation d'adultes migrants",
+   "cles": [
+    "ia-generative-alphabetisation-adultes"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "frontiersin.org"
+   ]
+  },
+  "chomeurs-duree-emploi-longue-retour": {
+   "libelle": "Retour à l'emploi des chômeurs de longue durée",
+   "cles": [
+    "retour-emploi-chomeurs-longue-duree"
+   ],
+   "cree_le": "2026-12-05",
+   "origines_30j": [
+    "doi.org"
+   ]
+  },
+  "changement-conduite-numerique": {
+   "libelle": "Conduite du changement numérique",
+   "cles": [
+    "conduite-changement-numerique"
+   ],
+   "cree_le": "2026-12-05",
    "origines_30j": [
     "doi.org"
    ]
