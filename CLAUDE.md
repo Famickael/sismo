@@ -167,7 +167,7 @@ Chaque signal garde l'historique de ses notes (date, lecture, valeurs, raison), 
 
 Veille de nuit (`local/sismo_nuit.sh`, lancée à la main) : récolte élargie dans GitHub Actions (par défaut 60 jours, 300 éléments), puis la même chaîne cloisonnée que la passe du jour. Si les crédits d'un modèle sont épuisés, sa lecture attend une fois l'heure de reprise lue dans son message d'erreur (Codex : par exemple 5 h 52 ; à défaut 3 h 05, remise à zéro de Claude), au plus tard 6 h 30 pour laisser la place à la passe de 7 h 07 ; les signaux non lus sont reproposés ensuite. Les éléments déjà lus (`vus.json`) ne sont jamais relus.
 
-Repli : si la récolte GitHub échoue, le Mac mini fait la récolte par flux et API lui-même, sans navigateur. Si le Mac mini ne publie rien, la page garde les données précédentes et affiche la date de mise à jour.
+Repli (revu le 5 décembre 2026 à la demande de Mickael) : le Mac mini ne lit jamais le web des sources, même par flux. Si la récolte programmée de GitHub manque (GitHub saute parfois les tâches programmées), la passe la relance dans GitHub Actions (`gh workflow run`) et l'attend ; si elle échoue, pas de passe ce jour-là et le rattrapage suivant réessaie. Si le Mac mini ne publie rien, la page garde les données précédentes et affiche la date de mise à jour.
 
 ### Cloisonnement contre l'injection d'instructions (obligatoire)
 
