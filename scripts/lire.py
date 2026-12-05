@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -75,7 +76,14 @@ def lire_claude(texte: str, schema: str, dossier: Path) -> tuple[dict, str]:
          "--permission-mode", "dontAsk", "--no-session-persistence", "--max-turns", "4"],
         input=texte, capture_output=True, text=True, cwd=dossier, env=env, timeout=DUREE_MAX,
     )
-    sortie = json.loads(r.stdout or "{}")
+    try:
+        sortie = json.loads(r.stdout or "{}")
+    except json.JSONDecodeError:
+        sortie = None
+    if not isinstance(sortie, dict):
+        # Sortie hors format (message de quota en clair, plantage) : on garde le texte, qui dit pourquoi
+        # et permet de reconnaître des crédits épuisés (LIMITE).
+        raise RuntimeError(f"Claude : sortie illisible (code {r.returncode}) {(r.stdout or '')[:300]} {(r.stderr or '')[-300:]}".strip())
     if sortie.get("is_error") or "structured_output" not in sortie:
         raise RuntimeError(f"Claude : {sortie.get('subtype')} {str(sortie.get('result', r.stderr))[:300]}")
     modele = ", ".join(sortie.get("modelUsage", {})) or "inconnu"
@@ -148,7 +156,6 @@ def attendre_credits(message: str = "") -> bool:
         return False
     attendre_credits.fait = True
     print(f"  crédits épuisés : attente jusqu'à {cible:%H:%M}", flush=True)
-    import time
     time.sleep((cible - maintenant).total_seconds())
     return True
 

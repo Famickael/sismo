@@ -57,6 +57,39 @@ def test_rattachement_cle_sans_mot_utile_et_cles_repetees():
     assert sujets["afest-tpe"]["cles"] == ["AFEST en TPE", "afest tpe"] and sujets["s1"]["cles"] == ["de la"]
 
 
+def test_lecture_claude_sortie_hors_format_et_cloisonnement(tmp_path, monkeypatch):
+    import types
+    import lire
+    appels = []
+
+    def faux_run(commande, **kw):
+        appels.append((commande, kw))
+        return types.SimpleNamespace(stdout=sorties.pop(0), stderr="trace", returncode=1)
+
+    monkeypatch.setattr(lire.subprocess, "run", faux_run)
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "jeton-fictif")
+    monkeypatch.setenv("SECRET_DU_POSTE", "ne-doit-pas-passer")
+    # Message de quota en clair, JSON qui n'est pas un objet, sortie vide, erreur déclarée : jamais d'exception obscure.
+    sorties = ["You've hit your usage limit · resets 3am", "[1, 2]", "", json.dumps({"is_error": True, "subtype": "error_max_turns", "result": "trop long"})]
+    with pytest.raises(RuntimeError, match="sortie illisible") as exc:
+        lire.lire_claude("texte", "{}", tmp_path)
+    assert lire.LIMITE.search(str(exc.value))  # reconnu comme crédits épuisés : l'attente de nuit peut s'appliquer
+    with pytest.raises(RuntimeError, match="sortie illisible"):
+        lire.lire_claude("texte", "{}", tmp_path)
+    with pytest.raises(RuntimeError, match="Claude : None trace"):
+        lire.lire_claude("texte", "{}", tmp_path)
+    with pytest.raises(RuntimeError, match="error_max_turns trop long"):
+        lire.lire_claude("texte", "{}", tmp_path)
+    sorties.append(json.dumps({"structured_output": {"lectures": []}, "modelUsage": {"modele-fictif": {}}}))
+    assert lire.lire_claude("texte", "{}", tmp_path) == ({"lectures": []}, "modele-fictif")
+    # Cloisonnement : aucun outil, aucun serveur MCP, aucun réglage, environnement vidé, dossier personnel dédié.
+    commande, kw = appels[-1]
+    assert commande[commande.index("--tools") + 1] == "" and commande[commande.index("--setting-sources") + 1] == ""
+    assert "--strict-mcp-config" in commande and commande[commande.index("--mcp-config") + 1] == '{"mcpServers":{}}'
+    assert set(kw["env"]) == {"HOME", "PATH", "LANG", "TZ", "CLAUDE_CODE_OAUTH_TOKEN"} and kw["env"]["HOME"] == str(tmp_path / "home")
+    assert kw["cwd"] == tmp_path and kw["input"] == "texte"
+
+
 @pytest.fixture
 def depot(tmp_path, monkeypatch):
     """Copie minimale du dépôt : la consolidation n'écrit jamais dans les vraies données."""
