@@ -397,3 +397,110 @@ def test_option_date_de_la_consolidation(monkeypatch):
     monkeypatch.setattr(c.sys, "argv", ["consolider", "--date", "../../../tmp/x"])
     with pytest.raises(SystemExit):
         c.principal()
+
+
+# ---------------- Navigateur cloisonné ----------------
+def test_navigateur_domaine_d_une_source_sous_un_suffixe_a_deux_niveaux():
+    import navigateur as n
+    cas = {
+        "https://learningandwork.org.uk/feed": "learningandwork.org.uk",      # avant : « org.uk », donc tous les sites en .org.uk
+        "https://www.iwh.on.ca/newsroom": "iwh.on.ca", "https://www.inapp.gov.it/x": "inapp.gov.it",
+        "https://www.ville-emploi.asso.fr/": "ville-emploi.asso.fr", "https://www.bbc.co.uk/news": "bbc.co.uk",
+        "https://www.exemple.com.au/": "exemple.com.au", "https://www.cam.ac.uk/": "cam.ac.uk",
+        "https://dares.travail-emploi.gouv.fr/x": "travail-emploi.gouv.fr", "https://www.cedefop.europa.eu/fr": "cedefop.europa.eu",
+        "https://www.orientation.qc.ca/": "orientation.qc.ca", "https://www.quebec.gouv.qc.ca/": "gouv.qc.ca",
+        "https://www.canada.gc.ca/": "canada.gc.ca", "https://www.cereq.fr/publications": "cereq.fr",
+        "https://rela.ep.liu.se/": "liu.se", "https://WWW.JFF.ORG./": "jff.org", "https://org.uk/": "org.uk",
+    }
+    assert {u: n.domaine_racine(u) for u in cas} == cas
+    racine = n.domaine_racine("https://learningandwork.org.uk/feed")
+    assert n.autorise("https://www.learningandwork.org.uk/a", racine) and not n.autorise("https://mechant.org.uk/a", racine)
+
+
+def test_navigateur_reseau_limite_au_domaine_de_la_source():
+    import navigateur as n
+    assert n.arguments_reseau("cereq.fr") == ["--proxy-server=http://127.0.0.1:9", "--proxy-bypass-list=<-loopback>;cereq.fr;*.cereq.fr"]
+    for mauvais in ("", "fr", "cereq.fr;*", "cereq.fr,autre.fr", "*", "cereq.fr mechant.io", "<local>"):
+        with pytest.raises(ValueError):
+            n.arguments_reseau(mauvais)
+
+
+def test_navigateur_bac_a_sable_demande_puis_repli_signale(monkeypatch, capsys):
+    import navigateur as n
+    lancements = []
+
+    def faux_pw(refus):
+        def launch(**kw):
+            lancements.append(kw)
+            if kw["chromium_sandbox"] and refus:
+                raise RuntimeError("No usable sandbox!\nsuite")
+            return "navigateur"
+        return types.SimpleNamespace(chromium=types.SimpleNamespace(launch=launch))
+
+    monkeypatch.setattr(n, "BAC_A_SABLE", {"etat": None})
+    assert n.lancer(faux_pw(False), "cereq.fr") == "navigateur"
+    assert lancements[-1]["chromium_sandbox"] is True and "--no-sandbox" not in lancements[-1]["args"] and lancements[-1]["headless"] is True
+    assert "--proxy-bypass-list=<-loopback>;cereq.fr;*.cereq.fr" in lancements[-1]["args"]
+    # Machine qui refuse le bac à sable : un seul essai, puis lancement sans, dit dans le journal de la passe.
+    monkeypatch.setattr(n, "BAC_A_SABLE", {"etat": None})
+    del lancements[:]
+    assert n.lancer(faux_pw(True), "cereq.fr") == "navigateur" and n.lancer(faux_pw(True), "bibb.de") == "navigateur"
+    assert [(kw["chromium_sandbox"], "--no-sandbox" in kw["args"]) for kw in lancements] == [(True, False), (False, True), (False, True)]
+    assert capsys.readouterr().out.count("bac à sable indisponible") == 1
+    assert "--proxy-bypass-list=<-loopback>;bibb.de;*.bibb.de" in lancements[-1]["args"]  # le cloisonnement réseau reste
+
+
+def test_navigateur_reel_rien_ne_sort_du_domaine(monkeypatch):
+    """Chromium réel contre un serveur local (aucun site réel) : redirections, WebSockets, sous-ressources et adresses IP
+    hors du domaine de la source n'atteignent jamais le réseau. Sauté si Playwright ou Chromium n'est pas installé."""
+    pytest.importorskip("playwright")
+    import http.server
+    import threading
+    import time
+    import navigateur as n
+    vus = []
+    texte = "Un paragraphe assez long pour passer le seuil de deux cents caractères du navigateur cloisonné. " * 4
+
+    class Serveur(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            hote, port = self.headers.get("Host", "").split(":")[0], self.server.server_port
+            vus.append((hote, self.path))
+            cible = {"/article-redir-autre": f"http://autre.test:{port}/cible", "/sous-ressource": f"http://autre.test:{port}/cible",
+                     "/article-redir-ip": f"http://127.0.0.1:{port}/cible-ip"}.get(self.path)
+            if cible:
+                self.send_response(302)
+                self.send_header("Location", cible)
+                return self.end_headers()
+            if self.path == "/liste":
+                corps = "".join(f'<a href="/{a}">Un titre d\'article suffisamment long numéro {i}</a>'
+                                for i, a in enumerate(("article-ok", "article-redir-autre", "article-redir-ip")))
+            else:
+                corps = (f"<title>Titre de la page</title><article><h1>Titre</h1><p>{texte}</p></article>"
+                         f"<script>fetch('http://autre.test:{port}/fetch').catch(()=>0);fetch('/sous-ressource').catch(()=>0);"
+                         f"try{{new WebSocket('ws://autre.test:{port}/ws')}}catch(e){{}}try{{new WebSocket('ws://127.0.0.1:{port}/ws-ip')}}catch(e){{}}"
+                         f"</script><img src='http://autre.test:{port}/image'><iframe src='http://autre.test:{port}/cadre'></iframe>")
+            donnees = f"<html><head><meta charset=utf-8></head><body>{corps}</body></html>".encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(donnees)))
+            self.end_headers()
+            self.wfile.write(donnees)
+
+    serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Serveur)
+    threading.Thread(target=serveur.serve_forever, daemon=True).start()
+    monkeypatch.setattr(n, "ARGUMENTS", n.ARGUMENTS + ["--host-resolver-rules=MAP source.test 127.0.0.1, MAP autre.test 127.0.0.1"])
+    monkeypatch.setattr(n, "BAC_A_SABLE", {"etat": None})
+    monkeypatch.setattr(n, "DELAI_MS", 8000)
+    try:
+        resultats, journal = n.lire_sources([{"id": "essai", "nom": "Essai", "url": f"http://source.test:{serveur.server_port}/liste"}], set())
+        time.sleep(1)
+    finally:
+        serveur.shutdown()
+    if journal[0]["statut"] == "echec" and "navigateur non lancé" in journal[0].get("erreur", ""):
+        pytest.skip("Chromium non installé")
+    assert [r["url"].rsplit("/", 1)[1] for r in resultats] == ["article-ok"] and journal[0]["statut"] == "ok"
+    assert {c for h, c in vus if h == "source.test"} >= {"/liste", "/article-ok", "/article-redir-autre", "/article-redir-ip", "/sous-ressource"}
+    assert [x for x in vus if x[0] != "source.test"] == []

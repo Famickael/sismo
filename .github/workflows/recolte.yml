@@ -37,11 +37,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # Pas de cache pip : cette tâche exécute du contenu hostile (pages web) ; un cache qu'elle pourrait
+          # écrire serait rechargé par les récoltes suivantes.
       - name: Dépendances et Chromium
         run: |
           pip install -r requirements.txt playwright==1.65.3
           python -m playwright install --with-deps chromium
+      - name: Bac à sable de Chromium
+        # Ubuntu 24.04 interdit les espaces de noms non privilégiés dont le bac à sable de Chromium a besoin.
+        # Sans ce réglage, le navigateur se lance sans bac à sable et le dit dans le journal de la passe.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || echo "Réglage indisponible."
       - name: Récolte (flux, API de la recherche, navigateur cloisonné)
         env:
           FENETRE: ${{ inputs.fenetre || '10' }}
