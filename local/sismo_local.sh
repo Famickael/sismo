@@ -4,8 +4,9 @@
 # Lancée par launchd (local/installer.sh) à 7 h 07, puis 9 h 07, 12 h 07 et 18 h 07 en rattrapage.
 # Le premier lancement réussi du jour fait la passe ; les suivants s'arrêtent aussitôt.
 #
-# 1. Récupère la récolte du jour faite dans GitHub Actions (artefact « recolte »). À défaut,
-#    récolte ici par flux et API seulement, jamais avec le navigateur.
+# 1. Récupère la récolte du jour faite dans GitHub Actions (artefact « recolte »). À défaut, relance
+#    la récolte dans GitHub Actions et l'attend. Le Mac mini ne lit jamais le web des sources lui-même :
+#    sans récolte GitHub, pas de passe (le site garde les données précédentes, le rattrapage réessaie).
 # 2. Lecture 1 : Claude (jeton d'abonnement lu dans le trousseau, environnement vidé, aucun outil).
 # 3. Lecture 2 : Codex (connexion ChatGPT existante, bac à sable lecture seule, sans réseau, sans MCP).
 # 4. Consolidation par script, synthèse, sites proposés, puis commit des données publiées (docs/data)
@@ -51,16 +52,33 @@ principal() {
   "$VENV/bin/pip" install -q -r requirements.txt || { echec "dépendances Python"; return 1; }
   rm -rf travail && mkdir travail
 
-  # 1. Récolte du jour (GitHub Actions), sinon repli local sans navigateur.
-  local RUN
-  RUN=$(gh run list -R "$REPO" -w recolte.yml -s success -L 1 --json databaseId,createdAt \
-        -q ".[] | select(.createdAt | startswith(\"$(date -u +%Y-%m-%d)\")) | .databaseId" 2>/dev/null)
-  if [ -n "$RUN" ] && gh run download "$RUN" -R "$REPO" -n recolte -D travail >/dev/null 2>&1 && [ -s travail/recolte.json ]; then
-    echo "Récolte GitHub Actions du jour récupérée (passe $RUN)."
-  else
-    echo "Pas de récolte GitHub Actions du jour : récolte locale sans navigateur."
-    "$VENV/bin/python" scripts/recolte.py || { echec "récolte locale"; return 1; }
+  # 1. Récolte du jour, toujours dans GitHub Actions (machine jetable, sans secret). Jamais ici.
+  local RUN AUJ DEBUT i
+  AUJ=$(date -u +%Y-%m-%d)
+  RUN=$(gh run list -R "$REPO" -w recolte.yml -s success -L 5 --json databaseId,createdAt \
+        -q "[.[] | select(.createdAt | startswith(\"$AUJ\"))] | first | .databaseId // empty" 2>/dev/null)
+  if [ -z "$RUN" ]; then
+    # Une récolte du jour est peut-être déjà en cours (relance d'une passe précédente) : on l'attend.
+    RUN=$(gh run list -R "$REPO" -w recolte.yml -L 5 --json databaseId,createdAt,status \
+          -q "[.[] | select((.createdAt | startswith(\"$AUJ\")) and .status != \"completed\")] | first | .databaseId // empty" 2>/dev/null)
+    if [ -z "$RUN" ]; then
+      echo "Pas de récolte GitHub Actions du jour : relance dans GitHub Actions."
+      DEBUT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+      gh workflow run recolte.yml -R "$REPO" || { echec "relance de la récolte impossible"; return 1; }
+      for i in $(seq 30); do
+        sleep 10
+        RUN=$(gh run list -R "$REPO" -w recolte.yml -e workflow_dispatch -L 5 --json databaseId,createdAt \
+              -q "[.[] | select(.createdAt >= \"$DEBUT\")] | last | .databaseId // empty" 2>/dev/null)
+        [ -n "$RUN" ] && break
+      done
+      [ -n "$RUN" ] || { echec "récolte relancée introuvable"; return 1; }
+    fi
+    echo "Attente de la récolte GitHub Actions (passe $RUN)."
+    gh run watch "$RUN" -R "$REPO" --exit-status --interval 30 >/dev/null || { echec "récolte GitHub Actions en erreur"; return 1; }
   fi
+  gh run download "$RUN" -R "$REPO" -n recolte -D travail >/dev/null 2>&1 && [ -s travail/recolte.json ] \
+    || { echec "artefact de récolte absent (passe $RUN)"; return 1; }
+  echo "Récolte GitHub Actions du jour récupérée (passe $RUN)."
 
   # 2. Lecture 1 : Claude, jeton du trousseau seulement.
   local JETON
