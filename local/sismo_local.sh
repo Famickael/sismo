@@ -53,14 +53,26 @@ principal() {
   rm -rf travail && mkdir travail
 
   # 1. Récolte du jour, toujours dans GitHub Actions (machine jetable, sans secret). Jamais ici.
+  # Une récolte n'est acceptée que si elle vient du dépôt lui-même : lancée par l'horaire ou à la main, sur un
+  # commit de main. Une pull request, qu'un inconnu peut ouvrir avec son propre recolte.yml, produit aussi une
+  # passe « recolte.yml » réussie et un artefact « recolte » : elle ne doit jamais être prise pour la récolte du jour.
+  recolte_de_confiance() {
+    local infos
+    infos=$(gh run view "$1" -R "$REPO" --json event,headSha -q '.event + " " + .headSha' 2>/dev/null) || return 1
+    case "${infos%% *}" in schedule|workflow_dispatch) ;; *) return 1 ;; esac
+    git fetch -q origin main 2>/dev/null  # main a pu avancer depuis le début de la passe
+    git merge-base --is-ancestor "${infos##* }" origin/main 2>/dev/null
+  }
+
   local RUN AUJ DEBUT i
+  local DU_DEPOT='(.event == "schedule" or .event == "workflow_dispatch")'
   AUJ=$(date -u +%Y-%m-%d)
-  RUN=$(gh run list -R "$REPO" -w recolte.yml -s success -L 5 --json databaseId,createdAt \
-        -q "[.[] | select(.createdAt | startswith(\"$AUJ\"))] | first | .databaseId // empty" 2>/dev/null)
+  RUN=$(gh run list -R "$REPO" -w recolte.yml -s success -L 30 --json databaseId,createdAt,event \
+        -q "[.[] | select($DU_DEPOT and (.createdAt | startswith(\"$AUJ\")))] | first | .databaseId // empty" 2>/dev/null)
   if [ -z "$RUN" ]; then
     # Une récolte du jour est peut-être déjà en cours (relance d'une passe précédente) : on l'attend.
-    RUN=$(gh run list -R "$REPO" -w recolte.yml -L 5 --json databaseId,createdAt,status \
-          -q "[.[] | select((.createdAt | startswith(\"$AUJ\")) and .status != \"completed\")] | first | .databaseId // empty" 2>/dev/null)
+    RUN=$(gh run list -R "$REPO" -w recolte.yml -L 30 --json databaseId,createdAt,status,event \
+          -q "[.[] | select($DU_DEPOT and (.createdAt | startswith(\"$AUJ\")) and .status != \"completed\")] | first | .databaseId // empty" 2>/dev/null)
     if [ -z "$RUN" ]; then
       echo "Pas de récolte GitHub Actions du jour : relance dans GitHub Actions."
       DEBUT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -76,7 +88,8 @@ principal() {
     echo "Attente de la récolte GitHub Actions (passe $RUN)."
     gh run watch "$RUN" -R "$REPO" --exit-status --interval 30 >/dev/null || { echec "récolte GitHub Actions en erreur"; return 1; }
   fi
-  gh run download "$RUN" -R "$REPO" -n recolte -D travail >/dev/null 2>&1 && [ -s travail/recolte.json ] \
+  recolte_de_confiance "$RUN" || { echec "récolte refusée : la passe $RUN ne vient pas de la branche main du dépôt"; return 1; }
+  gh run download "$RUN" -R "$REPO" -n recolte -D travail >/dev/null 2>&1 && [ -f travail/recolte.json ] && [ -s travail/recolte.json ] \
     || { echec "artefact de récolte absent (passe $RUN)"; return 1; }
   echo "Récolte GitHub Actions du jour récupérée (passe $RUN)."
 
