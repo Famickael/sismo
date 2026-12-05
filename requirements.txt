@@ -1,3 +1,17 @@
+# Versions exactes, dépendances indirectes comprises : la passe du Mac mini réinstalle cette liste à chaque
+# lancement, avec le jeton Claude et le jeton GitHub à portée. Une version figée ne peut pas être remplacée
+# par une publication piégée. À relever de temps en temps (certifi surtout), après relecture.
 feedparser==6.0.11
-requests>=2.32
-jsonschema>=4.23
+requests==2.34.2
+jsonschema==4.26.0
+# Dépendances indirectes
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.21
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+sgmllib3k==1.0.0
+typing-extensions==4.16.0 ; python_version < "3.13"
+urllib3==2.8.0
