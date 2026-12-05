@@ -50,3 +50,206 @@ def test_un_texte_hostile_ne_sort_pas_du_bloc_de_donnees():
     assert json.loads(bloc.removeprefix("<donnees>\n").removesuffix("\n</donnees>")) == [{"texte": hostile}]
     consigne = lire.consigne([{"id": "a1", "titre": "T", "texte": hostile}])
     assert consigne.count("</donnees>") == 1 + (RACINE / "prompts" / "lecture.md").read_text().count("</donnees>")
+
+
+# ---------------- Récolte : requêtes vers un web hostile ----------------
+ADRESSES = {"public.test": ["93.184.216.34"], "autre.test": ["93.184.216.35"], "interne.test": ["10.0.0.5"],
+            "mixte.test": ["93.184.216.34", "127.0.0.1"], "metadonnees.test": ["169.254.169.254"], "v6.test": ["fd00::1"]}
+
+
+@pytest.fixture
+def dns(monkeypatch):
+    import recolte as r
+
+    def resolution(hote, *a, **kw):
+        if hote not in ADRESSES:
+            try:
+                r.ipaddress.ip_address(hote)
+            except ValueError:
+                raise OSError("nom inconnu") from None
+            return [(None, None, None, "", (hote, 0))]
+        return [(None, None, None, "", (adresse, 0)) for adresse in ADRESSES[hote]]
+
+    monkeypatch.setattr(r.socket, "getaddrinfo", resolution)
+    return r
+
+
+class FausseReponse:
+    def __init__(self, statut=200, corps=b"", location=None, morceaux=None):
+        self.status_code, self.encoding, self.raw = statut, "utf-8", None
+        self.headers = {"Location": location} if location else {}
+        self.morceaux = morceaux if morceaux is not None else [corps]
+        self.fermee = False
+
+    def iter_content(self, taille):
+        yield from self.morceaux
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise OSError(f"HTTP {self.status_code}")
+
+    def close(self):
+        self.fermee = True
+
+
+def fausse_session(monkeypatch, r, reponses):
+    """Remplace requests.Session : `reponses` associe une adresse à la réponse rendue ; rend la liste des appels."""
+    appels = []
+
+    class Session:
+        trust_env = True
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get(self, url, **kw):
+            appels.append((url, kw, self.trust_env))
+            return reponses[url]
+
+    monkeypatch.setattr(r.requests, "Session", Session)
+    return appels
+
+
+@pytest.mark.parametrize("url", [
+    "http://interne.test/", "http://mixte.test/", "http://metadonnees.test/latest/meta-data/", "http://v6.test/",
+    "http://127.0.0.1/", "http://169.254.169.254/", "http://[::1]/", "http://10.1.2.3/", "http://0.0.0.0/",
+    "http://inconnu.test/", "http://moi:secret@public.test/", "http://public.test:8080/", "http://public.test:22/",
+    "file:///etc/passwd", "ftp://public.test/", "gopher://public.test/", "http://", "http://[bad/",
+])
+def test_adresses_refusees_avant_toute_requete(dns, url):
+    with pytest.raises(ValueError, match="adresse refusée"):
+        dns.verifier_adresse(url)
+
+
+def test_adresses_publiques_acceptees(dns):
+    for url in ("https://public.test/flux.xml", "http://public.test:80/", "https://public.test:443/a?b=c"):
+        dns.verifier_adresse(url)
+
+
+def test_get_controle_chaque_redirection(dns, monkeypatch):
+    r = dns
+    reponses = {
+        "https://public.test/flux": FausseReponse(302, location="/nouveau"),
+        "https://public.test/nouveau": FausseReponse(301, location="https://autre.test/flux?x=1"),
+        "https://autre.test/flux?x=1": FausseReponse(200, b"<rss/>"),
+        "https://public.test/piege": FausseReponse(302, location="http://metadonnees.test/latest/meta-data/"),
+        "https://public.test/fichier": FausseReponse(302, location="file:///etc/passwd"),
+        "https://public.test/boucle": FausseReponse(302, location="https://public.test/boucle"),
+    }
+    appels = fausse_session(monkeypatch, r, reponses)
+    rep = r.get("https://public.test/flux")
+    assert (rep.url, rep.content) == ("https://autre.test/flux?x=1", b"<rss/>")
+    assert [a[0] for a in appels] == ["https://public.test/flux", "https://public.test/nouveau", "https://autre.test/flux?x=1"]
+    # Jamais de redirection suivie d'office, jamais de proxy ni d'identifiants pris dans l'environnement, lecture par morceaux.
+    assert all(kw["allow_redirects"] is False and kw["stream"] is True and confiance is False for _, kw, confiance in appels)
+    assert all(x.fermee for x in list(reponses.values())[:3])
+    for piege in ("piege", "fichier"):
+        del appels[:]
+        with pytest.raises(ValueError, match="adresse refusée"):
+            r.get(f"https://public.test/{piege}")
+        assert [a[0] for a in appels] == [f"https://public.test/{piege}"]  # la cible interne n'est jamais demandée
+    del appels[:]
+    with pytest.raises(ValueError, match="trop de redirections"):
+        r.get("https://public.test/boucle")
+    assert len(appels) == r.REDIRECTIONS_MAX + 1
+
+
+def test_get_refuse_une_connexion_arrivee_sur_une_adresse_interne(dns, monkeypatch):
+    """Le nom peut changer d'adresse entre le contrôle et la connexion : l'adresse réellement jointe est revérifiée."""
+    r = dns
+    reponse = FausseReponse(200, b"secret")
+    fausse_session(monkeypatch, r, {"https://public.test/": reponse})
+    monkeypatch.setattr(r, "pair_de", lambda rep: "127.0.0.1")
+    with pytest.raises(ValueError, match="hôte non public"):
+        r.get("https://public.test/")
+    assert reponse.fermee
+
+
+def test_get_plafonne_la_taille_et_la_duree(dns, monkeypatch):
+    r = dns
+    enorme = FausseReponse(200, morceaux=[b"x" * 60_000] * 1000)  # 60 Mo annoncés, lus par morceaux
+    fausse_session(monkeypatch, r, {"https://public.test/enorme": enorme, "https://public.test/lent": FausseReponse(200, morceaux=[b"a", b"b"])})
+    with pytest.raises(ValueError, match="trop volumineuse"):
+        r.get("https://public.test/enorme")
+    assert len(r.get("https://public.test/enorme", octets_max=100_000, tronquer=True).content) == 100_000
+    horloge = iter([0, 0, r.DUREE_MAX + 1, r.DUREE_MAX + 2])
+    monkeypatch.setattr(r.time, "monotonic", lambda: next(horloge))
+    with pytest.raises(ValueError, match="trop lente"):
+        r.get("https://public.test/lent")
+
+
+def test_get_parametres_dans_l_adresse(dns, monkeypatch):
+    r = dns
+    appels = fausse_session(monkeypatch, r, {"https://public.test/api?q=%22afest%22&rows=6": FausseReponse(200, b'{"ok": true}')})
+    assert r.get("https://public.test/api", params={"q": '"afest"', "rows": 6}).json() == {"ok": True}
+    assert len(appels) == 1
+
+
+def test_un_flux_n_est_jamais_pris_pour_un_nom_de_fichier(tmp_path):
+    """feedparser ouvre le fichier quand on lui donne son chemin : une réponse « /chemin » ferait lire le disque."""
+    import recolte as r
+    fichier = tmp_path / "local.xml"
+    fichier.write_text("<rss><channel><item><title>Fichier local</title><link>https://x.test/a</link></item></channel></rss>")
+    assert r.analyser_flux(str(fichier).encode()).entries == []
+    assert [e.title for e in r.analyser_flux(fichier.read_bytes()).entries] == ["Fichier local"]
+
+
+# ---------------- Sites proposés par des inconnus : lecture (GitHub Actions) ----------------
+def test_proposition_adresses_admises():
+    import propositions as pr
+    for bonne in ("https://exemple.org/", "http://www.exemple.co.uk/blog/flux.xml?feed=rss2", "https://économie.exemple.fr/"):
+        assert pr.adresse_admise(bonne)
+    for mauvaise in ("http://localhost/", "http://127.0.0.1/", "http://2130706433/", "http://0x7f.0.0.1/", "http://[::1]/",
+                     "http://169.254.169.254/latest", "http://serveur.internal/", "http://nas.local/", "http://exemple.org:8080/",
+                     "http://moi:secret@exemple.org/", "file:///etc/passwd", "javascript:alert(1)", "https://exemple.org/a b",
+                     "https://exemple.org/" + "a" * 500, "https://exemple.org/<script>", None, 12, ""):
+        assert not pr.adresse_admise(mauvaise), mauvaise
+    assert pr.adresse_proposee("Voir http://moi:secret@exemple.org/x") == ""
+    assert pr.adresse_proposee("Voir http://exemple.org:8080/x") == ""
+
+
+def test_proposition_meme_site_sans_confusion_de_suffixe():
+    import propositions as pr
+    assert pr.meme_site("exemple.fr", "exemple.fr") and pr.meme_site("flux.exemple.fr", "exemple.fr")
+    assert not pr.meme_site("faux-exemple.fr", "exemple.fr") and not pr.meme_site("exemple.fr.mechant.io", "exemple.fr")
+    assert not pr.meme_site("", "exemple.fr") and not pr.meme_site("exemple.fr", "")
+
+
+def test_proposition_lecture_du_site_flux_et_redirections(monkeypatch):
+    import propositions as pr
+    import recolte as r
+    flux = b"<rss><channel><title>Le site</title><item><title>Un article</title><description>R</description></item></channel></rss>"
+
+    def page(lien):
+        return (f'<html><head><title>Accueil</title><link rel="alternate" type="application/rss+xml" href="{lien}"></head></html>').encode()
+
+    reponses = {}
+    demandes = []
+
+    def faux_get(url, **kw):
+        demandes.append(url)
+        finale, corps = reponses[url]
+        return r.Reponse(finale, corps, "utf-8")
+
+    monkeypatch.setattr(r, "get", faux_get)
+    # Flux sur le site (lien relatif) : retenu.
+    reponses.update({"https://exemple.fr/": ("https://www.exemple.fr/accueil", page("/feed")),
+                     "https://www.exemple.fr/feed": ("https://www.exemple.fr/feed", flux)})
+    site = pr.lire_site("https://exemple.fr/")
+    assert site["flux"] == "https://www.exemple.fr/feed" and site["extraits"] == [{"titre": "Un article", "resume": "R"}]
+    # Flux annoncé sur un domaine qui finit seulement par les mêmes lettres, ou sur une adresse interne : jamais demandé.
+    for lien in ("https://faux-exemple.fr/feed", "http://169.254.169.254/latest/meta-data/", "http://localhost:8080/feed", "file:///etc/passwd"):
+        del demandes[:]
+        reponses["https://exemple.fr/"] = ("https://exemple.fr/", page(lien))
+        assert pr.lire_site("https://exemple.fr/")["flux"] == "" and demandes == ["https://exemple.fr/"]
+    # Flux du site qui redirige ailleurs : pas inscrit.
+    reponses.update({"https://exemple.fr/": ("https://exemple.fr/", page("/feed")),
+                     "https://exemple.fr/feed": ("https://mechant.io/feed", flux)})
+    assert pr.lire_site("https://exemple.fr/")["flux"] == ""
+    # Page proposée qui redirige vers un autre site : refusée.
+    reponses["https://exemple.fr/"] = ("https://mechant.io/", page("/feed"))
+    with pytest.raises(ValueError, match="autre site"):
+        pr.lire_site("https://exemple.fr/")

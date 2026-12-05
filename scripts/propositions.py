@@ -14,7 +14,6 @@ est déjà suivi.
 from __future__ import annotations
 
 import datetime as dt
-import ipaddress
 import json
 import os
 import re
@@ -51,21 +50,36 @@ def domaine(url: str) -> str:
     return h[4:] if h.startswith("www.") else h
 
 
+def adresse_admise(url) -> bool:
+    """Adresse web d'un site public nommé : http(s), nom de domaine (ni adresse IP, ni nom local), sans
+    identifiants ni port particulier, de longueur raisonnable. La résolution du nom est contrôlée à la lecture."""
+    if not isinstance(url, str) or not 0 < len(url) <= 500 or re.search(r"[\s<>\"'`\\\x00-\x1f]", url):
+        return False
+    try:
+        p = urllib.parse.urlsplit(url)
+        port = p.port
+    except ValueError:
+        return False
+    try:
+        h = (p.hostname or "").encode("idna").decode("ascii").lower()  # nom accentué : forme ASCII (xn--…)
+    except UnicodeError:
+        return False
+    if p.scheme not in ("http", "https") or p.username is not None or port not in (None, 80, 443):
+        return False
+    if not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23}", h):
+        return False  # ni adresse IP (le dernier label commence par une lettre), ni nom sans point
+    return not h.endswith((".local", ".internal", ".localhost", ".lan", ".home", ".corp", ".arpa", ".test", ".invalid"))
+
+
 def adresse_proposee(corps: str) -> str:
     """Première adresse web publique du ticket, ou chaîne vide."""
     m = re.search(r"https?://[^\s<>\"')\]]+", corps or "")
     if not m:
         return ""
     url = m.group(0).rstrip(".,;")
-    p = urllib.parse.urlsplit(url)
-    h = p.hostname or ""
-    if p.scheme not in ("http", "https") or "." not in h or h.endswith((".local", ".internal")) or h == "localhost":
+    if not adresse_admise(url):
         return ""
-    try:
-        ipaddress.ip_address(h)
-        return ""  # pas d'adresse IP brute
-    except ValueError:
-        pass
+    p = urllib.parse.urlsplit(url)
     return urllib.parse.urlunsplit((p.scheme, p.netloc.lower(), p.path or "/", "", ""))
 
 
@@ -96,14 +110,26 @@ def publier() -> None:
 
 
 # ---------------- Récolte (GitHub Actions, sans secret) ----------------
+def meme_site(dom: str, reference: str) -> bool:
+    """Vrai si `dom` est le domaine de référence ou l'un de ses sous-domaines (« blog.exemple.fr » pour
+    « exemple.fr »), jamais un domaine qui finit seulement par les mêmes lettres (« faux-exemple.fr »)."""
+    return bool(dom) and bool(reference) and (dom == reference or dom.endswith("." + reference))
+
+
 def lire_site(url: str) -> dict:
-    import feedparser
-    from recolte import get, nettoyer
-    r = get(url, stream=True)
-    brut = r.raw.read(1_000_000, decode_content=True)
-    texte = brut.decode(r.encoding or "utf-8", errors="replace")
+    """Lit la page proposée et son flux. Les adresses sont choisies par des inconnus : `get` refuse les hôtes
+    non publics et contrôle chaque redirection ; la page lue doit rester sur le site proposé."""
+    from recolte import analyser_flux, get, nettoyer
+    r = get(url, octets_max=1_000_000, tronquer=True)
+    if not (meme_site(domaine(r.url), domaine(url)) or meme_site(domaine(url), domaine(r.url))):
+        raise ValueError("redirection vers un autre site")
+    brut = r.content
+    try:
+        texte = brut.decode(r.encoding or "utf-8", errors="replace")
+    except LookupError:  # encodage annoncé inconnu
+        texte = brut.decode("utf-8", errors="replace")
     sortie = {"titre": "", "description": "", "flux": "", "extraits": []}
-    flux = feedparser.parse(brut)
+    flux = analyser_flux(brut)
     if flux.entries:
         sortie["flux"] = url
     else:
@@ -115,11 +141,15 @@ def lire_site(url: str) -> dict:
             if re.search(r"application/(rss|atom)\+xml", lien, re.I):
                 h = re.search(r"href=[\"']([^\"']+)", lien, re.I)
                 if h:
-                    sortie["flux"] = urllib.parse.urljoin(url, h.group(1))
+                    sortie["flux"] = urllib.parse.urljoin(r.url, h.group(1))
                     break
-        if sortie["flux"] and domaine(sortie["flux"]) != domaine(url) and not domaine(sortie["flux"]).endswith(domaine(url)):
+        if sortie["flux"] and not (adresse_admise(sortie["flux"]) and meme_site(domaine(sortie["flux"]), domaine(url))):
             sortie["flux"] = ""  # flux hébergé ailleurs : vérification à la main
-        flux = feedparser.parse(get(sortie["flux"]).content) if sortie["flux"] else None
+        flux = None
+        if sortie["flux"]:
+            f = get(sortie["flux"])
+            # Un flux qui redirige hors du site n'est pas inscrit : c'est son adresse qui sera relue chaque jour.
+            flux = analyser_flux(f.content) if meme_site(domaine(f.url), domaine(url)) else None
     if flux is not None and flux.entries:
         sortie["titre"] = sortie["titre"] or nettoyer(flux.feed.get("title", ""), 200)
         sortie["extraits"] = [{"titre": nettoyer(e.get("title", ""), 200), "resume": nettoyer(e.get("summary", ""), 300)}

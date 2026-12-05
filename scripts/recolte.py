@@ -14,9 +14,13 @@ import argparse
 import datetime as dt
 import hashlib
 import html
+import io
+import ipaddress
 import json
 import re
+import socket
 import sys
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -31,6 +35,9 @@ TOTAL_MAX = 80
 FENETRE_JOURS = 10
 PAR_REQUETE = 6  # résultats par requête des API de la recherche (élargi en rattrapage)
 PRIORITE_ZONE = {"france": 0, "europe": 0, "canada": 0, "monde": 1}
+OCTETS_MAX = 10_000_000   # taille d'une réponse, une fois décompressée
+REDIRECTIONS_MAX = 5
+DUREE_MAX = 90            # secondes pour une réponse entière (le délai de requests ne borne que chaque attente)
 
 
 def nettoyer(texte: str | None, limite: int = TEXTE_MAX) -> str:
@@ -92,14 +99,96 @@ def element(source: dict, titre: str, url: str, texte: str, date_pub: str, auteu
     }
 
 
-def get(url: str, **kw) -> requests.Response:
-    r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "fr,en;q=0.8"}, timeout=25, **kw)
-    r.raise_for_status()
-    return r
+class Reponse:
+    """Réponse lue en entier, dans les limites fixées : `url` est l'adresse finale, après redirections."""
+
+    def __init__(self, url: str, content: bytes, encoding: str | None):
+        self.url, self.content, self.encoding = url, content, encoding
+
+    def json(self):
+        return json.loads(self.content)
+
+
+def adresse_publique(adresse: str) -> bool:
+    try:
+        return ipaddress.ip_address(adresse.split("%")[0]).is_global
+    except ValueError:
+        return False
+
+
+def verifier_adresse(url: str) -> None:
+    """Refuse (ValueError) tout ce qui n'est pas une adresse http(s) d'un hôte public : pas d'identifiants,
+    ports web seulement, et un nom dont toutes les adresses sont publiques (ni boucle locale, ni réseau privé,
+    ni service de métadonnées de la machine)."""
+    try:
+        p = urllib.parse.urlsplit(url)
+        port = p.port
+    except ValueError:
+        raise ValueError("adresse refusée : illisible") from None
+    hote = p.hostname or ""
+    if p.scheme not in ("http", "https") or not hote or p.username is not None or port not in (None, 80, 443):
+        raise ValueError("adresse refusée : seules les adresses http(s) sans identifiants ni port particulier sont lues")
+    try:
+        adresses = {info[4][0] for info in socket.getaddrinfo(hote, None, type=socket.SOCK_STREAM)}
+    except OSError:
+        raise ValueError(f"adresse refusée : hôte introuvable ({hote[:80]})") from None
+    if not adresses or not all(adresse_publique(a) for a in adresses):
+        raise ValueError(f"adresse refusée : hôte non public ({hote[:80]})")
+
+
+def pair_de(r) -> str:
+    """Adresse réellement jointe par la connexion, quand elle est connue (sinon chaîne vide)."""
+    try:
+        return r.raw.connection.sock.getpeername()[0]
+    except Exception:  # noqa: BLE001 — selon la version d'urllib3, la connexion n'est pas toujours exposée
+        return ""
+
+
+def get(url: str, params: dict | None = None, octets_max: int = OCTETS_MAX, tronquer: bool = False) -> Reponse:
+    """GET prudent : le web lu ici est hostile. Chaque redirection est contrôlée comme l'adresse de départ
+    (hôte public seulement, 5 sauts au plus) ; la réponse est lue par morceaux et plafonnée en taille
+    (décompressée) et en durée. `tronquer` : au plafond, garder le début au lieu de refuser."""
+    if params:
+        url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    fin = time.monotonic() + DUREE_MAX
+    with requests.Session() as session:
+        session.trust_env = False  # ni proxy ni identifiants (.netrc) pris dans l'environnement
+        for _ in range(REDIRECTIONS_MAX + 1):
+            verifier_adresse(url)
+            r = session.get(url, headers={"User-Agent": UA, "Accept-Language": "fr,en;q=0.8"}, timeout=(10, 25),
+                            stream=True, allow_redirects=False)
+            try:
+                pair = pair_de(r)
+                if pair and not adresse_publique(pair):  # le nom a changé d'adresse entre le contrôle et la connexion
+                    raise ValueError("adresse refusée : hôte non public")
+                if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("Location"):
+                    url = urllib.parse.urljoin(url, r.headers["Location"])
+                    continue
+                r.raise_for_status()
+                morceaux, taille = [], 0
+                for morceau in r.iter_content(65536):
+                    if time.monotonic() > fin:
+                        raise ValueError("réponse trop lente")
+                    morceaux.append(morceau)
+                    taille += len(morceau)
+                    if taille > octets_max:
+                        if not tronquer:
+                            raise ValueError(f"réponse trop volumineuse (plus de {octets_max // 1_000_000} Mo)")
+                        break
+                return Reponse(url, b"".join(morceaux)[:octets_max], r.encoding)
+            finally:
+                r.close()
+    raise ValueError("trop de redirections")
+
+
+def analyser_flux(octets: bytes):
+    """feedparser prend une chaîne pour un nom de fichier quand il existe : une réponse « /etc/passwd » ferait
+    lire ce fichier. Un flux d'octets est toujours lu comme un contenu."""
+    return feedparser.parse(io.BytesIO(octets))
 
 
 def lire_rss(source: dict) -> list[dict]:
-    flux = feedparser.parse(get(source["url"]).content)
+    flux = analyser_flux(get(source["url"]).content)
     if flux.bozo and not flux.entries:
         raise ValueError(f"flux illisible : {flux.bozo_exception}")
     sortie = []
@@ -174,7 +263,7 @@ def lire_hal(source: dict) -> list[dict]:
 def lire_arxiv(source: dict) -> list[dict]:
     sortie = []
     for q in source["requetes"]:
-        flux = feedparser.parse(get("https://export.arxiv.org/api/query", params={
+        flux = analyser_flux(get("https://export.arxiv.org/api/query", params={
             "search_query": q, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": PAR_REQUETE,
         }).content)
         for e in flux.entries:
