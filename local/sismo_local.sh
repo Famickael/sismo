@@ -92,7 +92,7 @@ principal() {
   "$VENV/bin/python" scripts/propositions.py publier || echo "Liste publique des sources non mise à jour."
   unset JETON
   if [ "${SISMO_ESSAI:-non}" = "oui" ]; then echo "Essai : ni commit ni push."; return 0; fi
-  git add docs/data config/sources.json
+  git add docs/data docs/flux config/sources.json
   if ! git diff --cached --quiet; then
     git -c user.name="Sismo (passe automatique)" -c user.email="296390398+Famickael@users.noreply.github.com" commit -q -m "Passe du $DATE"
     local i; for i in 1 2 3 4; do
