@@ -44,16 +44,28 @@ LONGUEURS = {"titre_fr": 160, "resume_fr": 900, "affirmation": 400, "raison_pert
 MOTS_VIDES = {"de", "la", "le", "les", "des", "du", "et", "en", "pour", "a", "au", "aux", "un", "une", "the", "of", "and", "in", "for", "on"}
 
 
-def lire_json(chemin: Path, defaut):
+def lire_json(chemin: Path, defaut, tolerant: bool = True):
+    """Fichier absent : `defaut`. Fichier illisible : `defaut` si `tolerant` (fichiers de travail, revalidés ensuite).
+    Pour les données publiées (`tolerant=False`), l'erreur remonte : repartir d'un défaut vide les effacerait."""
     try:
         return json.loads(chemin.read_text())
-    except (FileNotFoundError, json.JSONDecodeError):
+    except FileNotFoundError:
         return defaut
+    except ValueError:  # JSON ou encodage illisible
+        if tolerant:
+            return defaut
+        raise
 
 
 def ecrire_json(chemin: Path, donnees) -> None:
+    """Écrit à côté puis remplace : une passe interrompue ne laisse pas de fichier tronqué."""
     chemin.parent.mkdir(parents=True, exist_ok=True)
-    chemin.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n")
+    provisoire = chemin.with_name(chemin.name + ".tmp")
+    try:
+        provisoire.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n")
+        provisoire.replace(chemin)
+    finally:
+        provisoire.unlink(missing_ok=True)
 
 
 def propre(texte: str, limite: int) -> str:
@@ -81,6 +93,8 @@ def jetons(cle: str) -> set[str]:
 def valider_lectures(fichier: Path, schema_item: dict, ids_recolte: set[str], taxo: dict) -> tuple[dict, str, list]:
     """Rend {id: lecture valide}, le modèle déclaré et les anomalies."""
     brut = lire_json(fichier, {})
+    if not isinstance(brut, dict) or not isinstance(brut.get("lectures", []), list):
+        return {}, "", [{"anomalie": "fichier de lectures illisible : objet avec une liste « lectures » attendu"}]
     valides, anomalies = {}, []
     for lec in brut.get("lectures", []):
         try:
@@ -94,18 +108,22 @@ def valider_lectures(fichier: Path, schema_item: dict, ids_recolte: set[str], ta
             continue
         for k, n in LONGUEURS.items():
             lec[k] = propre(lec[k], n)
-        for k in ("raison",):
-            lec["importance"][k] = propre(lec["importance"][k], 400)
-            lec["fiabilite"][k] = propre(lec["fiabilite"][k], 400)
+        for mesure in ("importance", "fiabilite"):
+            lec[mesure]["raison"] = propre(lec[mesure]["raison"], 400)
         for dim in ("champ", "domaine", "objet"):
             lec[dim] = [v for v in dict.fromkeys(lec[dim]) if v in taxo[dim]][:3]
         valides[lec["id"]] = lec
-    return valides, propre(brut.get("modele", ""), 80), anomalies + [{"anomalie": e.get("erreur", "")[:200]} for e in brut.get("erreurs", [])]
+    erreurs = brut.get("erreurs", [])
+    anomalies += [{"anomalie": str(e.get("erreur", ""))[:200]} for e in (erreurs if isinstance(erreurs, list) else []) if isinstance(e, dict)]
+    return valides, propre(brut.get("modele", ""), 80), anomalies
+
+
+TEXTES_INNOVATION = ("nouveaute", "valeur", "mise_en_oeuvre", "chez_nous", "question")
 
 
 def nettoyer_innovation(bloc: dict) -> dict:
     bloc = {"chez_nous": "", "question": ""} | bloc
-    return bloc | {k: propre(bloc[k], 200) for k in ("nouveaute", "valeur", "mise_en_oeuvre", "chez_nous", "question")}
+    return bloc | {k: propre(bloc[k], 200) for k in TEXTES_INNOVATION}
 
 
 def ecart_innovation(nouveaute: float, verdict: str) -> tuple[str, str] | None:
@@ -138,25 +156,25 @@ def verifier_coherence(s: dict) -> list[str]:
 
 
 def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) -> dict | None:
-    lectures = [x for x in (l1, l2) if x]
-    if not lectures or any(x["injection_suspectee"] for x in lectures):
+    """Fusionne les lectures d'un signal (règles : CLAUDE.md, « Double lecture »). Rend None si le signal est écarté."""
+    recues = {cle: x for cle, x in (("l1", l1), ("l2", l2)) if x}
+    if not recues or any(x["injection_suspectee"] for x in recues.values()):
         return None
-    if not any(x["pertinent"] for x in lectures):
-        return None
-    base = next(x for x in lectures if x["pertinent"])
-    divergences = []
-    if len(lectures) == 2 and l1["pertinent"] != l2["pertinent"]:
-        divergences.append("pertinence")
     # Une lecture qui juge le signal hors périmètre note tout à 0 : elle ne compte pas dans les notes,
-    # sinon la moyenne et le minimum de fiabilité seraient faussés.
-    paires = [(f"l{i}", x) for i, x in ((1, l1), (2, l2)) if x]
-    paires_u = [(k, x) for k, x in paires if x["pertinent"]]
-    utiles = [x for _, x in paires_u]
+    # sinon la moyenne et le minimum de fiabilité seraient faussés. Seules les lectures « utiles » décident.
+    utiles = {cle: x for cle, x in recues.items() if x["pertinent"]}
+    if not utiles:
+        return None
+    lectures = list(utiles.values())
+    base = lectures[0]
+    divergences = []
+    if len(utiles) != len(recues):
+        divergences.append("pertinence")
 
-    imp = {k: score(x["importance"], POIDS_IMPORTANCE) for k, x in paires}
-    fia = {k: score(x["fiabilite"], POIDS_FIABILITE) for k, x in paires}
-    imp_u = [imp[k] for k, _ in paires_u]
-    fia_u = [fia[k] for k, _ in paires_u]
+    imp = {cle: score(x["importance"], POIDS_IMPORTANCE) for cle, x in recues.items()}
+    fia = {cle: score(x["fiabilite"], POIDS_FIABILITE) for cle, x in recues.items()}
+    imp_u = [imp[cle] for cle in utiles]
+    fia_u = [fia[cle] for cle in utiles]
     importance = round(sum(imp_u) / len(imp_u))
     fiabilite = round(sum(fia_u) / len(fia_u))
     if len(imp_u) == 2 and abs(imp_u[0] - imp_u[1]) > ECART_DIVERGENCE:
@@ -164,8 +182,7 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
     if len(fia_u) == 2 and abs(fia_u[0] - fia_u[1]) > ECART_DIVERGENCE:
         divergences.append("fiabilite")
         fiabilite = min(fia_u)
-    nouveaute = sum(int(x["importance"].get("nouveaute", 0)) for x in utiles) / len(utiles)
-    lectures_toutes, lectures = lectures, utiles
+    nouveaute = sum(int(x["importance"].get("nouveaute", 0)) for x in lectures) / len(lectures)
     natures = {x.get("nature", "innovation") for x in lectures}
     nature = min(natures, key=PRUDENCE_NATURE.index)
     if len(natures) > 1:
@@ -174,21 +191,19 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
     blocs = [x["innovation"] for x in lectures if x.get("innovation")]
     if nature == "innovation" and blocs:
         innovation = nettoyer_innovation(blocs[0])
-        if len(blocs) == 2:
+        if len(blocs) == 2:  # un texte vide dans la première lecture est repris de la seconde
             secours = nettoyer_innovation(blocs[1])
-            for champ in ("nouveaute", "valeur", "mise_en_oeuvre"):
+            for champ in TEXTES_INNOVATION:
                 innovation[champ] = innovation[champ] or secours[champ]
         for champ in ("maturite", "degre"):
             if len({b[champ] for b in blocs}) > 1:
                 divergences.append(champ)
-            for champ in ("chez_nous", "question"):
-                innovation[champ] = innovation[champ] or secours[champ]
         prudence = ("idee", "experimentation", "deploye")
         innovation["maturite"] = min((b["maturite"] for b in blocs), key=prudence.index)
         degres = [b["degre"] for b in blocs] + (["incremental"] if len(blocs) != len(lectures) else [])
         innovation["degre"] = min(degres, key=PRUDENCE_DEGRE.index)
     # Le verdict d'innovation ne vaut que pour une innovation : sinon il est « sans objet ».
-    verdicts = {k: x["verdict"] for k, x in paires_u if x.get("nature", "innovation") == "innovation"}
+    verdicts = {cle: x["verdict"] for cle, x in utiles.items() if x.get("nature", "innovation") == "innovation"}
     if nature != "innovation":
         verdict = "sans_objet"
     else:
@@ -221,18 +236,18 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         "fiabilite": fiabilite,
         "methode": methode,
         "lectures": {
-            f"l{i}": {
+            cle: {
                 "pertinent": x["pertinent"], "raison_pertinence": x["raison_pertinence"],
-                "importance": imp[f"l{i}"], "fiabilite": fia[f"l{i}"], "nature": x.get("nature", "innovation"), "verdict": x["verdict"],
+                "importance": imp[cle], "fiabilite": fia[cle], "nature": x.get("nature", "innovation"), "verdict": x["verdict"],
                 "verdict_raison": x["verdict_raison"],
                 "notes_importance": {k: x["importance"][k] for k in POIDS_IMPORTANCE},
                 "raison_importance": x["importance"]["raison"],
                 "notes_fiabilite": {k: x["fiabilite"][k] for k in POIDS_FIABILITE},
                 "raison_fiabilite": x["fiabilite"]["raison"],
-            } for i, x in ((1, l1), (2, l2)) if x
+            } for cle, x in recues.items()
         },
         "nouveaute": round(nouveaute, 1),
-        "nb_lectures": len(lectures_toutes),
+        "nb_lectures": len(recues),
         "divergences": divergences,
         "champ": champs, "champ_principal": champs[0], "domaine": dims("domaine"), "objet": dims("objet"),
         "zone": base["zone"], "pays": base["pays"],
@@ -253,15 +268,22 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
 
 def rattacher_sujets(signaux: list[dict], sujets: dict, aujourd_hui: str) -> None:
     """Rapproche chaque nouveau signal d'un sujet existant (mots communs) ou crée un sujet."""
+    connus: dict[str, set[str]] = {}  # jetons de chaque clé, calculés une seule fois pour tous les signaux
+
+    def jetons_de(cle: str) -> set[str]:
+        if cle not in connus:
+            connus[cle] = jetons(cle)
+        return connus[cle]
+
     for s in signaux:
         if s.get("sujet_id"):
             continue
-        j = jetons(s["sujet_cle"])
+        j = jetons_de(s["sujet_cle"])
         meilleur, proximite = None, 0.0
-        for sid, suj in sujets.items():
+        for sid, suj in (sujets.items() if j else ()):
             for cle in suj["cles"]:
-                jc = jetons(cle)
-                if j and jc:
+                jc = jetons_de(cle)
+                if jc:
                     p = len(j & jc) / len(j | jc)
                     if p > proximite:
                         meilleur, proximite = sid, p
@@ -310,7 +332,7 @@ def archiver(signaux: list[dict]) -> None:
         par_mois.setdefault(s["date_detection"][:7], []).append(s)
     for mois, liste in par_mois.items():
         archive = DONNEES / "archives" / f"{mois}.json"
-        deja = lire_json(archive, {"signaux": []})
+        deja = lire_json(archive, {"signaux": []}, tolerant=False)
         a_jour = {s["id"]: s for s in liste}
         ids = {s["id"] for s in deja["signaux"]}
         deja["signaux"] = [a_jour.get(s["id"], s) for s in deja["signaux"]] + [s for s in liste if s["id"] not in ids]
@@ -324,16 +346,16 @@ def principal() -> int:
     args = ap.parse_args()
     aujourd_hui = args.date
 
-    taxo = lire_json(RACINE / "config" / "taxonomie.json", {})
-    schema_item = lire_json(RACINE / "config" / "schema_lecture.json", {})["properties"]["lectures"]["items"]
+    taxo = lire_json(RACINE / "config" / "taxonomie.json", {}, tolerant=False)
+    schema_item = lire_json(RACINE / "config" / "schema_lecture.json", {}, tolerant=False)["properties"]["lectures"]["items"]
     recolte = lire_json(TRAVAIL / "recolte.json", {"elements": [], "journal": []})
     bruts = {e["id"]: e for e in recolte["elements"]}
     l1, modele1, anomalies1 = valider_lectures(TRAVAIL / "lecture1.json", schema_item, set(bruts), taxo)
     l2, modele2, anomalies2 = valider_lectures(TRAVAIL / "lecture2.json", schema_item, set(bruts), taxo)
 
-    publie = lire_json(DONNEES / "signaux.json", {"signaux": [], "sujets": {}})
-    etat = lire_json(DONNEES / "etat.json", {})
-    vus = lire_json(DONNEES / "vus.json", {"ids": {}})
+    publie = lire_json(DONNEES / "signaux.json", {"signaux": [], "sujets": {}}, tolerant=False)
+    etat = lire_json(DONNEES / "etat.json", {}, tolerant=False)
+    vus = lire_json(DONNEES / "vus.json", {"ids": {}}, tolerant=False)
     premier_jour = etat.get("premier_jour", aujourd_hui)
 
     # Traçabilité : quelle consigne (consigne + schéma) et quels modèles ont produit les lectures du jour.
@@ -354,8 +376,10 @@ def principal() -> int:
             ecartes += 1
 
     limite = (dt.date.fromisoformat(aujourd_hui) - dt.timedelta(days=FENETRE_AFFICHAGE)).isoformat()
-    anciens = [s for s in publie["signaux"] if s["date_detection"] >= limite and s["id"] not in {n["id"] for n in nouveaux}]
-    retires = [s for s in publie["signaux"] if s["date_detection"] < limite and s["id"] not in {n["id"] for n in nouveaux}]
+    ids_nouveaux = {n["id"] for n in nouveaux}
+    gardes = [s for s in publie["signaux"] if s["id"] not in ids_nouveaux]
+    anciens = [s for s in gardes if s["date_detection"] >= limite]
+    retires = [s for s in gardes if s["date_detection"] < limite]
     for s in retires:
         s["historique"].append({"date": aujourd_hui, "evenement": "retrait",
                                 "detail": f"Sorti de l'affichage après {FENETRE_AFFICHAGE} jours ; version finale archivée."})
@@ -365,7 +389,7 @@ def principal() -> int:
     calculer_echo(signaux, sujets, aujourd_hui, premier_jour)
 
     jours = sorted(set(etat.get("jours_recolte", [])) | ({aujourd_hui} if bruts else set()))[-200:]
-    axes = lire_json(DONNEES / "axes.json", {"axes": {}, "revise_le": None})
+    axes = lire_json(DONNEES / "axes.json", {"axes": {}, "revise_le": None}, tolerant=False)
     if args.reviser_axes or dt.date.fromisoformat(aujourd_hui).weekday() == 0 or not axes.get("revise_le"):
         axes = module_axes.reviser(axes, signaux, sujets, aujourd_hui, jours)
     actifs = {a: v for a, v in axes["axes"].items() if v["statut"] in ("emergent", "etabli")}

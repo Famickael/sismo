@@ -67,10 +67,11 @@ def normaliser(valeur: str) -> str:
 
 
 def titre_utile(texte: str, source: dict, site: str = "") -> bool:
-    noms = re.split(r" / |, | \(", source.get("nom", "")) + [site]
-    marques = {normaliser(n) for n in noms} | {normaliser(source.get("nom", ""))}
+    """Vrai si une partie au moins du texte n'est ni un libellé générique (« lire la suite ») ni le nom du site."""
+    nom = source.get("nom", "")
+    sans_interet = LIBELLES_GENERIQUES | {normaliser(n) for n in re.split(r" / |, | \(", nom) + [site, nom]}
     parties = re.split(r"\s*[|•]\s*|\s+[-–—/]\s+", texte)
-    return any(normaliser(partie) not in LIBELLES_GENERIQUES | marques for partie in parties)
+    return any(normaliser(partie) not in sans_interet for partie in parties)
 
 
 def titre_article(article: dict, libelle: str, source: dict) -> str:

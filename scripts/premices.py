@@ -24,6 +24,7 @@ from synthese import propre  # noqa: E402
 
 MAX_SUJETS = 30
 FENETRE = 90
+IMPORTANCE_MIN = 55  # un sujet candidat a au moins un signal innovant ou éclairant de cette importance
 HORIZONS = ("moins de 6 mois", "6 à 18 mois", "plus de 18 mois", "incertain")
 SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["premices"],
@@ -47,14 +48,15 @@ def candidats(signaux: list[dict], sujets: dict, axes: dict, aujourd_hui: dt.dat
             continue
         utiles = [s for s in l if s.get("nature", "innovation") in ("innovation", "connaissance")
                   and s.get("verdict") not in ("effet_annonce", "deja_connu")]
-        if not utiles or max(s["importance"] for s in utiles) < 55:
+        plus_forte = max((s["importance"] for s in utiles), default=0)
+        if plus_forte < IMPORTANCE_MIN:
             continue
-        cle = (max(s["importance"] for s in utiles), len({s["origine"]["domaine_editorial"] for s in l}), len(l))
-        retenus.append((cle, sid, sorted(l, key=lambda s: -s["importance"])))
+        origines = len({s["origine"]["domaine_editorial"] for s in l})
+        retenus.append(((plus_forte, origines, len(l)), sid, sorted(l, key=lambda s: -s["importance"])))
     retenus.sort(reverse=True)
     return {sid: {"libelle": sujets.get(sid, {}).get("libelle") or l[0].get("sujet_libelle", ""), "signaux": l[:4], "n": len(l),
-                  "origines": len({s["origine"]["domaine_editorial"] for s in l}), "statut": axes.get(sid, {}).get("statut", "")}
-            for _, sid, l in retenus[:MAX_SUJETS]}
+                  "origines": cle[1], "statut": axes.get(sid, {}).get("statut", "")}
+            for cle, sid, l in retenus[:MAX_SUJETS]}
 
 
 def valider(reponse: dict, permis: set[str]) -> dict[str, dict]:
