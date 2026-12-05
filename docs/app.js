@@ -14,7 +14,10 @@ function el(tag, attrs = {}, enfants = []) {
   for (const e of [].concat(enfants)) if (e !== null && e !== undefined && e !== false) n.append(e instanceof Node ? e : document.createTextNode(String(e)));
   return n;
 }
-const ajouter = (parent, ...enfants) => parent.append(...enfants.filter((x) => x !== null && x !== undefined && x !== false));
+const presents = (enfants) => enfants.filter((x) => x !== null && x !== undefined && x !== false);
+const ajouter = (parent, ...enfants) => parent.append(...presents(enfants));
+// Comme replaceChildren, sans les éléments absents (replaceChildren écrirait le texte « null » à leur place).
+const remplacer = (parent, ...enfants) => parent.replaceChildren(...presents(enfants));
 const lienSur = (u) => { try { const p = new URL(u); return ['http:', 'https:'].includes(p.protocol) ? p.href : null; } catch { return null; } };
 const dateFr = (d) => d ? new Date(d + (d.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const dateCourte = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
@@ -39,7 +42,7 @@ async function charger() {
     const [s, a, i, t, y, th, pp] = await Promise.all([lire('signaux.json'), lire('axes.json').catch(() => ({ axes: {} })), lire('etat.json').catch(() => ({})), lire('taxonomie.json'), lire('syntheses.json').catch(() => null), lire('thematiques.json').catch(() => ({})), lire('pepites.json').catch(() => ({}))]);
     etat.syntheses = y;
     etat.suivies = await lire('sources.json').catch(() => null);
-    etat.signaux = s.signaux || []; etat.sujets = s.sujets || {}; etat.axes = a.axes || {}; etat.axesInfo = a; etat.info = i; etat.taxo = t;
+    etat.signaux = s.signaux || []; etat.sujets = s.sujets || {}; etat.axes = a.axes || {}; etat.info = i; etat.taxo = t;
     etat.pepites = pp?.pepites || {};
     indexerThemes(th);
     calerSeuils();
@@ -352,7 +355,6 @@ function appliquer() {
 }
 
 /* ---------------- Mosaïque ---------------- */
-const CHAMP_COURT = { formation_adultes: 'Formation', accompagnement: 'Accompagnement', travail_changement: 'Travail', emploi_insertion: 'Emploi' };
 const SVG = 'http://www.w3.org/2000/svg';
 function icone(d, cls) {
   const s = document.createElementNS(SVG, 'svg');
@@ -444,49 +446,6 @@ function caseCarreau(s) {
   const ep = el('button', { type: 'button', class: 'c-ranger', 'aria-pressed': 'false', 'aria-label': `À lire plus tard : ${s.titre_fr}`, title: 'À lire plus tard : ranger dans le dock' }, [icone(PUNAISE, 'i-punaise')]);
   ep.addEventListener('click', (e) => { e.stopPropagation(); rangerPlusTard(s.id, b); });
   return el('div', { class: 'case', 'data-id': s.id }, [b, ep]);
-}
-
-// Mosaïque proportionnelle en bande horizontale : algorithme « squarified » à hauteur fixe.
-function disposer(valeurs, H, Lmax) {
-  if (!valeurs.length) return { cases: [], largeur: 0 };
-  const GAP = innerWidth <= 640 ? 8 : 14;
-  // Aire divisée par deux chaque fois que le potentiel baisse de 5 points : les écarts restent lisibles.
-  // Échelle : les signaux les plus importants (une douzaine sur grand écran) remplissent le premier écran.
-  const max = Math.max(...valeurs);
-  const v = valeurs.map((x) => Math.pow(2, (x - max) / 5)); // aire divisée par deux tous les 5 points de potentiel
-  const parEcran = Math.max(3, Math.min(14, Math.round((H * Lmax) / (190 * 150))));
-  // Même échelle que par importance (les parEcran plus importants rempliraient un écran), quel que soit l'ordre.
-  const tries = [...v].sort((a, b) => b - a);
-  const somme = tries.slice(0, parEcran).reduce((a, b) => a + b, 0);
-  const k = Math.min((H * Lmax * 0.92) / somme, (H * Math.min(H, Lmax * 0.85)) / tries[0]);
-  const minA = Math.min(150 * 112, (H * Lmax) / 4); // assez grand pour rester lisible
-  const MIN_COL = Math.min(170, Lmax / 2);          // pas de colonne trop étroite
-  const aires = v.map((x) => Math.max(x * k, minA));
-  const pire = (col) => {
-    const s = col.reduce((a, b) => a + b, 0), w = s / H;
-    return Math.max(...col.map((a) => { const h = a / w; return Math.max(w / h, h / w); }));
-  };
-  const colonnes = [];
-  let col = [];
-  for (const a of aires) {
-    const largeurCol = col.reduce((x, y) => x + y, 0) / H;
-    if (!col.length || largeurCol < MIN_COL || pire([...col, a]) <= pire(col)) col.push(a);
-    else { colonnes.push(col); col = [a]; }
-  }
-  if (col.length) colonnes.push(col);
-  const cases = [];
-  let x = 0, i = 0;
-  for (const c of colonnes) {
-    const w = c.reduce((a, b) => a + b, 0) / H;
-    let y = 0;
-    for (const a of c) {
-      const h = a / w;
-      cases.push({ i: i++, x, y, w: Math.max(w - GAP, 20), h: Math.max(h - GAP, 20) });
-      y += h;
-    }
-    x += w;
-  }
-  return { cases, largeur: x };
 }
 
 // Grille du glissement dans le temps : trois tailles selon le potentiel (grand 2×2, large 2×1, simple 1×1),
@@ -736,7 +695,7 @@ const basculerTiroir = (id) => (ui.tiroir === id ? fermerTiroir() : ouvrirTiroir
 function majRail() {
   $$('.languettes [data-panneau]').forEach((b) => b.setAttribute('aria-expanded', String(ui.tiroir === b.dataset.panneau)));
 }
-function initTiroir(p, id) {
+function initTiroir(p) {
   if (!p) return;
   p.querySelector('.fermer').addEventListener('click', () => fermerTiroir());
   p.addEventListener('click', (e) => e.stopPropagation());
@@ -1170,8 +1129,6 @@ function remplirDetail(corps, s) {
   corps.append(plus);
 }
 
-const libDecision = (d) => ({ surveille: 'à surveiller', emergent: 'axe émergent', etabli: 'axe établi', archive: 'archivé', reactive: 'réactivé', archivage_suspendu: 'archivage suspendu' }[d] || d);
-
 /* ---------------- Synthèse par thématique ---------------- */
 function construireSynthese() {
   const c = $('#corps-synthese'), y = etat.syntheses;
@@ -1406,7 +1363,6 @@ const isoMoins = (iso, j) => new Date(Date.parse(iso) - j * 864e5).toISOString()
 // Date qui place un signal dans le temps : sa publication si elle est plausible, sinon sa détection.
 const dateDe = (s) => { const p = s.origine?.date_pub || ''; return p.length === 10 && p <= s.date_detection ? p : s.date_detection; };
 const moyenne = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0);
-const POIDS_VERDICT = { rupture: 1, amelioration: 0.7, a_instruire: 0.5, deja_connu: 0.1, effet_annonce: 0 };
 const libTaxo = (dim, v) => { const t = etat.taxo[dim]?.[v]; return typeof t === 'string' ? t : t?.libelle || v; };
 
 // Les filtres de la personne, en clair.
@@ -1448,7 +1404,7 @@ function donneesSismo(base) {
     const origines = new Set(l.map((s) => s.origine.domaine_editorial)).size;
     const notesNouv = l.flatMap((s) => Object.values(s.lectures || {}).map((x) => x?.notes_importance?.nouveaute)).filter((x) => typeof x === 'number');
     const nouv = notesNouv.length ? moyenne(notesNouv) : imp / 20;
-    const qualite = moyenne(l.map((s) => { const n = s.nature || 'innovation'; return n === 'innovation' ? POIDS_VERDICT[s.verdict] ?? 0.3 : n === 'connaissance' ? 0.5 : 0.2; }));
+    const qualite = moyenne(l.map((s) => { const n = s.nature || 'innovation'; return n === 'innovation' ? INTENSITE[s.verdict] ?? 0.3 : n === 'connaissance' ? 0.5 : 0.2; }));
     const dates = l.map(dateDe);
     const r14 = dates.filter((d) => d >= l14).length, dansFenetre = dates.filter((d) => d >= debut).length;
     const s30 = l.filter((s) => dateDe(s) >= l30), o30 = new Set(s30.map((s) => s.origine.domaine_editorial)).size;
@@ -2003,7 +1959,7 @@ function init() {
   initOnglets();
   initOngletsVeille();
   initVisite();
-  for (const id of ['filtres', 'synthese', 'methode', 'accessibilite', 'ameliorer']) initTiroir(elPanneau(id), id);
+  for (const id of ['filtres', 'synthese', 'methode', 'accessibilite', 'ameliorer']) initTiroir(elPanneau(id));
   $$('.languettes [data-panneau]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); basculerTiroir(b.dataset.panneau); }));
   $('#lancer-sismographe').addEventListener('click', (e) => { e.stopPropagation(); if (sismoOuvert()) fermerSismographe(); else lancerSismographe(); });
   initSismographe();
