@@ -103,9 +103,12 @@ def valider_lectures(fichier: Path, schema_item: dict, ids_recolte: set[str], ta
     return valides, propre(brut.get("modele", ""), 80), anomalies + [{"anomalie": e.get("erreur", "")[:200]} for e in brut.get("erreurs", [])]
 
 
+TEXTES_INNOVATION = ("nouveaute", "valeur", "mise_en_oeuvre", "chez_nous", "question")
+
+
 def nettoyer_innovation(bloc: dict) -> dict:
     bloc = {"chez_nous": "", "question": ""} | bloc
-    return bloc | {k: propre(bloc[k], 200) for k in ("nouveaute", "valeur", "mise_en_oeuvre", "chez_nous", "question")}
+    return bloc | {k: propre(bloc[k], 200) for k in TEXTES_INNOVATION}
 
 
 def ecart_innovation(nouveaute: float, verdict: str) -> tuple[str, str] | None:
@@ -174,15 +177,13 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
     blocs = [x["innovation"] for x in lectures if x.get("innovation")]
     if nature == "innovation" and blocs:
         innovation = nettoyer_innovation(blocs[0])
-        if len(blocs) == 2:
+        if len(blocs) == 2:  # un texte vide dans la première lecture est repris de la seconde
             secours = nettoyer_innovation(blocs[1])
-            for champ in ("nouveaute", "valeur", "mise_en_oeuvre"):
+            for champ in TEXTES_INNOVATION:
                 innovation[champ] = innovation[champ] or secours[champ]
         for champ in ("maturite", "degre"):
             if len({b[champ] for b in blocs}) > 1:
                 divergences.append(champ)
-            for champ in ("chez_nous", "question"):
-                innovation[champ] = innovation[champ] or secours[champ]
         prudence = ("idee", "experimentation", "deploye")
         innovation["maturite"] = min((b["maturite"] for b in blocs), key=prudence.index)
         degres = [b["degre"] for b in blocs] + (["incremental"] if len(blocs) != len(lectures) else [])

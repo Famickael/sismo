@@ -138,6 +138,24 @@ def test_idee_d_application_reste_une_innovation_et_essaimage_prudent():
     assert s["innovation"]["degre"] == "essaimage" and consolider.verifier_coherence(s) == []
 
 
+@pytest.mark.parametrize("vides", [("chez_nous",), ("question",), ("chez_nous", "question")])
+def test_bloc_unique_aux_textes_vides_ne_bloque_pas_la_fusion(vides):
+    # Une seule lecture porte le bloc et laisse « Et chez nous ? » vide : pas de seconde lecture où le reprendre.
+    seul = BLOC | {k: "" for k in vides}
+    for l1, l2 in [(lecture() | {"innovation": seul}, None), (lecture() | {"innovation": seul}, lecture())]:
+        s = consolider.fusionner(brut(), l1, l2, "2026-12-03")
+        assert s["innovation"] == seul | ({"degre": "incremental"} if l2 else {})
+    ancien = {k: v for k, v in BLOC.items() if k not in ("chez_nous", "question")}  # lecture d'avant la v19
+    s = consolider.fusionner(brut(), lecture() | {"innovation": ancien}, None, "2026-12-03")
+    assert (s["innovation"]["chez_nous"], s["innovation"]["question"]) == ("", "")
+
+
+def test_textes_vides_repris_de_la_seconde_lecture():
+    premier = BLOC | {"chez_nous": "", "question": "", "valeur": ""}
+    s = consolider.fusionner(brut(), lecture() | {"innovation": premier}, lecture() | {"innovation": BLOC}, "2026-12-03")
+    assert s["innovation"] == BLOC and s["divergences"] == []
+
+
 def test_verifier_coherence_repere_les_incoherences():
     assert consolider.verifier_coherence({"nature": "innovation", "innovation": BLOC, "verdict": "sans_objet"}) == ["innovation avec verdict sans objet"]
     assert consolider.verifier_coherence({"nature": "contexte", "innovation": None, "verdict": "amelioration"}) == ["verdict tranché hors innovation"]
