@@ -69,8 +69,9 @@ jobs:
   alerte:
     needs: recolte
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
-      issues: write
+      issues: write           # seul droit de cette tâche ; elle ne lit de l'artefact que des identifiants et des nombres
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -80,10 +81,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -r '.date as $jour | .journal | unique_by(.source)[] |
-            select(.date_controle == $jour and .jours_vides >= 2) |
-            select(.source | test("^[a-z0-9-]+$")) |
-            "- \(.source) — \(.jours_vides) jours consécutifs"' recolte.json > sources.txt
+          # L'artefact vient de la tâche qui lit le web : rien n'en est recopié sans contrôle de type et de forme
+          # (un « jours_vides » en texte libre aurait été écrit tel quel dans le ticket).
+          jq -r '(.date | strings) as $jour |
+            [.journal[]? | objects |
+             select((.source | type) == "string" and (.source | test("^[a-z0-9-]{1,60}\\z"))) |
+             select((.jours_vides | type) == "number" and .jours_vides >= 2 and .jours_vides <= 9999 and .date_controle == $jour)] |
+            unique_by(.source) | .[:150][] |
+            "- \(.source) — \(.jours_vides | floor) jours consécutifs"' recolte.json > sources.txt
           ticket=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" \
             --jq '.[] | select(.title == "Sources muettes" and (.pull_request | not)) | [.number, .state] | @tsv')
           read -r numero statut <<< "$(head -n 1 <<< "$ticket")"
