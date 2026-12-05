@@ -352,3 +352,48 @@ def test_proposition_traitement_face_a_un_artefact_et_une_reponse_hostiles(tmp_p
     (tmp_path / "config" / "sources.json").write_text(json.dumps({"sources": sources}))
     assert pr.traiter() == 0
     assert json.loads((tmp_path / "config" / "sources.json").read_text())["sources"] == sources
+
+
+# ---------------- Consolidation : l'artefact de récolte n'est jamais cru sur parole ----------------
+def test_recolte_revalidee_avant_publication():
+    import consolider as c
+    sources = {"cereq": {"id": "cereq", "nom": "Céreq", "type": "recherche", "langue": "fr"}}
+    bon = {"id": "0123456789abcdef", "source_id": "cereq", "source_nom": "Céreq", "type_source": "recherche", "langue": "en",
+           "titre": "Titre", "url": "https://www.cereq.fr/a?b=1", "date_pub": "2026-12-01", "auteurs": "A. B.", "texte": "T", "mode": "rss"}
+    recolte = {"navigateur": "oui", "elements": [
+        bon,
+        bon | {"id": "0000000000000001", "source_nom": "<b>Ministère officiel</b>", "type_source": "x" * 500, "langue": "<script>", "date_pub": "2026-13-45", "auteurs": 7},
+        bon | {"id": "../../etc/passwd"}, bon | {"id": 12}, bon | {"id": "0123456789abcdef"},                 # identifiant
+        bon | {"id": "0000000000000002", "url": "javascript:alert(1)"}, bon | {"id": "0000000000000003", "url": "https://x.fr/a b"},
+        bon | {"id": "0000000000000004", "url": "https://x.fr/" + "a" * 2000}, bon | {"id": "0000000000000005", "url": None},
+        bon | {"id": "0000000000000006", "source_id": "inconnue"}, bon | {"id": "0000000000000007", "source_id": ["cereq"]},
+        bon | {"id": "0000000000000008", "titre": "   "}, "texte", None,
+    ], "journal": [
+        {"source": "cereq", "statut": "ok", "n": 3, "lus": 5, "jours_vides": 0, "date_controle": "2026-12-05", "champ_libre": "<img>"},
+        {"source": "cereq", "statut": "echec", "erreur": "x" * 900 + "<script>", "via": "navigateur", "n": "beaucoup", "jours_vides": -1, "date_controle": "hier"},
+        {"source": "inconnue", "statut": "ok"}, {"source": "cereq", "statut": "piraté"}, {"source": ["cereq"], "statut": "ok"}, "texte",
+    ]}
+    bruts, journal, navigateur, rejetes = c.valider_recolte(recolte, sources)
+    assert list(bruts) == ["0123456789abcdef", "0000000000000001"] and rejetes == 12 and navigateur is False
+    assert bruts["0123456789abcdef"] == {k: bon[k] for k in ("id", "titre", "url", "source_id", "source_nom", "type_source", "langue", "date_pub", "auteurs")}
+    # Nom et type de la source : ceux de la configuration, pas ceux de l'artefact ; langue et date invalides écartées.
+    assert bruts["0000000000000001"] | {"id": "", "titre": "", "url": ""} == {
+        "id": "", "titre": "", "url": "", "source_id": "cereq", "source_nom": "Céreq", "type_source": "recherche",
+        "langue": "fr", "date_pub": "", "auteurs": ""}
+    assert journal == [
+        {"source": "cereq", "statut": "ok", "n": 3, "lus": 5, "jours_vides": 0, "date_controle": "2026-12-05"},
+        {"source": "cereq", "statut": "echec", "erreur": "x" * 200, "via": "navigateur", "date_controle": None}]
+    for illisible in (None, [], "texte", {"elements": "tous", "journal": {"a": 1}}):
+        assert c.valider_recolte(illisible, sources) == ({}, [], False, 0)
+    assert c.valider_recolte({"navigateur": True}, sources)[2] is True
+
+
+def test_option_date_de_la_consolidation(monkeypatch):
+    import consolider as c
+    assert c.jour_valide("2026-12-05") == "2026-12-05"
+    for mauvaise in ("../../x", "2026-13-01", "2026-12-5", "aujourd'hui", ""):
+        with pytest.raises(Exception, match="AAAA-MM-JJ"):
+            c.jour_valide(mauvaise)
+    monkeypatch.setattr(c.sys, "argv", ["consolider", "--date", "../../../tmp/x"])
+    with pytest.raises(SystemExit):
+        c.principal()
