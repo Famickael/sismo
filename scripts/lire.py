@@ -3,9 +3,11 @@
 Les deux lecteurs reçoivent la même consigne (prompts/lecture.md) et les mêmes données, sans voir
 l'autre lecture. Aucun outil, aucun accès au web, aucun accès au dépôt :
   - Claude : `claude -p --tools ""`, environnement vidé, dossier personnel dédié, aucun réglage
-    ni serveur MCP, sortie au format imposé (--json-schema) ;
+    ni serveur MCP, sortie au format imposé (--json-schema) ; sans jeton dédié la lecture est refusée,
+    la session de l'utilisateur n'est jamais utilisée ;
   - Codex : `codex exec` en bac à sable lecture seule, sans réseau, sans configuration utilisateur
-    (donc sans serveur MCP), dans un dossier vide, sortie au format imposé (--output-schema).
+    (donc sans serveur MCP), shell et autres outils coupés, dans un dossier vide, sortie au format
+    imposé (--output-schema).
 
 Écrit travail/lecture1.json ou travail/lecture2.json :
   {"lecteur", "modele", "date", "lectures": [...], "erreurs": [...]}
@@ -63,11 +65,13 @@ def schema_pour_lecteur(schema: dict) -> str:
 
 def lire_claude(texte: str, schema: str, dossier: Path) -> tuple[dict, str]:
     jeton = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "")
-    env = {"HOME": str(dossier / "home"), "PATH": os.environ["PATH"], "LANG": "fr_FR.UTF-8", "TZ": "Europe/Paris"}
-    if jeton:
-        env["CLAUDE_CODE_OAUTH_TOKEN"] = jeton
-    else:  # lancement manuel, hors launchd : on garde la session de l'utilisateur (moins cloisonné)
-        env = dict(os.environ)
+    if not jeton:
+        # Jamais de repli sur la session et l'environnement de l'utilisateur : ils donneraient au lecteur ses
+        # réglages, ses serveurs MCP et tous les secrets du poste. Lancement manuel : fournir le jeton du trousseau.
+        raise RuntimeError("Claude : jeton CLAUDE_CODE_OAUTH_TOKEN absent, lecture refusée (cloisonnement). "
+                           "À la main : le lire dans le trousseau (service « sismo ») et le passer dans cette variable.")
+    env = {"HOME": str(dossier / "home"), "PATH": os.environ["PATH"], "LANG": "fr_FR.UTF-8", "TZ": "Europe/Paris",
+           "CLAUDE_CODE_OAUTH_TOKEN": jeton}
     (dossier / "home").mkdir(exist_ok=True)
     r = subprocess.run(
         ["claude", "-p", "--model", os.environ.get("SISMO_MODELE_CLAUDE", "sonnet"), "--tools", "",
@@ -97,6 +101,17 @@ def modele_codex() -> str:
     return tomllib.loads(conf.read_text()).get("model", "") if conf.exists() else ""
 
 
+# Codex : tout ce qui donnerait au lecteur un moyen d'agir est coupé. Le bac à sable « lecture seule » laisse sinon
+# un shell qui lit tout le disque du poste (clés, jetons) : un texte hostile pourrait en faire recopier un extrait
+# dans un résumé publié. « code_mode_host » porte l'exécution des outils dans les versions récentes ; un nom inconnu
+# d'une version est ignoré par `-c` (alors que `--disable` s'arrête sur une erreur).
+CODEX_FONCTIONS_COUPEES = (
+    "shell_tool", "unified_exec", "code_mode_host", "apps", "plugins", "remote_plugin", "multi_agent", "hooks",
+    "browser_use", "browser_use_external", "in_app_browser", "computer_use", "image_generation", "view_image",
+    "memories", "skill_search", "tool_suggest",
+)
+
+
 def lire_codex(texte: str, schema: str, dossier: Path) -> tuple[dict, str]:
     fichier_schema, fichier_sortie = dossier / "schema.json", dossier / "sortie.json"
     fichier_schema.write_text(schema)
@@ -106,6 +121,8 @@ def lire_codex(texte: str, schema: str, dossier: Path) -> tuple[dict, str]:
     commande = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
                 "-s", "read-only", "-C", str(vide), "-c", 'web_search="disabled"',
                 "--output-schema", str(fichier_schema), "-o", str(fichier_sortie), "-"]
+    for fonction in CODEX_FONCTIONS_COUPEES:
+        commande[2:2] = ["-c", f"features.{fonction}=false"]
     if modele:
         commande[2:2] = ["-m", modele]
     env = {"HOME": os.environ["HOME"], "PATH": os.environ["PATH"], "LANG": "fr_FR.UTF-8", "TZ": "Europe/Paris"}
