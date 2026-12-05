@@ -1142,7 +1142,7 @@ function construireSynthese() {
   const montrer = (k) => {
     $$('button', puces).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === k)));
     const x = y.syntheses[k], parId = new Map(etat.signaux.map((s) => [s.id, s]));
-    zone.replaceChildren(
+    remplacer(zone,
       el('h3', { text: x.titre }),
       el('p', { class: 'synthese-resume', text: x.resume }),
       el('ol', { class: 'synthese-points' }, x.points.map((pt) => el('li', {}, [
@@ -1702,7 +1702,7 @@ function bulleActu(s, g) {
 function detailActu(s) {
   const a = $('#sismo-detail'), p = potentielDe(s), L1 = s.lectures?.l1 || s.lectures?.l2 || {};
   const parts = [`importance ${s.importance}/100`, `nouveauté ${p.nouv.toFixed(1)}/5`, libelleDe(s), `transférabilité ${p.transf.toFixed(1)}/5`, `fiabilité ${s.fiabilite}/100`, `${s.echo || 1} source${(s.echo || 1) > 1 ? 's' : ''} sur ce sujet`];
-  a.replaceChildren(
+  remplacer(a,
     el('button', { type: 'button', class: 'bouton-icone sismo-detail-fermer', title: 'Fermer', onclick: (e) => { e.stopPropagation(); a.hidden = true; } }, [icone('M6 6l12 12M18 6L6 18', 'i-croix'), el('span', { class: 'lecteur', text: 'Fermer' })]),
     el('p', { class: 'sismo-detail-champ', text: [infoTheme(themeDe(s)).libelle, libNature(natureInnovDe(s)), dateFr(dateDe(s))].filter(Boolean).join(' · ') }),
     el('h3', { text: s.titre_fr }),
@@ -1763,7 +1763,7 @@ function bulleSismo(x, g) {
 }
 function detailSismo(x) {
   const a = $('#sismo-detail'), p = SISMO.premices?.sujets?.[x.cle];
-  a.replaceChildren(
+  remplacer(a,
     el('button', { type: 'button', class: 'bouton-icone sismo-detail-fermer', title: 'Fermer', onclick: (e) => { e.stopPropagation(); a.hidden = true; } }, [icone('M6 6l12 12M18 6L6 18', 'i-croix'), el('span', { class: 'lecteur', text: 'Fermer' })]),
     el('p', { class: 'sismo-detail-champ', text: [infoTheme(x.champ).libelle, libStatut(x.statut), x.rangPremice ? `prémice n° ${x.rangPremice}` : ''].filter(Boolean).join(' · ') }),
     el('h3', { text: x.libelle }),
