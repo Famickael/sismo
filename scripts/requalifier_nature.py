@@ -57,7 +57,7 @@ def appliquer(signaux: list[dict], reponse: dict, aujourd_hui: str) -> int:
 
 
 def principal() -> int:
-    from lire import lire_claude
+    from lire import encadrer, lire_claude
     chemin = RACINE / "docs" / "data" / "signaux.json"
     donnees = json.loads(chemin.read_text())
     a_faire = [s for s in donnees["signaux"] if "nature" not in s]
@@ -65,7 +65,7 @@ def principal() -> int:
         print("Rien à requalifier.")
         return 0
     lot = [{k: s.get(k) for k in ("id", "titre_fr", "affirmation", "resume_fr", "verdict", "verdict_raison")} for s in a_faire]
-    texte = CONSIGNE + "\n<donnees>\n" + json.dumps(lot, ensure_ascii=False, indent=1) + "\n</donnees>\n"
+    texte = CONSIGNE + "\n" + encadrer(lot) + "\n"
     with tempfile.TemporaryDirectory(prefix="sismo-nature-") as d:
         reponse, modele = lire_claude(texte, json.dumps(SCHEMA), Path(d))
     n = appliquer(donnees["signaux"], reponse, dt.date.today().isoformat())

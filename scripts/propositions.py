@@ -214,10 +214,10 @@ def traiter() -> int:
     a_juger = [p for p in props if not p.get("deja_suivi") and not p.get("erreur")]
     avis = {}
     if a_juger:
-        from lire import lire_claude
+        from lire import encadrer, lire_claude
         donnees = [{k: p.get(k) for k in ("issue", "domaine", "titre", "description", "extraits")} | {"flux": bool(p.get("flux"))} for p in a_juger]
         texte = ((RACINE / "prompts" / "proposition.md").read_text()
-                 + "\n<donnees>\n" + json.dumps(donnees, ensure_ascii=False, indent=1) + "\n</donnees>\n")
+                 + "\n" + encadrer(donnees) + "\n")
         try:
             with tempfile.TemporaryDirectory(prefix="sismo-proposition-") as d:
                 reponse, _ = lire_claude(texte, json.dumps(SCHEMA), Path(d))
