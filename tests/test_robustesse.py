@@ -1,5 +1,6 @@
 """Robustesse : fichiers illisibles, écritures interrompues, passe complète de la consolidation dans un dossier d'essai."""
 import json
+import re
 import shutil
 import sys
 
@@ -55,6 +56,68 @@ def test_rattachement_cle_sans_mot_utile_et_cles_repetees():
     c.rattacher_sujets(signaux, sujets, "2026-12-03")
     assert [s["sujet_id"] for s in signaux] == ["s1", "afest-tpe", "afest-tpe", "afest-tpe"]
     assert sujets["afest-tpe"]["cles"] == ["AFEST en TPE", "afest tpe"] and sujets["s1"]["cles"] == ["de la"]
+
+
+def test_recolte_des_sources_journal_et_repli_navigateur(monkeypatch):
+    import recolte as r
+
+    def source(i, mode="rss", **plus):
+        return {"id": i, "nom": i, "zone": "france", "type": "institution", "mode": mode, "url": f"https://{i}.fr/flux"} | plus
+
+    def element(s, titre):
+        return r.element(s, titre, f"https://{s['id']}.fr/{titre}", "texte", "2026-12-01")
+
+    def faux_rss(s):
+        if s["id"].startswith("panne"):
+            raise OSError("x" * 500)
+        return [] if s["id"] == "muette" else [element(s, "AFEST en TPE"), element(s, "Recette de cuisine")]
+
+    monkeypatch.setattr(r, "lire_rss", faux_rss)
+    monkeypatch.setattr(r, "lire_hal", lambda s: [element(s, "Thèse")])
+    monkeypatch.setattr(r, "lire_openalex", lambda s, depuis: [element(s, depuis)])
+    sources = [source("ok"), source("presse", type="presse"), source("libre", type="presse", sans_filtre=True), source("muette"),
+               source("panne"), source("panne-repli", page="https://panne-repli.fr/actualites"), source("nav", mode="navigateur"),
+               source("hal", mode="hal"), source("alex", mode="openalex"), source("inconnu", mode="gopher"),
+               source("eteinte", actif=False, raison="vérification anti-robot"), source("eteinte-sans-motif", actif=False)]
+    elements, journal, navigateur = r.recolter_sources(sources, "2026-11-25", {k: re.compile(v) for k, v in
+                                                       {"inclure": "AFEST", "exclure_seul": "^$", "inclure_fort": "^$"}.items()})
+    par_source = {j["source"]: j for j in journal}
+    assert [e["source_id"] for e in elements] == ["ok", "ok", "presse", "libre", "libre", "hal", "alex"]
+    assert elements[-1]["titre"] == "2026-11-25"  # OpenAlex reçoit bien la date de début
+    assert par_source["presse"] == {"source": "presse", "statut": "ok", "n": 1, "lus": 2}  # pré-filtre des flux généralistes
+    assert par_source["muette"]["statut"] == "vide" and "exploitable" in par_source["muette"]["erreur"]
+    assert par_source["panne"] == {"source": "panne", "statut": "echec", "erreur": "x" * 200}
+    assert par_source["inconnu"]["erreur"] == "mode inconnu : gopher"
+    assert par_source["eteinte"] == {"source": "eteinte", "statut": "desactive", "erreur": "vérification anti-robot"}
+    assert par_source["eteinte-sans-motif"]["erreur"] == ""  # un motif oublié n'arrête plus la récolte
+    assert "nav" not in par_source  # lue plus tard, par le navigateur cloisonné
+    assert [(s["id"], s["mode"], s["url"]) for s in navigateur] == [
+        ("panne-repli", "navigateur", "https://panne-repli.fr/actualites"), ("nav", "navigateur", "https://nav.fr/flux")]
+
+
+def test_recolte_etat_precedent_absent_ou_illisible(tmp_path, monkeypatch):
+    import recolte as r
+    monkeypatch.setattr(r, "RACINE", tmp_path)
+    assert r.charger_etat() == {}
+    (tmp_path / "docs" / "data").mkdir(parents=True)
+    for contenu in ("{tronqué", "[1]"):
+        (tmp_path / "docs" / "data" / "etat.json").write_text(contenu)
+        assert r.charger_etat() == {}
+    (tmp_path / "docs" / "data" / "etat.json").write_text('{"date": "2026-12-04"}')
+    assert r.charger_etat() == {"date": "2026-12-04"}
+
+
+def test_premices_seuil_d_importance_et_decompte_des_origines():
+    import datetime as dt
+    import premices as pm
+    def s(i, imp, domaine, nature="innovation", verdict="amelioration"):
+        return {"id": i, "sujet_id": "sujet", "importance": imp, "nature": nature, "verdict": verdict, "date_detection": "2026-12-01",
+                "origine": {"domaine_editorial": domaine, "date_pub": ""}}
+    jour = dt.date(2026, 12, 5)
+    assert pm.candidats([s("a", 54, "a.fr"), s("b", 90, "b.fr", verdict="deja_connu"), s("c", 90, "c.fr", nature="contexte")], {}, {}, jour) == {}
+    c1 = pm.candidats([s("a", 55, "a.fr"), s("b", 90, "a.fr", verdict="deja_connu"), s("c", 20, "c.fr", nature="contexte")], {}, {}, jour)
+    assert (c1["sujet"]["n"], c1["sujet"]["origines"], [x["id"] for x in c1["sujet"]["signaux"]]) == (3, 2, ["b", "a", "c"])
+    assert pm.candidats([s("a", 55, "a.fr")], {}, {"sujet": {"statut": "etabli"}}, jour) == {}
 
 
 def test_lecture_claude_sortie_hors_format_et_cloisonnement(tmp_path, monkeypatch):

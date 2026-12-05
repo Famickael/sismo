@@ -90,7 +90,7 @@ def publier() -> None:
     sources = json.loads((RACINE / "config" / "sources.json").read_text())["sources"]
     suivis = domaines_suivis(sources)
     (RACINE / "docs" / "data" / "sources.json").write_text(json.dumps({
-        "sources": sorted({nom for nom in [s["nom"] for s in sources]}),
+        "sources": sorted({s["nom"] for s in sources}),
         "domaines": suivis,
     }, ensure_ascii=False, indent=1))
 

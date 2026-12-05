@@ -261,6 +261,50 @@ def compter_jours_vides(journal: list[dict], etat: dict, jour: dt.date) -> None:
             ligne.update(jours_vides=n, date_controle=date)
 
 
+def charger_etat() -> dict:
+    """État de la passe précédente (compteur de jours vides). Absent ou illisible : la récolte continue sans lui."""
+    try:
+        etat = json.loads((RACINE / "docs" / "data" / "etat.json").read_text())
+    except (FileNotFoundError, ValueError):
+        return {}
+    return etat if isinstance(etat, dict) else {}
+
+
+LECTEURS = {"rss": lambda s, depuis: lire_rss(s), "openalex": lambda s, depuis: lire_openalex(s, depuis),
+            "hal": lambda s, depuis: lire_hal(s), "arxiv": lambda s, depuis: lire_arxiv(s)}
+TYPES_PREFILTRES = ("recherche", "presse_specialisee", "presse")  # flux généralistes : pré-filtre par mots-clés
+
+
+def recolter_sources(sources: list[dict], depuis: str, filtre: dict) -> tuple[list[dict], list[dict], list[dict]]:
+    """Lit les flux et les API. Rend (éléments, journal, sources à lire au navigateur : celles de ce mode
+    et les flux en échec qui ont une page de repli). Une source en échec ne bloque jamais la récolte."""
+    elements, journal, a_lire_navigateur = [], [], []
+    for s in sources:
+        if not s.get("actif", True):
+            journal.append({"source": s["id"], "statut": "desactive", "erreur": s.get("raison", "")})
+            continue
+        if s["mode"] == "navigateur":
+            a_lire_navigateur.append(s)
+            continue
+        try:
+            if s["mode"] not in LECTEURS:
+                raise ValueError(f"mode inconnu : {s['mode']}")
+            lus = LECTEURS[s["mode"]](s, depuis)
+            n_lus = len(lus)
+            if s["mode"] == "rss" and s["type"] in TYPES_PREFILTRES and not s.get("sans_filtre"):
+                lus = [it for it in lus if pertinent(it, filtre)]
+            elements += lus
+            entree = {"source": s["id"], "statut": "ok" if lus else "vide", "n": len(lus), "lus": n_lus}
+            if not lus:
+                entree["erreur"] = "aucun élément après pré-filtre" if n_lus else "aucun élément exploitable dans la réponse"
+            journal.append(entree)
+        except Exception as exc:  # noqa: BLE001
+            journal.append({"source": s["id"], "statut": "echec", "erreur": str(exc)[:200]})
+            if s["mode"] == "rss" and s.get("page"):
+                a_lire_navigateur.append({**s, "url": s["page"], "mode": "navigateur"})
+    return elements, journal, a_lire_navigateur
+
+
 def principal() -> int:
     global FENETRE_JOURS, PAR_SOURCE_MAX, TOTAL_MAX, PAR_REQUETE
     ap = argparse.ArgumentParser()
@@ -278,57 +322,24 @@ def principal() -> int:
     aujourd_hui = dt.date.today()
     depuis = (aujourd_hui - dt.timedelta(days=FENETRE_JOURS)).isoformat()
     sources = json.loads((RACINE / "config" / "sources.json").read_text())["sources"]
-    elements, journal = [], []
-    a_lire_navigateur = []
-    filtre = charger_filtre()
-
-    for s in sources:
-        if not s.get("actif", True):
-            journal.append({"source": s["id"], "statut": "desactive", "erreur": s["raison"]})
-            continue
-        try:
-            if s["mode"] == "rss":
-                lus = lire_rss(s)
-            elif s["mode"] == "openalex":
-                lus = lire_openalex(s, depuis)
-            elif s["mode"] == "hal":
-                lus = lire_hal(s)
-            elif s["mode"] == "arxiv":
-                lus = lire_arxiv(s)
-            elif s["mode"] == "navigateur":
-                a_lire_navigateur.append(s)
-                continue
-            else:
-                raise ValueError(f"mode inconnu : {s['mode']}")
-            n_lus = len(lus)
-            if s["mode"] == "rss" and s["type"] in ("recherche", "presse_specialisee", "presse") and not s.get("sans_filtre"):
-                lus = [it for it in lus if pertinent(it, filtre)]
-            elements += lus
-            entree = {"source": s["id"], "statut": "ok" if lus else "vide", "n": len(lus), "lus": n_lus}
-            if not lus:
-                entree["erreur"] = "aucun élément après pré-filtre" if n_lus else "aucun élément exploitable dans la réponse"
-            journal.append(entree)
-        except Exception as exc:  # une source en échec ne bloque jamais la récolte
-            journal.append({"source": s["id"], "statut": "echec", "erreur": str(exc)[:200]})
-            if s["mode"] == "rss" and s.get("page"):
-                a_lire_navigateur.append({**s, "url": s["page"], "mode": "navigateur"})
+    elements, journal, a_lire_navigateur = recolter_sources(sources, depuis, charger_filtre())
+    vus = charger_vus()
 
     if args.navigateur and a_lire_navigateur:
         sys.path.insert(0, str(Path(__file__).parent))
         from navigateur import lire_sources  # import tardif : Playwright n'est requis que dans GitHub Actions
-        lus, j = lire_sources(a_lire_navigateur, charger_vus())
+        lus, j = lire_sources(a_lire_navigateur, vus)
+        par_id = {s["id"]: s for s in reversed(a_lire_navigateur)}  # la première source d'un identifiant l'emporte
         for brut in lus:
-            src = next(x for x in a_lire_navigateur if x["id"] == brut["source_id"])
-            it = element(src, brut["titre"], brut["url"], brut["texte"], brut["date_pub"])
+            it = element(par_id[brut["source_id"]], brut["titre"], brut["url"], brut["texte"], brut["date_pub"])
             if it:
                 elements.append(it)
         journal += j
     else:
         journal += [{"source": s["id"], "statut": "non_lu", "erreur": "navigateur non demandé"} for s in a_lire_navigateur]
 
-    precedent = RACINE / "docs" / "data" / "etat.json"
-    compter_jours_vides(journal, json.loads(precedent.read_text()) if precedent.exists() else {}, aujourd_hui)
-    retenus = selectionner(elements, charger_vus(), aujourd_hui)
+    compter_jours_vides(journal, charger_etat(), aujourd_hui)
+    retenus = selectionner(elements, vus, aujourd_hui)
     sortie = Path(args.sortie)
     sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(json.dumps({
