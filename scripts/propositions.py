@@ -192,8 +192,74 @@ def recolter() -> int:
 
 # ---------------- Traitement (Mac mini) ----------------
 def propre(t: str, n: int) -> str:
-    t = re.sub(r"https?://\S+|[<>@`\x00-\x1f]", "", str(t or "")).strip()
-    return t[:n]
+    """Texte sûr pour un commentaire GitHub publié sous le compte du propriétaire : ni lien (GitHub rend aussi
+    cliquable un « www.… »), ni mention, ni référence à un ticket, ni balise ou mise en forme active."""
+    t = re.sub(r"(?:https?://|www\.)\S+|[<>@`#\[\]|\x00-\x1f\x7f]|!\(", "", str(t or ""))
+    return re.sub(r"\s+", " ", t).strip()[:n]
+
+
+def valider_propositions(brutes, suivis: dict[str, str]) -> list[dict]:
+    """Relit travail/propositions.json, écrit par la machine qui lit le web : rien n'y est cru sur parole.
+    Numéro de ticket entier (jamais une adresse, que `gh` suivrait vers un autre dépôt), adresses admises et
+    cohérentes entre elles, site déjà suivi recalculé ici, textes nettoyés et plafonnés."""
+    sortie, numeros = [], set()
+    for p in brutes if isinstance(brutes, list) else []:
+        if not isinstance(p, dict):
+            continue
+        n = p.get("issue")
+        if isinstance(n, bool) or not isinstance(n, int) or not 0 < n < 10**9 or n in numeros:
+            continue
+        numeros.add(n)
+        url = p.get("url")
+        if url and not (adresse_admise(url) and adresse_proposee(url) == url):
+            continue  # adresse que la récolte n'aurait pas pu produire : artefact altéré, on n'y touche pas
+        v = {"issue": n, "url": url or "", "domaine": domaine(url) if url else "", "deja_suivi": "",
+             "erreur": propre(p.get("erreur"), 80), "titre": "", "description": "", "flux": "", "extraits": []}
+        if not url:
+            v["erreur"] = v["erreur"] or "aucune adresse web lisible"
+        elif (nom := deja_suivi(v["domaine"], suivis)):
+            v["deja_suivi"], v["erreur"] = nom, ""
+        elif not v["erreur"]:
+            flux = p.get("flux")
+            if flux and adresse_admise(flux) and meme_site(domaine(flux), v["domaine"]):
+                v["flux"] = flux
+            v["titre"], v["description"] = texte_site(p.get("titre"), 200), texte_site(p.get("description"), 400)
+            extraits = p.get("extraits")
+            v["extraits"] = [{"titre": texte_site(e.get("titre"), 200), "resume": texte_site(e.get("resume"), 300)}
+                             for e in (extraits if isinstance(extraits, list) else [])[:8] if isinstance(e, dict)]
+        sortie.append(v)
+        if len(sortie) >= PAR_PASSE:
+            break
+    return sortie
+
+
+def texte_site(t, n: int) -> str:
+    """Texte d'un site proposé, tel qu'il sera montré à Claude : sans caractères de contrôle ni chevrons."""
+    return re.sub(r"\s+", " ", re.sub(r"[<>\x00-\x1f\x7f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]", " ", str(t or ""))).strip()[:n]
+
+
+def valider_avis(reponse, permis: set[int]) -> dict[int, dict]:
+    """Avis de Claude revalidés un par un contre le schéma (types, listes fermées, aucun champ en plus) :
+    une réponse hors format ne peut ni faire planter la passe ni écrire une valeur libre dans config/sources.json."""
+    import jsonschema
+    schema_avis = SCHEMA["properties"]["avis"]["items"]
+    liste = reponse.get("avis") if isinstance(reponse, dict) else None
+    avis = {}
+    for a in liste if isinstance(liste, list) else []:
+        try:
+            jsonschema.validate(a, schema_avis)
+        except jsonschema.ValidationError:
+            continue
+        if isinstance(a["issue"], bool) or a["issue"] not in permis or a["issue"] in avis:
+            continue
+        avis[a["issue"]] = a
+    return avis
+
+
+def code_langue(valeur) -> str:
+    """Code de langue à deux ou trois lettres ; toute autre réponse devient « fr », comme une réponse vide."""
+    code = str(valeur or "").strip().lower()
+    return code if re.fullmatch(r"[a-z]{2,3}", code) else "fr"
 
 
 def identifiant_libre(dom: str, sources: list[dict]) -> str:
@@ -226,7 +292,7 @@ def decider(props: list[dict], avis: dict[int, dict], sources: list[dict], aujou
                             f"Merci ! Ce site paraît pertinent ({propre(a['raison'], 300)}), mais il n'a pas de flux lisible automatiquement : il sera ajouté à la main."})
         else:
             sources.append({"id": identifiant_libre(p["domaine"], sources), "nom": propre(a["nom"], 80) or p["domaine"],
-                            "zone": a["zone"], "langue": propre(a["langue"], 5).lower() or "fr", "type": a["type"],
+                            "zone": a["zone"], "langue": code_langue(a["langue"]), "type": a["type"],
                             "mode": "rss", "url": p["flux"], "page": p["url"], "proposee": {"issue": n, "le": aujourd_hui}})
             actions.append({"issue": n, "fermer": True, "message":
                             f"Merci ! Ce site est ajouté à la veille dès la prochaine récolte. Raison : {propre(a['raison'], 300)}"})
@@ -235,12 +301,16 @@ def decider(props: list[dict], avis: dict[int, dict], sources: list[dict], aujou
 
 def traiter() -> int:
     chemin = RACINE / "travail" / "propositions.json"
-    props = json.loads(chemin.read_text())["propositions"] if chemin.exists() else []
+    fichier = RACINE / "config" / "sources.json"
+    conf = json.loads(fichier.read_text())
+    try:
+        brutes = json.loads(chemin.read_text()) if chemin.exists() else {}
+    except ValueError:  # JSON ou encodage illisible
+        brutes = {}
+    props = valider_propositions(brutes.get("propositions") if isinstance(brutes, dict) else None, domaines_suivis(conf["sources"]))
     if not props:
         print("Propositions : aucune.")
         return 0
-    fichier = RACINE / "config" / "sources.json"
-    conf = json.loads(fichier.read_text())
     a_juger = [p for p in props if not p.get("deja_suivi") and not p.get("erreur")]
     avis = {}
     if a_juger:
@@ -251,8 +321,7 @@ def traiter() -> int:
         try:
             with tempfile.TemporaryDirectory(prefix="sismo-proposition-") as d:
                 reponse, _ = lire_claude(texte, json.dumps(SCHEMA), Path(d))
-            permis = {p["issue"] for p in a_juger}
-            avis = {a["issue"]: a for a in reponse.get("avis", []) if a.get("issue") in permis}
+            avis = valider_avis(reponse, {p["issue"] for p in a_juger})
         except Exception as exc:  # noqa: BLE001
             print(f"Propositions : avis indisponible ({exc}).")
     actions = decider(props, avis, conf["sources"], dt.date.today().isoformat())
@@ -262,7 +331,7 @@ def traiter() -> int:
         print(json.dumps(actions, ensure_ascii=False, indent=1))
         return 0
     for a in actions:
-        n = str(a["issue"])
+        n = str(int(a["issue"]))
         subprocess.run(["gh", "issue", "comment", n, "-R", DEPOT, "--body", a["message"]], check=False)
         if a.get("etiquette"):
             subprocess.run(["gh", "issue", "edit", n, "-R", DEPOT, "--add-label", a["etiquette"]], check=False)
