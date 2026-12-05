@@ -89,8 +89,10 @@ def valider(reponse: dict, carte: dict, permis: set[str], revision: bool, aujour
     na = liste_propre(reponse.get("natures"), BORNES["natures"][1])
     anciens_t, anciens_n = carte.get("thematiques", {}), carte.get("natures", {})
     if not revision:  # quotidien : on garde les listes, au plus une nouveauté de chaque
-        th = {**{k: v for k, v in anciens_t.items()}, **dict([(k, v) for k, v in th.items() if k not in anciens_t][:1])}
-        na = {**{k: v for k, v in anciens_n.items()}, **dict([(k, v) for k, v in na.items() if k not in anciens_n][:1])}
+        def avec_une_nouveaute(anciens: dict, proposes: dict) -> dict:
+            return anciens | dict([(k, v) for k, v in proposes.items() if k not in anciens][:1])
+
+        th, na = avec_une_nouveaute(anciens_t, th), avec_une_nouveaute(anciens_n, na)
     elif len(th) < BORNES["thematiques"][0] or len(na) < BORNES["natures"][0]:
         raise ValueError("listes trop courtes")
     aff = {}
