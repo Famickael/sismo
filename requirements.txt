@@ -1,7 +1,7 @@
 # Versions exactes, dépendances indirectes comprises : la passe du Mac mini réinstalle cette liste à chaque
 # lancement, avec le jeton Claude et le jeton GitHub à portée. Une version figée ne peut pas être remplacée
 # par une publication piégée. À relever de temps en temps (certifi surtout), après relecture.
-feedparser==6.0.11
+feedparser==6.0.14
 requests==2.34.2
 jsonschema==4.26.0
 # Dépendances indirectes
