@@ -1,0 +1,12 @@
+# Mises à jour proposées en pull request (jamais fusionnées seules) : relire, laisser passer les tests, puis fusionner.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
