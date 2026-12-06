@@ -47,7 +47,7 @@ principal() {
   }
 
   cd "$DEPOT" || { echec "dépôt local absent : lancer local/installer.sh"; return 1; }
-  git fetch -q origin main && git checkout -q -B main origin/main && git reset -q --hard origin/main && git clean -qfd -e travail \
+  git fetch -q origin main && git reset -q --hard && git checkout -q -f -B main origin/main && git reset -q --hard origin/main && git clean -qfd -e travail \
     || { echec "mise à jour du dépôt impossible"; return 1; }
   "$VENV/bin/pip" install -q -r requirements.txt || { echec "dépendances Python"; return 1; }
   rm -rf travail && mkdir travail
