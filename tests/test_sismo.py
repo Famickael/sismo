@@ -289,14 +289,30 @@ def test_proposition_decisions():
     actions = {a["issue"]: a for a in pr.decider(props, avis, sources, "2026-12-03")}
     assert actions[1]["fermer"] and "déjà suivi" in actions[1]["message"]
     assert not actions[2]["fermer"] and actions[2]["etiquette"] == pr.A_LA_MAIN
-    assert actions[3]["fermer"] and "ajouté" in actions[3]["message"]
+    assert not actions[3]["fermer"] and actions[3]["etiquette"] == pr.A_VALIDER and "validation" in actions[3]["message"]
     assert "http" not in actions[3]["message"] and "@" not in actions[3]["message"] and "<" not in actions[3]["message"]
     assert actions[4]["fermer"] and "périmètre" in actions[4]["message"]
     assert not actions[5]["fermer"] and actions[5]["etiquette"] == pr.A_LA_MAIN
     assert 6 not in actions  # pas d'avis : réessai plus tard
     ajout = sources[-1]
     assert ajout["id"] == "exemple-2" and ajout["mode"] == "rss" and ajout["url"] == "https://exemple.org/feed"
-    assert ajout["langue"] == "en" and ajout["proposee"] == {"issue": 3, "le": "2026-12-03"}
+    assert ajout["langue"] == "en" and ajout["actif"] is False and ajout["nom"] == "exemple.org"
+    assert ajout["proposee"] == {"issue": 3, "le": "2026-12-03", "nom_annonce": "Revue Exemple"}
+    # Validation du propriétaire : la source est activée et le ticket fermé ; un autre ticket ne change rien.
+    reponses = pr.activer(sources, {3, 99}, "2026-12-07")
+    assert [a["issue"] for a in reponses] == [3] and reponses[0]["fermer"]
+    assert ajout["actif"] is True and "raison" not in ajout and ajout["proposee"]["validee_le"] == "2026-12-07"
+    assert pr.activer(sources, {3}, "2026-12-08") == []  # déjà active
+
+
+def test_domaine_editorial_seconds_niveaux():
+    import consolider as c
+    assert c.domaine_editorial("https://www.ncvo.org.uk/a") == "ncvo.org.uk"
+    assert c.domaine_editorial("https://autre.org.uk/b") == "autre.org.uk"
+    assert c.domaine_editorial("https://travail-emploi.gouv.fr/x") == "travail-emploi.gouv.fr"
+    assert c.domaine_editorial("https://www.quebec.qc.ca/x") == "quebec.qc.ca"
+    assert c.domaine_editorial("https://fr.theconversation.com/x") == "theconversation.com"
+    assert c.domaine_editorial("https://ec.europa.eu/x") == "ec.europa.eu"
 
 
 def test_date_signal_prend_la_publication_si_plausible():
