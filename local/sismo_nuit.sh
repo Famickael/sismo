@@ -26,7 +26,7 @@ principal() {
   trap "rmdir \"$ETAT/verrou\" 2>/dev/null" EXIT
 
   cd "$DEPOT" || { echo "ÉCHEC : dépôt local absent"; return 1; }
-  git fetch -q origin main && git checkout -q -B main origin/main && git reset -q --hard origin/main && git clean -qfd \
+  git fetch -q origin main && git reset -q --hard && git checkout -q -f -B main origin/main && git reset -q --hard origin/main && git clean -qfd \
     || { echo "ÉCHEC : mise à jour du dépôt"; return 1; }
   "$VENV/bin/pip" install -q -r requirements.txt || { echo "ÉCHEC : dépendances"; return 1; }
   rm -rf travail && mkdir travail
