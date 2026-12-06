@@ -344,9 +344,10 @@ def test_proposition_traitement_face_a_un_artefact_et_une_reponse_hostiles(tmp_p
     assert envois[0].count("</donnees>") == 1 and '"issue": 3' in envois[0] and "autre/depot" not in envois[0]
     apres = json.loads((tmp_path / "config" / "sources.json").read_text())["sources"]
     assert apres[:1] == sources and len(apres) == 2
-    assert apres[1] == {"id": "revue", "nom": "Revue img", "zone": "europe", "langue": "fr", "type": "recherche", "mode": "rss",
-                        "url": "https://revue.org/feed", "page": "https://revue.org/",
-                        "proposee": {"issue": 3, "le": apres[1]["proposee"]["le"]}}
+    assert apres[1] == {"id": "revue", "nom": "revue.org", "zone": "europe", "langue": "fr", "type": "recherche", "mode": "rss",
+                        "url": "https://revue.org/feed", "page": "https://revue.org/", "actif": False,
+                        "raison": "Proposée par un lecteur (ticket 3) : en attente de validation.",
+                        "proposee": {"issue": 3, "le": apres[1]["proposee"]["le"], "nom_annonce": "Revue img"}}
     # Réponse hors format : rien n'est écrit, rien ne plante.
     monkeypatch.setattr(lire, "lire_claude", lambda *a: (["pas", "un", "objet"], "modele"))
     (tmp_path / "config" / "sources.json").write_text(json.dumps({"sources": sources}))

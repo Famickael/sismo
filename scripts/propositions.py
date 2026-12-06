@@ -29,6 +29,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "Famickael/sismo")
 ETIQUETTE = "proposition-source"
 A_LA_MAIN = "a-verifier-a-la-main"
+A_VALIDER = "source-a-valider"   # posée par Sismo : site jugé pertinent, ajouté désactivé
+VALIDEE = "source-validee"       # posée par le propriétaire : la source est activée à la passe suivante
+PROPRIETAIRE = DEPOT.split("/")[0]
 PAR_PASSE = 5
 ZONES = ("france", "europe", "canada", "monde")
 TYPES = ("recherche", "institution", "presse", "organisation")
@@ -184,7 +187,7 @@ def recolter() -> int:
                   params={"labels": ETIQUETTE, "state": "open", "sort": "created", "direction": "asc", "per_page": 30}).json()
     sortie = []
     for t in tickets:
-        if "pull_request" in t or any(l.get("name") == A_LA_MAIN for l in t.get("labels", [])):
+        if "pull_request" in t or any(l.get("name") in (A_LA_MAIN, A_VALIDER, VALIDEE) for l in t.get("labels", [])):
             continue
         url = adresse_proposee(t.get("body") or "") or adresse_proposee(t.get("title") or "")
         p = {"issue": t["number"], "url": url, "domaine": domaine(url) if url else "", "deja_suivi": "", "erreur": ""}
@@ -308,12 +311,57 @@ def decider(props: list[dict], avis: dict[int, dict], sources: list[dict], aujou
             actions.append({"issue": n, "fermer": False, "etiquette": A_LA_MAIN, "message":
                             f"Merci ! Ce site paraît pertinent ({propre(a['raison'], 300)}), mais il n'a pas de flux lisible automatiquement : il sera ajouté à la main."})
         else:
-            sources.append({"id": identifiant_libre(p["domaine"], sources), "nom": propre(a["nom"], 80) or p["domaine"],
+            # Un site proposé par un inconnu n'entre jamais seul dans la veille : il est ajouté désactivé, sous son nom
+            # de domaine (pas sous le nom affiché par sa propre page), et attend la validation du propriétaire.
+            sources.append({"id": identifiant_libre(p["domaine"], sources), "nom": p["domaine"],
                             "zone": a["zone"], "langue": code_langue(a["langue"]), "type": a["type"],
-                            "mode": "rss", "url": p["flux"], "page": p["url"], "proposee": {"issue": n, "le": aujourd_hui}})
-            actions.append({"issue": n, "fermer": True, "message":
-                            f"Merci ! Ce site est ajouté à la veille dès la prochaine récolte. Raison : {propre(a['raison'], 300)}"})
+                            "mode": "rss", "url": p["flux"], "page": p["url"], "actif": False,
+                            "raison": f"Proposée par un lecteur (ticket {n}) : en attente de validation.",
+                            "proposee": {"issue": n, "le": aujourd_hui, "nom_annonce": propre(a["nom"], 80)}})
+            actions.append({"issue": n, "fermer": False, "etiquette": A_VALIDER, "message":
+                            f"Merci ! Ce site paraît pertinent ({propre(a['raison'], 300)}). Il est enregistré et sera suivi "
+                            "dès sa validation par le responsable de Sismo."})
     return actions
+
+
+def activer(sources: list[dict], valides: set[int], aujourd_hui: str) -> list[dict]:
+    """Active les sources proposées dont le ticket porte la validation du propriétaire. Rend les réponses aux tickets."""
+    actions = []
+    for s in sources:
+        n = (s.get("proposee") or {}).get("issue")
+        if n in valides and s.get("actif") is False:
+            s["actif"] = True
+            s.pop("raison", None)
+            s["proposee"]["validee_le"] = aujourd_hui
+            actions.append({"issue": n, "fermer": True, "message": "Validé : ce site est ajouté à la veille dès la prochaine récolte. Merci !"})
+    return actions
+
+
+def validations() -> set[int]:
+    """Tickets ouverts où le propriétaire du dépôt a posé l'étiquette de validation (vérifié dans l'historique du ticket :
+    une étiquette ne suffit pas, il faut que ce soit lui qui l'ait posée)."""
+    def api(chemin: str):
+        r = subprocess.run(["gh", "api", chemin], capture_output=True, text=True, timeout=60)
+        return json.loads(r.stdout) if r.returncode == 0 and r.stdout else []
+    valides = set()
+    for t in api(f"repos/{DEPOT}/issues?labels={VALIDEE}&state=open&per_page=50"):
+        n = t.get("number") if isinstance(t, dict) else None
+        if not isinstance(n, int) or "pull_request" in t:
+            continue
+        if any(isinstance(e, dict) and e.get("event") == "labeled" and (e.get("label") or {}).get("name") == VALIDEE
+               and (e.get("actor") or {}).get("login") == PROPRIETAIRE for e in api(f"repos/{DEPOT}/issues/{n}/events?per_page=100")):
+            valides.add(n)
+    return valides
+
+
+def repondre(actions: list[dict]) -> None:
+    for a in actions:
+        n = str(int(a["issue"]))
+        subprocess.run(["gh", "issue", "comment", n, "-R", DEPOT, "--body", a["message"]], check=False)
+        if a.get("etiquette"):
+            subprocess.run(["gh", "issue", "edit", n, "-R", DEPOT, "--add-label", a["etiquette"]], check=False)
+        if a["fermer"]:
+            subprocess.run(["gh", "issue", "close", n, "-R", DEPOT], check=False)
 
 
 def traiter() -> int:
@@ -324,6 +372,13 @@ def traiter() -> int:
         brutes = json.loads(chemin.read_text()) if chemin.exists() else {}
     except ValueError:  # JSON ou encodage illisible
         brutes = {}
+    essai = os.environ.get("SISMO_ESSAI") == "oui"
+    activees = activer(conf["sources"], set() if essai else validations(), dt.date.today().isoformat())
+    if activees:
+        fichier.write_text(json.dumps(conf, ensure_ascii=False, indent=1) + "\n")
+        publier()
+        repondre(activees)
+        print(f"Sources proposées validées : {len(activees)}.")
     props = valider_propositions(brutes.get("propositions") if isinstance(brutes, dict) else None, domaines_suivis(conf["sources"]))
     if not props:
         print("Propositions : aucune.")
@@ -344,16 +399,10 @@ def traiter() -> int:
     actions = decider(props, avis, conf["sources"], dt.date.today().isoformat())
     fichier.write_text(json.dumps(conf, ensure_ascii=False, indent=1) + "\n")
     publier()
-    if os.environ.get("SISMO_ESSAI") == "oui":
+    if essai:
         print(json.dumps(actions, ensure_ascii=False, indent=1))
         return 0
-    for a in actions:
-        n = str(int(a["issue"]))
-        subprocess.run(["gh", "issue", "comment", n, "-R", DEPOT, "--body", a["message"]], check=False)
-        if a.get("etiquette"):
-            subprocess.run(["gh", "issue", "edit", n, "-R", DEPOT, "--add-label", a["etiquette"]], check=False)
-        if a["fermer"]:
-            subprocess.run(["gh", "issue", "close", n, "-R", DEPOT], check=False)
+    repondre(actions)
     print(f"Propositions traitées : {len(actions)}.")
     return 0
 

@@ -28,6 +28,7 @@ import jsonschema
 sys.path.insert(0, str(Path(__file__).parent))
 import axes as module_axes  # noqa: E402
 import flux as module_flux  # noqa: E402
+from domaines import domaine_racine  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "docs" / "data"
@@ -81,11 +82,9 @@ def score(notes: dict, poids: dict) -> int:
 
 
 def domaine_editorial(url: str) -> str:
-    hote = (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
-    parties = hote.split(".")
-    if len(parties) > 2 and parties[-2] in ("gouv", "europa", "qc", "co", "ac", "gc"):
-        return ".".join(parties[-3:])
-    return ".".join(parties[-2:])
+    """Origine indépendante pour l'écho : le domaine du site, suffixes à deux niveaux compris (« org.uk », « on.ca »,
+    « asso.fr »…), même règle que les domaines autorisés du navigateur."""
+    return domaine_racine(url)
 
 
 STATUTS_JOURNAL = ("ok", "vide", "echec", "desactive", "non_lu")
@@ -468,6 +467,8 @@ def principal() -> int:
     signaux = anciens + nouveaux
     sujets = publie.get("sujets", {})
     rattacher_sujets(signaux, sujets, aujourd_hui)
+    for s in signaux:  # règle des domaines revue le 6 décembre 2026 : appliquée aussi aux signaux déjà publiés
+        s["origine"]["domaine_editorial"] = domaine_editorial(s["origine"]["url"])
     calculer_echo(signaux, sujets, aujourd_hui, premier_jour)
 
     jours = sorted(set(etat.get("jours_recolte", [])) | ({aujourd_hui} if bruts else set()))[-200:]

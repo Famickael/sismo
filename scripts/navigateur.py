@@ -14,7 +14,12 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
 import urllib.parse
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from domaines import domaine_racine  # noqa: E402  (aussi utilisé par la consolidation pour l'écho)
 
 
 LIENS_PAR_SOURCE = 8
@@ -42,23 +47,6 @@ EXTRAIRE_ARTICLE = """selecteur => {
     texte: (zone.innerText || '').slice(0, 8000),
   };
 }"""
-
-
-# Suffixes à deux niveaux sous lesquels chacun peut déposer un nom (« org.uk », « on.ca », « gov.it »…). Le domaine
-# d'un site y compte trois parties ; s'arrêter à deux ouvrirait le navigateur à tous les sites du suffixe.
-SECONDS_NIVEAUX = {"co", "com", "org", "net", "gov", "gouv", "gob", "ac", "edu", "asso", "mil", "sch", "nhs", "or", "ne", "go"}
-PROVINCES_CA = {"ab", "bc", "mb", "nb", "nf", "nl", "ns", "nt", "nu", "on", "pe", "qc", "sk", "yk", "gc"}
-
-
-def domaine_racine(url: str) -> str:
-    """Domaine du site d'une source : seul lui et ses sous-domaines sont ouverts au navigateur."""
-    hote = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
-    parties = hote.split(".")
-    if len(parties) >= 3:
-        pays, second = parties[-1], parties[-2]
-        if (len(pays) == 2 and second in SECONDS_NIVEAUX) or (pays == "ca" and second in PROVINCES_CA) or (pays, second) == ("eu", "europa"):
-            return ".".join(parties[-3:])
-    return ".".join(parties[-2:])
 
 
 ARGUMENTS = ["--disable-extensions", "--disable-gpu", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"]
