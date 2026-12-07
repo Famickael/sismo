@@ -49,6 +49,14 @@ principal() {
   cd "$DEPOT" || { echec "dépôt local absent : lancer local/installer.sh"; return 1; }
   git fetch -q origin main && git reset -q --hard && git checkout -q -f -B main origin/main && git reset -q --hard origin/main && git clean -qfd -e travail \
     || { echec "mise à jour du dépôt impossible"; return 1; }
+  # bash a lu ce script (fonction principal) avant la mise à jour du dépôt : sans relance, la passe tournerait
+  # avec la version de la veille (le 7 décembre, l'ancienne récolte locale a encore tourné ainsi). Une seule relance.
+  if [ "${SISMO_A_JOUR:-non}" != "oui" ]; then
+    echo "$((TENTATIVES - 1))" > "$ETAT/tentatives-$DATE"
+    rmdir "$ETAT/verrou" 2>/dev/null; trap - EXIT
+    export SISMO_A_JOUR=oui
+    exec /bin/bash "$DEPOT/local/sismo_local.sh"
+  fi
   "$VENV/bin/pip" install -q -r requirements.txt || { echec "dépendances Python"; return 1; }
   rm -rf travail && mkdir travail
 
