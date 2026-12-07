@@ -28,6 +28,12 @@ principal() {
   cd "$DEPOT" || { echo "ÉCHEC : dépôt local absent"; return 1; }
   git fetch -q origin main && git reset -q --hard && git checkout -q -f -B main origin/main && git reset -q --hard origin/main && git clean -qfd \
     || { echo "ÉCHEC : mise à jour du dépôt"; return 1; }
+  # Relance de la version à jour du script (bash l'a lu avant la mise à jour du dépôt).
+  if [ "${SISMO_A_JOUR:-non}" != "oui" ]; then
+    rmdir "$ETAT/verrou" 2>/dev/null; trap - EXIT
+    export SISMO_A_JOUR=oui
+    exec /bin/bash "$DEPOT/local/sismo_nuit.sh" "$@"
+  fi
   "$VENV/bin/pip" install -q -r requirements.txt || { echo "ÉCHEC : dépendances"; return 1; }
   rm -rf travail && mkdir travail
 
