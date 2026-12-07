@@ -1,9 +1,9 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-07",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
-   "angle": "Une cinquième forme d'insertion par l'activité économique, à l'essai : la structure apporte des clients à des indépendants en insertion au lieu de les salarier. Utile aux acteurs de l'insertion et aux TPE.",
+   "angle": "Cinquième forme d'insertion par l'activité économique, à l'essai : la structure apporte des clients à des indépendants en insertion au lieu de les salarier. Utile aux acteurs de l'insertion et aux TPE.",
    "depuis": "2026-12-05"
   },
   "c93207dec7b2adcd": {
@@ -11,7 +11,7 @@
    "depuis": "2026-12-03"
   },
   "268ee09cebcf4d59": {
-   "angle": "Les entreprises raisonnent de moins en moins en postes à pourvoir et de plus en plus en compétences à mobiliser (recruter, former, mobiliser en interne, expert externe) : change la façon de concevoir l'offre de formation pour PME.",
+   "angle": "Les entreprises raisonnent moins en postes à pourvoir qu'en compétences à mobiliser (recruter, former, mobiliser en interne, expert externe) : change la conception de l'offre de formation pour PME.",
    "depuis": "2026-12-05"
   },
   "9886afc466d00ef9": {
@@ -26,9 +26,9 @@
    "angle": "Mesurer ce que l'humain apporte quand l'IA est autorisée, avec un « plancher IA » par question : piste neuve pour concevoir évaluations de compétences et sélections.",
    "depuis": "2026-12-03"
   },
-  "5be009039a38bae9": {
-   "angle": "Placer les apprentis sur les chantiers plus tôt, sans exiger de préformation, et revoir les exigences des offres : angle simple et concret pour les entreprises du bâtiment qui peinent à recruter.",
-   "depuis": "2026-12-05"
+  "d541c745987ca00d": {
+   "angle": "Soutient que former à l'IA par l'usage donne une illusion de compréhension et propose de passer par l'éducation aux médias : contrepoint rare pour concepteurs de formations IA en entreprise.",
+   "depuis": "2026-12-07"
   }
  }
 }

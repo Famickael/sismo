@@ -1,15 +1,17 @@
 {
- "maj": "2026-12-05T06:15:42+00:00",
- "date": "2026-12-05",
+ "maj": "2026-12-07T06:09:59+00:00",
+ "date": "2026-12-07",
  "premier_jour": "2026-12-02",
  "jours_recolte": [
   "2026-12-02",
   "2026-12-03",
   "2026-12-04",
-  "2026-12-05"
+  "2026-12-05",
+  "2026-12-07"
  ],
  "recolte": {
-  "elements": 32,
+  "elements": 8,
+  "rejetes": 0,
   "navigateur": false,
   "sources_ok": 41,
   "sources": 67,
@@ -17,22 +19,22 @@
    {
     "source": "centre-inffo",
     "statut": "desactive",
-    "erreur": "Flux et page de repli injoignables (délais de connexion dépassés).",
     "jours_vides": 0,
+    "erreur": "Flux et page de repli injoignables (délais de connexion dépassés).",
     "date_controle": null
    },
    {
     "source": "dares",
     "statut": "desactive",
-    "erreur": "La liste et le flux renvoient une vérification de sécurité, sans publications.",
     "jours_vides": 0,
+    "erreur": "La liste et le flux renvoient une vérification de sécurité, sans publications.",
     "date_controle": null
    },
    {
     "source": "anact",
     "statut": "desactive",
-    "erreur": "La page des actualités et le flux renvoient un contrôle automatisé sans article.",
     "jours_vides": 0,
+    "erreur": "La page des actualités et le flux renvoient un contrôle automatisé sans article.",
     "date_controle": null
    },
    {
@@ -41,7 +43,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "conversation-fr-education",
@@ -49,15 +51,15 @@
     "n": 15,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "conversation-fr-economie",
     "statut": "ok",
-    "n": 16,
+    "n": 15,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "thot-cursus",
@@ -65,7 +67,7 @@
     "n": 5,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "conversation-ca",
@@ -73,7 +75,7 @@
     "n": 8,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "cedefop",
@@ -81,20 +83,20 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "eurofound",
     "statut": "desactive",
-    "erreur": "Le site et le flux répondent HTTP 429 avec une page de vérification.",
     "jours_vides": 0,
+    "erreur": "Le site et le flux répondent HTTP 429 avec une page de vérification.",
     "date_controle": null
    },
    {
     "source": "oecd-education",
     "statut": "desactive",
-    "erreur": "La rubrique éducation répond HTTP 403 avec une page de vérification.",
     "jours_vides": 0,
+    "erreur": "La rubrique éducation répond HTTP 403 avec une page de vérification.",
     "date_controle": null
    },
    {
@@ -103,13 +105,13 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "cipd",
     "statut": "desactive",
-    "erreur": "Le portail et la liste des communiqués ne livrent pas de liens de publications exploitables dans le HTML vérifié.",
     "jours_vides": 0,
+    "erreur": "Le portail et la liste des communiqués ne livrent pas de liens de publications exploitables dans le HTML vérifié.",
     "date_controle": null
    },
    {
@@ -118,7 +120,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "conversation-uk",
@@ -126,7 +128,7 @@
     "n": 13,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "edsurge",
@@ -134,7 +136,7 @@
     "n": 11,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "npj-scilearn",
@@ -142,7 +144,7 @@
     "n": 2,
     "lus": 8,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "frontiers-education",
@@ -150,13 +152,13 @@
     "n": 10,
     "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "cjsae-rceea",
     "statut": "desactive",
-    "erreur": "Les flux Atom et RSS et le numéro courant servent une page de vérification au collecteur.",
     "jours_vides": 0,
+    "erreur": "Les flux Atom et RSS et le numéro courant servent une page de vérification au collecteur.",
     "date_controle": null
    },
    {
@@ -165,7 +167,7 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "erwachsenenbildung-at",
@@ -173,7 +175,7 @@
     "n": 20,
     "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "openalex",
@@ -181,22 +183,22 @@
     "n": 87,
     "lus": 87,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "hal",
     "statut": "ok",
-    "n": 21,
-    "lus": 21,
+    "n": 20,
+    "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "arxiv",
     "statut": "echec",
-    "erreur": "429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=cat%3Acs.CY+AND+abs%3Alearning&sortBy=submittedDate&sortOrder=descending&max_results=6",
     "jours_vides": 1,
-    "date_controle": "2026-12-05"
+    "erreur": "429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=cat%3Acs.CY+AND+abs%3Alearning&sortBy=submittedDate&sortOrder=descending&max_results=6",
+    "date_controle": "2026-12-07"
    },
    {
     "source": "innovation-pedagogique",
@@ -204,7 +206,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "reseau-carif-oref",
@@ -212,7 +214,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "agefiph",
@@ -220,7 +222,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "anlci",
@@ -228,7 +230,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "unml",
@@ -236,7 +238,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "tzcld",
@@ -244,7 +246,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "federation-acteurs-solidarite",
@@ -252,7 +254,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "parlons-rh",
@@ -260,7 +262,7 @@
     "n": 15,
     "lus": 15,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "sydologie",
@@ -268,7 +270,7 @@
     "n": 4,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "erasmus-plus-france",
@@ -276,7 +278,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "ceric",
@@ -284,7 +286,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "careerwise",
@@ -292,7 +294,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "srdc",
@@ -300,7 +302,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "magnet",
@@ -308,7 +310,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "occoq",
@@ -316,7 +318,7 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "ceiq",
@@ -324,7 +326,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "etf",
@@ -332,7 +334,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "eaea",
@@ -340,7 +342,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "elm-magazine",
@@ -348,7 +350,7 @@
     "n": 2,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "efvet",
@@ -356,7 +358,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "wb-web",
@@ -364,7 +366,7 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "youth-futures",
@@ -372,7 +374,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "mdrc",
@@ -380,7 +382,7 @@
     "n": 20,
     "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "jobs-for-the-future",
@@ -388,7 +390,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "chantier-ecole",
@@ -396,132 +398,132 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-05"
+    "date_controle": "2026-12-07"
    },
    {
     "source": "cereq",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "strategie",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "icea",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "fsc-ccf",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "epale",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 2,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "die-bonn",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "bibb",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "nvl",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "oci",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "iwh",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "avise",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "federation-entreprises-insertion",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "alliance-villes-emploi",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "fej",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 1,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "france-competences",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "france-travail-etudes",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "afpa",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    },
    {
     "source": "cheops",
     "statut": "non_lu",
-    "erreur": "navigateur non demandé",
     "jours_vides": 0,
+    "erreur": "navigateur non demandé",
     "date_controle": "2026-12-04"
    }
   ]
@@ -530,18 +532,18 @@
   "l1": {
    "lecteur": "Claude (Anthropic)",
    "modele": "claude-sonnet-5-5",
-   "lus": 32,
+   "lus": 8,
    "anomalies": []
   },
   "l2": {
    "lecteur": "Codex (OpenAI)",
    "modele": "codex gpt-6.2-astra",
-   "lus": 32,
+   "lus": 8,
    "anomalies": []
   }
  },
- "nouveaux": 19,
- "ecartes": 13,
+ "nouveaux": 3,
+ "ecartes": 5,
  "injections_suspectees": [],
- "total_affiches": 415
+ "total_affiches": 418
 }

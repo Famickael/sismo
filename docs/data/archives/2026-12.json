@@ -243,7 +243,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "nature": "contexte",
    "innovation": null,
    "nouveaute": 1.0,
@@ -1181,7 +1181,7 @@
     "langue": "en",
     "date_pub": "2026-11-26",
     "auteurs": "Lucy Vigar",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -1215,7 +1215,7 @@
    "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "jeunes-neet-royaume-uni",
    "nature": "contexte",
    "innovation": null,
    "nouveaute": 1.5,
@@ -1459,7 +1459,7 @@
    "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "jeunes-neet-royaume-uni",
    "nature": "contexte",
    "innovation": null,
    "nouveaute": 1.0,
@@ -1670,7 +1670,7 @@
     "langue": "en",
     "date_pub": "2026-11-24",
     "auteurs": "Megan Bryan",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -6400,7 +6400,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -6521,7 +6521,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -6639,7 +6639,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -6757,7 +6757,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -6877,7 +6877,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -6997,7 +6997,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -7118,7 +7118,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-02",
    "historique": [
@@ -7626,7 +7626,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 1.0,
    "trace": {
@@ -7839,7 +7839,7 @@
     "langue": "en",
     "date_pub": "2026-11-17",
     "auteurs": "Lucy Vigar",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -7868,7 +7868,7 @@
    "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "jeunes-neet-royaume-uni",
    "innovation": null,
    "nouveaute": 1.5,
    "trace": {
@@ -7966,7 +7966,7 @@
     "langue": "en",
     "date_pub": "2026-11-17",
     "auteurs": "Lucy Vigar",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -8084,7 +8084,7 @@
     "langue": "en",
     "date_pub": "2026-11-17",
     "auteurs": "Helen Grant",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -8203,7 +8203,7 @@
     "langue": "en",
     "date_pub": "2026-11-17",
     "auteurs": "Lucy Vigar",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -8232,7 +8232,7 @@
    "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "jeunes-neet-royaume-uni",
    "innovation": null,
    "nouveaute": 1.5,
    "trace": {
@@ -8711,7 +8711,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 1.0,
    "trace": {
@@ -9075,7 +9075,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 0.0,
    "trace": {
@@ -10818,7 +10818,7 @@
     "langue": "en",
     "date_pub": "2026-11-03",
     "auteurs": "Helen Grant",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -10937,7 +10937,7 @@
     "langue": "en",
     "date_pub": "2026-11-03",
     "auteurs": "Helen Grant",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -11177,7 +11177,7 @@
     "langue": "en",
     "date_pub": "2026-11-02",
     "auteurs": "Helen Grant",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -11299,7 +11299,7 @@
     "langue": "en",
     "date_pub": "2026-11-02",
     "auteurs": "Helen Grant",
-    "domaine_editorial": "org.uk"
+    "domaine_editorial": "learningandwork.org.uk"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -12735,7 +12735,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 0.5,
    "trace": {
@@ -16804,7 +16804,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -16922,7 +16922,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -17049,7 +17049,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -17168,7 +17168,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -17286,7 +17286,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -17406,7 +17406,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -17523,7 +17523,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -21041,7 +21041,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 1.0,
    "trace": {
@@ -21751,7 +21751,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 0.5,
    "trace": {
@@ -22345,7 +22345,7 @@
    "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "jeunes-neet-royaume-uni",
    "innovation": null,
    "nouveaute": 0.0,
    "trace": {
@@ -23767,10 +23767,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → connaissance, verdict sans_objet → sans_objet"
+    },
+    {
+     "date": "2026-12-07",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "enseignants-formation-pairs",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -26869,7 +26874,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 1.0,
    "trace": {
@@ -26992,7 +26997,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": {
     "chez_nous": "Concerne formateurs et publics adultes en éducation civique ; il faut les ateliers et le jeu, et un animateur formé. Efficacité non démontrée.",
     "question": "Partir des aspirations des personnes change-t-il vraiment leur engagement dans nos ateliers collectifs ?",
@@ -27121,7 +27126,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "adultes-education-politique",
    "innovation": null,
    "nouveaute": 1.0,
    "trace": {
@@ -27239,7 +27244,7 @@
    "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": "",
+   "axe": "jeunes-neet-royaume-uni",
    "innovation": null,
    "nouveaute": 0.5,
    "trace": {
@@ -30909,10 +30914,15 @@
      "date": "2026-12-04",
      "evenement": "recalcul",
      "detail": "écho 1 → 3"
+    },
+    {
+     "date": "2026-12-07",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 2"
     }
    ],
    "sujet_id": "competences-critique-esprit-ia",
-   "echo": 3,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -36687,7 +36697,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -36805,7 +36815,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -36924,7 +36934,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -37040,7 +37050,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -37156,7 +37166,7 @@
     "langue": "en",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "on.ca"
+    "domaine_editorial": "iwh.on.ca"
    },
    "date_detection": "2026-12-03",
    "historique": [
@@ -43934,6 +43944,11 @@
      "date": "2026-12-04",
      "evenement": "detection",
      "detail": "Lu par 1 lecture(s) : nature connaissance, importance 56, fiabilité 40, verdict sans_objet ; divergences : pertinence"
+    },
+    {
+     "date": "2026-12-07",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 2"
     }
    ],
    "trace": {
@@ -43944,7 +43959,7 @@
     }
    },
    "sujet_id": "competences-critique-esprit-ia",
-   "echo": 3,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -44045,6 +44060,11 @@
      "date": "2026-12-04",
      "evenement": "detection",
      "detail": "Lu par 1 lecture(s) : nature connaissance, importance 56, fiabilité 36, verdict sans_objet ; divergences : pertinence"
+    },
+    {
+     "date": "2026-12-07",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 2"
     }
    ],
    "trace": {
@@ -44055,7 +44075,7 @@
     }
    },
    "sujet_id": "competences-critique-esprit-ia",
-   "echo": 3,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -44698,7 +44718,7 @@
     "langue": "it",
     "date_pub": "2026-12-02",
     "auteurs": "ecamurri",
-    "domaine_editorial": "gov.it"
+    "domaine_editorial": "inapp.gov.it"
    },
    "date_detection": "2026-12-04",
    "historique": [
@@ -44809,7 +44829,7 @@
     "langue": "it",
     "date_pub": "2026-12-02",
     "auteurs": "ecamurri",
-    "domaine_editorial": "gov.it"
+    "domaine_editorial": "inapp.gov.it"
    },
    "date_detection": "2026-12-04",
    "historique": [
@@ -47051,7 +47071,7 @@
     "langue": "fr",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "asso.fr"
+    "domaine_editorial": "ville-emploi.asso.fr"
    },
    "date_detection": "2026-12-04",
    "historique": [
@@ -48825,7 +48845,7 @@
     "langue": "fr",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "asso.fr"
+    "domaine_editorial": "ville-emploi.asso.fr"
    },
    "date_detection": "2026-12-04",
    "historique": [
@@ -49042,7 +49062,7 @@
     "langue": "fr",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "asso.fr"
+    "domaine_editorial": "ville-emploi.asso.fr"
    },
    "date_detection": "2026-12-04",
    "historique": [
@@ -49172,7 +49192,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "adultes-education-politique"
   },
   {
    "id": "746dad46619e1088",
@@ -49370,7 +49390,7 @@
     "langue": "fr",
     "date_pub": "",
     "auteurs": "",
-    "domaine_editorial": "asso.fr"
+    "domaine_editorial": "ville-emploi.asso.fr"
    },
    "date_detection": "2026-12-04",
    "historique": [
@@ -49609,7 +49629,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "adultes-education-politique"
   },
   {
    "id": "a54b109d128f6e0f",
@@ -49716,7 +49736,7 @@
    "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
-   "axe": ""
+   "axe": "adultes-education-politique"
   },
   {
    "id": "8525c6b549d3bee4",
@@ -52045,6 +52065,343 @@
     }
    },
    "sujet_id": "apprentissage-cooperation-milieu-travail",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "6c5ee06f59d30e4b",
+   "titre_fr": "IA générative : les besoins de formation des enseignants de langues en Toscane",
+   "resume_fr": "En Toscane, 349 enseignants du primaire et du secondaire ont répondu à un questionnaire, dont 182 enseignants de disciplines linguistiques. Ce groupe obtient des scores de connaissance technique plus faibles et se sent moins capable d’utiliser l’IA que les collègues des autres disciplines. Il identifie aussi plus fortement le manque de formation comme un frein. L’autrice propose de tenir compte de la discipline et du niveau d’enseignement dans la conception des parcours de formation continue.",
+   "affirmation": "Parmi les enseignants toscans interrogés, ceux des disciplines linguistiques présentent des scores techniques et un sentiment d’efficacité plus faibles que leurs collègues et signalent davantage le manque de formation comme obstacle.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La discipline enseignée apparaît comme une dimension à examiner lorsqu’on évalue les besoins de formation à l’IA.",
+   "importance": 50,
+   "fiabilite": 74,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Enquête auprès d'enseignants du primaire et du secondaire, hors périmètre.",
+     "importance": 12,
+     "fiabilite": 64,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Enquête quantitative publiée en revue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête s’intéresse aux besoins de formation continue des enseignants eux-mêmes et à la conception de parcours adaptés à leur discipline.",
+     "importance": 50,
+     "fiabilite": 74,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "La discipline enseignée apparaît comme une dimension à examiner lorsqu’on évalue les besoins de formation à l’IA.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’enquête régionale affine l’analyse des besoins par discipline, une piste transposable au diagnostic préalable à une formation professionnelle à l’IA.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’article précise le terrain, les effectifs et les analyses statistiques adaptés à la comparaison, mais l’extrait ne fournit ni les modalités de recrutement ni l’ampleur des écarts."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "ia",
+    "donnees_mesure"
+   ],
+   "zone": "europe",
+   "pays": "Italie",
+   "sujet_cle": "formation-ia-enseignants",
+   "sujet_libelle": "Besoins de formation des enseignants à l’IA",
+   "origine": {
+    "titre": "Profesorado de lenguas extranjeras en Toscana ante la IA generativa: un análisis de sus necesidades",
+    "url": "https://doi.org/10.31637/epsir-2027-3018",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "es",
+    "date_pub": "2026-12-04",
+    "auteurs": "Marta Sanz Manzanedo",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 50, fiabilité 74, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "enseignants-formation-pairs",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "336d6d77cf73168b",
+   "titre_fr": "Adoption du numérique par les enseignants : le rôle du temps, de la formation et du soutien entre pairs",
+   "resume_fr": "Une revue systématique de 24 études empiriques examine les conditions dans lesquelles les enseignants intègrent le numérique à leur travail. Le manque de temps, la charge de travail, les difficultés techniques et l’incertitude sur les usages pédagogiques figurent parmi les freins. La formation en situation de travail, le mentorat entre pairs, la participation des enseignants aux décisions et une mise en place progressive figurent parmi les appuis les plus régulièrement relevés.",
+   "affirmation": "La synthèse de 24 études associe la faible adoption du numérique par les enseignants à des contraintes de travail et relève que la formation située, le mentorat et un déploiement progressif en facilitent l’usage.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Pour comprendre un faible usage du numérique, une équipe peut examiner le temps disponible, l’accès à une aide technique et les occasions d’apprendre entre collègues.",
+   "importance": 49,
+   "fiabilite": 80,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Porte sur les enseignants des établissements scolaires, sans transfert explicite aux adultes en formation ou au travail.",
+     "importance": 3,
+     "fiabilite": 80,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Terrain scolaire, hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Revue systématique avec protocole PRISMA et bases citées."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les adultes concernés sont les enseignants en exercice. La revue examine directement leur développement professionnel, leur charge de travail et le soutien reçu lors d’un changement de pratiques.",
+     "importance": 49,
+     "fiabilite": 80,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour comprendre un faible usage du numérique, une équipe peut examiner le temps disponible, l’accès à une aide technique et les occasions d’apprendre entre collègues.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 4
+     },
+     "raison_importance": "La synthèse documente des conditions de travail que les organismes de formation peuvent examiner dans leurs propres équipes, avec des formes de soutien déjà connues.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’article de recherche précise les trois bases consultées, la date de recherche et les étapes de sélection des 24 études, mais l’extrait ne détaille ni leur qualité ni leurs terrains."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "travail_changement",
+    "formation_adultes"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "organisation_travail",
+    "methode_dispositif"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "changement-numerique-enseignants",
+   "sujet_libelle": "Accompagnement du changement numérique chez les enseignants",
+   "origine": {
+    "titre": "Gestión del cambio docente ante la transformación digital en centros educativos: revisión sistemática de barreras, facilitadores y estrategias de liderazgo (2022–2026)",
+    "url": "https://doi.org/10.65415/20tcgw84",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "es",
+    "date_pub": "2026-12-04",
+    "auteurs": "Tatiana Caicedo González, Joaquín Estalín Gamboa Tama",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 49, fiabilité 80, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "changement-conduite-numerique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ae8ca790200fb079",
+   "titre_fr": "Quatre rapports sur l'emploi, les transitions et l'inclusion du handicap",
+   "resume_fr": "La sélection signale un rapport du Forum économique mondial sur les emplois en croissance ou en déclin, avec un chapitre sur les transitions entre métiers. Elle cite aussi des enquêtes canadiennes sur l'attractivité du secteur électrique et l'inclusion des personnes handicapées, dont une avec l'association canadienne d'emploi accompagné. Le texte ne détaille pas les résultats.",
+   "affirmation": "Quatre rapports récents examinent les transitions entre métiers, l'attractivité du secteur électrique et l'inclusion économique des personnes handicapées.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Oriente vers des sources sur les transitions professionnelles et l'emploi accompagné, sans résultat à exploiter ici.",
+   "importance": 43,
+   "fiabilite": 39,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Veille de rapports sur transitions professionnelles, inclusion des personnes handicapées et emploi accompagné.",
+     "importance": 43,
+     "fiabilite": 34,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Oriente vers des sources sur les transitions professionnelles et l'emploi accompagné, sans résultat à exploiter ici.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Signal de veille large, sans résultats détaillés, sur des thèmes proches du terrain.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Presse spécialisée qui liste des rapports sans en présenter les méthodes ni les résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les passages entre métiers en déclin et métiers en croissance intéressent le conseil en évolution professionnelle, et le volet canadien sur le handicap concerne l’insertion et le maintien en emploi.",
+     "importance": 43,
+     "fiabilite": 44,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La sélection repère une source pour explorer les métiers de destination possibles lors d’une reconversion.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "La prospective couvre de nombreux métiers dans le monde, mais la notice ne détaille aucune passerelle qu’un conseiller pourrait examiner avec une personne en reconversion.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La presse spécialisée identifie les organismes et l’effectif de l’enquête mondiale, mais laisse inconnues la méthode de sélection des passerelles et leur faisabilité pour les travailleurs."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "veille-rapports-emploi-inclusion",
+   "sujet_libelle": "Rapports sur emploi, transitions et inclusion",
+   "origine": {
+    "titre": "4 reports that caught our attention the week of Dec. 6, 2026",
+    "url": "https://careerwise.ceric.ca/2026/12/06/4-reports-that-caught-our-attention-the-week-of-dec-6-2026/",
+    "source_nom": "CareerWise (CERIC)",
+    "source_id": "careerwise",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-12-06",
+    "auteurs": "Rachel So",
+    "domaine_editorial": "ceric.ca"
+   },
+   "date_detection": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 43, fiabilité 39, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "emploi-inclusion-rapports-veille",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,

@@ -1,18 +1,18 @@
 {
- "revise_le": "2026-12-02",
+ "revise_le": "2026-12-07",
  "axes": {
-  "emploi-jeunes-neet-politiques": {
-   "libelle": "Jeunes NEET et politiques d'insertion",
+  "competences-intelligence-talent": {
+   "libelle": "Talent Intelligence et gestion des compétences",
    "statut": "surveille",
-   "cree_le": "2026-12-02",
+   "cree_le": "2026-12-07",
    "historique": [
     {
-     "date": "2026-12-02",
+     "date": "2026-12-07",
      "decision": "surveille",
      "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
      "signaux": [
-      "fc7918975e9fcdf1",
-      "78661bd0ed15e677"
+      "45d305f23f90adac",
+      "675074d92c21ed40"
      ],
      "n30": 2,
      "origines30": 2
@@ -25,6 +25,349 @@
    "n30": 2,
    "origines30": 2,
    "origines90": 2
+  },
+  "cadres-emploi-handicap": {
+   "libelle": "Cadres en situation de handicap et emploi",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "57431b5ad2e0e86b",
+      "c34190fd2d91c74c",
+      "9eba7230bf906b01"
+     ],
+     "n30": 3,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 3,
+   "origines30": 2,
+   "origines90": 4
+  },
+  "adultes-alphabetisation-parcours": {
+   "libelle": "Alphabétisation et formation de base des adultes",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "6fc15a1cc66574b9",
+      "f2ae9c76da0bb703"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "emploi-jeunes-prospective": {
+   "libelle": "Prospective et emploi des jeunes",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "f6d6cd2b4fc20cc9",
+      "41f005cb90a74bbe"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "formation-insertion-maraichage": {
+   "libelle": "Formation en maraîchage et insertion professionnelle",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "1d6810e2c8a6f192",
+      "24fa1beec3b43a36"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "competences-critique-esprit-ia": {
+   "libelle": "Esprit critique et compétences à l'ère de l'IA",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "d541c745987ca00d",
+      "4c5de56a15843f8e"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 3
+  },
+  "enseignants-formation-pairs": {
+   "libelle": "Formation des enseignants entre pairs",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "ff0a60016de22535",
+      "6c5ee06f59d30e4b"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "adultes-education-politique": {
+   "libelle": "Éducation politique des adultes",
+   "statut": "emergent",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "emergent",
+     "regle": "au moins 5 signaux et 3 origines indépendantes en 30 jours",
+     "signaux": [
+      "4a23861e01060529",
+      "95e67ae9179e5e5f",
+      "951343788e26af29",
+      "34bb1ff7992d26a3",
+      "c57cf9ccb7caf436",
+      "6f9a0c0d29039f8b",
+      "c7ea560e67b0a869",
+      "9a35cb47e50393f7",
+      "985f128f5aa4d619",
+      "193704c1fccf2a95",
+      "7686d7f246464ff1",
+      "a54b109d128f6e0f"
+     ],
+     "n30": 12,
+     "origines30": 4
+    }
+   ],
+   "lundis_au_seuil": 1,
+   "premiere_revue_seuil": "2026-12-07",
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 12,
+   "origines30": 4,
+   "origines90": 5
+  },
+  "jeunes-neet-royaume-uni": {
+   "libelle": "Jeunes NEET au Royaume-Uni",
+   "statut": "emergent",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "emergent",
+     "regle": "au moins 5 signaux et 3 origines indépendantes en 30 jours",
+     "signaux": [
+      "8b6b8b2a8e808f53",
+      "9d6e9641e5a864fe",
+      "78661bd0ed15e677",
+      "fc7918975e9fcdf1",
+      "c06bc89dd1745968",
+      "4e93c851c9970b25"
+     ],
+     "n30": 6,
+     "origines30": 3
+    }
+   ],
+   "lundis_au_seuil": 1,
+   "premiere_revue_seuil": "2026-12-07",
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 6,
+   "origines30": 3,
+   "origines90": 3
+  },
+  "financement-formation-iae": {
+   "libelle": "Financement de la formation dans l'IAE",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "d3dee2a69fef23b6",
+      "ff0b1270483e76d6"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "insertion-partenariats-territoriaux": {
+   "libelle": "Partenariats territoriaux des entreprises d’insertion",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "011cbf54028ad4b6",
+      "4d6d02c6cc52ce25",
+      "c44a97ac8884bcd0",
+      "23c5a8612b7a1efd"
+     ],
+     "n30": 4,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 4,
+   "origines30": 2,
+   "origines90": 3
+  },
+  "debutants-enseignants-insertion": {
+   "libelle": "Insertion professionnelle des enseignants débutants",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "79d70faf9faf13fe",
+      "bb012089318dc550"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "adultes-jeunes-lineaires-non-parcours": {
+   "libelle": "Pauses et bifurcations dans les parcours des jeunes",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "1484c1a62a318561",
+      "29f1fafe19cdf8e6"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "adultes-biais-formation": {
+   "libelle": "Biais et exclusions en formation des adultes",
+   "statut": "surveille",
+   "cree_le": "2026-12-07",
+   "historique": [
+    {
+     "date": "2026-12-07",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "ce74d98b5055e667",
+      "6c9afec61b7e48a0",
+      "97bd4fc15b388291"
+     ],
+     "n30": 3,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 3,
+   "origines30": 2,
+   "origines90": 5
   }
  }
 }
