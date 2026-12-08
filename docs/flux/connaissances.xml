@@ -5,7 +5,7 @@
   <link>https://famickael.github.io/sismo/</link>
   <description>Les études, données et concepts les plus importants de la semaine. Les 15 meilleurs signaux des 7 derniers jours.</description>
   <language>fr</language>
-  <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 07:00:00 +0000</lastBuildDate>
   <item>
    <title>Assistants de codage IA et demande de travail : moins d'embauches de juniors</title>
    <link>https://famickael.github.io/sismo/#signal-8aa7485a22aefc1c</link>
@@ -56,6 +56,13 @@
    <description>Parmi les 13 enseignants interrogés, neuf acceptent une aide substantielle de l’IA pour préparer les cours et aucun ne lui confierait la rédaction des objectifs d’apprentissage. Ceux qui accepteraient son aide pour noter exigent un barème ou des critères de correction. Même avec un corrigé, certains préfèrent corriger eux-mêmes car ils pensent que les élèves accordent de l’importance à leur implication personnelle. La vérification dépend aussi du temps, des connaissances disciplinaires et du soutien de l’établissement.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
   </item>
   <item>
+   <title>L'IA élargit les tâches accessibles aux apprentis informaticiens</title>
+   <link>https://famickael.github.io/sismo/#signal-6b0d6a5d6c70dbe9</link>
+   <guid isPermaLink="false">sismo-6b0d6a5d6c70dbe9</guid>
+   <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Une étude du BIBB, de l&amp;#x27;ifo et de deux universités a fait travailler 673 apprentis informaticiens sur une tâche de niveau examen et deux tâches de niveau ingénieur. Avec l&amp;#x27;aide de l&amp;#x27;IA, leurs résultats sont nettement meilleurs, y compris sur les tâches hors programme. Cela suggère que l&amp;#x27;IA élargit le périmètre des tâches et justifie de former aux compétences IA. La mesure porte sur la performance, pas sur l&amp;#x27;apprentissage durable.&lt;br&gt;Source : BIBB, Institut fédéral allemand de la formation professionnelle</description>
+  </item>
+  <item>
    <title>Une IA mal calibrée améliore la calibration humaine : enjeu pour l'éducation à la décision assistée par IA</title>
    <link>https://famickael.github.io/sismo/#signal-161715149e39030d</link>
    <guid isPermaLink="false">sismo-161715149e39030d</guid>
@@ -103,13 +110,6 @@
    <guid isPermaLink="false">sismo-8339a1ecea41fa5f</guid>
    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
    <description>L&amp;#x27;enquête 2026, la plus longue du genre, montre 43 % d&amp;#x27;adultes en formation actuelle ou récente, contre 40 % en 1996. L&amp;#x27;apprentissage de loisir passe de 20 % à 46 % des apprenants depuis 2019 et près de la moitié se forment uniquement en ligne. Les financements publics et employeurs ont baissé, et les inégalités selon la classe sociale, l&amp;#x27;âge et le niveau d&amp;#x27;études persistent.&lt;br&gt;Source : Learning and Work Institute</description>
-  </item>
-  <item>
-   <title>IA générative médiée par l'enseignant en alphabétisation d'adultes migrants en Italie</title>
-   <link>https://famickael.github.io/sismo/#signal-65e1eb65f9890a3c</link>
-   <guid isPermaLink="false">sismo-65e1eb65f9890a3c</guid>
-   <pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
-   <description>Étude exploratoire d&amp;#x27;un enseignant de centre provincial d&amp;#x27;éducation des adultes italien qui utilise l&amp;#x27;IA générative pour préparer des supports d&amp;#x27;italien langue seconde. Elle analyse vingt documents : consignes, présentations, fiches et adaptations multilingues. La médiation enseignante apparaît dans la formulation des consignes, le choix, la différenciation et l&amp;#x27;usage en classe. Le cas unique limite la portée des résultats.&lt;br&gt;Source : Frontiers in Education</description>
   </item>
  </channel>
 </rss>

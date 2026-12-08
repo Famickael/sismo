@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -18,10 +18,6 @@
    "angle": "Patients virtuels par IA ajoutés à la formation linguistique, avec un net recul des échecs au B2 : format transposable à la langue professionnelle des publics migrants dans les métiers en tension.",
    "depuis": "2026-12-03"
   },
-  "046b22899ef78d40": {
-   "angle": "Lire les blocages de recherche d'emploi comme des réactions de protection et non un manque de motivation : posture rare pour conseillers et accompagnement de publics fragiles.",
-   "depuis": "2026-12-03"
-  },
   "6b442acb01809b20": {
    "angle": "Mesurer ce que l'humain apporte quand l'IA est autorisée, avec un « plancher IA » par question : piste neuve pour concevoir évaluations de compétences et sélections.",
    "depuis": "2026-12-03"
@@ -29,6 +25,10 @@
   "d541c745987ca00d": {
    "angle": "Soutient que former à l'IA par l'usage donne une illusion de compréhension et propose de passer par l'éducation aux médias : contrepoint rare pour concepteurs de formations IA en entreprise.",
    "depuis": "2026-12-07"
+  },
+  "161715149e39030d": {
+   "angle": "Voir une IA volontairement prudente améliore le jugement de novices, même sans IA ensuite : piste originale pour former à décider avec une aide automatisée.",
+   "depuis": "2026-12-08"
   }
  }
 }
