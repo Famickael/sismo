@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -22,13 +22,17 @@
    "angle": "Mesurer ce que l'humain apporte quand l'IA est autorisée, avec un « plancher IA » par question : piste neuve pour concevoir évaluations de compétences et sélections.",
    "depuis": "2026-12-03"
   },
-  "d541c745987ca00d": {
-   "angle": "Soutient que former à l'IA par l'usage donne une illusion de compréhension et propose de passer par l'éducation aux médias : contrepoint rare pour concepteurs de formations IA en entreprise.",
-   "depuis": "2026-12-07"
-  },
   "161715149e39030d": {
    "angle": "Voir une IA volontairement prudente améliore le jugement de novices, même sans IA ensuite : piste originale pour former à décider avec une aide automatisée.",
    "depuis": "2026-12-08"
+  },
+  "0e5454ba5bd63771": {
+   "angle": "Référentiel reliant les compétences acquises dans les mandats de représentants du personnel à des certifications du RNCP : valorise un acquis informel peu exploité, utile aux branches et aux parcours.",
+   "depuis": "2026-12-09"
+  },
+  "5f1bab6ca1586cd3": {
+   "angle": "Cadre de compétences IA à trois niveaux pensé pour les petites organisations, en rappelant que la formation technique seule ne suffit pas : repère utile pour former les TPE-PME.",
+   "depuis": "2026-12-09"
   }
  }
 }

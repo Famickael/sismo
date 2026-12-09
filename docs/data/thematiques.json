@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "revise_le": "2026-12-07",
  "thematiques": {
   "accompagnement-emploi": {
@@ -1937,6 +1937,102 @@
   "1f4ceddce0acc62e": {
    "t": "marche-emploi-branches",
    "n": "organisation-travail"
+  },
+  "2f6a3416652d0a45": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "dab96560d0b04db3": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "0e5454ba5bd63771": {
+   "t": "politiques-financement-formation",
+   "n": "methode-pedagogique"
+  },
+  "8b41fc458ee2040c": {
+   "t": "politiques-financement-formation",
+   "n": "methode-pedagogique"
+  },
+  "731206013016f624": {
+   "t": "politiques-financement-formation",
+   "n": "outil-numerique"
+  },
+  "bab8e44affdac0b8": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "f97f36c5a6a6014d": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "0e84dd2eb9f325fd": {
+   "t": "marche-emploi-branches",
+   "n": "organisation-travail"
+  },
+  "c3667d3277d0e7cd": {
+   "t": "organisation-management",
+   "n": "ia-automatisation"
+  },
+  "07104786dcbce2da": {
+   "t": "organisation-management",
+   "n": "ia-automatisation"
+  },
+  "19495cd47ba0c335": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "8c1eb59f9a8c0493": {
+   "t": "ia-competences-numeriques",
+   "n": "regle-financement"
+  },
+  "1f58927fa58c701c": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "2bf88dfabeb9b212": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "94166fafb2c3d305": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "c5af7271d938b3e8": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "3d55f6e17233450d": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "920bb7dcd64397b3": {
+   "t": "education-adultes-citoyenne",
+   "n": "ia-automatisation"
+  },
+  "2db954310296a70a": {
+   "t": "education-adultes-citoyenne",
+   "n": "dispositif-accompagnement"
+  },
+  "5ee89f0de38cc6c5": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "43797f7d94cb6e76": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "35a01e7f39f7b88b": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "c937b4fc9948020c": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "9e5758f6d34e14aa": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
   }
  },
  "evenements": [
