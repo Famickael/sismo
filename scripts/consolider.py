@@ -39,7 +39,8 @@ ECART_DIVERGENCE = 15
 POIDS_IMPORTANCE = {"ampleur": 15, "profondeur": 30, "nouveaute": 20, "proximite": 15, "transferabilite": 20}
 POIDS_FIABILITE = {"provenance": 20, "methode": 50, "transparence": 30}
 PRUDENCE = ["effet_annonce", "deja_connu", "amelioration", "rupture"]
-# Nature : en cas de désaccord, la qualification la plus prudente l'emporte (une innovation doit faire l'accord).
+# Nature : en cas de désaccord, une innovation vue par une seule lecture est gardée (« nature discutée », la
+# divergence reste signalée et les garde-fous s'appliquent) ; entre connaissance et contexte, la plus prudente l'emporte.
 PRUDENCE_NATURE = ["connaissance", "contexte", "innovation"]
 PRUDENCE_DEGRE = ["essaimage", "incremental", "radical"]
 NOUVEAUTE_MIN_INNOVATION = 2  # sur 5 : en dessous, ce n'est pas nouveau, donc pas une innovation
@@ -258,7 +259,8 @@ def fusionner(brut: dict, l1: dict | None, l2: dict | None, aujourd_hui: str) ->
         fiabilite = min(fia_u)
     nouveaute = sum(int(x["importance"].get("nouveaute", 0)) for x in lectures) / len(lectures)
     natures = {x.get("nature", "innovation") for x in lectures}
-    nature = min(natures, key=PRUDENCE_NATURE.index)
+    # Décision du propriétaire (10 décembre 2026) : la règle de prudence écartait la moitié des innovations repérées.
+    nature = "innovation" if "innovation" in natures else min(natures, key=PRUDENCE_NATURE.index)
     if len(natures) > 1:
         divergences.append("nature")
     innovation = None

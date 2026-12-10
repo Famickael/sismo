@@ -58,7 +58,7 @@ def test_accord_lecture_unique_et_transition(tmp_path):
     assert list(valides) == ["a1"] and len(anomalies) == 1
     for l1, l2, attendu in [(recente, recente, BLOC), (None, recente, BLOC), (recente, None, BLOC),
                             (valides["a1"], None, None), (ancienne, recente, BLOC | {"degre": "incremental"}),
-                            (recente, lecture(nature="contexte") | {"innovation": None}, None)]:
+                            (recente, lecture(nature="contexte") | {"innovation": None}, BLOC | {"degre": "incremental"})]:
         s = consolider.fusionner(brut(), l1, l2, "2026-12-03")
         assert s["innovation"] == attendu
         assert not {"maturite", "degre"}.intersection(s["divergences"])

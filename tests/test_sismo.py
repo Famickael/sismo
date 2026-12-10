@@ -97,9 +97,17 @@ def test_verdict_le_plus_prudent():
 def test_nature_hors_innovation_rend_le_verdict_sans_objet():
     s = c.fusionner(brut(), lecture(nature="connaissance", verdict="sans_objet"), lecture(nature="connaissance", verdict="sans_objet"), "2026-12-02")
     assert s["nature"] == "connaissance" and s["verdict"] == "sans_objet" and "verdict" not in s["divergences"]
-    # Désaccord : la qualification prudente l'emporte, et le verdict de la lecture « innovation » est ignoré.
-    s = c.fusionner(brut(), lecture(nature="innovation", verdict="rupture"), lecture(nature="connaissance", verdict="sans_objet"), "2026-12-02")
-    assert s["nature"] == "connaissance" and s["verdict"] == "sans_objet" and "nature" in s["divergences"]
+    # Désaccord : l'innovation vue par une seule lecture est gardée (nature discutée), avec le verdict de cette lecture.
+    for autre in ("connaissance", "contexte"):
+        s = c.fusionner(brut(), lecture(nature="innovation", verdict="rupture"), lecture(nature=autre, verdict="sans_objet"), "2026-12-02")
+        assert s["nature"] == "innovation" and s["verdict"] == "rupture" and "nature" in s["divergences"]
+        assert "verdict" not in s["divergences"]
+    # Les garde-fous s'appliquent toujours : nouveauté moyenne trop faible, le signal reste une connaissance.
+    s = c.fusionner(brut(), lecture(imp=2, nature="innovation"), lecture(imp=1, nature="contexte", verdict="sans_objet"), "2026-12-02")
+    assert s["nature"] == "connaissance" and "nature" in s["divergences"]
+    # Entre connaissance et contexte, la plus prudente l'emporte.
+    s = c.fusionner(brut(), lecture(nature="contexte", verdict="sans_objet"), lecture(nature="connaissance", verdict="sans_objet"), "2026-12-02")
+    assert s["nature"] == "connaissance" and "nature" in s["divergences"]
     # Deux innovations : règle habituelle du verdict.
     s = c.fusionner(brut(), lecture(verdict="rupture"), lecture(verdict="amelioration"), "2026-12-02")
     assert s["nature"] == "innovation" and s["verdict"] == "amelioration"

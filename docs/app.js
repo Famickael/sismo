@@ -1107,6 +1107,9 @@ function remplirDetail(corps, s) {
     el('div', { class: 'd-section' }, [el('h3', { text: 'En bref' }), el('p', { text: s.resume_fr })]),
     el('div', { class: 'd-section' }, [
       el('h3', { text: titreInnov }),
+      nature === 'innovation' && (s.divergences || []).includes('nature')
+        ? el('p', { class: 'note nature-discutee', text: 'Nature discutée : une seule des deux lectures y voit une innovation ; l\'autre la classe en connaissance ou en contexte. Les deux avis sont dans « En savoir plus sur la lecture ».' })
+        : null,
       blocInnov(s) ? null : s.affirmation ? el('p', { text: s.affirmation }) : null,
       criteresInnovation(s) || el('div', { class: 'encadre' }, [el('strong', { text: `${libelleDe(s)[0].toUpperCase()}${libelleDe(s).slice(1)} : ` }), s.verdict_raison]),
     ]),
