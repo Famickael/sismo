@@ -1,5 +1,5 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "revise_le": "2026-12-07",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2033,6 +2033,158 @@
   "9e5758f6d34e14aa": {
    "t": "ia-competences-numeriques",
    "n": "ia-automatisation"
+  },
+  "760915a83b729305": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "6bd44c0d65d9f525": {
+   "t": "sante-conditions-travail",
+   "n": "regle-financement"
+  },
+  "84c7f6eff3ee03f3": {
+   "t": "accompagnement-emploi",
+   "n": "methode-pedagogique"
+  },
+  "1a328477ba27c2da": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "df44f3d1fcae41c9": {
+   "t": "sante-conditions-travail",
+   "n": "organisation-travail"
+  },
+  "850c1984d4c66dd9": {
+   "t": "accompagnement-emploi",
+   "n": "regle-financement"
+  },
+  "c42b854127ce34b0": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "d9ba73ac4e8fc9c1": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "db8a2cfd199f78bc": {
+   "t": "organisation-management",
+   "n": "ia-automatisation"
+  },
+  "ef479c7fb8b4d613": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "0f667e0bd60b2688": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "498e4b113998527c": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "e72633116a9cf2ad": {
+   "t": "ingenierie-pedagogique",
+   "n": "ia-automatisation"
+  },
+  "a8fdfad5109d83c6": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "6ec06994584e5929": {
+   "t": "ingenierie-pedagogique",
+   "n": "donnees-mesure"
+  },
+  "31b42360d1cabb70": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "8c1246e4cb7a050b": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "e328424ea96eda19": {
+   "t": "education-adultes-citoyenne",
+   "n": "dispositif-accompagnement"
+  },
+  "25c4e23749640c75": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "2e5aaab8edc2bbf4": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "6f838801eb346d3e": {
+   "t": "ia-competences-numeriques",
+   "n": "donnees-mesure"
+  },
+  "5f29094b939881c2": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "39713732b1c09614": {
+   "t": "ingenierie-pedagogique",
+   "n": "donnees-mesure"
+  },
+  "f0d8f3952da16d7f": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "5b2811423d34dc33": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "c579e83b82cf99f3": {
+   "t": "accompagnement-emploi",
+   "n": "outil-numerique"
+  },
+  "6f0363edd034acde": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "338c3d33c421073d": {
+   "t": "education-adultes-citoyenne",
+   "n": "dispositif-accompagnement"
+  },
+  "0a6dd00dfbe226fb": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "0c7243f4dd083bc1": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "18e86d2d3a4d12fd": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "65286c06c4eeff63": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "945383394d1a8042": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "9cc08328b91dd277": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "bb87af86179c6196": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "d3722e4d55e5fdcd": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "e40549c666a758d7": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "fe06c9479856609c": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
   }
  },
  "evenements": [

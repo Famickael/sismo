@@ -1,5 +1,5 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -30,9 +30,9 @@
    "angle": "Référentiel reliant les compétences acquises dans les mandats de représentants du personnel à des certifications du RNCP : valorise un acquis informel peu exploité, utile aux branches et aux parcours.",
    "depuis": "2026-12-09"
   },
-  "5f1bab6ca1586cd3": {
-   "angle": "Cadre de compétences IA à trois niveaux pensé pour les petites organisations, en rappelant que la formation technique seule ne suffit pas : repère utile pour former les TPE-PME.",
-   "depuis": "2026-12-09"
+  "84c7f6eff3ee03f3": {
+   "angle": "Ateliers de comédie pour jeunes handicapés éloignés de l'emploi, afin de gagner en confiance et de raconter leur recherche d'emploi : méthode d'accompagnement inhabituelle, utile aux acteurs de l'insertion.",
+   "depuis": "2026-12-10"
   }
  }
 }

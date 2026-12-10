@@ -355,10 +355,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : contexte → contexte, verdict sans_objet → sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "adultes-autriche-democratie-education",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -8341,10 +8346,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : contexte → contexte, verdict sans_objet → sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "adultes-autriche-democratie-education",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -8461,10 +8471,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : contexte → contexte, verdict sans_objet → sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "autriche-competences-validation",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -10136,10 +10151,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : contexte → contexte, verdict sans_objet → sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "adultes-autriche-democratie-education",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -12036,10 +12056,15 @@
      "date": "2026-12-09",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "sujet_id": "chercheurs-ia-travail",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -13692,10 +13717,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → connaissance, verdict sans_objet → sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "continue-formation-histoire-individualisation",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -20455,10 +20485,15 @@
      "date": "2026-12-04",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "sujet_id": "insertion-partenariats-territoriaux",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -23541,10 +23576,15 @@
      "date": "2026-12-04",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "sujet_id": "insertion-partenariats-territoriaux",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -25326,10 +25366,15 @@
      "date": "2026-12-04",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "sujet_id": "insertion-partenariats-territoriaux",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -28214,10 +28259,15 @@
      "date": "2026-12-08",
      "evenement": "recalcul",
      "detail": "écho 2 → 3"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 4"
     }
    ],
    "sujet_id": "formation-insertion-maraichage",
-   "echo": 3,
+   "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -30471,10 +30521,15 @@
      "date": "2026-12-04",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 1"
     }
    ],
    "sujet_id": "emploi-jeunes-prospective",
-   "echo": 2,
+   "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -31882,10 +31937,15 @@
      "date": "2026-12-04",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 1"
     }
    ],
    "sujet_id": "emploi-jeunes-prospective",
-   "echo": 2,
+   "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -33897,10 +33957,15 @@
      "date": "2026-12-04",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "sujet_id": "insertion-partenariats-territoriaux",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -43624,6 +43689,11 @@
      "date": "2026-12-05",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "trace": {
@@ -43634,7 +43704,7 @@
     }
    },
    "sujet_id": "financement-formation-iae",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -43745,6 +43815,11 @@
      "date": "2026-12-04",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature innovation, importance 57, fiabilité 47, verdict a_instruire ; divergences : maturite"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 1"
     }
    ],
    "trace": {
@@ -43755,7 +43830,7 @@
     }
    },
    "sujet_id": "emploi-jeunes-prospective",
-   "echo": 2,
+   "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -46554,6 +46629,11 @@
      "date": "2026-12-08",
      "evenement": "recalcul",
      "detail": "écho 2 → 3"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 4"
     }
    ],
    "trace": {
@@ -46564,7 +46644,7 @@
     }
    },
    "sujet_id": "formation-insertion-maraichage",
-   "echo": 3,
+   "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -47444,6 +47524,11 @@
      "date": "2026-12-04",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature connaissance, importance 41, fiabilité 57, verdict sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "trace": {
@@ -47454,7 +47539,7 @@
     }
    },
    "sujet_id": "apprentissage-long-tout-vie",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -47999,6 +48084,11 @@
      "date": "2026-12-04",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature contexte, importance 38, fiabilité 24, verdict sans_objet ; divergences : fiabilite"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "trace": {
@@ -48009,7 +48099,7 @@
     }
    },
    "sujet_id": "insertion-partenariats-territoriaux",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -51760,6 +51850,11 @@
      "date": "2026-12-05",
      "evenement": "detection",
      "detail": "Lu par 1 lecture(s) : nature contexte, importance 36, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "trace": {
@@ -51770,7 +51865,7 @@
     }
    },
    "sujet_id": "financement-formation-iae",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -53572,6 +53667,11 @@
      "date": "2026-12-08",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature contexte, importance 58, fiabilité 24, verdict sans_objet ; divergences : fiabilite, nature"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 4"
     }
    ],
    "trace": {
@@ -53582,7 +53682,7 @@
     }
    },
    "sujet_id": "formation-insertion-maraichage",
-   "echo": 3,
+   "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -56610,6 +56710,11 @@
      "date": "2026-12-08",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature contexte, importance 35, fiabilité 22, verdict sans_objet ; divergences : fiabilite"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "trace": {
@@ -56620,7 +56725,7 @@
     }
    },
    "sujet_id": "acces-allemagne-apprentissage",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -59861,6 +59966,11 @@
      "date": "2026-12-09",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature connaissance, importance 32, fiabilité 12, verdict sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "trace": {
@@ -59871,7 +59981,7 @@
     }
    },
    "sujet_id": "chercheurs-ia-travail",
-   "echo": 2,
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -59969,6 +60079,11 @@
      "date": "2026-12-09",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature contexte, importance 27, fiabilité 19, verdict sans_objet"
+    },
+    {
+     "date": "2026-12-10",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 3"
     }
    ],
    "trace": {
@@ -59979,7 +60094,4236 @@
     }
    },
    "sujet_id": "chercheurs-ia-travail",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "760915a83b729305",
+   "titre_fr": "Entreprises et collectivités dans les PIA et France 2030 : étude du Céreq",
+   "resume_fr": "Le Céreq analyse, par entretiens et analyse documentaire, la place des entreprises et des acteurs territoriaux dans les projets des PIA et de France 2030, volet formation professionnelle. Il montre comment les partenariats se nouent. L'étude éclaire la gouvernance des dispositifs de formation et de compétences sur les territoires. Le résumé fourni ne donne pas de résultats détaillés.",
+   "affirmation": "Les relations public-privé dans les PIA et France 2030 articulent objectifs collectifs et individuels et répondent à des besoins nationaux, territoriaux et sectoriels.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Aide à comprendre comment monter des partenariats avec entreprises et collectivités pour des projets financés par l'investissement public.",
+   "importance": 58,
+   "fiabilite": 71,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Étude sur les partenariats entreprises-collectivités dans les programmes d'investissement liés à la formation et aux compétences.",
+     "importance": 56,
+     "fiabilite": 64,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Aide à comprendre comment monter des partenariats avec entreprises et collectivités pour des projets financés par l'investissement public.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Éclaire le financement et le partenariat de projets de formation sur les territoires, indirectement utile aux structures de proximité.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Centre d'études public, entretiens et analyse documentaire, étude de 50 pages accessible."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude examine comment entreprises et collectivités construisent des projets territoriaux d’enseignement et de formation professionnels.",
+     "importance": 61,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’étude aide un porteur de projet à distinguer ce que chaque partenaire recherche et les besoins locaux sur lesquels un accord peut se construire.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’étude de programmes nationaux éclaire le rôle des partenaires dans les projets locaux, dont la reprise dépend des acteurs et des financements disponibles.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Le Céreq identifie les partenaires institutionnels et croise entretiens et documents, mais l’extrait ne précise ni le nombre de projets ni leur sélection."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "partenariats-pia-france-2030",
+   "sujet_libelle": "Partenariats territoriaux dans France 2030",
+   "origine": {
+    "titre": "Place des entreprises et rôle des collectivités territoriales dans les PIA et France 2030 | Cereq",
+    "url": "https://www.cereq.fr/publications/cereq-etudes/place-des-entreprises-et-role-des-collectivites-territoriales-dans-les",
+    "source_nom": "Céreq",
+    "source_id": "cereq",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cereq.fr"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 58, fiabilité 71, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "2030-france-partenariats-pia",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "6bd44c0d65d9f525",
+   "titre_fr": "Expérimentation de la réforme de la vie indépendante au Piémont: programmation, ressources, droits",
+   "resume_fr": "L'article examine l'expérimentation du projet de vie individuel prévu par le décret 62/2024 au Piémont. La réforme renforce l'autodétermination, mais le budget de projet est contraint par de faibles ressources nationales et un déficit régional. L'analyse s'appuie sur les mesures de planification récentes et un rapport de la Cour des comptes.",
+   "affirmation": "La réforme italienne du projet de vie personnalisé est limitée dans sa portée par le manque de financement ministériel et régional au Piémont.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Montre que l'accompagnement personnalisé dépend des moyens financiers qui l'adossent.",
+   "importance": 58,
+   "fiabilite": 61,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Projet de vie individuel pour personnes handicapées: accompagnement et financement, proche des pratiques de parcours.",
+     "importance": 46,
+     "fiabilite": 62,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Montre que l'accompagnement personnalisé dépend des moyens financiers qui l'adossent.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Éclaire les limites de financement d'une réforme d'accompagnement personnalisé, transposable par analogie.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Revue universitaire, analyse juridique et documentaire."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La réforme concerne l’accompagnement global des personnes en situation de handicap et les moyens permettant de concrétiser un projet de vie construit avec elles.",
+     "importance": 69,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour une équipe d’accompagnement, l’analyse éclaire le lien entre les choix formulés par la personne et les soutiens que les partenaires peuvent effectivement financer.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 4,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "La participation de la personne modifie la construction du projet, et la question des moyens mobilisables se transpose malgré les particularités du financement italien.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Le dépôt universitaire identifie l’autrice et les bases juridiques de l’analyse, mais le résumé ne chiffre pas les budgets et ne documente pas de parcours individuels."
+    }
+   },
+   "nouveaute": 2.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "accompagnement"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Italie",
+   "sujet_cle": "vie-independante-handicap-italie",
+   "sujet_libelle": "Vie indépendante et handicap en Italie",
+   "origine": {
+    "titre": "La sperimentazione della riforma della \"vita indipendente\" in Piemonte : alcune considerazioni tra programmazione, risorse e diritti",
+    "url": "https://www.utupub.fi/handle/11111/65461",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "it",
+    "date_pub": "2026-12-07",
+    "auteurs": "Martina Violante",
+    "domaine_editorial": "utupub.fi"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 58, fiabilité 61, verdict sans_objet ; divergences : importance"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "handicap-independante-italie-vie",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "84c7f6eff3ee03f3",
+   "titre_fr": "La comédie pour lutter contre les idées reçues sur les jeunes handicapés NEET",
+   "resume_fr": "Une chercheuse a mené un projet avec onze jeunes handicapés, des professionnels de l'éducation et une association de comédie, sur une année scolaire. Les ateliers visent à développer confiance et compétences et à porter leur parole sur l'emploi. La preuve est une recherche qualitative sur un petit groupe.",
+   "affirmation": "Des ateliers de comédie avec onze jeunes handicapés peuvent développer compétences et confiance et partager leur expérience de recherche d'emploi.",
+   "nature": "innovation",
+   "innovation": {
+    "chez_nous": "Concerne jeunes handicapés et structures d'insertion ; il faut une association d'humoristes et du temps d'atelier.",
+    "question": "Un atelier de comédie renforcerait-il la confiance de nos publics sans les exposer ?",
+    "nouveaute": "Des ateliers de comédie remplacent les ateliers classiques pour travailler confiance et récit de la recherche d'emploi.",
+    "valeur": "Les jeunes handicapés gagnent en confiance et font entendre leur expérience.",
+    "mise_en_oeuvre": "Onze jeunes, une association, un cadre éducatif spécialisé, une année scolaire.",
+    "degre": "incremental",
+    "maturite": "experimentation",
+    "type": "methode"
+   },
+   "verdict": "a_instruire",
+   "verdict_raison": "L'effet sur l'emploi n'est pas établi dans l'extrait.",
+   "importance": 57,
+   "fiabilite": 47,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Insertion de jeunes handicapés NEET, développement de compétences et confiance pour l'emploi.",
+     "importance": 54,
+     "fiabilite": 44,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "L'effet sur l'emploi n'est pas établi dans l'extrait.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Approche originale, petit échantillon, transposable à des structures d'insertion.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Chercheuse universitaire dans média de vulgarisation, échantillon de onze."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les ateliers portent sur les expériences de recherche d’emploi de jeunes en situation de handicap et sur les représentations qui freinent leur insertion.",
+     "importance": 60,
+     "fiabilite": 50,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "Les ateliers ont eu lieu, mais leur effet sur la confiance des jeunes et sur le regard de leurs interlocuteurs reste à établir.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’essai britannique donne à un petit groupe un moyen de prendre la parole sur les obstacles à l’emploi, avec l’appui de professionnels de l’humour.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La chercheuse décrit le cadre, la durée et les partenaires dans la presse spécialisée, mais l’extrait ne donne ni l’âge précis des participants ni de résultat sur les effets recherchés."
+    }
+   },
+   "nouveaute": 3.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Royaume-Uni",
+   "sujet_cle": "comedie-jeunes-handicapes-neet",
+   "sujet_libelle": "Comédie et insertion de jeunes handicapés",
+   "origine": {
+    "titre": "Comedy can help break down misconceptions about disabled young people who are Neet",
+    "url": "https://theconversation.com/comedy-can-help-break-down-misconceptions-about-disabled-young-people-who-are-neet-293045",
+    "source_nom": "The Conversation UK (éducation)",
+    "source_id": "conversation-uk",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "Marie Caslin, Senior Lecturer Inclusive Education, Edge Hill University",
+    "domaine_editorial": "theconversation.com"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature innovation, importance 57, fiabilité 47, verdict a_instruire"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "comedie-handicapes-jeunes-neet",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "1a328477ba27c2da",
+   "titre_fr": "Formations initiales et continues dans l'industrie textile : panorama et adéquation aux besoins",
+   "resume_fr": "L'étude cartographie l'offre de formation initiale et continue du textile (2 400 entreprises, 58 550 salariés). Elle s'appuie sur une enquête auprès de 128 entreprises, des entretiens, les bases de l'OPCO et des groupes prospectifs. Elle montre des tensions sur les métiers de production, un vieillissement des effectifs et des mutations vers l'éco-conception et le numérique.",
+   "affirmation": "L'offre de formation textile est cartographiée et révèle de fortes tensions sur les métiers de production, plus de la moitié des emplois de la branche.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Aide à repérer les métiers en tension et les écarts entre formation et besoins pour orienter les publics.",
+   "importance": 56,
+   "fiabilite": 72,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Étude sur l'adéquation formation-besoins et les métiers en tension dans le textile.",
+     "importance": 56,
+     "fiabilite": 74,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Aide à repérer les métiers en tension et les écarts entre formation et besoins pour orienter les publics.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Branche de TPE-PME, constats utiles aux organismes de formation et à l'insertion sur des métiers en tension.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Observatoire et OPCO, méthode mixte décrite, résultats détaillés non visibles dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La branche met en regard son offre de formation continue et les besoins en compétences de ses entreprises, notamment sur les métiers de production.",
+     "importance": 55,
+     "fiabilite": 70,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les métiers cités donnent aux équipes de formation un point de départ pour vérifier avec les entreprises locales quels gestes et quelles qualifications leur manquent.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Le diagnostic concerne le principal ensemble de métiers d’une branche française de TPE-PME et permet de cibler les échanges locaux entre employeurs et organismes de formation.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’Union des industries textiles et OPCO 2i croisent plusieurs sources adaptées au diagnostic, mais l’extrait ne détaille ni la représentativité des 128 entreprises ni les écarts par formation."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "formation-metiers-tension-textile",
+   "sujet_libelle": "Formation et métiers en tension dans le textile",
+   "origine": {
+    "titre": "Panorama des formations initiales et continues dans l’industrie textile",
+    "url": "https://observatoire-competences-industries.fr/etudes/panorama-des-formations-initiales-et-continues-dans-lindustrie-textile/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 56, fiabilité 72, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "formation-metiers-tension-textile",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "df44f3d1fcae41c9",
+   "titre_fr": "Préparer une entreprise industrielle à embaucher des jeunes en situation de handicap",
+   "resume_fr": "Le compte rendu d'un colloque canadien présente des exemples de conception inclusive du travail dans la construction et l'industrie. Les obstacles cités sont la stigmatisation et le manque de connaissances des employeurs. Le message central est de prévenir les obstacles par la conception du travail. Il s'agit d'un compte rendu de présentations, sans évaluation d'effets.",
+   "affirmation": "Repenser la conception du travail et des lieux de travail peut lever bien des obstacles à l'emploi des jeunes en situation de handicap dans l'industrie.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle qu'agir sur la conception du poste facilite l'embauche inclusive, argument utile pour les chargés de relation entreprise.",
+   "importance": 56,
+   "fiabilite": 43,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Emploi de jeunes en situation de handicap, aménagement du travail en entreprise.",
+     "importance": 53,
+     "fiabilite": 48,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle qu'agir sur la conception du poste facilite l'embauche inclusive, argument utile pour les chargés de relation entreprise.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Transposable aux Cap emploi et employeurs, mais contenu surtout descriptif.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Institut de recherche, mais compte rendu de colloque sans méthode ni données."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’accès des jeunes en situation de handicap aux emplois industriels concerne l’insertion professionnelle et l’accompagnement des employeurs.",
+     "importance": 59,
+     "fiabilite": 38,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Ce compte rendu invite le conseiller à examiner avec l’employeur les obstacles liés au poste et les ressources nécessaires à l’accueil du jeune.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "L’analyse canadienne porte sur deux secteurs et invite les équipes d’emploi accompagné à travailler avec l’employeur sur les tâches proposées aux jeunes.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Un institut de recherche restitue les propos d’un symposium identifié, mais l’extrait ne documente ni les observations en entreprise ni le devenir des jeunes recrutés."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "travail_changement",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "ergonomie_design",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "emploi-jeunes-handicap-industrie",
+   "sujet_libelle": "Emploi des jeunes en situation de handicap dans l'industrie",
+   "origine": {
+    "titre": "How can a manufacturing company prepare to hire and employ youth with disabilities?",
+    "url": "https://www.iwh.on.ca/news/how-can-manufacturing-company-prepare-to-hire-and-employ-youth-with-disabilities",
+    "source_nom": "Institute for Work & Health (Ontario)",
+    "source_id": "iwh",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "iwh.on.ca"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 56, fiabilité 43, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "emploi-handicap-industrie-jeunes",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "850c1984d4c66dd9",
+   "titre_fr": "Intégrer l'orientation de carrière au budget fédéral canadien",
+   "resume_fr": "Tribune de responsables de CERIC appelant à une stratégie nationale d'orientation. Elle propose d'intégrer l'orientation aux nouveaux accords sur les métiers et aux transferts aux provinces. Elle s'appuie sur une statistique d'accès de 19 %.",
+   "affirmation": "Une stratégie nationale devrait intégrer l'orientation aux programmes de main-d'œuvre, car seuls 19 % des adultes canadiens y ont recours.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire le débat sur le financement de l'orientation des adultes en emploi.",
+   "importance": 56,
+   "fiabilite": 39,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Plaidoyer pour l'orientation professionnelle des adultes dans les politiques d'emploi.",
+     "importance": 52,
+     "fiabilite": 34,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire le débat sur le financement de l'orientation des adultes en emploi.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Enjeu large, mais plaidoyer de politique publique canadienne.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Organisation professionnelle, tribune avec un chiffre."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le signal porte sur l’accès des adultes au conseil en évolution professionnelle et sur son financement avant une perte d’emploi.",
+     "importance": 61,
+     "fiabilite": 44,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La proposition met en évidence un choix de politique publique sur le moment où une personne peut accéder à un conseil de carrière financé.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’enjeu est national et concerne le moment où les actifs peuvent être accompagnés, mais la décision de financement dépasse les structures locales.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Les représentantes d’une organisation professionnelle donnent un taux de recours et identifient les budgets concernés, sans détailler l’enquête ni évaluer l’effet du financement proposé."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "strategie-nationale-orientation-carriere",
+   "sujet_libelle": "Stratégie nationale d'orientation de carrière",
+   "origine": {
+    "titre": "The budget’s missing piece: Making the case for career guidance in The Hill Times",
+    "url": "https://ceric.ca/2026/12/the-budgets-missing-piece-making-the-case-for-career-guidance-in-the-hill-times/",
+    "source_nom": "CERIC (développement de carrière, Canada)",
+    "source_id": "ceric",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "",
+    "domaine_editorial": "ceric.ca"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 56, fiabilité 39, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "carriere-nationale-orientation-strategie",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "c42b854127ce34b0",
+   "titre_fr": "Former les enseignants à l’IA en tenant compte de leur autonomie et de leur bien-être",
+   "resume_fr": "Le 3 décembre 2026 à Bruxelles, des représentants de la formation professionnelle, de la formation des enseignants et des institutions européennes ont discuté de l’usage de l’IA. Les intervenants estiment que l’accès aux outils doit s’accompagner d’un travail sur les compétences, la confiance et l’autonomie des enseignants. Le compte rendu restitue leur position sans évaluer de formation.",
+   "affirmation": "Les participants estiment que l’intégration de l’IA exige de soutenir les compétences, la confiance et l’autonomie des enseignants en complément de l’accès aux outils, sans mesurer l’effet de ce soutien.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le compte rendu invite les équipes à examiner la marge de décision laissée aux formateurs lorsqu’elles conçoivent une formation à l’IA.",
+   "importance": 56,
+   "fiabilite": 34,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Table ronde centrée sur l'IA et le bien-être des enseignants, orientée éducation scolaire et formation des enseignants, sans effet décrit sur les adultes en insertion.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La discussion porte sur la formation continue des enseignants et des formateurs ainsi que sur leurs conditions de travail.",
+     "importance": 56,
+     "fiabilite": 34,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le compte rendu invite les équipes à examiner la marge de décision laissée aux formateurs lorsqu’elles conçoivent une formation à l’IA.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "La question concerne de nombreuses équipes pédagogiques européennes et peut guider leurs échanges sur l’IA, même si les changements de gestes restent peu décrits.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’organisation professionnelle identifie les organisateurs et les intervenants, mais rapporte des appréciations sans observations de terrain sur le bien-être."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes",
+    "travail_changement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "psycho_sociale_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "ia"
+   ],
+   "zone": "europe",
+   "pays": "Belgique",
+   "sujet_cle": "ia-travail-formateurs",
+   "sujet_libelle": "IA et conditions de travail des formateurs",
+   "origine": {
+    "titre": "Lifelong Learning Week 2026: Rethinking AI in Education: Teachers’ Well-being and Inclusion at the Centre",
+    "url": "https://efvet.org/lifelong-learning-week-2026-rethinking-ai-in-education-teachers-well-being-and-inclusion-at-the-centre/",
+    "source_nom": "EfVET (prestataires de formation professionnelle, Europe)",
+    "source_id": "efvet",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "Jaime Rivas",
+    "domaine_editorial": "efvet.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 56, fiabilité 34, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "chercheurs-ia-travail",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "d9ba73ac4e8fc9c1",
+   "titre_fr": "Formation pour toutes et tous ? Les inégalités éducatives, un défi politique",
+   "resume_fr": "Compte rendu d'une conférence du parlement de Rhénanie-du-Nord–Westphalie sur la participation de tous à la formation continue. L'institut allemand pour l'éducation des adultes y a présenté des données sur les inégalités. La conclusion souligne le besoin de financement et de conseil, en cohérence avec les enjeux du conseil en évolution professionnelle. Le texte fourni ne détaille pas les chiffres.",
+   "affirmation": "Les inégalités de formation à l'âge adulte persistent et ne reculeront que par une articulation des politiques éducatives, sociales et d'emploi et par de meilleurs appuis financiers, structurels et de conseil.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle que l'accès inégal à la formation exige conseil et soutien financier, ce qui renforce le rôle des structures d'accompagnement.",
+   "importance": 55,
+   "fiabilite": 48,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Inégalités d'accès à la formation des adultes et politiques de soutien et de conseil.",
+     "importance": 52,
+     "fiabilite": 48,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle que l'accès inégal à la formation exige conseil et soutien financier, ce qui renforce le rôle des structures d'accompagnement.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Problème largement partagé en Europe, constat connu, utile pour plaider le conseil et le financement.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Institut de recherche public, mais compte rendu de conférence sans données détaillées ici."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le signal examine les inégalités d’accès des adultes à la formation continue et le rôle du conseil et des aides financières.",
+     "importance": 58,
+     "fiabilite": 48,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour comprendre qui accède à une formation, le compte rendu invite à examiner ensemble son financement, les conditions d’accès et le conseil disponible.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Le sujet concerne un large public adulte et les équipes de proximité qui doivent tenir compte des obstacles financiers et de l’accès au conseil pour favoriser l’entrée en formation.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’institut de recherche identifie les spécialistes et la conférence, mais l’extrait ne détaille pas les enquêtes présentées ni l’efficacité des aides évoquées."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "inegalites-acces-formation-adultes",
+   "sujet_libelle": "Inégalités d'accès à la formation des adultes",
+   "origine": {
+    "titre": "DIE | Weiterbildung für alle? Bildungsungleichheiten als politische Herausforderung",
+    "url": "https://www.die-bonn.de/de/institut/presse/newsroom/weiterbildung-fuer-alle-bildungsungleichheiten-als-politische-herausforderung/",
+    "source_nom": "DIE, Institut allemand pour l'éducation des adultes",
+    "source_id": "die-bonn",
+    "type_source": "recherche",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "die-bonn.de"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 55, fiabilité 48, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "acces-adultes-formation-libre-recherche",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "db8a2cfd199f78bc",
+   "titre_fr": "Le recruteur change de rôle avec l'IA agentique",
+   "resume_fr": "Entretien avec le dirigeant d'un éditeur de logiciel de recrutement, qui défend un recrutement mené par les managers. Il cite Decathlon et Michelin comme exemples. La preuve est un point de vue d'acteur commercial.",
+   "affirmation": "Avec l'IA agentique, le recrutement reviendrait davantage aux managers, le recruteur changeant de rôle.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire une évolution des rôles en recrutement, à lire comme position d'un acteur commercial.",
+   "importance": 55,
+   "fiabilite": 10,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Évolution du métier de recruteur et rôle des managers, avec IA agentique.",
+     "importance": 58,
+     "fiabilite": 10,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire une évolution des rôles en recrutement, à lire comme position d'un acteur commercial.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Changement de rôles potentiel, mais discours d'éditeur et grandes entreprises.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Entretien avec un dirigeant d'éditeur, sans données."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’entretien décrit la répartition des décisions de recrutement entre les managers de proximité et les professionnels RH.",
+     "importance": 52,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’exemple aide à distinguer la décision locale de choisir un collègue et le travail des RH pour organiser les recrutements.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 4
+     },
+     "raison_importance": "Le partage de la décision concerne de nombreux collectifs et se discute aussi dans les petites structures, mais l’entretien décrit une organisation déjà pratiquée sans préciser le territoire des recrutements.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La presse spécialisée interroge un dirigeant du secteur qui cite une entreprise et un volume de candidatures, sans comparaison des résultats selon le mode de recrutement."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "ia",
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "recruteur-ia-agentique-managers",
+   "sujet_libelle": "Recruteur, managers et IA agentique",
+   "origine": {
+    "titre": "Valentin Konrad : « Le recruteur ne disparaît pas, il change de rôle »",
+    "url": "https://www.parlonsrh.com/valentin-konrad-le-recruteur-ne-disparait-pas-il-change-de-role/",
+    "source_nom": "Parlons RH",
+    "source_id": "parlons-rh",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-09",
+    "auteurs": "Thomas Chardin",
+    "domaine_editorial": "parlonsrh.com"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 55, fiabilité 10, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "agentique-ia-managers-recruteur",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ef479c7fb8b4d613",
+   "titre_fr": "En Angleterre, le soutien financier baisse à 16 ans et les écarts persistent à la sortie des études",
+   "resume_fr": "En Angleterre, le financement annuel de base consacré au désavantage social passe de 3 455 à 2 476 livres par élève à 16 ans, soit une baisse de 28 %. À 19 ans, 37,8 % des jeunes défavorisés ont obtenu une qualification britannique de niveau 3, contre 64,4 % de leurs pairs. Après le parcours 16-19 ans, 27,9 % restent sans suite durable, contre 13,0 % de leurs pairs. Ces comparaisons décrivent les écarts observés sans isoler l’effet de la baisse de financement.",
+   "affirmation": "En Angleterre, les crédits de soutien par élève défavorisé baissent de 28 % à 16 ans, alors que ces jeunes restent plus de deux fois plus souvent sans suite durable après le parcours 16-19 ans que leurs pairs.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le suivi après la sortie des études permet aux équipes d’insertion de repérer des inégalités qui persistent au-delà de l’obtention d’une qualification.",
+   "importance": 54,
+   "fiabilite": 74,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Concerne des jeunes de 16-19 ans en éducation obligatoire post-16 en Angleterre ; lien avec le risque NEET mais surtout financement scolaire.",
+     "importance": 0,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Organisation spécialisée, données chiffrées."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le rapport suit les jeunes jusqu’à leur sortie du parcours 16-19 ans et documente les écarts d’accès à une suite durable à l’entrée dans la vie adulte.",
+     "importance": 54,
+     "fiabilite": 74,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le suivi après la sortie des études permet aux équipes d’insertion de repérer des inégalités qui persistent au-delà de l’obtention d’une qualification.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Plusieurs cohortes anglaises présentent des écarts persistants qui intéressent les équipes d’insertion, même si les règles de financement sont propres à l’Angleterre.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Un institut de recherche et une coalition présentent des comparaisons chiffrées entre groupes et cohortes, mais l’extrait détaille peu les sources et la définition d’une suite durable."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "politiques_droit",
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "donnees_mesure"
+   ],
+   "zone": "europe",
+   "pays": "Royaume-Uni",
+   "sujet_cle": "inegalites-insertion-jeunes",
+   "sujet_libelle": "Inégalités d’insertion à la sortie des études",
+   "origine": {
+    "titre": "The 16-19 Cliff Edge: What happens to young people when the Pupil Premium ends?",
+    "url": "https://learningandwork.org.uk/the-16-19-cliff-edge-what-happens-to-young-people-when-the-pupil-premium-ends/",
+    "source_nom": "Learning and Work Institute",
+    "source_id": "learning-work",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "Megan Bryan",
+    "domaine_editorial": "learningandwork.org.uk"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 54, fiabilité 74, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "insertion-partenariats-territoriaux",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "0f667e0bd60b2688",
+   "titre_fr": "Devenir des certifiés CQP des branches d'OPCO 2i (2022-2024)",
+   "resume_fr": "L'enquête consolide les réponses de plus de 6 000 certifiés de branches industrielles entre 2022 et 2024. Elle mesure l'insertion dans l'emploi après un CQP obtenu par la formation ou la validation des acquis. Le taux d'emploi à six mois atteint 89 %. Il s'agit d'un suivi déclaratif sans groupe de comparaison.",
+   "affirmation": "89 % des certifiés CQP des branches de l'industrie sont en emploi six mois après la certification, d'après plus de 6 000 répondants.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Donne un repère d'insertion pour conseiller sur les CQP et la VAE, sans prouver l'effet propre de la certification.",
+   "importance": 54,
+   "fiabilite": 62,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Devenir en emploi des certifiés CQP : formation professionnelle, VAE, insertion.",
+     "importance": 59,
+     "fiabilite": 64,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Donne un repère d'insertion pour conseiller sur les CQP et la VAE, sans prouver l'effet propre de la certification.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Plus de 10 000 CQP par an, résultats utiles aux organismes de formation et à l'orientation, mais sans comparaison.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Observatoire de branche, large échantillon, mais enquête déclarative sans comparaison et destinée à valoriser les CQP."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête documente la situation professionnelle de bénéficiaires d’une certification industrielle obtenue après formation ou validation des acquis.",
+     "importance": 49,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour conseiller un candidat, le taux d’emploi à six mois gagne à être complété par la part des certifiés qui accèdent au métier recherché.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Avec plus de 10 000 CQP délivrés chaque année, ce suivi national fournit aux équipes d’orientation un repère commun sur des parcours de certification établis.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Les branches certificatrices interrogent directement les bénéficiaires et OPCO 2i indique l’effectif, la période et l’échéance du suivi, mais le taux de réponse reste inconnu."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "devenir-certifies-cqp",
+   "sujet_libelle": "Devenir en emploi des certifiés CQP",
+   "origine": {
+    "titre": "Enquête portant sur le devenir des certifiés des branches professionnelles d’OPCO 2i (2022-2024)",
+    "url": "https://observatoire-competences-industries.fr/etudes/enquete-devenir-cqp/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 54, fiabilité 62, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "certifies-cqp-devenir",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "498e4b113998527c",
+   "titre_fr": "Observatoire 2026 des entreprises d'insertion en Pays de la Loire",
+   "resume_fr": "La fédération des entreprises d'insertion publie un état des lieux régional, avec deux tiers de structures répondantes. L'économie circulaire est le premier secteur d'activité. Les chiffres clés portent sur l'emploi en insertion, les ressources et les sorties positives. Les données viennent d'une enquête auto-déclarée de la fédération, sans méthode détaillée ici.",
+   "affirmation": "En Pays de la Loire, les entreprises d'insertion emploient environ 6 500 salariés en insertion, tirent plus de 80 % de leurs ressources de leurs ventes, et plus de 60 % des personnes accompagnées trouvent un emploi ou une formation à la sortie.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Donne des repères chiffrés sur le poids économique et les sorties de l'insertion par l'activité économique dans une région.",
+   "importance": 54,
+   "fiabilite": 44,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Enquête régionale sur les entreprises d'insertion (SIAE) et leurs résultats d'insertion.",
+     "importance": 50,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Donne des repères chiffrés sur le poids économique et les sorties de l'insertion par l'activité économique dans une région.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Données régionales utiles pour situer la SIAE, mais sans changement de pratique.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Enquête d'une fédération professionnelle, bon taux de réponse mais définitions des sorties et méthode non détaillées, parti pris de plaidoyer."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête régionale décrit l’activité des entreprises d’insertion et de travail temporaire d’insertion ainsi que les débouchés des personnes accompagnées.",
+     "importance": 59,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’observatoire fournit un repère régional pour situer les sorties de parcours d’une structure, à condition de regrouper de la même façon emploi et entrée en formation.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Ces chiffres régionaux donnent aux structures françaises d’insertion un repère sur les secteurs et les sorties de parcours, sans décrire de changement dans l’accompagnement.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La fédération précise le taux de réponse, mais l’extrait ne donne ni le dénominateur exact de l’indicateur de sortie ni le traitement des structures non répondantes."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "observatoire-entreprises-insertion",
+   "sujet_libelle": "Observatoire des entreprises d'insertion",
+   "origine": {
+    "titre": "Observatoire 2026 des entreprises d'insertion en Pays de la Loire - La fédération des entreprises d'insertion",
+    "url": "https://www.lesentreprisesdinsertion.org/observatoire-2026-des-entreprises-dinsertion-en-pays-de-la-loire/",
+    "source_nom": "Fédération des entreprises d’insertion",
+    "source_id": "federation-entreprises-insertion",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "2026-12-09",
+    "auteurs": "",
+    "domaine_editorial": "lesentreprisesdinsertion.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 54, fiabilité 44, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "insertion-partenariats-territoriaux",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "e72633116a9cf2ad",
+   "titre_fr": "Coach IA : prolonger la formation sur le terrain",
+   "resume_fr": "Une tribune soutient que l'IA accélère la conception de parcours et que le temps libéré doit servir à la pratique. Le coaching IA compléterait l'accompagnement des managers. L'auteur plaide aussi pour revoir la mesure d'efficacité. Aucune preuve n'est fournie.",
+   "affirmation": "Le temps gagné par l'IA en conception pourrait servir à entraîner les équipes sur le terrain via un coaching IA.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Aucun dispositif ni résultat précis n'est décrit.",
+   "importance": 54,
+   "fiabilite": 18,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation en entreprise et coaching IA en situation de travail.",
+     "importance": 52,
+     "fiabilite": 18,
+     "nature": "innovation",
+     "verdict": "effet_annonce",
+     "verdict_raison": "Aucun dispositif ni résultat précis n'est décrit.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Idée plausible en entreprise, peu documentée, transfert difficile aux petites structures.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Tribune sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La proposition concerne le transfert des apprentissages en situation de travail et le rôle du manager dans le suivi des salariés formés.",
+     "importance": 57,
+     "fiabilite": 18,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "L’usage du coach après la formation est identifiable, mais son apport à la mise en pratique quotidienne reste à observer.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "La proposition modifie le suivi après formation dans des situations de travail variées, avec un rôle à préciser pour le manager et aucun terrain identifié.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Cette tribune de presse spécialisée précise l’usage envisagé sans décrire de protocole, de salariés utilisateurs ni de résultats."
+    }
+   },
+   "nouveaute": 2.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "verdict"
+   ],
+   "champ": [
+    "formation_adultes",
+    "travail_changement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "ia",
+    "outil_numerique"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "coaching-ia-formation-terrain",
+   "sujet_libelle": "Coaching IA et formation sur le terrain",
+   "origine": {
+    "titre": "Avec le coach IA, la formation se joue aussi sur le terrain",
+    "url": "https://www.parlonsrh.com/avec-le-coach-ia-la-formation-se-joue-aussi-sur-le-terrain/",
+    "source_nom": "Parlons RH",
+    "source_id": "parlons-rh",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-09",
+    "auteurs": "Stéphane Varisellaz",
+    "domaine_editorial": "parlonsrh.com"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 54, fiabilité 18, verdict sans_objet ; divergences : verdict ; écarté des innovations (effet d'annonce, sans changement concret)"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "coaching-formation-ia-terrain",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "a8fdfad5109d83c6",
+   "titre_fr": "Allemagne : plus bas niveau de contrats d'apprentissage depuis la réunification en 2026",
+   "resume_fr": "L'institut fédéral de la formation professionnelle publie les chiffres 2026 des nouveaux contrats d'apprentissage en système dual. Le recul est de 16 600 contrats, plus fort dans l'industrie et le commerce (−6,6 %), tandis que l'artisanat progresse de 1,6 %. Le constat est lié à la faiblesse du marché du travail. Les données reposent sur une enquête officielle de l'institut.",
+   "affirmation": "Avec 459 500 nouveaux contrats d'apprentissage en 2026 (−3,5 %), l'Allemagne atteint son plus bas niveau depuis la réunification, avec un recul marqué dans l'industrie et le commerce et une hausse dans l'artisanat.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Montre que l'alternance suit la conjoncture et que l'artisanat résiste mieux, repère utile pour les branches et les TPE.",
+   "importance": 52,
+   "fiabilite": 84,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur le marché de l'apprentissage en alternance et les perspectives d'insertion des jeunes adultes.",
+     "importance": 46,
+     "fiabilite": 84,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Montre que l'alternance suit la conjoncture et que l'artisanat résiste mieux, repère utile pour les branches et les TPE.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Indicateur européen fort de la fragilité de l'alternance, avec contraste pour l'artisanat, mais portant surtout sur des jeunes.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Institut public de référence, données de statistique officielle, chiffres précis et comparaisons."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’évolution nationale des contrats d’alternance éclaire les possibilités d’insertion professionnelle, notamment pour les jeunes adultes, même si leurs résultats ne sont pas isolés.",
+     "importance": 59,
+     "fiabilite": 84,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La progression de l’artisanat au sein d’un marché en recul montre l’intérêt de consulter les chiffres par secteur lorsqu’on accompagne une recherche de contrat.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le recul atteint un minimum historique à l’échelle allemande et intéresse l’orientation par secteur, même si les perspectives locales demandent des données territoriales.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’institut fédéral fournit des effectifs nationaux, des comparaisons annuelles et un détail sectoriel adaptés au constat, mais la description de la collecte est tronquée."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "nature"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "contrats-apprentissage-allemagne",
+   "sujet_libelle": "Recul des contrats d'apprentissage en Allemagne",
+   "origine": {
+    "titre": "BIBB / Schwäche am Arbeitsmarkt macht vor Ausbildung nicht halt",
+    "url": "https://www.bibb.de/de/pressemitteilung_231959.php",
+    "source_nom": "BIBB, Institut fédéral allemand de la formation professionnelle",
+    "source_id": "bibb",
+    "type_source": "institution",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "bibb.de"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 52, fiabilité 84, verdict sans_objet ; divergences : nature"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "acces-allemagne-apprentissage",
    "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "6ec06994584e5929",
+   "titre_fr": "Lecture scientifique : le gain d’un diagnostic court dépend de la modélisation des acquis",
+   "resume_fr": "L’auteur simule des lecteurs sur huit graphes représentant les étapes de démonstrations publiées. Après dix questions, un système choisit les notions à enseigner ou à passer pour atteindre un objectif de compréhension différée. Il obtient environ 70 % du gain de temps d’un tuteur connaissant exactement les acquis lorsque ses hypothèses correspondent aux lecteurs simulés, contre environ 15 % avec un autre type de lecteur. Ces résultats proviennent de calculs sur des lecteurs simulés.",
+   "affirmation": "Après dix questions, le système reproduit environ 70 % du gain d’un tuteur parfaitement informé lorsque le modèle correspond aux lecteurs simulés, contre environ 15 % lorsqu’il leur correspond mal.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La simulation montre pourquoi un diagnostic court mérite d’être vérifié auprès du public visé avant de servir à dispenser un lecteur de certaines notions.",
+   "importance": 50,
+   "fiabilite": 76,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Modèle théorique de compréhension de la recherche scientifique, sans lien avec le périmètre.",
+     "importance": 3,
+     "fiabilite": 46,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 2,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Préprint de simulation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le modèle étudie l’apprentissage de chercheurs adultes qui doivent comprendre un article et réutiliser son contenu dans leur travail.",
+     "importance": 50,
+     "fiabilite": 76,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "La simulation montre pourquoi un diagnostic court mérite d’être vérifié auprès du public visé avant de servir à dispenser un lecteur de certaines notions.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "Décider quelles notions un lecteur peut sauter touche directement à l’individualisation, mais le transfert suppose de représenter les prérequis et de valider le diagnostic auprès de lecteurs réels.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "La prépublication décrit les simulations, la référence de comparaison et les hypothèses qui font varier les gains, dont la portée reste limitée au modèle."
+    }
+   },
+   "nouveaute": 3.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education",
+    "neuro_cognition"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "methode_dispositif"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "diagnostic-acquis-lecture",
+   "sujet_libelle": "Diagnostic des acquis en lecture scientifique",
+   "origine": {
+    "titre": "Human Understanding at Machine Speed: A Decision Model of Research Comprehension, with Conditional Bounds and Simulations",
+    "url": "https://arxiv.org/abs/2612.13798v1",
+    "source_nom": "arXiv (informatique et société, interaction humain-machine)",
+    "source_id": "arxiv",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-08",
+    "auteurs": "George Koomullil",
+    "domaine_editorial": "arxiv.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 50, fiabilité 76, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "acquis-diagnostic-lecture",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "31b42360d1cabb70",
+   "titre_fr": "Valider les compétences acquises en formation professionnelle : atelier européen",
+   "resume_fr": "Compte rendu d'un atelier bruxellois réunissant décideurs et praticiens sur les freins à la reconnaissance des compétences acquises en alternance, stages et apprentissage numérique. Le constat est que cet apprentissage est efficace mais rarement certifié, au détriment des adultes, des migrants et des décrocheurs. Le texte fourni ne présente pas de données ni de solution testée.",
+   "affirmation": "Les acquis de la formation professionnelle en entreprise et numérique sont peu évalués ou certifiés, ce qui fait perdre leur valeur aux personnes, surtout vulnérables, quand elles changent d'emploi ou de pays.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "L’atelier précise un enjeu d’accompagnement au moment d’une transition professionnelle, celui de réunir des preuves de ce que la personne a appris en situation de travail.",
+   "importance": 50,
+   "fiabilite": 34,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Reconnaissance et validation des compétences acquises en formation professionnelle et en situation de travail, avec attention aux adultes vulnérables.",
+     "importance": 43,
+     "fiabilite": 34,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle que la reconnaissance des acquis en situation de travail reste un frein à la mobilité des adultes peu qualifiés.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Sujet proche de la VAE et concernant beaucoup d'adultes, mais traité ici comme un constat sans nouveauté.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Compte rendu d'organisation professionnelle, sans données ni protocole."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La reconnaissance des acquis en entreprise concerne les adultes en formation professionnelle et ceux qui changent d’employeur, de secteur ou de pays.",
+     "importance": 58,
+     "fiabilite": 34,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’atelier précise un enjeu d’accompagnement au moment d’une transition professionnelle, celui de réunir des preuves de ce que la personne a appris en situation de travail.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "La difficulté à attester un acquis touche de nombreux parcours de mobilité en Europe et se retrouve dans le travail des conseillers qui aident les adultes à documenter leur expérience.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Le réseau organisateur situe l’atelier et attribue le diagnostic à un intervenant, sans données sur les certifications ni suivi de parcours."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "nature"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit",
+    "sciences_education"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Union européenne",
+   "sujet_cle": "validation-acquis-competences",
+   "sujet_libelle": "Validation et reconnaissance des compétences",
+   "origine": {
+    "titre": "LifeLong Learning Week 2026: Validation of skills acquired in VET",
+    "url": "https://efvet.org/lifelong-learning-week-2026-validation-of-skills-acquired-in-vet/",
+    "source_nom": "EfVET (prestataires de formation professionnelle, Europe)",
+    "source_id": "efvet",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "Jaime Rivas",
+    "domaine_editorial": "efvet.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 50, fiabilité 34, verdict sans_objet ; divergences : nature"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "autriche-competences-validation",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "8c1246e4cb7a050b",
+   "titre_fr": "Plan national d'actions entre Burger King, France Travail et Cheops (Cap emploi)",
+   "resume_fr": "Le 9 décembre 2026, une enseigne de restauration rapide, France Travail et le réseau des Cap emploi signent un plan national. Il prolonge des partenariats locaux existants. Les six objectifs ne figurent pas dans l'extrait et aucun résultat n'est donné.",
+   "affirmation": "Burger King, France Travail et Cheops signent un plan national d'actions en six objectifs pour l'emploi des jeunes, demandeurs d'emploi et personnes handicapées.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Montre l'appui des réseaux d'emploi accompagné à des accords nationaux avec des employeurs, sans effet mesuré.",
+   "importance": 48,
+   "fiabilite": 24,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Plan d'actions France Travail, Cap emploi et employeur pour l'emploi de personnes handicapées.",
+     "importance": 46,
+     "fiabilite": 24,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Montre l'appui des réseaux d'emploi accompagné à des accords nationaux avec des employeurs, sans effet mesuré.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Accord national visible pour les Cap emploi, mais prolonge des partenariats locaux sans détail concret.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Organisation professionnelle partie prenante, annonce sans observation ni résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le plan national concerne la relation entre les restaurants, France Travail et Cap emploi pour le recrutement de demandeurs d’emploi et de personnes en situation de handicap.",
+     "importance": 49,
+     "fiabilite": 70,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les chargés de relation entreprise disposent d’un cadre national pour aborder le recrutement avec les restaurants de leur territoire.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’accord concerne une enseigne de plus de 30 000 salariés en France et formalise des relations locales existantes dont les nouvelles modalités restent à préciser.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Cheops, partie signataire, identifie la date, les partenaires et leurs représentants, tandis que le contenu opérationnel des engagements reste absent de l’extrait."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "partenariat-cap-emploi-employeur",
+   "sujet_libelle": "Partenariat national Cap emploi et employeur",
+   "origine": {
+    "titre": "Cheops national : Signature plan national d'actions avec Burger King",
+    "url": "https://www.cheops-ops.org/actualites/signatures-de-conventions/2026/signature-plan-national-d-actions-burger-king.html",
+    "source_nom": "Cheops",
+    "source_id": "cheops",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cheops-ops.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 48, fiabilité 24, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "cap-emploi-insertion-interim-partenariat",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "e328424ea96eda19",
+   "titre_fr": "Création de Québec apprenant pour l'apprentissage tout au long de la vie",
+   "resume_fr": "Quatre organismes (BAnQ, Université Laval, Projet collectif, ICÉA) créent Québec apprenant après deux ans de travail collaboratif. L'organisation veut rassembler les acteurs pour favoriser l'apprentissage dans toutes les sphères de vie, dont le travail. Il s'agit d'une annonce de lancement, sans action ni résultat décrits.",
+   "affirmation": "Quatre organismes lancent une organisation sans but lucratif de plus de 30 membres fondateurs pour valoriser toutes les formes d'apprentissage au Québec.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Signale une mobilisation d'acteurs québécois autour de la formation des adultes, sans pratique nouvelle documentée.",
+   "importance": 42,
+   "fiabilite": 24,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Création d'une organisation pour promouvoir l'apprentissage tout au long de la vie, y compris au travail.",
+     "importance": 40,
+     "fiabilite": 24,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signale une mobilisation d'acteurs québécois autour de la formation des adultes, sans pratique nouvelle documentée.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Initiative de plaidoyer et de mise en réseau, sans effet encore décrit sur les pratiques.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Communiqué d'organisations professionnelles, sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La création de Québec apprenant concerne les organismes qui soutiennent l’apprentissage des adultes au travail et dans la vie locale.",
+     "importance": 43,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’annonce identifie un nouvel interlocuteur québécois pour les structures qui travaillent sur les apprentissages en dehors des seuls organismes de formation.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "La coalition réunit déjà plusieurs dizaines de membres au Québec, mais les modalités de coopération et leurs effets pour les adultes restent à préciser.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’un des fondateurs publie l’annonce, nomme les quatre organismes à l’origine du projet et précise la durée de préparation ainsi que l’effectif fondateur."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "methode_dispositif",
+    "organisation_travail"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "apprentissage-tout-au-long-vie",
+   "sujet_libelle": "Apprentissage tout au long de la vie au Québec",
+   "origine": {
+    "titre": "Nouvelle 21 mai 2026 2 min Québec apprenant voit le jour : quand l'apprentissage tout au long de la vie devient un projet de société",
+    "url": "https://icea.qc.ca/nouvelles/quebec-apprenant-voit-le-jour-quand-lapprentissage-tout-au-long-de-la-vie-devient-un-projet-de-societe",
+    "source_nom": "ICÉA, Institut de coopération pour l'éducation des adultes",
+    "source_id": "icea",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "icea.qc.ca"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 42, fiabilité 24, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "apprentissage-long-tout-vie",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "25c4e23749640c75",
+   "titre_fr": "50 ans de formation continue à la lumière de deux documents allemand et suisse des années 1970",
+   "resume_fr": "L'article analyse qualitativement deux documents de politique éducative des années 1970, allemand et suisse, et d'autres sources. Il met en évidence trois tendances: systématisation, économisation, individualisation. La comparaison avec aujourd'hui révèle des contradictions structurelles dans l'architecture de la formation continue. La preuve est documentaire et historique.",
+   "affirmation": "Les documents des années 1970 montrent une systématisation, une économisation et une individualisation de la formation continue, en contradiction avec les conceptions actuelles.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Aide à comprendre l'origine des tensions actuelles du système de formation continue.",
+   "importance": 41,
+   "fiabilite": 62,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Analyse historique et politique de la formation continue des adultes en Allemagne et en Suisse.",
+     "importance": 32,
+     "fiabilite": 62,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Aide à comprendre l'origine des tensions actuelles du système de formation continue.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Éclairage historique sur les politiques de formation continue, peu directement applicable aux structures de terrain.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Revue à comité de lecture, analyse documentaire; résumé seul disponible."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La comparaison historique porte directement sur la structuration de la formation continue en Allemagne et en Suisse.",
+     "importance": 50,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’article donne un recul historique sur la coexistence d’une organisation collective de la formation et d’une individualisation des parcours.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’analyse éclaire des choix structurants dans deux pays européens, avec des retombées indirectes sur la conception locale des formations.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’article de revue identifie ses deux sources principales et son approche qualitative, tandis que le choix des documents complémentaires reste peu détaillé dans le résumé."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit",
+    "sciences_education"
+   ],
+   "objet": [
+    "reglementation_financement",
+    "organisation_travail"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne et Suisse",
+   "sujet_cle": "histoire-formation-continue",
+   "sujet_libelle": "Histoire des politiques de formation continue",
+   "origine": {
+    "titre": "„Man kann nicht zweimal in denselben Fluss steigen”: 50 Jahre Weiterbildung im Licht zweier bildungssystematischer Dokumente aus den 1970ern",
+    "url": "https://doi.org/10.3917/raised.030.0081",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "fr",
+    "date_pub": "2026-12-07",
+    "auteurs": "Markus Weil",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 41, fiabilité 62, verdict sans_objet ; divergences : importance, fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "continue-formation-histoire-individualisation",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "2e5aaab8edc2bbf4",
+   "titre_fr": "Le Boulot vers… recrute de jeunes apprentis ébénistes à Montréal",
+   "resume_fr": "Annonce de recrutement d'une entreprise d'insertion montréalaise pour des jeunes de 16 à 29 ans. Le parcours rémunéré combine travail en atelier, tutorat et aide à l'emploi ou au retour aux études. Aucune évaluation n'est donnée.",
+   "affirmation": "Une entreprise d'insertion offre aux 16-29 ans un parcours rémunéré de 4 à 6 mois en ébénisterie avec accompagnement.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Illustre le modèle de l'entreprise d'insertion avec apprentissage rémunéré et accompagnement.",
+   "importance": 41,
+   "fiabilite": 18,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Entreprise d'insertion recrutant des jeunes en apprentissage d'un métier avec accompagnement.",
+     "importance": 33,
+     "fiabilite": 18,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Illustre le modèle de l'entreprise d'insertion avec apprentissage rémunéré et accompagnement.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Offre locale d'un modèle d'insertion connu.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Annonce sans évaluation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’offre d’une entreprise d’insertion associe activité salariée, apprentissage en atelier et accompagnement global pour un public qui inclut les jeunes adultes.",
+     "importance": 49,
+     "fiabilite": 76,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les conditions publiées permettent à un référent de parcours d’apprécier avec un jeune si le rythme de travail et le soutien proposés conviennent à son projet.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 3,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "L’ouverture est locale et s’inscrit dans une pratique ancienne, dont l’articulation entre travail rémunéré, tutorat et accompagnement est familière aux structures d’insertion.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "Le collectif professionnel publie une offre datée avec l’employeur, le public, la durée, l’horaire et le salaire, sans préciser le nombre de places ouvertes."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "fiabilite"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement",
+    "formation_adultes"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "entreprise-insertion-ebenisterie-jeunes",
+   "sujet_libelle": "Entreprise d'insertion en ébénisterie",
+   "origine": {
+    "titre": "Le Boulot vers… recrute de jeunes apprenti·es ébénistes",
+    "url": "https://collectif.qc.ca/2026/12/09/le-boulot-vers-recrute-de-jeunes-apprenti%c2%b7es-ebenistes/",
+    "source_nom": "Collectif des entreprises d'insertion du Québec",
+    "source_id": "ceiq",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "2026-12-09",
+    "auteurs": "Diana",
+    "domaine_editorial": "collectif.qc.ca"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 41, fiabilité 18, verdict sans_objet ; divergences : importance, fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "ebenisterie-entreprise-insertion-jeunes",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "6f838801eb346d3e",
+   "titre_fr": "Cryptographie post-quantique : comment 13 responsables informatiques américains perçoivent le risque",
+   "resume_fr": "À l’été 2026, 13 responsables informatiques et de cybersécurité d’établissements américains ont participé à des entretiens et à une mesure d’anxiété. Leurs connaissances en cryptographie post-quantique étaient limitées et les sources d’apprentissage citées étaient informelles. L’incertitude dominait, avec une anxiété moyenne de 1,97 sur 4. Les auteurs suggèrent des repères accessibles sur les décisions à prendre, dont l’effet en formation reste à tester.",
+   "affirmation": "Chez les 13 responsables interrogés, une connaissance limitée de la cryptographie post-quantique s’accompagne d’incertitude sur son urgence locale et d’une anxiété faible à modérée.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Les entretiens invitent à distinguer trois besoins possibles en formation : comprendre le risque, juger de son urgence locale et savoir quelle décision prendre.",
+   "importance": 40,
+   "fiabilite": 76,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Cybersécurité dans l'enseignement supérieur américain, sans lien avec le périmètre.",
+     "importance": 3,
+     "fiabilite": 56,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 2,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Préprint avec entretiens décrits."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les personnes interrogées sont des responsables informatiques en poste, et l’étude examine leur apprentissage informel et leur appréciation d’un changement technique.",
+     "importance": 40,
+     "fiabilite": 76,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les entretiens invitent à distinguer trois besoins possibles en formation : comprendre le risque, juger de son urgence locale et savoir quelle décision prendre.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "L’étude éclaire un besoin de formation spécialisé et suggère de vérifier comment les responsables jugent l’urgence d’un changement avant de concevoir leur formation.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "La prépublication précise le recrutement professionnel, la période, l’analyse thématique et l’échelle adaptée, avec un effectif qui limite la généralisation."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "travail_changement",
+    "formation_adultes"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "États-Unis",
+   "sujet_cle": "perception-risque-technologique",
+   "sujet_libelle": "Perception du risque technologique au travail",
+   "origine": {
+    "titre": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
+    "url": "https://arxiv.org/abs/2612.14013v1",
+    "source_nom": "arXiv (informatique et société, interaction humain-machine)",
+    "source_id": "arxiv",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-08",
+    "auteurs": "Brady D. Lund, Andrew Holmes, Bryan Anderson, Hector Valdes, Lalitha Nallamothula, Hsia-Ching Chang",
+    "domaine_editorial": "arxiv.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 40, fiabilité 76, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "perception-risque-technologique",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "5f29094b939881c2",
+   "titre_fr": "Panorama statistique de l'industrie et des services nautiques",
+   "resume_fr": "Le panorama dresse le portrait de la branche nautique : effectifs, structure des entreprises, offre de formation et enjeux RH. Il s'adresse aux acteurs de la branche et de la formation. Il repose sur des données statistiques d'un observatoire de branche, sans protocole détaillé dans l'extrait.",
+   "affirmation": "La branche nautique compte 17 600 salariés dans 2 800 entreprises, très polarisée entre TPE et grands groupes, avec des enjeux RH partagés.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire les besoins en emploi et formation d'une branche composée surtout de TPE.",
+   "importance": 40,
+   "fiabilite": 44,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Portrait de branche (emploi, formation, enjeux RH) utile pour les métiers en mutation et l'offre de formation.",
+     "importance": 43,
+     "fiabilite": 64,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire les besoins en emploi et formation d'une branche composée surtout de TPE.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Branche de taille modeste, données descriptives utiles aux TPE et organismes de formation locaux.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Observatoire de branche institutionnel, données statistiques mais méthode peu détaillée dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les effectifs, les activités et l’offre de formation de la branche éclairent l’orientation professionnelle vers les métiers du nautisme.",
+     "importance": 36,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Un conseiller peut présenter plusieurs familles de métiers du nautisme et distinguer leurs employeurs selon l’activité et la taille de l’entreprise.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Ce portrait national donne des repères aux conseillers des bassins nautiques, sans décrire de changement dans les pratiques de formation ou de recrutement.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’observatoire professionnel distingue la branche de son environnement économique, mais l’extrait ne précise ni le millésime ni la source des effectifs."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "formation_adultes"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "portrait-branche-nautique",
+   "sujet_libelle": "Portrait statistique de la branche nautique",
+   "origine": {
+    "titre": "Panorama statistique de l’industrie et des services nautiques",
+    "url": "https://observatoire-competences-industries.fr/etudes/panorama-statistique-de-lindustrie-et-des-services-nautiques/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 40, fiabilité 44, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "branche-metallurgie-portrait",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "39713732b1c09614",
+   "titre_fr": "Bilan 2026 du Learning Hub de CERIC",
+   "resume_fr": "Bilan de fréquentation d'une plateforme de formation pour professionnels de l'orientation au Canada. Les retours déclarés sont très positifs. Une série sur le recrutement autochtone a attiré 500 inscriptions. Les données sont auto-déclarées.",
+   "affirmation": "En 2026, 2 173 apprenants ont totalisé 4 020 inscriptions au Learning Hub, avec une forte satisfaction déclarée.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le bilan aide les équipes formation à distinguer la fréquentation, l’intention de réutiliser un acquis et l’effet que les participants disent avoir perçu.",
+   "importance": 40,
+   "fiabilite": 34,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation continue des professionnels du développement de carrière.",
+     "importance": 36,
+     "fiabilite": 34,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Montre l'offre de formation en ligne des conseillers en orientation canadiens.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Bilan d'activité d'une offre de formation classique.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Bilan interne auto-déclaré."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le bilan décrit les usages de la formation continue en ligne par les professionnels canadiens du développement de carrière.",
+     "importance": 43,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le bilan aide les équipes formation à distinguer la fréquentation, l’intention de réutiliser un acquis et l’effet que les participants disent avoir perçu.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 4
+     },
+     "raison_importance": "Le bilan canadien concerne plus de deux mille apprenants et fournit des repères accessibles pour suivre une offre comparable, mais détaille peu les changements de pratique.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’organisme gestionnaire distingue apprenants, inscriptions et retours déclaratifs, mais l’extrait ne précise ni le nombre de répondants ni le taux de réponse."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "nature"
+   ],
+   "champ": [
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "outil_numerique",
+    "donnees_mesure"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "formation-professionnels-orientation",
+   "sujet_libelle": "Formation des professionnels de l'orientation",
+   "origine": {
+    "titre": "A year of learning on the CERIC Learning Hub: 2026 highlights",
+    "url": "https://ceric.ca/2026/12/a-year-of-learning-on-the-ceric-learning-hub-2026-highlights/",
+    "source_nom": "CERIC (développement de carrière, Canada)",
+    "source_id": "ceric",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "",
+    "domaine_editorial": "ceric.ca"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 40, fiabilité 34, verdict sans_objet ; divergences : fiabilite, nature"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "formation-insertion-maraichage",
+   "echo": 4,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "f0d8f3952da16d7f",
+   "titre_fr": "Au Ghana, les étudiants en bijouterie souhaitent davantage de contacts avec les professionnels",
+   "resume_fr": "Dans une université ghanéenne, 87 étudiants en bijouterie et travail des métaux ont répondu à un questionnaire en ligne. Si 62 % jugent bonne ou excellente leur connaissance des débouchés, 83,9 % souhaitent davantage de contacts avec le secteur et 55,2 % demandent un appui à l’orientation. Le coût de création d’une activité préoccupe 62,1 % des répondants et 63,2 % envisageraient un métier hors du secteur.",
+   "affirmation": "Parmi les 87 répondants, les enseignements et les enseignants constituent la source d’information la plus citée sur les débouchés, et 83,9 % souhaitent davantage de contacts avec le secteur.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Un conseiller peut explorer séparément ce que l’étudiant sait des métiers et ce qui lui paraît financièrement accessible.",
+   "importance": 36,
+   "fiabilite": 84,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Enquête sur des étudiants de licence en bijouterie au Ghana; enseignement supérieur initial, sans lien avec la formation continue ou l'insertion d'adultes en reprise d'études.",
+     "importance": 3,
+     "fiabilite": 48,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Petit échantillon, terrain peu transposable.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Revue universitaire, enquête descriptive sur 87 étudiants."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête porte directement sur les débouchés et les besoins d’orientation de futurs professionnels de la bijouterie et du travail des métaux.",
+     "importance": 36,
+     "fiabilite": 84,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Un conseiller peut explorer séparément ce que l’étudiant sait des métiers et ce qui lui paraît financièrement accessible.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’enquête concerne une filière locale et fournit des questions réutilisables en orientation sur les débouchés, les contacts professionnels et le coût d’installation.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’article de revue précise le terrain, l’effectif et les proportions observées, mais la représentativité des répondants reste inconnue."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Ghana",
+   "sujet_cle": "orientation-metiers-artisanat",
+   "sujet_libelle": "Orientation vers les métiers de l’artisanat",
+   "origine": {
+    "titre": "Students' Knowledge and Perceptions of Career Prospects in Jewellery and Metalsmithing",
+    "url": "https://doi.org/10.4314/just.v45i1.9",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-08",
+    "auteurs": "Cyril Etornam Adala, Emmanuel Mensah, Peter T. Birteeb",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 36, fiabilité 84, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "artisanat-metiers-orientation",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "5b2811423d34dc33",
+   "titre_fr": "Former les médecins résidents à construire une étude cas-témoins à partir d’une observation clinique",
+   "resume_fr": "L’article guide les médecins résidents dans le passage d’une observation clinique à une question de recherche. Il examine le choix des témoins, la chronologie des expositions et les biais qui peuvent fausser une comparaison. Des exemples historiques et des ressources de planification illustrent ces décisions. Leur effet sur les compétences des résidents reste à évaluer.",
+   "affirmation": "À partir d’exemples et de ressources de planification, l’article explicite les décisions qu’un médecin résident doit justifier pour transformer une observation clinique en protocole cas-témoins.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le formateur dispose de décisions précises à faire justifier au résident, notamment le choix de témoins permettant une comparaison valide.",
+   "importance": 36,
+   "fiabilite": 60,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Méthodologie de recherche pour résidents en médecine, sans lien avec le périmètre.",
+     "importance": 3,
+     "fiabilite": 38,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Article didactique."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’article s’adresse à des médecins en formation qui doivent construire un protocole à partir d’une situation rencontrée dans leur pratique clinique.",
+     "importance": 36,
+     "fiabilite": 60,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le formateur dispose de décisions précises à faire justifier au résident, notamment le choix de témoins permettant une comparaison valide.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le travail sur un problème professionnel concret est transposable, mais les décisions méthodologiques étudiées sont propres à la recherche clinique.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’autrice est identifiée et la démarche illustrée par des travaux historiques, mais la notice ne précise ni la revue ni les résultats d’une mise à l’essai pédagogique."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "formation-recherche-clinique",
+   "sujet_libelle": "Formation à la recherche clinique",
+   "origine": {
+    "titre": "Estudios de casos y controles: de la observación clínica a una comparación válida",
+    "url": "https://doi.org/10.22201/fm.31224903e.2027.1.66",
+    "source_nom": "OpenAlex (publications scientifiques)",
+    "source_id": "openalex",
+    "type_source": "recherche",
+    "langue": "es",
+    "date_pub": "2026-12-08",
+    "auteurs": "Nina Méndez‐Domínguez",
+    "domaine_editorial": "doi.org"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 36, fiabilité 60, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "clinique-formation-recherche",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "c579e83b82cf99f3",
+   "titre_fr": "Badges numériques : rendre les compétences visibles pour faciliter la recherche d'emploi",
+   "resume_fr": "Le texte disponible se réduit à une phrase indiquant la première publication d'un article dans un magazine européen d'éducation des adultes. Seul le titre évoque des badges numériques censés rendre les compétences visibles aux demandeurs d'emploi. Aucun public, résultat ni preuve n'est décrit.",
+   "affirmation": "Le titre affirme que les badges numériques rendent les compétences visibles et facilitent la recherche d'emploi, sans aucune preuve dans le texte fourni.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le texte ne décrit ni dispositif, ni public, ni résultat : impossible de juger de la nouveauté.",
+   "importance": 36,
+   "fiabilite": 12,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Badges numériques pour rendre visibles les compétences d'adultes en recherche d'emploi, mais le texte fourni se limite à une mention de publication.",
+     "importance": 37,
+     "fiabilite": 12,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "Le texte ne décrit ni dispositif, ni public, ni résultat : impossible de juger de la nouveauté.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Sujet utile pour l'insertion mais aucun contenu décrit au-delà du titre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Presse spécialisée, mais le texte ne contient qu'une mention de publication sans méthode ni résultat."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le titre relie les badges numériques à la présentation des compétences lors d’une recherche d’emploi.",
+     "importance": 34,
+     "fiabilite": 12,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "Il manque un exemple montrant quelle compétence un recruteur a pu reconnaître grâce au badge et ce que cela a changé pour le candidat.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "Le badge pourrait servir à présenter des compétences en accompagnement vers l’emploi, mais le terrain, le public touché et l’usage par les recruteurs restent inconnus.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Le magazine spécialisé identifie l’autrice, mais l’extrait ne fournit aucune observation à l’appui du bénéfice annoncé."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "maturite"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "formation_adultes"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [],
+   "objet": [
+    "outil_numerique"
+   ],
+   "zone": "europe",
+   "pays": "Finlande",
+   "sujet_cle": "badges-numeriques-competences",
+   "sujet_libelle": "Badges numériques et visibilité des compétences",
+   "origine": {
+    "titre": "Project Stories: Digital badges make skills visible and job-seeking easier",
+    "url": "https://elmmagazine.eu/project-stories-digital-badges-make-skills-visible-and-job-seeking-easier/",
+    "source_nom": "ELM Magazine (éducation des adultes, Europe)",
+    "source_id": "elm-magazine",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "Katriina Palo-Närhinen",
+    "domaine_editorial": "elmmagazine.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 36, fiabilité 12, verdict sans_objet ; divergences : maturite ; écarté des innovations (nouveauté 1.5/5 : pratique déjà courante)"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "badges-competences-numeriques",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "6f0363edd034acde",
+   "titre_fr": "Devenir ingénieur après 30 ans par la formation continue",
+   "resume_fr": "Le texte, très bref, présente la formation continue comme une voie pour les techniciens et salariés qui veulent évoluer vers le métier d'ingénieur. Il met en avant la valorisation de l'expérience de terrain. Aucune preuve ni donnée n'est fournie dans l'extrait.",
+   "affirmation": "La formation continue offre aux techniciens et salariés une voie balisée pour devenir ingénieur sans repartir de zéro.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle l'existence d'une voie de promotion par la formation continue, utile pour orienter des salariés techniciens.",
+   "importance": 34,
+   "fiabilite": 23,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation continue d'adultes en reconversion et évolution professionnelle vers le métier d'ingénieur.",
+     "importance": 32,
+     "fiabilite": 18,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle l'existence d'une voie de promotion par la formation continue, utile pour orienter des salariés techniciens.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Voie de promotion connue, extrait sans détail.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Presse spécialisée, extrait sans preuve."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le signal concerne explicitement la reprise de formation de salariés expérimentés qui visent une qualification d’ingénieur.",
+     "importance": 36,
+     "fiabilite": 28,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le signal attire l’attention du conseiller sur l’expérience technique déjà acquise par un salarié qui envisage des études d’ingénieur.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "Cette voie connue concerne des salariés en évolution professionnelle, mais le terrain et les modalités de reconnaissance de l’expérience restent indéterminés.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La presse spécialisée présente cette possibilité sans identifier de cursus, de témoignage ni de résultat."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "formation-continue-ingenieur",
+   "sujet_libelle": "Devenir ingénieur par la formation continue",
+   "origine": {
+    "titre": "Devenir ingénieur après 30 ans : la formation continue, mode d'emploi",
+    "url": "https://cursus.edu/fr/37166/devenir-ingenieur-apres-30-ans-la-formation-continue-mode-demploi",
+    "source_nom": "Thot Cursus",
+    "source_id": "thot-cursus",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-09",
+    "auteurs": "",
+    "domaine_editorial": "cursus.edu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 34, fiabilité 23, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "continue-formation-ingenieur",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "338c3d33c421073d",
+   "titre_fr": "À Hanovre, une rencontre sur la place de l’éducation à la démocratie dans la formation des adultes",
+   "resume_fr": "Une rencontre professionnelle gratuite est prévue le 26 janvier 2027 à Hanovre. Les participants examineront comment inscrire durablement l’éducation à la démocratie dans les organismes de formation d’adultes. L’annonce prévoit des échanges sur les conditions d’organisation, les pratiques et les difficultés rencontrées.",
+   "affirmation": "La rencontre annoncée doit permettre aux professionnels de la formation d’adultes d’examiner les conditions d’un engagement durable en matière d’éducation à la démocratie.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le programme soulève la question des conditions à réunir pour inscrire l’éducation à la démocratie dans la durée au sein d’un organisme.",
+   "importance": 32,
+   "fiabilite": 60,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Annonce d'un colloque sur l'éducation démocratique en formation d'adultes ; sujet éloigné de l'accompagnement et de l'emploi, et proche du polémique.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La rencontre vise les organismes de formation continue qui souhaitent inscrire l’éducation à la démocratie dans leurs activités pour adultes.",
+     "importance": 32,
+     "fiabilite": 60,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le programme soulève la question des conditions à réunir pour inscrire l’éducation à la démocratie dans la durée au sein d’un organisme.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "La rencontre concerne des organismes allemands de formation continue, mais le programme fourni donne peu de détails sur les pratiques qu’une équipe pourrait reprendre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La plateforme professionnelle précise le lieu, la date, le public et le thème de la rencontre annoncée."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "education-democratie-adultes",
+   "sujet_libelle": "Éducation à la démocratie chez les adultes",
+   "origine": {
+    "titre": "Fachtagung „Demokratie gemeinsam bilden!”",
+    "url": "https://wb-web.de/aktuelles/fachtagung-demokratie-gemeinsam-bilden.html",
+    "source_nom": "wb-web (formateurs d'adultes, Allemagne)",
+    "source_id": "wb-web",
+    "type_source": "plateforme",
+    "langue": "de",
+    "date_pub": "2026-12-09",
+    "auteurs": "",
+    "domaine_editorial": "wb-web.de"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 32, fiabilité 60, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "adultes-autriche-democratie-education",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "0a6dd00dfbe226fb",
+   "titre_fr": "Bosnie-Herzégovine : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport sur la Bosnie-Herzégovine. Ce document relève du cycle 2024 de suivi de la formation professionnelle. La notice ne précise pas les constats concernant les adultes ni les enseignements que pourraient en tirer les organismes de formation.",
+   "affirmation": "La Fondation européenne pour la formation annonce un rapport de suivi pour 2024 en Bosnie-Herzégovine, sans indiquer de changement par rapport aux pratiques précédentes ni de résultat pour les adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Ce signal indique où chercher des éléments de contexte sur la formation professionnelle en Bosnie-Herzégovine.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle en Bosnie-Herzégovine, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le rapport annoncé concerne le cadre national de la formation professionnelle, pertinent pour la veille sur la formation des adultes.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Ce signal indique où chercher des éléments de contexte sur la formation professionnelle en Bosnie-Herzégovine.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le rapport couvre un système national de formation, mais la notice n’identifie ni changement de pratique ni modalité de reprise dans une structure de proximité.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’agence publique identifie le rapport, le terrain et l’année, mais la notice ne permet pas d’évaluer les observations ou la méthode."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Bosnie-Herzégovine",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Bosnia and Herzegovina",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/bosnia-and-herzegovina-2024",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "0c7243f4dd083bc1",
+   "titre_fr": "Serbie : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport sur le système serbe de formation professionnelle. Il relève du cycle de suivi 2024. La notice indique où trouver les principaux constats sans en détailler les conséquences pour les adultes ou leurs formateurs.",
+   "affirmation": "La Fondation européenne pour la formation annonce le rapport serbe du cycle 2024, sans détailler d’évolution par rapport au cycle précédent ni de résultat propre aux adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Ce signal fournit aux organismes de formation une référence pour documenter le contexte serbe.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle en Serbie, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le rapport concerne le contexte national de la formation professionnelle, avec une portée pour la formation des adultes qui reste à préciser.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Ce signal fournit aux organismes de formation une référence pour documenter le contexte serbe.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le sujet est national et intéresse les acteurs de la formation professionnelle, mais aucune évolution des pratiques ni condition de transfert n’est décrite.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’agence publique précise le pays, l’année de référence et le type de rapport, sans présenter les observations qui fondent le suivi."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Serbie",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Serbia",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/serbia-2024-0",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "18e86d2d3a4d12fd",
+   "titre_fr": "Moldavie : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport sur la Moldavie. Il concerne le cycle 2024 du suivi national de la formation professionnelle. La notice identifie le document sans préciser les populations observées, les évolutions mesurées ou leurs conséquences pour les formateurs.",
+   "affirmation": "La Fondation européenne pour la formation annonce un rapport de suivi du système moldave pour 2024, sans chiffrer d’évolution ni décrire de résultat pour les adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Les acteurs de la formation disposent d’une référence pour documenter le système moldave.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle en Moldavie, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le rapport porte sur le système national de formation professionnelle, un contexte pertinent pour la formation continue, dont la place reste indéterminée dans la notice.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les acteurs de la formation disposent d’une référence pour documenter le système moldave.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "L’échelle nationale donne de l’ampleur au sujet, mais la notice ne décrit aucun changement dans la formation des adultes ni aucun usage local à transposer.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La publication émane d’une agence publique et son périmètre est identifiable, mais les données, la méthode et les conclusions sont absentes de l’extrait."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Moldavie",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Moldova",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/moldova-2024",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "65286c06c4eeff63",
+   "titre_fr": "Azerbaïdjan : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport sur le système azerbaïdjanais de formation professionnelle. Il porte sur le cycle 2024 du processus de Turin. La notice ne précise ni les publics observés ni les changements relevés dans l’organisation de la formation.",
+   "affirmation": "La Fondation européenne pour la formation annonce le rapport azerbaïdjanais du cycle 2024, sans détailler d’évolution depuis le cycle précédent ni de résultat concernant les adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La notice fournit une référence pour situer les pratiques de formation dans leur contexte national en Azerbaïdjan.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle en Azerbaïdjan, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La publication concerne le suivi national de la formation professionnelle, avec un intérêt de contexte pour la formation des adultes.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La notice fournit une référence pour situer les pratiques de formation dans leur contexte national en Azerbaïdjan.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le suivi a une portée nationale et son sujet se prête à la comparaison, mais aucune évolution dans les gestes ou les rôles des formateurs n’est décrite.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La notice d’une agence publique précise le terrain et l’année de référence, sans présenter d’indicateurs, de résultats ou de limites méthodologiques."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Azerbaïdjan",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Azerbaijan",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/azerbaijan-2024",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "945383394d1a8042",
+   "titre_fr": "Jordanie : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport sur la Jordanie. Il s’agit du suivi du système de formation professionnelle pour le cycle 2024. La notice ne donne pas les indicateurs suivis ni les constats qui permettraient d’apprécier les évolutions pour les adultes et leurs formateurs.",
+   "affirmation": "La Fondation européenne pour la formation annonce le rapport jordanien du cycle 2024, sans présenter d’écart mesuré par rapport à une situation antérieure ni de résultat propre aux adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le signal identifie une source pour documenter le contexte jordanien de la formation professionnelle.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle en Jordanie, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le système national de formation professionnelle fait partie du contexte de la formation des adultes, même si ses différents publics ne sont pas précisés.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le signal identifie une source pour documenter le contexte jordanien de la formation professionnelle.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le système national constitue un terrain de comparaison pour les acteurs de la formation, mais aucun changement concret ni condition de transfert ne figure dans la notice.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’agence publique précise l’objet, le terrain et l’année du rapport, sans exposer la méthode de suivi, ses résultats ou ses limites."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Jordanie",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Jordan",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/jordan-2024-0",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "9cc08328b91dd277",
+   "titre_fr": "Kosovo : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 le rapport consacré au Kosovo. Il porte sur le suivi du système de formation professionnelle pour le cycle 2024. La notice ne détaille pas les résultats du suivi ni la place des adultes parmi les publics étudiés.",
+   "affirmation": "La Fondation européenne pour la formation annonce un rapport de suivi pour 2024 au Kosovo, sans détailler d’évolution des pratiques ni d’effet observé pour les adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La notice fournit un repère documentaire pour situer le contexte de la formation professionnelle au Kosovo.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle au Kosovo, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le document annoncé suit un système de formation professionnelle, ce qui en fait une source de contexte pour la formation des adultes.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La notice fournit un repère documentaire pour situer le contexte de la formation professionnelle au Kosovo.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "L’objet du suivi dépasse un seul organisme, mais la notice ne décrit aucun changement de rôle, de méthode ou d’organisation à l’échelle des structures.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Le document est annoncé par l’agence publique qui le publie, avec son terrain et son année de référence, mais sans protocole ni résultats dans l’extrait."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Kosovo",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Kosovo",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/kosovo-2024",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "bb87af86179c6196",
+   "titre_fr": "Turquie : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport de suivi sur la Turquie. Le rapport porte sur le cycle 2024 du processus de Turin. La notice ne précise ni les constats concernant les adultes ni leurs implications pour les organismes de formation.",
+   "affirmation": "La Fondation européenne pour la formation annonce un rapport de suivi du système turc pour 2024, sans présenter de comparaison ni de résultat pour les adultes en formation.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La notice permet de repérer une source nationale pour situer l’offre de formation en Turquie.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle en Türkiye, sans contenu exploitable ni lien décrit avec les pratiques du périmètre.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le suivi national de la formation professionnelle intéresse la veille sur la formation des adultes, même si la notice ne distingue pas ce public.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La notice permet de repérer une source nationale pour situer l’offre de formation en Turquie.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le suivi porte sur un système national de formation professionnelle, mais la notice ne décrit aucun changement de pratique à reprendre localement.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’agence publique identifie le rapport, le pays et le cycle de suivi, sans exposer la méthode ni les résultats."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Turquie",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Türkiye",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/turkiye-2024-0",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "d3722e4d55e5fdcd",
+   "titre_fr": "Macédoine du Nord : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 le rapport consacré à la Macédoine du Nord. Ce document porte sur le suivi national de la formation professionnelle pour le cycle 2024. La notice ne précise pas quels publics ont été étudiés ni ce que le suivi révèle sur les pratiques de formation.",
+   "affirmation": "La Fondation européenne pour la formation annonce un rapport de suivi pour 2024 en Macédoine du Nord, sans préciser de changement de pratique ni d’effet sur les adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La notice donne une référence pour situer la formation professionnelle en Macédoine du Nord.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle en Macédoine du Nord, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le suivi du système de formation professionnelle relève du contexte de la formation des adultes, sans résultat spécifique à ce public dans l’extrait.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La notice donne une référence pour situer la formation professionnelle en Macédoine du Nord.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le rapport traite d’un système national, mais la notice ne décrit aucun changement dans le travail des formateurs ni aucune pratique transposable.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’agence publique identifie le document et son périmètre national, sans fournir d’indicateurs, de méthode ou de résultats."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Macédoine du Nord",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - North Macedonia",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/north-macedonia-2024",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "e40549c666a758d7",
+   "titre_fr": "Monténégro : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport consacré au Monténégro. Il s’inscrit dans le cycle 2024 de suivi des systèmes de formation professionnelle. La notice ne précise pas les constats du rapport sur l’accès des adultes à la formation ou sur les pratiques des organismes.",
+   "affirmation": "La Fondation européenne pour la formation annonce le rapport monténégrin du cycle 2024, sans présenter de comparaison entre pratiques ni de résultat concernant les adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La notice identifie une source de contexte pour les équipes qui étudient la formation professionnelle au Monténégro.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle au Monténégro, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le signal documente l’existence d’un suivi national de la formation professionnelle, domaine qui concerne aussi les adultes.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La notice identifie une source de contexte pour les équipes qui étudient la formation professionnelle au Monténégro.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le suivi a une portée nationale, mais les informations publiées dans la notice ne décrivent aucune modification des pratiques qui puisse être reprise ailleurs.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’agence publique indique la nature et l’année du document, mais la notice ne donne ni protocole ni constat vérifiable sur le système de formation."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Monténégro",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Montenegro",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/montenegro-2024",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "fe06c9479856609c",
+   "titre_fr": "Liban : rapport 2024 du processus de Turin sur la formation professionnelle",
+   "resume_fr": "La Fondation européenne pour la formation annonce en décembre 2026 un rapport sur le système libanais de formation professionnelle. L’année 2024 désigne le cycle de suivi. La notice renvoie aux principaux constats du rapport sans indiquer ce qui a changé pour les adultes en formation ou pour les organismes.",
+   "affirmation": "La Fondation européenne pour la formation annonce le rapport libanais du cycle 2024, sans préciser de changement par rapport aux pratiques antérieures ni de résultat pour les adultes.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le signal permet de repérer un document de contexte sur la formation professionnelle au Liban.",
+   "importance": 15,
+   "fiabilite": 22,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Simple fiche de catalogue d'un rapport de suivi du système de formation professionnelle au Liban, sans contenu exploitable.",
+     "importance": 3,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signal sans contenu : il annonce seulement un rapport de suivi.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 1,
+      "transferabilite": 0
+     },
+     "raison_importance": "Fiche sans contenu, terrain éloigné.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Aucun contenu à évaluer au-delà d'une référence de catalogue."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le suivi national de la formation professionnelle entre dans le périmètre documentaire de la formation des adultes, sans distinction des publics dans la notice.",
+     "importance": 15,
+     "fiabilite": 22,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le signal permet de repérer un document de contexte sur la formation professionnelle au Liban.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 0
+     },
+     "raison_importance": "Le suivi concerne un système national et offre un point de comparaison possible, mais aucune pratique transférable ni évolution concrète n’est décrite.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "L’agence publique identifie le rapport et le cycle étudié, mais l’extrait ne permet d’examiner ni les observations ni leurs limites."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Liban",
+   "sujet_cle": "suivi-formation-professionnelle",
+   "sujet_libelle": "Suivi des systèmes de formation professionnelle",
+   "origine": {
+    "titre": "Torino Process 2024 - Lebanon",
+    "url": "https://www.etf.europa.eu/en/publications-and-resources/publications/trp-assessment-reports/lebanon-2024-0",
+    "source_nom": "European Training Foundation",
+    "source_id": "etf",
+    "type_source": "institution",
+    "langue": "en",
+    "date_pub": "2026-12-09",
+    "auteurs": "CMA",
+    "domaine_editorial": "etf.europa.eu"
+   },
+   "date_detection": "2026-12-10",
+   "historique": [
+    {
+     "date": "2026-12-10",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 15, fiabilité 22, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 3,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""

@@ -5,28 +5,7 @@
   <link>https://famickael.github.io/sismo/</link>
   <description>Les études, données et concepts les plus importants de la semaine. Les 15 meilleurs signaux des 7 derniers jours.</description>
   <language>fr</language>
-  <lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0000</lastBuildDate>
-  <item>
-   <title>Assistants de codage IA et demande de travail : moins d'embauches de juniors</title>
-   <link>https://famickael.github.io/sismo/#signal-8aa7485a22aefc1c</link>
-   <guid isPermaLink="false">sismo-8aa7485a22aefc1c</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>L&amp;#x27;étude suit l&amp;#x27;adoption de GitHub Copilot dans 5 414 multinationales, soit 38 % des programmeurs américains. Elle exploite les cycles d&amp;#x27;achat de logiciels pour isoler un effet causal. Après un an, l&amp;#x27;embauche technique baisse de 29 % chez les adoptants, sans effet sur les départs ni sur les effectifs totaux. Les postes juniors les plus liés au code sont les plus touchés, la demande se déplace vers des profils expérimentés combinant code et conception.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
-  </item>
-  <item>
-   <title>Performance d'insertion des CFA : analyse des données InserJeunes</title>
-   <link>https://famickael.github.io/sismo/#signal-4acb473d53e6691c</link>
-   <guid isPermaLink="false">sismo-4acb473d53e6691c</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>Analyse économétrique sur données de panel InserJeunes avec effets fixes et variables instrumentales. Aucune relation robuste n&amp;#x27;apparaît au sein d&amp;#x27;un même CFA entre poursuite d&amp;#x27;études et insertion. Les écarts d&amp;#x27;insertion reflètent des différences structurelles entre établissements. Utile pour lire les indicateurs de performance des CFA avec prudence.&lt;br&gt;Source : HAL (archive ouverte française)</description>
-  </item>
-  <item>
-   <title>Adultes peu lettrés et ChatGPT : compétences intuitives de prompt en Allemagne</title>
-   <link>https://famickael.github.io/sismo/#signal-a2ae9fd6e57a9762</link>
-   <guid isPermaLink="false">sismo-a2ae9fd6e57a9762</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>L&amp;#x27;étude analyse comment des adultes à faible niveau de littératie utilisent ChatGPT sans connaître de stratégies de prompt. À partir de protocoles de chat et d&amp;#x27;enregistrements écran et audio, elle décrit leurs sujets d&amp;#x27;intérêt, leur traitement de l&amp;#x27;information et leurs besoins d&amp;#x27;aide. Elle conclut à des compétences intuitives et à une fragilité face à la désinformation. Elle propose des pistes pour intégrer l&amp;#x27;IA en formation de base.&lt;br&gt;Source : RELA, revue européenne de recherche sur l&amp;#x27;éducation des adultes</description>
-  </item>
+  <lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0000</lastBuildDate>
   <item>
    <title>Analyse du programme Emile : mobilité résidentielle et insertion</title>
    <link>https://famickael.github.io/sismo/#signal-ffd1963c88a96084</link>
@@ -42,32 +21,11 @@
    <description>France Travail interroge 16 000 établissements sur l&amp;#x27;IA. L&amp;#x27;usage est inégal : 71 % dans les établissements de plus de 200 salariés, plus fort dans les secteurs numérisés. Les employeurs recherchent la maîtrise de l&amp;#x27;IA générative, des logiciels métiers et du cadre juridique, mais la formation reste en retrait. Le recours à l&amp;#x27;IA pour recruter est faible.&lt;br&gt;Source : France Travail – études et expérimentations</description>
   </item>
   <item>
-   <title>Épanouissement des jeunes au travail et conditions de travail</title>
-   <link>https://famickael.github.io/sismo/#signal-225e7f2d4bed6911</link>
-   <guid isPermaLink="false">sismo-225e7f2d4bed6911</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>Rapport s&amp;#x27;appuyant sur des enquêtes quantitatives et qualitatives, dont celles du Céreq. Il contredit l&amp;#x27;image d&amp;#x27;une jeunesse désengagée et explore trois explications du désir de réorientation. Les inégalités de diplôme et de genre pèsent sur la réalisation des aspirations. Utile pour l&amp;#x27;accompagnement des transitions des jeunes actifs.&lt;br&gt;Source : HAL (archive ouverte française)</description>
-  </item>
-  <item>
-   <title>Au Pendjab pakistanais, les critères qui guident la délégation de tâches enseignantes à l’IA</title>
-   <link>https://famickael.github.io/sismo/#signal-d8d2ca392b8a1083</link>
-   <guid isPermaLink="false">sismo-d8d2ca392b8a1083</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>Parmi les 13 enseignants interrogés, neuf acceptent une aide substantielle de l’IA pour préparer les cours et aucun ne lui confierait la rédaction des objectifs d’apprentissage. Ceux qui accepteraient son aide pour noter exigent un barème ou des critères de correction. Même avec un corrigé, certains préfèrent corriger eux-mêmes car ils pensent que les élèves accordent de l’importance à leur implication personnelle. La vérification dépend aussi du temps, des connaissances disciplinaires et du soutien de l’établissement.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
-  </item>
-  <item>
    <title>L'IA élargit les tâches accessibles aux apprentis informaticiens</title>
    <link>https://famickael.github.io/sismo/#signal-6b0d6a5d6c70dbe9</link>
    <guid isPermaLink="false">sismo-6b0d6a5d6c70dbe9</guid>
    <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
    <description>Une étude du BIBB, de l&amp;#x27;ifo et de deux universités a fait travailler 673 apprentis informaticiens sur une tâche de niveau examen et deux tâches de niveau ingénieur. Avec l&amp;#x27;aide de l&amp;#x27;IA, leurs résultats sont nettement meilleurs, y compris sur les tâches hors programme. Cela suggère que l&amp;#x27;IA élargit le périmètre des tâches et justifie de former aux compétences IA. La mesure porte sur la performance, pas sur l&amp;#x27;apprentissage durable.&lt;br&gt;Source : BIBB, Institut fédéral allemand de la formation professionnelle</description>
-  </item>
-  <item>
-   <title>Une IA mal calibrée améliore la calibration humaine : enjeu pour l'éducation à la décision assistée par IA</title>
-   <link>https://famickael.github.io/sismo/#signal-161715149e39030d</link>
-   <guid isPermaLink="false">sismo-161715149e39030d</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>Une expérience préenregistrée auprès de 300 novices leur fait estimer la probabilité que des cellules sanguines soient cancéreuses, avant et après exposition à une IA précise. Seule l&amp;#x27;affichage d&amp;#x27;origine, conservateur et mal calibré pour le modèle, améliore ensuite la calibration, en réduisant l&amp;#x27;excès de certitude. Cela suggère que l&amp;#x27;IA peut enseigner des compétences de jugement par simple observation, mais que le meilleur affichage n&amp;#x27;est pas le plus exact. La preuve est expérimentale avec comparaison de conditions, sur une tâche précise.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
   </item>
   <item>
    <title>IA et métiers à cinq ans : ce qu'en attendent les employeurs</title>
@@ -77,20 +35,6 @@
    <description>Une synthèse de France Travail rapporte les attentes des employeurs sur l&amp;#x27;IA. Peu anticipent une automatisation, davantage y voient un gain de temps. Les métiers de l&amp;#x27;informatique, de la gestion et de la banque sont jugés les plus touchés, le BTP et la restauration peu. L&amp;#x27;effet semble plus marqué dans les grandes agglomérations ; il s&amp;#x27;agit de perceptions déclarées.&lt;br&gt;Source : France Travail – études et expérimentations</description>
   </item>
   <item>
-   <title>Décrochage, césure, réorientation : les pauses comme étape de l'entrée dans l'âge adulte</title>
-   <link>https://famickael.github.io/sismo/#signal-1484c1a62a318561</link>
-   <guid isPermaLink="false">sismo-1484c1a62a318561</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>Une sociologue propose de regarder ensemble décrochage, césure, rupture professionnelle et réorientation, habituellement étudiés séparément. Selon ses enquêtes, ces pauses sont un geste commun de repenser son parcours, ni échec ni choix pur. Leur valorisation dépend des ressources familiales et économiques. Cela invite à repenser l&amp;#x27;accompagnement des transitions des jeunes adultes ; le texte tronqué ne détaille pas l&amp;#x27;échantillon.&lt;br&gt;Source : Innovation Pédagogique et transition</description>
-  </item>
-  <item>
-   <title>Trente ans de participation des adultes à la formation au Royaume-Uni</title>
-   <link>https://famickael.github.io/sismo/#signal-8339a1ecea41fa5f</link>
-   <guid isPermaLink="false">sismo-8339a1ecea41fa5f</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>L&amp;#x27;enquête 2026, la plus longue du genre, montre 43 % d&amp;#x27;adultes en formation actuelle ou récente, contre 40 % en 1996. L&amp;#x27;apprentissage de loisir passe de 20 % à 46 % des apprenants depuis 2019 et près de la moitié se forment uniquement en ligne. Les financements publics et employeurs ont baissé, et les inégalités selon la classe sociale, l&amp;#x27;âge et le niveau d&amp;#x27;études persistent.&lt;br&gt;Source : Learning and Work Institute</description>
-  </item>
-  <item>
    <title>IA générative médiée par l'enseignant en alphabétisation d'adultes migrants en Italie</title>
    <link>https://famickael.github.io/sismo/#signal-65e1eb65f9890a3c</link>
    <guid isPermaLink="false">sismo-65e1eb65f9890a3c</guid>
@@ -98,18 +42,74 @@
    <description>Étude exploratoire d&amp;#x27;un enseignant de centre provincial d&amp;#x27;éducation des adultes italien qui utilise l&amp;#x27;IA générative pour préparer des supports d&amp;#x27;italien langue seconde. Elle analyse vingt documents : consignes, présentations, fiches et adaptations multilingues. La médiation enseignante apparaît dans la formulation des consignes, le choix, la différenciation et l&amp;#x27;usage en classe. Le cas unique limite la portée des résultats.&lt;br&gt;Source : Frontiers in Education</description>
   </item>
   <item>
-   <title>Approches systémiques de prévention et de gestion des atteintes psychologiques liées au travail</title>
-   <link>https://famickael.github.io/sismo/#signal-9efdfbe5ed50eeb0</link>
-   <guid isPermaLink="false">sismo-9efdfbe5ed50eeb0</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>Le projet a passé en revue 22 juridictions du Canada et d&amp;#x27;Australie sur la prévention des risques psychosociaux, la reconnaissance et l&amp;#x27;indemnisation des atteintes psychologiques et le retour au travail. Il observe une orientation vers la conception du travail, le leadership et la culture, avec plus de conseil et de formation. Il décrit aussi des évolutions de gestion des réclamations. La preuve est une cartographie documentaire.&lt;br&gt;Source : Institute for Work &amp;amp; Health (Ontario)</description>
+   <title>Insertion des jeunes après l'apprentissage : un avantage qui s'atténue avec le diplôme</title>
+   <link>https://famickael.github.io/sismo/#signal-2f6a3416652d0a45</link>
+   <guid isPermaLink="false">sismo-2f6a3416652d0a45</guid>
+   <pubDate>Wed, 09 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Le Céreq analyse les données de l&amp;#x27;enquête Génération 2021 après le développement de l&amp;#x27;apprentissage depuis la loi de 2018. L&amp;#x27;avantage d&amp;#x27;insertion est réel et plus fort pour les diplômés du secondaire, les plus exposés au chômage. Il s&amp;#x27;atténue pour le supérieur, dont les coûts de formation sont plus élevés. Cela éclaire le ciblage des financements.&lt;br&gt;Source : Céreq</description>
   </item>
   <item>
-   <title>Explications d'IA et exigences de la justice européenne face aux décisions automatisées</title>
-   <link>https://famickael.github.io/sismo/#signal-6a1fe78ac8fc9569</link>
-   <guid isPermaLink="false">sismo-6a1fe78ac8fc9569</guid>
-   <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
-   <description>L&amp;#x27;article déduit quatre exigences de l&amp;#x27;arrêt de la Cour de justice de l&amp;#x27;UE sur le droit à l&amp;#x27;explication d&amp;#x27;une décision automatisée. Il les confronte à des exemples d&amp;#x27;explications locales post hoc. Pour les modèles simples elles suffisent ; pour les modèles complexes elles sont infidèles, peu intelligibles et ne permettent pas toujours de contester. Cela concerne les employeurs qui utilisent des outils de tri de candidatures. La preuve est un raisonnement juridique et technique sur cas illustratifs.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
+   <title>À La Réunion, comment cinq enseignants stagiaires adaptent leur travail face à la précarité des élèves</title>
+   <link>https://famickael.github.io/sismo/#signal-79d70faf9faf13fe</link>
+   <guid isPermaLink="false">sismo-79d70faf9faf13fe</guid>
+   <pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Cinq professeurs des écoles stagiaires en éducation prioritaire à La Réunion ont décrit leur entrée dans le métier lors d’entretiens approfondis. Leurs récits associent la précarité des élèves à un sentiment de vulnérabilité chez les enseignants, qui ajustent leurs façons d’enseigner au fil des situations. Les auteurs interprètent ces ajustements comme une maturation professionnelle accélérée et plaident pour une place des compétences psychosociales dès la formation initiale.&lt;br&gt;Source : HAL (archive ouverte française)</description>
+  </item>
+  <item>
+   <title>Lecture scientifique : le gain d’un diagnostic court dépend de la modélisation des acquis</title>
+   <link>https://famickael.github.io/sismo/#signal-6ec06994584e5929</link>
+   <guid isPermaLink="false">sismo-6ec06994584e5929</guid>
+   <pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L’auteur simule des lecteurs sur huit graphes représentant les étapes de démonstrations publiées. Après dix questions, un système choisit les notions à enseigner ou à passer pour atteindre un objectif de compréhension différée. Il obtient environ 70 % du gain de temps d’un tuteur connaissant exactement les acquis lorsque ses hypothèses correspondent aux lecteurs simulés, contre environ 15 % avec un autre type de lecteur. Ces résultats proviennent de calculs sur des lecteurs simulés.&lt;br&gt;Source : arXiv (informatique et société, interaction humain-machine)</description>
+  </item>
+  <item>
+   <title>Compétences des représentants du personnel : un référentiel pour valoriser les mandats (verre mécanique)</title>
+   <link>https://famickael.github.io/sismo/#signal-0e5454ba5bd63771</link>
+   <guid isPermaLink="false">sismo-0e5454ba5bd63771</guid>
+   <pubDate>Wed, 09 Dec 2026 07:00:00 +0000</pubDate>
+   <description>À la demande de deux branches du verre, l&amp;#x27;étude recense les compétences acquises en mandat syndical : droit du travail, négociation, gestion de projet, communication. Elle s&amp;#x27;appuie sur des enquêtes et entretiens auprès d&amp;#x27;organisations syndicales. Le référentiel est relié à des certifications RNCP pour faciliter évolution et reconversion. Aucun usage n&amp;#x27;est encore décrit.&lt;br&gt;Source : Observatoire Compétences Industries</description>
+  </item>
+  <item>
+   <title>Compétences des représentants du personnel : un référentiel pour valoriser les mandats (cristal, verre)</title>
+   <link>https://famickael.github.io/sismo/#signal-8b41fc458ee2040c</link>
+   <guid isPermaLink="false">sismo-8b41fc458ee2040c</guid>
+   <pubDate>Wed, 09 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Les branches du verre et du cristal ont commandé une étude sur les compétences des mandats syndicaux. Enquêtes et entretiens y révèlent droit du travail, négociation, gestion de projet et analyse sociale. Un référentiel de neuf mandats est relié à des certifications RNCP pour faciliter évolution et reconversion. Aucun usage n&amp;#x27;est encore décrit.&lt;br&gt;Source : Observatoire Compétences Industries</description>
+  </item>
+  <item>
+   <title>Après la carte des compétences : ce que le client doit encore argumenter</title>
+   <link>https://famickael.github.io/sismo/#signal-00c38b0ff139034a</link>
+   <guid isPermaLink="false">sismo-00c38b0ff139034a</guid>
+   <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;article présente une étude de l&amp;#x27;IRPP qui mesure la proximité entre métiers (similarité cosinus sur 166 compétences) dans sept communautés exposées à la transition bas carbone. Elle identifie les écarts de formation, par exemple de cariste à fondeur ou de chauffeur à grutier. Les auteurs de l&amp;#x27;étude parlent de parcours illustratifs, au niveau des métiers. L&amp;#x27;article propose aux praticiens de s&amp;#x27;en servir comme point de départ de la conversation avec le client.&lt;br&gt;Source : CareerWise (CERIC)</description>
+  </item>
+  <item>
+   <title>En 2025, 66 500 personnes ont obtenu le BAFA en France</title>
+   <link>https://famickael.github.io/sismo/#signal-4ad93db27d1a9323</link>
+   <guid isPermaLink="false">sismo-4ad93db27d1a9323</guid>
+   <pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Le nombre de BAFA délivrés passe de 52 360 en 2024 à 66 500 en 2025. L’ouverture des inscriptions dès 16 ans en 2022 a modifié la composition des promotions : les mineurs représentent 40 % des titulaires en 2025, contre 11 % en 2022. L’INJEP précise qu’une partie des jurys de fin 2024 s’est tenue début 2025, ce qui amplifie la hausse annuelle.&lt;br&gt;Source : INJEP</description>
+  </item>
+  <item>
+   <title>Métiers retrouvés par les demandeurs d'emploi : disparités territoriales</title>
+   <link>https://famickael.github.io/sismo/#signal-91c600a02762755e</link>
+   <guid isPermaLink="false">sismo-91c600a02762755e</guid>
+   <pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+   <description>La publication de France Travail compare les métiers recherchés et les métiers effectivement retrouvés. Pour 40 % des personnes, le métier retrouvé diffère du métier visé. L&amp;#x27;écart est plus marqué dans les territoires peu denses, les bassins industriels, chez les jeunes et dans l&amp;#x27;industrie ou le secteur public. Elle s&amp;#x27;appuie sur des données administratives d&amp;#x27;une institution publique, mais le texte fourni est court.&lt;br&gt;Source : France Travail – études et expérimentations</description>
+  </item>
+  <item>
+   <title>État de l'économie autochtone au Canada : éducation, emploi, entrepreneuriat</title>
+   <link>https://famickael.github.io/sismo/#signal-4b16f937c2e0a03a</link>
+   <guid isPermaLink="false">sismo-4b16f937c2e0a03a</guid>
+   <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+   <description>Le rapport synthétise recherches et données publiques, universitaires et autochtones sur l&amp;#x27;éducation, l&amp;#x27;emploi et l&amp;#x27;entrepreneuriat autochtones. Il relève des progrès (éducation dirigée par des autochtones, bons résultats des diplômés) et des freins persistants : discrimination, accès numérique, financement, soutiens culturellement adaptés. Il conclut que les résultats dépendent d&amp;#x27;efforts coordonnés et non des seules compétences individuelles.&lt;br&gt;Source : Future Skills Centre / Centre des Compétences futures</description>
+  </item>
+  <item>
+   <title>Allemagne : plus bas niveau de contrats d'apprentissage depuis la réunification en 2026</title>
+   <link>https://famickael.github.io/sismo/#signal-a8fdfad5109d83c6</link>
+   <guid isPermaLink="false">sismo-a8fdfad5109d83c6</guid>
+   <pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+   <description>L&amp;#x27;institut fédéral de la formation professionnelle publie les chiffres 2026 des nouveaux contrats d&amp;#x27;apprentissage en système dual. Le recul est de 16 600 contrats, plus fort dans l&amp;#x27;industrie et le commerce (−6,6 %), tandis que l&amp;#x27;artisanat progresse de 1,6 %. Le constat est lié à la faiblesse du marché du travail. Les données reposent sur une enquête officielle de l&amp;#x27;institut.&lt;br&gt;Source : BIBB, Institut fédéral allemand de la formation professionnelle</description>
   </item>
  </channel>
 </rss>
