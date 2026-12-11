@@ -1,5 +1,5 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -10,29 +10,25 @@
    "angle": "Reprise progressive et adaptée du travail sur chantier pour remobiliser des personnes très précaires : un sas concret avant l'emploi, utile aux structures d'insertion et au bâtiment.",
    "depuis": "2026-12-03"
   },
-  "268ee09cebcf4d59": {
-   "angle": "Les entreprises raisonnent moins en postes à pourvoir qu'en compétences à mobiliser (recruter, former, mobiliser en interne, expert externe) : change la conception de l'offre de formation pour PME.",
-   "depuis": "2026-12-05"
-  },
   "9886afc466d00ef9": {
    "angle": "Patients virtuels par IA ajoutés à la formation linguistique, avec un net recul des échecs au B2 : format transposable à la langue professionnelle des publics migrants dans les métiers en tension.",
    "depuis": "2026-12-03"
-  },
-  "6b442acb01809b20": {
-   "angle": "Mesurer ce que l'humain apporte quand l'IA est autorisée, avec un « plancher IA » par question : piste neuve pour concevoir évaluations de compétences et sélections.",
-   "depuis": "2026-12-03"
-  },
-  "161715149e39030d": {
-   "angle": "Voir une IA volontairement prudente améliore le jugement de novices, même sans IA ensuite : piste originale pour former à décider avec une aide automatisée.",
-   "depuis": "2026-12-08"
   },
   "0e5454ba5bd63771": {
    "angle": "Référentiel reliant les compétences acquises dans les mandats de représentants du personnel à des certifications du RNCP : valorise un acquis informel peu exploité, utile aux branches et aux parcours.",
    "depuis": "2026-12-09"
   },
-  "84c7f6eff3ee03f3": {
-   "angle": "Ateliers de comédie pour jeunes handicapés éloignés de l'emploi, afin de gagner en confiance et de raconter leur recherche d'emploi : méthode d'accompagnement inhabituelle, utile aux acteurs de l'insertion.",
-   "depuis": "2026-12-10"
+  "731206013016f624": {
+   "angle": "Badges numériques pancanadiens reconnaissant en français les compétences acquises hors cadre formel : piste de reconnaissance des acquis informels, utile aux dispositifs destinés aux publics éloignés des diplômes.",
+   "depuis": "2026-12-11"
+  },
+  "e619527100371fa7": {
+   "angle": "Des adolescents coaniment avec une professionnelle l'éducation aux médias des adultes : inversion des rôles rare en formation d'adultes, transposable aux actions de médiation numérique.",
+   "depuis": "2026-12-11"
+  },
+  "5f1bab6ca1586cd3": {
+   "angle": "Cadre de compétences en IA à trois niveaux (littératie, innovation, conception) pensé pour les petites organisations : base utile pour structurer une offre de formation IA destinée aux PME.",
+   "depuis": "2026-12-11"
   }
  }
 }
