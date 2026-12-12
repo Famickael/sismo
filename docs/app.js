@@ -835,7 +835,8 @@ function ouvrirSignal(sid, depuis = null) {
   const duCarreau = depuis?.classList.contains('carreau');
   if (!f.hidden) {
     if (!duCarreau) { premierPlan(f); f.querySelector('h2').focus({ preventScroll: true }); return; }
-    f.hidden = true; // recliquer sur le carreau : la fenêtre repart du carreau
+    fermerFenetre(id); // recliquer sur le carreau d'une fiche ouverte : la fiche se referme et revient à sa place
+    return;
   }
   const puce = puceDe(id);
   const de = duCarreau ? formeCarreau(depuis) : puce ? formePuce(puce) : null;
