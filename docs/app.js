@@ -86,7 +86,7 @@ const libNature = (k) => etat.natures?.[k]?.libelle || '';
 // Innovations (du nouveau qui crée de la valeur et qui est mis en œuvre quelque part), Connaissances (études,
 // données, résultats), Contexte (règles, marché, politiques). Chaque onglet a son propre rangement.
 const SEUIL_FORT = 55;   // pic au sismographe
-const SEUIL_PREUVE_FAIBLE = 40; // fiabilité en dessous : « Preuve faible » écrit sur le carreau, avant le clic
+const SEUIL_PREUVE_FAIBLE = 40; // fiabilité en dessous : les barres de la jauge passent à l'orange
 const SEUIL_FAIBLE = 38; // en dessous : faible impact, masqué par défaut (sauf avant-garde)
 const SEUIL_LARGE = 47;
 const ONGLETS = {
@@ -416,7 +416,7 @@ function couleurs(s) {
 // Jauge de fiabilité : 5 barres croissantes, remplies selon la note (sur 100).
 function jauge(fiab) {
   const n = Math.max(0, Math.min(5, Math.round(fiab / 20)));
-  const j = el('span', { class: `c-jauge niveau-${n}` });
+  const j = el('span', { class: `c-jauge niveau-${n}${fiab < SEUIL_PREUVE_FAIBLE ? ' faible' : ''}` });
   for (let i = 0; i < 5; i++) j.append(el('span', { class: i < n ? 'plein' : '' }));
   return j;
 }
@@ -460,9 +460,8 @@ function carreau(s) {
     el('span', { class: 'c-resume', 'aria-hidden': 'true', text: s.resume_fr }),
     el('span', { class: 'c-bas', 'aria-hidden': 'true' }, [
       jauge(s.fiabilite),
-      s.fiabilite < SEUIL_PREUVE_FAIBLE ? el('span', { class: 'c-preuve', text: 'Preuve faible' }) : null,
       nbLiees ? el('span', { class: 'c-nb', title: `${nbLiees} signa${nbLiees > 1 ? 'ux' : 'l'} en lien` }, [icone(PILE, 'i-pile'), el('span', { text: String(nbLiees) })]) : null,
-      el('span', { class: 'c-echo', title: `Écho : ${echo} source${echo > 1 ? 's' : ''} indépendante${echo > 1 ? 's' : ''} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(echo) })]),
+      echo > 1 && el('span', { class: 'c-echo', title: `Écho : ${echo} source${echo > 1 ? 's' : ''} indépendante${echo > 1 ? 's' : ''} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(echo) })]),
     ]),
   ]);
   b.style.setProperty('--teinte', c.teinte);
@@ -489,7 +488,7 @@ function caseCarreau(s) {
 
 // Grille du glissement dans le temps : trois tailles selon le potentiel (grand 2×2, large 2×1, simple 1×1),
 // posées dans l'ordre chronologique à la première place libre : la plus récente à gauche, aucun carreau illisible.
-const HAUTEUR_CASE = 165; // hauteur visée d'une case simple, en pixels : plus petit = plus de carreaux à l'écran
+const HAUTEUR_CASE = 135; // hauteur visée d'une case simple, en pixels : plus petit = plus de carreaux à l'écran
 function tailleGrille(s) {
   const p = potentielDe(s);
   return p.taille === 'grand' ? [2, 2] : p.taille === 'large' ? [2, 1] : [1, 1];
@@ -1367,7 +1366,7 @@ const ETAPES_VISITE = [
   { cible: () => $('#onglets-veille'), titre: 'Trois onglets', texte: 'Innovations : du nouveau qui crée de la valeur et qui est mis en œuvre quelque part. Connaissances : études et données qui éclairent les pratiques. Contexte : règles, marché et politiques qui changent autour de nous. Survolez un onglet pour sa définition.' },
   { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal. Les plus intéressants sont à gauche, en grand. Survolez-le un instant pour lire son résumé.' },
   { cible: () => $('.case .c-haut'), titre: 'Thématique et nature', texte: 'La couleur et la première étiquette disent la thématique de travail ; la seconde, la nature de l\'innovation (IA, méthode, dispositif, règle…). Le quart d\'anneau jaune signale l\'avant-garde : un signal vraiment innovant, qui sort de l\'ordinaire. Cliquez sur une étiquette pour filtrer.' },
-  { cible: () => $('.case .c-bas'), titre: 'Fiabilité, liens et écho', texte: 'Les barres de fiabilité disent la solidité de la preuve apportée par ce document ; « preuve faible » s\'affiche quand elle est fragile. Puis le nombre de signaux en lien et l\'écho.' },
+  { cible: () => $('.case .c-bas'), titre: 'Fiabilité, liens et écho', texte: 'Les barres de fiabilité disent la solidité de la preuve apportée par ce document ; des barres orange signalent une preuve faible. Puis le nombre de signaux en lien, et l\'écho quand plusieurs sources en parlent.' },
   { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le signal dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
   { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, ce qui est nouveau, la valeur et où c\'est mis en œuvre, la source et des éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
   { cible: () => $('.axe-importance:not([hidden])'), titre: 'Trier et faire défiler', texte: 'Triez par importance ou par date, sur les 30 derniers jours ; faites défiler vers la droite pour voir la suite.' },

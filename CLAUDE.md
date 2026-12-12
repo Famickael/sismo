@@ -51,7 +51,7 @@ Trois mesures séparées, à ne jamais confondre. Elles portent sur une affirmat
 |---|---|---|
 | **Importance** (0 à 100) | L'enjeu : ampleur, profondeur du changement, nouveauté réelle, proximité du terrain étudié, transférabilité aux entreprises de proximité | Taille et rang du carreau d'actualité ; hauteur de l'oscillation au sismogramme |
 | **Fiabilité** (0 à 100) | La qualité de la preuve : provenance, adéquation de la méthode, transparence | Jauge de cinq barres en bas du carreau |
-| **Écho** (nombre) | Le nombre d'origines indépendantes qui traitent le même sujet sur 30 jours | Picto d'onde et chiffre en bas du carreau ; détail dans « En savoir plus sur la lecture » |
+| **Écho** (nombre) | Le nombre d'origines indépendantes qui traitent le même sujet sur 30 jours | Picto d'onde et chiffre en bas du carreau, à partir de 2 sources ; détail dans « En savoir plus sur la lecture » |
 
 Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité, et l'accord des deux lectures IA sur un même texte n'est pas une corroboration.
 
@@ -123,7 +123,7 @@ Une spécification complète du site a été rédigée et relue par Codex ; elle
 - **Textes alignés sur le code** : repli de la récolte dans le README (le Mac mini ne récolte jamais lui-même) ; étape « Fiabilité, liens et écho » de la visite guidée (le carreau n'affiche plus la source) ; Échap ferme la fenêtre active (panneau Accessibilité) ; l'écho figure sur le carreau ; un signal d'avant-garde a au moins un carreau large.
 - **Rangs** : les tailles et le seuil de faible impact sont des rangs parmi les signaux publiés. Comme un signal sort de l'affichage après 90 jours, « sur l'année » veut dire de fait « sur 90 jours au plus » ; l'écran le dit ainsi (Fonctionnement › Calculs).
 - **Avant-garde réservée aux innovations** : `scripts/pepites.py` ne propose plus que des innovations (il laissait passer des connaissances, introuvables dans l'onglet Innovations).
-- **« Preuve faible » sur le carreau** : écrit à côté de la jauge quand la fiabilité est sous 40 (`SEUIL_PREUVE_FAIBLE` dans `docs/app.js`), dans les trois onglets. Raison : 18 innovations sur 37 étaient sous 40, une seule subissait la décote sous 20. Le classement ne change pas.
+- **Preuve faible visible sur le carreau** : les barres de la jauge passent à l'orange quand la fiabilité est sous 40 (`SEUIL_PREUVE_FAIBLE` dans `docs/app.js`), dans les trois onglets (avant : sous 30 seulement). Raison : 18 innovations sur 37 étaient sous 40, une seule subissait la décote sous 20. Le classement ne change pas. Une mention écrite « Preuve faible » a été essayée puis retirée le jour même à la demande du propriétaire : l'orange suffit, la légende l'explique.
 - **Signaux masqués** : à côté du tri, « N masqués · tout voir » compte les signaux de l'onglet cachés par la période et le seuil de faible impact ; un clic affiche les 90 jours, tous niveaux.
 - **Lien direct durable** : `#signal-<id>` cherche d'abord dans les signaux publiés, puis dans les archives mensuelles (`docs/data/archives/AAAA-MM.json`, du mois courant au premier mois de la veille). Un signal archivé s'ouvre en fiche, avec la mention « Signal archivé ».
 - Non traité, à décider : faire citer par les lectures le passage de la source qui fonde chaque affirmation ; lire l'article entier pour les sources de pratique ; procédure et essai de reprise sur un second poste.
@@ -133,7 +133,8 @@ Une spécification complète du site a été rédigée et relue par Codex ; elle
 - **Légende en pictos seuls** : les cinq entrées (Taille, Fiabilité, En lien, Écho, Avant-garde) ne montrent plus que leur picto ; le nom et la définition viennent au survol et au clavier (le nom reste lu par les lecteurs d'écran).
 - **Date de mise à jour à part** : plus de pastille jaune ni de décompte « N nouveaux » (jugés peu utiles et trop petits) ; un texte discret « Mis à jour le 12 décembre » à droite de l'en-tête. Le décompte du jour reste dans l'infobulle et dans le Journal.
 - **Second clic sur un carreau** : si sa fiche est ouverte, elle se referme et revient à la place du carreau (avant : l'ouverture était rejouée, ce qui passait pour un bug). Une fiche réduite dans le dock se rouvre.
-- La hauteur visée d'une case simple est un réglage unique (`HAUTEUR_CASE` dans `docs/app.js`).
+- **Carreaux plus petits** : hauteur visée d'une case simple ramenée de 165 à 135 pixels (`HAUTEUR_CASE` dans `docs/app.js`), choisie par le propriétaire sur captures : environ deux fois plus de signaux à l'écran, le survol donnant déjà le résumé. (L'essai de la v16, retiré, changeait aussi le style des carreaux ; ici seul le pas de la grille change.)
+- **Écho** : le picto et le chiffre ne s'affichent sur le carreau qu'à partir de 2 sources (il valait 1 pour 468 signaux sur 568). La légende le dit.
 
 ### Nature du signal (décidée le 2 décembre 2026)
 

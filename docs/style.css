@@ -1128,9 +1128,8 @@ body.avec-dock .sismographe { bottom: 10px; }
   .onglets-veille .o-aide { flex: 0 0 auto; }
 }
 
-/* Preuve faible écrite sur le carreau (fiabilité sous 40), décompte des signaux masqués, fiche d'un signal archivé. */
-.c-preuve { flex: 0 0 auto; white-space: nowrap; font-size: .66rem; font-weight: 700; color: #8a2a00; }
-.contraste .c-preuve { color: #000; }
+/* Jauge orange sous 40 de fiabilité, décompte des signaux masqués, fiche d'un signal archivé. */
+.c-jauge.faible span.plein { background: var(--orange); }
 .masques { pointer-events: auto; margin-left: .5rem; border: 0; background: transparent; color: var(--texte-doux); font: inherit; font-size: .7rem; font-weight: 600; padding: .18rem .3rem; border-radius: 999px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .masques:hover, .masques:focus-visible { color: var(--marine); }
 .vide .masques { margin-left: .8rem; font-size: inherit; }
