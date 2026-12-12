@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "revise_le": "2026-12-07",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2289,6 +2289,82 @@
   "37c61bc7294e1543": {
    "t": "sante-conditions-travail",
    "n": "organisation-travail"
+  },
+  "78a1ecf957fa3687": {
+   "t": "sante-conditions-travail",
+   "n": "regle-financement"
+  },
+  "f6e2047c871a81c7": {
+   "t": "marche-emploi-branches",
+   "n": "regle-financement"
+  },
+  "2cd173916e849718": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "f307b0ba8af5438e": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "0f783ae072841897": {
+   "t": "ingenierie-pedagogique",
+   "n": "donnees-mesure"
+  },
+  "286a2fae8f7cfbc6": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "e9d20b399d7f1780": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "9df7669b540958bd": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "b4962675d8e2f27a": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "349500c98560b949": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "1594d29db2757950": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "6e41a9371ccde704": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "94e4ea15f184376c": {
+   "t": "accompagnement-emploi",
+   "n": "regle-financement"
+  },
+  "0d2392696aaea234": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "04b10fb9d7da5774": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "599636f0f9af2081": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "189f85fb05b5ee64": {
+   "t": "ia-competences-numeriques",
+   "n": "outil-numerique"
+  },
+  "71c6a03269874643": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "460be3d569fa4d82": {
+   "t": "ingenierie-pedagogique",
+   "n": "donnees-mesure"
   }
  },
  "evenements": [

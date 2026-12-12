@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -15,20 +15,20 @@
    "depuis": "2026-12-03"
   },
   "0e5454ba5bd63771": {
-   "angle": "Référentiel reliant les compétences acquises dans les mandats de représentants du personnel à des certifications du RNCP : valorise un acquis informel peu exploité, utile aux branches et aux parcours.",
+   "angle": "Référentiel reliant les compétences acquises dans les mandats de représentants du personnel à des certifications du RNCP : valorise un acquis informel peu exploité, utile aux branches.",
    "depuis": "2026-12-09"
   },
   "731206013016f624": {
-   "angle": "Badges numériques pancanadiens reconnaissant en français les compétences acquises hors cadre formel : piste de reconnaissance des acquis informels, utile aux dispositifs destinés aux publics éloignés des diplômes.",
+   "angle": "Badges numériques pancanadiens reconnaissant en français les compétences acquises hors cadre formel : piste de reconnaissance des acquis informels pour les publics éloignés des diplômes.",
    "depuis": "2026-12-11"
   },
   "e619527100371fa7": {
    "angle": "Des adolescents coaniment avec une professionnelle l'éducation aux médias des adultes : inversion des rôles rare en formation d'adultes, transposable aux actions de médiation numérique.",
    "depuis": "2026-12-11"
   },
-  "5f1bab6ca1586cd3": {
-   "angle": "Cadre de compétences en IA à trois niveaux (littératie, innovation, conception) pensé pour les petites organisations : base utile pour structurer une offre de formation IA destinée aux PME.",
-   "depuis": "2026-12-11"
+  "84c7f6eff3ee03f3": {
+   "angle": "Ateliers de comédie avec des jeunes handicapés éloignés de l'emploi pour développer confiance et compétences et déconstruire les idées reçues : approche d'accompagnement singulière, utile aux structures d'insertion.",
+   "depuis": "2026-12-12"
   }
  }
 }
