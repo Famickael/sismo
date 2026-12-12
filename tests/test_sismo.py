@@ -427,3 +427,13 @@ def test_pepites_validation():
     sortie = pp.valider(reponse, permis, {"s0": {"angle": "ancien", "depuis": "2026-11-01"}}, "2026-12-03")
     assert len(sortie) == pp.MAX_PEPITES and "inconnu" not in sortie
     assert sortie["s0"]["depuis"] == "2026-11-01" and sortie["s1"]["depuis"] == "2026-12-03"
+
+
+def test_pepites_innovations_seulement():
+    """Seule une innovation peut être candidate à l'avant-garde : ni connaissance, ni contexte."""
+    import datetime as dt
+    import pepites as pp
+    base = {"date_detection": "2026-12-10", "verdict": "amelioration"}
+    signaux = [{**base, "id": "i", "nature": "innovation"}, {**base, "id": "k", "nature": "connaissance"},
+               {**base, "id": "c", "nature": "contexte"}, {**base, "id": "d", "nature": "innovation", "verdict": "deja_connu"}]
+    assert [s["id"] for s in pp.candidates(signaux, dt.date(2026, 12, 12))] == ["i"]
