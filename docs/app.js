@@ -336,8 +336,8 @@ function majCompteur() {
   const nb = `${n} nouveauté${n > 1 ? 's' : ''} à lire`;
   const date = (o) => maj ? maj.toLocaleDateString('fr-FR', o) : '';
   $('#maj')?.replaceChildren(
-    el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${date({ day: 'numeric', month: 'long' })} · ${nb}` : nb }),
-    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${date({ day: 'numeric', month: 'short' })} · ${n} nouveau${n > 1 ? 'x' : ''}` : nb }),
+    el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${date({ day: 'numeric', month: 'long' })}` : '' }),
+    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `Màj ${date({ day: 'numeric', month: 'short' })}` : '' }),
   );
   $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${date({ day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${nb} ce jour-là, dans les trois onglets (hors signaux à faible impact) ; ${etat.signaux.length} signaux dans toute la veille. Triez par date pour les voir d'abord.`);
 }
@@ -489,6 +489,7 @@ function caseCarreau(s) {
 
 // Grille du glissement dans le temps : trois tailles selon le potentiel (grand 2×2, large 2×1, simple 1×1),
 // posées dans l'ordre chronologique à la première place libre : la plus récente à gauche, aucun carreau illisible.
+const HAUTEUR_CASE = 165; // hauteur visée d'une case simple, en pixels : plus petit = plus de carreaux à l'écran
 function tailleGrille(s) {
   const p = potentielDe(s);
   return p.taille === 'grand' ? [2, 2] : p.taille === 'large' ? [2, 1] : [1, 1];
@@ -496,7 +497,7 @@ function tailleGrille(s) {
 function disposerGrille(tailles, H, Lmax) {
   if (!tailles.length) return { cases: [], largeur: 0 };
   const GAP = innerWidth <= 640 ? 8 : 14;
-  const R = Math.max(2, Math.round(H / 165));
+  const R = Math.max(2, Math.round(H / HAUTEUR_CASE));
   const uh = H / R, uw = Math.max(170, Math.min(250, uh * 1.3, Lmax / 3));
   const occ = [];                                  // occ[col][row] = vrai si occupé
   const libre = (c, r) => !(occ[c] && occ[c][r]);
