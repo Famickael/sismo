@@ -18,7 +18,7 @@ Le cahier des charges complet est dans [CLAUDE.md](CLAUDE.md). La page elle-mêm
 | Sites proposés | GitHub Actions puis Mac mini | Le bouton « Améliorer la détection » ouvre un ticket ; la page proposée est lue sans secret, Claude juge sa pertinence, un site pertinent avec un flux est ajouté à `config/sources.json` et le ticket reçoit une réponse. |
 | Page | GitHub Pages | Page statique qui lit `docs/data/`. |
 
-Si la récolte GitHub manque, le Mac mini récolte lui-même (sans navigateur). Si le Mac mini ne publie rien, la page garde les données de la veille et affiche sa date.
+Si la récolte GitHub manque, la passe la relance dans GitHub Actions et l'attend : le Mac mini ne lit jamais lui-même le web des sources. Si le Mac mini ne publie rien, la page garde les données de la veille et affiche sa date.
 
 ## Coûts
 

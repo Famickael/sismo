@@ -51,7 +51,7 @@ Trois mesures séparées, à ne jamais confondre. Elles portent sur une affirmat
 |---|---|---|
 | **Importance** (0 à 100) | L'enjeu : ampleur, profondeur du changement, nouveauté réelle, proximité du terrain étudié, transférabilité aux entreprises de proximité | Taille et rang du carreau d'actualité ; hauteur de l'oscillation au sismogramme |
 | **Fiabilité** (0 à 100) | La qualité de la preuve : provenance, adéquation de la méthode, transparence | Jauge de cinq barres en bas du carreau |
-| **Écho** (nombre) | Le nombre d'origines indépendantes qui traitent le même sujet sur 30 jours | Plus sur le carreau (v9) : dans « En savoir plus sur la lecture » et pour qualifier un signal faible |
+| **Écho** (nombre) | Le nombre d'origines indépendantes qui traitent le même sujet sur 30 jours | Picto d'onde et chiffre en bas du carreau ; détail dans « En savoir plus sur la lecture » |
 
 Un sujet peut être important et fiable avec une seule source : l'écho n'abaisse jamais la fiabilité, et l'accord des deux lectures IA sur un même texte n'est pas une corroboration.
 
@@ -89,7 +89,7 @@ Usage visé : ouvrir Sismo et voir vite les actualités importantes (la taille) 
 
 - **Place** (tri « Innovation », par défaut) : le score « importance et potentiel d'innovation » ci-dessus (`potentielDe().valeur`), les plus innovants à gauche. Il sert aussi au seuil de faible impact et aux pics du sismographe. **v17** : les lectures jugent moins importants les sujets déjà connus (corrélation place / notoriété −0,6), ce qui repoussait tous les grands carreaux à droite. Chaque taille (grand, large, simple) est donc classée à part, puis les trois files sont entremêlées en proportion (`melangerParNotoriete`) : tout à gauche, les meilleurs de chaque groupe.
 - **Légende** : un picto, une définition (Notoriété, Fiabilité, En lien, Écho, Avant-garde) ; ne pas fusionner deux entrées.
-- **Taille = notoriété** : 70 % nouveauté inversée (lectures), 20 % écho, 10 % verdict « déjà connu » (+ 4 % d'importance pour départager). Rangs sur l'année parmi les signaux affichés par défaut : grand 20 %, large 30 % suivants, simple le reste. Un signal d'avant-garde a toujours un carreau simple. Légende : picto de trois carrés croissants, « Notoriété ». Limite : l'écho vaut 1 presque partout, la notoriété repose surtout sur la nouveauté.
+- **Taille = notoriété** : 70 % nouveauté inversée (lectures), 20 % écho, 10 % verdict « déjà connu » (+ 4 % d'importance pour départager). Rangs sur l'année parmi les signaux affichés par défaut : grand 20 %, large 30 % suivants, simple le reste. Un signal d'avant-garde avait alors toujours un carreau simple (depuis la v19, il a au moins un carreau large). Légende : picto de trois carrés croissants, « Notoriété ». Limite : l'écho vaut 1 presque partout, la notoriété repose surtout sur la nouveauté.
 - **« Avant-garde »** remplace le mot « pépite » à l'écran (le code et les données gardent `pepite`).
 - **« Signaux »** remplace « actualités » dans toute l'interface : un résultat de recherche n'est pas une actualité.
 - **Pastille d'en-tête** : « Mis à jour le 3 décembre · N nouveaux signaux » (signaux détectés ce jour-là).
@@ -116,6 +116,17 @@ Six relecteurs (management de l'innovation, conseillère naïve, innovation en i
 - **Terrain** (F) : vocabulaire du secteur dans la consigne ; sources Avise, FEI, Alliance Villes Emploi, FEJ, France compétences, France Travail études, Afpa, Cheops, Chantier école (mission Codex #32).
 - Corrections : une lecture qui juge le signal hors périmètre ne compte plus dans les notes (fini les fiabilités à 0) ; cohérence nature/verdict contrôlée (`verifier_coherence`) ; requalification avec recalcul du verdict et des notes, réessai puis découpe d'un lot incomplet ; trace par signal (`trace.consigne`, empreinte de la consigne et du schéma, et `trace.modeles`) ; archives mensuelles tenues à jour avec la version finale, événement `retrait` à la sortie des 90 jours ; épingles gardées (`sismo-dock`) ; Échap ferme la fiche ; recherche vide → lien vers les onglets qui ont des résultats ; pastille « nouveautés à lire » (hors faible impact) ; données en cache une heure.
 - Récolte (Codex, #32) : `jours_vides` par source et ticket unique « Sources muettes » ; sources bloquées par une vérification anti-robot désactivées avec leur motif (Dares, Anact, Eurofound, OCDE, CIPD, CJSAE, Centre Inffo injoignable) : on ne contourne jamais ces vérifications.
+
+### Corrections du 12 décembre 2026 (v20, décision du propriétaire après la spécification du site et l'avis de Codex)
+
+Une spécification complète du site a été rédigée et relue par Codex ; elle a fait ressortir des écarts entre les textes et le code. Décisions :
+- **Textes alignés sur le code** : repli de la récolte dans le README (le Mac mini ne récolte jamais lui-même) ; étape « Fiabilité, liens et écho » de la visite guidée (le carreau n'affiche plus la source) ; Échap ferme la fenêtre active (panneau Accessibilité) ; l'écho figure sur le carreau ; un signal d'avant-garde a au moins un carreau large.
+- **Rangs** : les tailles et le seuil de faible impact sont des rangs parmi les signaux publiés. Comme un signal sort de l'affichage après 90 jours, « sur l'année » veut dire de fait « sur 90 jours au plus » ; l'écran le dit ainsi (Fonctionnement › Calculs).
+- **Avant-garde réservée aux innovations** : `scripts/pepites.py` ne propose plus que des innovations (il laissait passer des connaissances, introuvables dans l'onglet Innovations).
+- **« Preuve faible » sur le carreau** : écrit à côté de la jauge quand la fiabilité est sous 40 (`SEUIL_PREUVE_FAIBLE` dans `docs/app.js`), dans les trois onglets. Raison : 18 innovations sur 37 étaient sous 40, une seule subissait la décote sous 20. Le classement ne change pas.
+- **Signaux masqués** : à côté du tri, « N masqués · tout voir » compte les signaux de l'onglet cachés par la période et le seuil de faible impact ; un clic affiche les 90 jours, tous niveaux.
+- **Lien direct durable** : `#signal-<id>` cherche d'abord dans les signaux publiés, puis dans les archives mensuelles (`docs/data/archives/AAAA-MM.json`, du mois courant au premier mois de la veille). Un signal archivé s'ouvre en fiche, avec la mention « Signal archivé ».
+- Non traité, à décider : faire citer par les lectures le passage de la source qui fonde chaque affirmation ; lire l'article entier pour les sources de pratique ; procédure et essai de reprise sur un second poste.
 
 ### Nature du signal (décidée le 2 décembre 2026)
 
