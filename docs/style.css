@@ -1127,3 +1127,24 @@ body.avec-dock .sismographe { bottom: 10px; }
   .onglets-veille button { flex: 1 1 0; justify-content: center; padding: .35rem .3rem; font-size: .74rem; }
   .onglets-veille .o-aide { flex: 0 0 auto; }
 }
+
+/* Jauge orange sous 40 de fiabilité, décompte des signaux masqués, fiche d'un signal archivé. */
+.c-jauge.faible span.plein { background: var(--orange); }
+.masques { pointer-events: auto; margin-left: .5rem; border: 0; background: transparent; color: var(--texte-doux); font: inherit; font-size: .7rem; font-weight: 600; padding: .18rem .3rem; border-radius: 999px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.masques:hover, .masques:focus-visible { color: var(--marine); }
+.vide .masques { margin-left: .8rem; font-size: inherit; }
+.liste .fil-tri { align-items: center; }
+.d-archive { margin: 0 0 .8rem; padding: .5rem .7rem; border-radius: 8px; background: #F1F2F7; color: var(--texte-doux); font-size: .85rem; }
+
+/* v21 : en-tête allégé. La légende ne montre que ses pictos (la définition vient au survol et au clavier) ;
+   la date de mise à jour est un texte discret, à part, sans pastille ni décompte. */
+.legende { gap: .35rem; align-items: center; }
+.legende li { padding: .35rem .45rem; gap: 0; }
+.legende li:hover, .legende li:focus-visible { background: #ECEDF3; }
+.maj, .legende + .maj { background: none; padding: 0; border-radius: 0; font-size: .72rem; font-weight: 500; color: var(--texte-doux); }
+@media (min-width: 641px) {
+  .maj-long { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .maj-court { display: none; }
+}
+@media (max-width: 640px) { .maj { font-size: .68rem; padding: 0; } }
+.c-bas { overflow: hidden; }

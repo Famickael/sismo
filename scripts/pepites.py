@@ -7,7 +7,7 @@ En cas d'échec, l'ancienne est gardée.
 Une pépite ouvre un angle neuf sur l'année, annonce une thématique qui émerge ou propose une approche singulière.
 La taille du carreau dit l'importance et le potentiel d'innovation ; la pépite (quart de cercle jaune) dit la rareté.
 Même cloisonnement que la lecture 1 : Claude sans aucun outil, environnement vidé, sortie au format imposé.
-La réponse est revalidée : identifiants limités aux actualités fournies (hors contexte), 8 pépites au plus, longueurs plafonnées.
+La réponse est revalidée : identifiants limités aux innovations fournies, 8 pépites au plus, longueurs plafonnées.
 """
 from __future__ import annotations
 
@@ -37,7 +37,9 @@ SCHEMA = {
 
 def candidates(signaux: list[dict], aujourd_hui: dt.date) -> list[dict]:
     debut = (aujourd_hui - dt.timedelta(days=FENETRE)).isoformat()
-    l = [s for s in signaux if s.get("nature", "innovation") != "contexte" and date_signal(s) >= debut
+    # Seule une innovation peut être une pépite (CLAUDE.md, « Nature du signal ») : un signal d'avant-garde
+    # classé « connaissance » serait introuvable dans l'onglet Innovations.
+    l = [s for s in signaux if s.get("nature", "innovation") == "innovation" and date_signal(s) >= debut
          and s.get("verdict") not in ("effet_annonce", "deja_connu")]
     return sorted(l, key=date_signal, reverse=True)[:MAX_ENVOI]
 

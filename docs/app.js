@@ -86,6 +86,7 @@ const libNature = (k) => etat.natures?.[k]?.libelle || '';
 // Innovations (du nouveau qui crée de la valeur et qui est mis en œuvre quelque part), Connaissances (études,
 // données, résultats), Contexte (règles, marché, politiques). Chaque onglet a son propre rangement.
 const SEUIL_FORT = 55;   // pic au sismographe
+const SEUIL_PREUVE_FAIBLE = 40; // fiabilité en dessous : les barres de la jauge passent à l'orange
 const SEUIL_FAIBLE = 38; // en dessous : faible impact, masqué par défaut (sauf avant-garde)
 const SEUIL_LARGE = 47;
 const ONGLETS = {
@@ -191,6 +192,29 @@ function passantLesFiltres() {
   const limite = new Date(Date.now() - f.periode * 864e5).toISOString().slice(0, 10);
   const q = f.texte.trim().toLowerCase();
   return etat.signaux.filter((s) => garde(s, f, limite, q));
+}
+// Signaux de l'onglet que la période et le seuil de faible impact cachent, les autres filtres restant en place :
+// ce que montrerait « 90 jours, tous niveaux ».
+function compterMasques() {
+  const f = etat.filtres;
+  if (f.pepites) return 0;
+  const large = { ...f, periode: 90, faibles: true };
+  const limite = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10), q = f.texte.trim().toLowerCase();
+  const tous = etat.signaux.filter((s) => natureDe(s) === etat.onglet && garde(s, large, limite, q)).length;
+  return Math.max(0, tous - etat.visibles.length);
+}
+function controleMasques() {
+  const n = etat.masques || 0;
+  if (!n) return null;
+  const b = el('button', { type: 'button', class: 'masques', text: `${n} masqué${n > 1 ? 's' : ''} · tout voir`,
+    title: 'Signaux à faible impact ou hors de la période choisie. Un clic affiche les 90 jours, tous niveaux.' });
+  b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    Object.assign(etat.filtres, { periode: 90, faibles: true });
+    construireFiltres(); appliquer();
+    annoncer(`90 jours, tous niveaux : ${etat.visibles.length} signaux affichés.`);
+  });
+  return b;
 }
 function filtrer(gardes = passantLesFiltres()) {
   const liste = gardes.filter((s) => natureDe(s) === etat.onglet);
@@ -312,8 +336,8 @@ function majCompteur() {
   const nb = `${n} nouveauté${n > 1 ? 's' : ''} à lire`;
   const date = (o) => maj ? maj.toLocaleDateString('fr-FR', o) : '';
   $('#maj')?.replaceChildren(
-    el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${date({ day: 'numeric', month: 'long' })} · ${nb}` : nb }),
-    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `${date({ day: 'numeric', month: 'short' })} · ${n} nouveau${n > 1 ? 'x' : ''}` : nb }),
+    el('span', { class: 'maj-long', text: maj ? `Mis à jour le ${date({ day: 'numeric', month: 'long' })}` : '' }),
+    el('span', { class: 'maj-court', 'aria-hidden': 'true', text: maj ? `Màj ${date({ day: 'numeric', month: 'short' })}` : '' }),
   );
   $('#maj')?.setAttribute('title', `Dernière mise à jour${maj ? ` le ${date({ day: 'numeric', month: 'long' })} à ${maj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : ''}. ${nb} ce jour-là, dans les trois onglets (hors signaux à faible impact) ; ${etat.signaux.length} signaux dans toute la veille. Triez par date pour les voir d'abord.`);
 }
@@ -358,6 +382,7 @@ function appliquer() {
   const gardes = passantLesFiltres();
   etat.visibles = filtrer(gardes);
   etat.comptes = compterOnglets(gardes);
+  etat.masques = compterMasques();
   majOnglets(etat.comptes);
   const n = nbFiltresActifs(), cpt = $('#compteur-filtres');
   cpt.hidden = !n; cpt.textContent = n;
@@ -391,7 +416,7 @@ function couleurs(s) {
 // Jauge de fiabilité : 5 barres croissantes, remplies selon la note (sur 100).
 function jauge(fiab) {
   const n = Math.max(0, Math.min(5, Math.round(fiab / 20)));
-  const j = el('span', { class: `c-jauge niveau-${n}` });
+  const j = el('span', { class: `c-jauge niveau-${n}${fiab < SEUIL_PREUVE_FAIBLE ? ' faible' : ''}` });
   for (let i = 0; i < 5; i++) j.append(el('span', { class: i < n ? 'plein' : '' }));
   return j;
 }
@@ -436,7 +461,7 @@ function carreau(s) {
     el('span', { class: 'c-bas', 'aria-hidden': 'true' }, [
       jauge(s.fiabilite),
       nbLiees ? el('span', { class: 'c-nb', title: `${nbLiees} signa${nbLiees > 1 ? 'ux' : 'l'} en lien` }, [icone(PILE, 'i-pile'), el('span', { text: String(nbLiees) })]) : null,
-      el('span', { class: 'c-echo', title: `Écho : ${echo} source${echo > 1 ? 's' : ''} indépendante${echo > 1 ? 's' : ''} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(echo) })]),
+      echo > 1 && el('span', { class: 'c-echo', title: `Écho : ${echo} source${echo > 1 ? 's' : ''} indépendante${echo > 1 ? 's' : ''} sur ce sujet en 30 jours` }, [icone(ONDE, 'i-onde'), el('span', { text: String(echo) })]),
     ]),
   ]);
   b.style.setProperty('--teinte', c.teinte);
@@ -463,6 +488,7 @@ function caseCarreau(s) {
 
 // Grille du glissement dans le temps : trois tailles selon le potentiel (grand 2×2, large 2×1, simple 1×1),
 // posées dans l'ordre chronologique à la première place libre : la plus récente à gauche, aucun carreau illisible.
+const HAUTEUR_CASE = 135; // hauteur visée d'une case simple, en pixels : plus petit = plus de carreaux à l'écran
 function tailleGrille(s) {
   const p = potentielDe(s);
   return p.taille === 'grand' ? [2, 2] : p.taille === 'large' ? [2, 1] : [1, 1];
@@ -470,7 +496,7 @@ function tailleGrille(s) {
 function disposerGrille(tailles, H, Lmax) {
   if (!tailles.length) return { cases: [], largeur: 0 };
   const GAP = innerWidth <= 640 ? 8 : 14;
-  const R = Math.max(2, Math.round(H / 165));
+  const R = Math.max(2, Math.round(H / HAUTEUR_CASE));
   const uh = H / R, uw = Math.max(170, Math.min(250, uh * 1.3, Lmax / 3));
   const occ = [];                                  // occ[col][row] = vrai si occupé
   const libre = (c, r) => !(occ[c] && occ[c][r]);
@@ -522,9 +548,9 @@ function controleTri() {
 function remplirVide(vide) {
   const n = etat.comptes || compterOnglets();
   const ailleurs = Object.keys(ONGLETS).filter((k) => k !== etat.onglet && n[k]);
-  vide.replaceChildren(el('span', { text: `Aucun signal dans ${ONGLETS[etat.onglet].titre} avec ces filtres.` }),
+  vide.replaceChildren(...presents([el('span', { text: `Aucun signal dans ${ONGLETS[etat.onglet].titre} avec ces filtres.` }),
     ...ailleurs.map((k) => el('button', { type: 'button', class: 'vide-aller', text: `${n[k]} dans ${ONGLETS[k].titre} →`,
-      onclick: (e) => { e.stopPropagation(); changerOnglet(k); } })));
+      onclick: (e) => { e.stopPropagation(); changerOnglet(k); } })), controleMasques()]));
 }
 
 function dessiner() {
@@ -542,13 +568,13 @@ function dessiner() {
       w.firstChild.classList.add(!fil ? 't-l' : ht === 2 ? 'f-une' : lg === 2 ? 'f-moyen' : 'f-compact');
       return el('li', {}, [w]);
     });
-    if (fil && items.length) items.unshift(el('li', { class: 'fil-tri' }, [controleTri()]));
+    if (fil && items.length) items.unshift(el('li', { class: 'fil-tri' }, [controleTri(), controleMasques()]));
     if (fil && items.length) items.splice(1, 0, el('li', { class: 'fil-titre', 'aria-hidden': 'true', text: etat.tri === 'date' ? 'Les plus récents d\u2019abord, en grand les plus intéressants' : `${etat.onglet === 'innovation' ? 'Les plus innovants' : 'Les plus importants'} d\u2019abord, et en grand` }));
     liste.replaceChildren(...items);
     marquerOuverts();
     return;
   }
-  $('#tri-bureau')?.replaceChildren(controleTri());
+  $('#tri-bureau')?.replaceChildren(...[controleTri(), controleMasques()].filter(Boolean));
   const style = getComputedStyle(mos);
   const H = mos.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   const { cases, largeur } = disposerGrille(etat.visibles.map(tailleGrille), H, mos.clientWidth);
@@ -808,7 +834,8 @@ function ouvrirSignal(sid, depuis = null) {
   const duCarreau = depuis?.classList.contains('carreau');
   if (!f.hidden) {
     if (!duCarreau) { premierPlan(f); f.querySelector('h2').focus({ preventScroll: true }); return; }
-    f.hidden = true; // recliquer sur le carreau : la fenêtre repart du carreau
+    fermerFenetre(id); // recliquer sur le carreau d'une fiche ouverte : la fiche se referme et revient à sa place
+    return;
   }
   const puce = puceDe(id);
   const de = duCarreau ? formeCarreau(depuis) : puce ? formePuce(puce) : null;
@@ -1045,11 +1072,41 @@ function boutonPartage(s) {
 // Lien direct (#signal-…) : ouvre la fiche dans son onglet.
 function ouvrirDepuisLien() {
   const m = location.hash.match(/^#signal-([a-z0-9]{6,40})$/);
-  const s = m && etat.parId.get(m[1]);
-  if (!s) return false;
+  if (!m) return false;
+  const s = etat.parId.get(m[1]);
+  if (!s) { ouvrirDepuisArchives(m[1]); return true; }
   changerOnglet(natureDe(s), { annonce: false });
   ouvrirSignal(s.id);
   return true;
+}
+// Un signal sorti de l'affichage (plus de 90 jours) reste citable : son lien direct le retrouve dans les archives
+// mensuelles, du mois le plus récent au premier mois de la veille. Il est ouvert en fiche, sans carreau.
+function moisArchives() {
+  const fin = new Date(), debut = /^\d{4}-\d{2}/.test(etat.info.premier_jour || '') ? etat.info.premier_jour.slice(0, 7) : fin.toISOString().slice(0, 7);
+  const l = [];
+  for (let a = fin.getUTCFullYear(), mo = fin.getUTCMonth() + 1; l.length < 60; mo -= 1) {
+    if (mo < 1) { mo = 12; a -= 1; }
+    const cle = `${a}-${String(mo).padStart(2, '0')}`;
+    if (cle < debut) break;
+    l.push(cle);
+  }
+  return l;
+}
+async function ouvrirDepuisArchives(sid) {
+  for (const mois of moisArchives()) {
+    let liste;
+    try { const r = await fetch(`data/archives/${mois}.json?v=${VERSION_DONNEES}`); if (!r.ok) continue; liste = (await r.json()).signaux; } catch { continue; }
+    const s = Array.isArray(liste) && liste.find((x) => x && x.id === sid);
+    if (!s || etat.parId.has(sid)) continue;
+    s._archive = true;
+    etat.parId.set(sid, s);
+    changerOnglet(natureDe(s), { annonce: false });
+    ouvrirSignal(sid);
+    annoncer('Signal archivé : il n\u2019est plus dans la mosaïque, sa fiche reste consultable.');
+    return true;
+  }
+  annoncer('Ce signal est introuvable, même dans les archives.');
+  return false;
 }
 
 function remplirDetail(corps, s) {
@@ -1104,6 +1161,7 @@ function remplirDetail(corps, s) {
   }
   // Ordre : en bref, pourquoi c'est innovant, importance, source, puis pour situer / en lien.
   ajouter(corps,
+    s._archive ? el('p', { class: 'd-archive', text: 'Signal archivé : il n\u2019est plus dans la mosaïque, sa fiche reste consultable par ce lien.' }) : null,
     el('div', { class: 'd-section' }, [el('h3', { text: 'En bref' }), el('p', { text: s.resume_fr })]),
     el('div', { class: 'd-section' }, [
       el('h3', { text: titreInnov }),
@@ -1308,7 +1366,7 @@ const ETAPES_VISITE = [
   { cible: () => $('#onglets-veille'), titre: 'Trois onglets', texte: 'Innovations : du nouveau qui crée de la valeur et qui est mis en œuvre quelque part. Connaissances : études et données qui éclairent les pratiques. Contexte : règles, marché et politiques qui changent autour de nous. Survolez un onglet pour sa définition.' },
   { cible: () => $('.mosaique:not([hidden]) .case, .liste:not([hidden]) .case'), titre: 'Les signaux', texte: 'Chaque carreau est un signal. Les plus intéressants sont à gauche, en grand. Survolez-le un instant pour lire son résumé.' },
   { cible: () => $('.case .c-haut'), titre: 'Thématique et nature', texte: 'La couleur et la première étiquette disent la thématique de travail ; la seconde, la nature de l\'innovation (IA, méthode, dispositif, règle…). Le quart d\'anneau jaune signale l\'avant-garde : un signal vraiment innovant, qui sort de l\'ordinaire. Cliquez sur une étiquette pour filtrer.' },
-  { cible: () => $('.case .c-bas'), titre: 'Source et fiabilité', texte: 'La source, puis les barres de fiabilité : la solidité de la preuve apportée par ce document.' },
+  { cible: () => $('.case .c-bas'), titre: 'Fiabilité, liens et écho', texte: 'Les barres de fiabilité disent la solidité de la preuve apportée par ce document ; des barres orange signalent une preuve faible. Puis le nombre de signaux en lien, et l\'écho quand plusieurs sources en parlent.' },
   { cible: () => $('.case .c-ranger'), titre: 'À lire plus tard', texte: 'L\'épingle range le signal dans le dock, en bas de l\'écran, sans l\'ouvrir.' },
   { cible: () => $('.case .carreau'), titre: 'Ouvrir un signal', texte: 'Un clic l\'ouvre dans une fenêtre : résumé, ce qui est nouveau, la valeur et où c\'est mis en œuvre, la source et des éléments de contexte. Déplacez-la, réduisez-la dans le dock ou fermez-la.' },
   { cible: () => $('.axe-importance:not([hidden])'), titre: 'Trier et faire défiler', texte: 'Triez par importance ou par date, sur les 30 derniers jours ; faites défiler vers la droite pour voir la suite.' },
