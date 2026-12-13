@@ -1,5 +1,5 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "revise_le": "2026-12-07",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2365,6 +2365,34 @@
   "460be3d569fa4d82": {
    "t": "ingenierie-pedagogique",
    "n": "donnees-mesure"
+  },
+  "ee029d0599bf3cf8": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "398cd2ece7f4594d": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "12f01b0de248e2d1": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "5e52248608b7ff7c": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "8ba5b0bd951e24e3": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "cdaa4102740719be": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "b5479c36e69f008d": {
+   "t": "education-adultes-citoyenne",
+   "n": "organisation-travail"
   }
  },
  "evenements": [

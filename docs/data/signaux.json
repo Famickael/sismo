@@ -1,5 +1,5 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "signaux": [
   {
    "id": "225e7f2d4bed6911",
@@ -1959,6 +1959,116 @@
     }
    },
    "sujet_id": "cooperation-emploi-services-sociaux",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "ee029d0599bf3cf8",
+   "titre_fr": "Quartier, genre, parentalité : la triple peine des jeunes femmes des QPV à l'insertion",
+   "resume_fr": "Ce Céreq Bref exploite l'enquête 2023 auprès de la Génération 2017. Il montre que les inégalités liées au territoire, au genre et à la parentalité se cumulent dans les premières années de vie active. Bien que plus diplômées, ces jeunes femmes connaissent plus d'inactivité. Cela éclaire les besoins d'accompagnement, notamment sur la garde d'enfant.",
+   "affirmation": "Les jeunes femmes des quartiers prioritaires accèdent moins à l'emploi que les jeunes hommes des mêmes quartiers et que les jeunes des quartiers voisins, et la parentalité aggrave cet écart.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Cela aide les structures à repérer les freins cumulés (garde d'enfant, mobilité) et à adapter l'accompagnement de ces jeunes femmes.",
+   "importance": 68,
+   "fiabilite": 78,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Insertion des jeunes femmes des quartiers prioritaires, public des missions locales.",
+     "importance": 63,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Cela aide les structures à repérer les freins cumulés (garde d'enfant, mobilité) et à adapter l'accompagnement de ces jeunes femmes.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Public central des missions locales, avec des données nationales qui documentent un cumul d'inégalités.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Enquête nationale d'un organisme public d'études, format court de 4 pages."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le suivi des premières années de vie active documente des écarts d’accès à l’emploi pour un public accompagné par les structures d’insertion.",
+     "importance": 73,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Ces résultats invitent à examiner avec chaque jeune femme la place de la parentalité dans son parcours, même lorsque son diplôme semble favorable à l’insertion.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 5
+     },
+     "raison_importance": "Les comparaisons françaises éclairent directement le diagnostic de parcours en mission locale, notamment lorsque le niveau de diplôme explique mal les difficultés rencontrées.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Le Céreq identifie la cohorte, la date d’enquête et les groupes comparés, mais l’extrait ne chiffre pas les écarts et ne précise pas comment l’association avec la parentalité est estimée."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "insertion-jeunes-femmes-qpv",
+   "sujet_libelle": "Insertion des jeunes femmes des QPV",
+   "origine": {
+    "titre": "Quartier, genre, parentalité : la triple peine des jeunes femmes des QPV à l'insertion | Cereq",
+    "url": "https://www.cereq.fr/publications/cereq-bref/quartier-genre-parentalite-la-triple-peine-des-jeunes-femmes-des-qpv",
+    "source_nom": "Céreq",
+    "source_id": "cereq",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cereq.fr"
+   },
+   "date_detection": "2026-12-13",
+   "historique": [
+    {
+     "date": "2026-12-13",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 68, fiabilité 78, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "femmes-insertion-jeunes-qpv",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -7819,6 +7929,11 @@
      "date": "2026-12-08",
      "evenement": "detection",
      "detail": "Lu par 2 lecture(s) : nature connaissance, importance 62, fiabilité 58, verdict sans_objet"
+    },
+    {
+     "date": "2026-12-13",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "trace": {
@@ -7829,7 +7944,7 @@
     }
    },
    "sujet_id": "cadres-emploi-recherche-seniors",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -19214,10 +19329,15 @@
      "date": "2026-12-08",
      "evenement": "recalcul",
      "detail": "écho 1 → 2"
+    },
+    {
+     "date": "2026-12-13",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 1"
     }
    ],
    "sujet_id": "enseignant-entree-metier",
-   "echo": 2,
+   "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -19673,6 +19793,117 @@
     }
    },
    "sujet_id": "acces-adultes-formation-libre-recherche",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "398cd2ece7f4594d",
+   "titre_fr": "Ce que vaut un diplôme universitaire dans l’emploi et dans le parcours d’une personne",
+   "resume_fr": "Les chercheurs décrivent comment la généralisation des études supérieures a fait du diplôme universitaire une attente sociale. Ils distinguent ce que le diplôme permet d’obtenir sur le marché du travail, les savoirs que la personne peut mobiliser et la reconnaissance qu’elle en retire. Cette distinction permet d’aborder en entretien ce qu’une qualification représente pour la personne. L’argument repose sur une lecture sociologique et historique.",
+   "affirmation": "Selon les chercheurs interrogés, le diplôme universitaire est devenu une norme sociale dont les effets sur les diplômés concernent aussi les usages du savoir et la reconnaissance, deux dimensions que les indicateurs d’emploi ne mesurent pas.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Un conseiller peut explorer séparément l’emploi visé, les savoirs acquis et la reconnaissance attendue d’un diplôme.",
+   "importance": 55,
+   "fiabilite": 44,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Entretien sociologique sur la valeur du diplôme universitaire, sans lien explicite avec la reprise d'études ou l'insertion.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué car hors périmètre."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’entretien aborde explicitement l’insertion professionnelle à travers la position des diplômés sur le marché du travail et les limites des indicateurs d’emploi.",
+     "importance": 55,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Un conseiller peut explorer séparément l’emploi visé, les savoirs acquis et la reconnaissance attendue d’un diplôme.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "La distinction entre accès à l’emploi, usage des savoirs et reconnaissance peut nourrir de nombreux entretiens d’orientation en France.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’entretien attribue les arguments et explicite les concepts, mais l’extrait déposé en archive ouverte ne présente pas les données sur les écarts de salaire ou le chômage."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "sciences_education"
+   ],
+   "objet": [],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "valeur-du-diplome",
+   "sujet_libelle": "Valeur professionnelle et sociale du diplôme",
+   "origine": {
+    "titre": "Qu’apprend-on à l’université ? Partie 1 : Du diplôme-aspiration au diplôme-injonction",
+    "url": "https://hal.science/hal-05906601v1",
+    "source_nom": "HAL (archive ouverte française)",
+    "source_id": "hal",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "",
+    "auteurs": "Julien Gossa, Mathias Millet, Florence Sauvebois, Mickaël Hassanbay",
+    "domaine_editorial": "hal.science"
+   },
+   "date_detection": "2026-12-13",
+   "historique": [
+    {
+     "date": "2026-12-13",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 55, fiabilité 44, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "diplome-valeur",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -25279,6 +25510,118 @@
    }
   },
   {
+   "id": "12f01b0de248e2d1",
+   "titre_fr": "Bilan de l'alternance dans l'interindustrie : infographie services d'efficacité énergétique",
+   "resume_fr": "L'Observatoire Compétences Industries exploite les données administratives de l'OPCO 2i. L'infographie présente l'évolution des nouveaux alternants par dispositif, les effectifs et la répartition par région. Elle sert au pilotage de la politique d'alternance par les branches. Le contenu chiffré n'est pas visible dans l'extrait.",
+   "affirmation": "Une infographie valorise les données de l'OPCO 2i pour donner des indicateurs clés sur l'alternance de la branche, utiles aux partenaires sociaux.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Elle offre des repères chiffrés pour situer l'alternance d'une branche et orienter les employeurs et les jeunes.",
+   "importance": 52,
+   "fiabilite": 64,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur l'alternance dans les services d'efficacité énergétique, pour piloter les politiques de branche.",
+     "importance": 43,
+     "fiabilite": 58,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Elle offre des repères chiffrés pour situer l'alternance d'une branche et orienter les employeurs et les jeunes.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Indicateurs de branche utiles au pilotage, sans changement de pratique.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire de branche utilisant des données de gestion, méthode peu détaillée dans l'extrait."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les données de branche portent sur l’apprentissage et la professionnalisation dans les services d’efficacité énergétique.",
+     "importance": 60,
+     "fiabilite": 70,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Distinguer les nouvelles entrées du nombre total d’alternants aide à interpréter une évolution des effectifs de formation.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Les entrées par dispositif et les effectifs régionaux offrent aux organismes de formation français deux repères distincts pour dialoguer avec la branche.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’observatoire de branche identifie la source administrative et les indicateurs retenus, mais l’extrait ne fournit ni valeurs ni règles de décompte."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "alternance-branches-opco2i",
+   "sujet_libelle": "Alternance dans les branches de l'OPCO 2i",
+   "origine": {
+    "titre": "Bilan et évolution de l’alternance dans l’interindustrie – Infographie Service d’efficacité énergétique",
+    "url": "https://observatoire-competences-industries.fr/etudes/bilan-evolution-alternance-interindustrie-infographie-service-defficacite-energetique/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-13",
+   "historique": [
+    {
+     "date": "2026-12-13",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 52, fiabilité 64, verdict sans_objet ; divergences : importance"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "alternance-branches-opco2i",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "9c83d4dcab7ef39c",
    "titre_fr": "Mise en œuvre des programmes sur les blessures de stress post-traumatique chez les premiers répondants",
    "resume_fr": "Une étude qualitative de l'IWH en Alberta a interrogé des organisations de policiers, pompiers et ambulanciers sur les freins et facilitateurs de leurs programmes de soutien au stress post-traumatique. Les facteurs clés sont l'adhésion préalable, la collaboration, la sensibilisation, les ressources, la planification et la flexibilité. Les entretiens décrivent des perceptions plutôt que des effets mesurés.",
@@ -28379,6 +28722,226 @@
     }
    },
    "sujet_id": "dispositifs-parcours-territoires",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "5e52248608b7ff7c",
+   "titre_fr": "Bilan de l'alternance dans l'interindustrie : infographie recyclage et réemploi",
+   "resume_fr": "L'Observatoire exploite les données de financement de l'OPCO 2i pour produire des indicateurs communs à chaque branche. L'infographie sert aux partenaires sociaux qui pilotent l'alternance. L'extrait ne donne aucun chiffre.",
+   "affirmation": "Une infographie valorise les données de l'OPCO 2i pour fournir des indicateurs sur l'alternance dans le recyclage et le réemploi.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Elle donne des repères chiffrés pour situer l'alternance dans une branche.",
+   "importance": 50,
+   "fiabilite": 56,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur l'alternance dans le recyclage, pour le pilotage des branches.",
+     "importance": 43,
+     "fiabilite": 58,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Elle donne des repères chiffrés pour situer l'alternance dans une branche.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Indicateurs de branche sans changement de pratique.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire de branche, données de gestion, méthode peu détaillée."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La fiche fournit aux partenaires de la branche recyclage et réemploi un support de suivi de l’alternance.",
+     "importance": 56,
+     "fiabilite": 54,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "La fiche donne un point de référence aux équipes qui échangent avec la branche sur la place de l’alternance dans le recyclage et le réemploi.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La comparaison sectorielle intéresse les partenaires français de l’alternance, mais l’extrait offre peu de prises pour une décision locale.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’observatoire professionnel précise l’origine des données et le périmètre de branche, mais l’extrait ne détaille ni les indicateurs ni les résultats."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "alternance-branches-opco2i",
+   "sujet_libelle": "Alternance dans les branches de l'OPCO 2i",
+   "origine": {
+    "titre": "Bilan et évolution de l’alternance dans l’interindustrie – Infographie Recyclage",
+    "url": "https://observatoire-competences-industries.fr/etudes/bilan-et-evolution-de-lalternance-dans-linterindustrie-infographie-recyclage/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-13",
+   "historique": [
+    {
+     "date": "2026-12-13",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 50, fiabilité 56, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "alternance-branches-opco2i",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "8ba5b0bd951e24e3",
+   "titre_fr": "Bilan de l'alternance dans l'interindustrie : infographie plasturgie",
+   "resume_fr": "L'Observatoire exploite les données de financement de l'OPCO 2i pour produire des indicateurs communs à chaque branche. L'infographie aide les partenaires sociaux à piloter l'alternance. L'extrait ne donne aucun chiffre.",
+   "affirmation": "Une infographie valorise les données de l'OPCO 2i pour fournir des indicateurs sur l'alternance dans la plasturgie.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Elle donne des repères chiffrés pour situer l'alternance dans une branche.",
+   "importance": 50,
+   "fiabilite": 56,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur l'alternance dans la plasturgie, pour le pilotage des branches.",
+     "importance": 43,
+     "fiabilite": 58,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Elle donne des repères chiffrés pour situer l'alternance dans une branche.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Indicateurs de branche sans changement de pratique.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire de branche, données de gestion, méthode peu détaillée."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le bilan concerne le pilotage des formations en alternance par la branche de la plasturgie.",
+     "importance": 56,
+     "fiabilite": 54,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "La fiche permet de situer l’alternance en plasturgie dans un cadre partagé avec les autres branches industrielles.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le bilan offre un cadre commun aux entreprises de plasturgie et à leurs partenaires de formation, avec une portée locale difficile à préciser dans l’extrait.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Les données proviennent du financeur des contrats et sont exploitées par l’observatoire professionnel, mais les définitions et les valeurs des indicateurs sont absentes de l’extrait."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "alternance-branches-opco2i",
+   "sujet_libelle": "Alternance dans les branches de l'OPCO 2i",
+   "origine": {
+    "titre": "Bilan et évolution de l’alternance dans l’interindustrie – Infographie Plasturgie",
+    "url": "https://observatoire-competences-industries.fr/etudes/bilan-et-evolution-de-lalternance-dans-linterindustrie-infographie-plasturgie/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-13",
+   "historique": [
+    {
+     "date": "2026-12-13",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 50, fiabilité 56, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "alternance-branches-opco2i",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -48606,6 +49169,11 @@
      "date": "2026-12-08",
      "evenement": "detection",
      "detail": "Lu par 1 lecture(s) : nature connaissance, importance 36, fiabilité 80, verdict sans_objet ; divergences : pertinence"
+    },
+    {
+     "date": "2026-12-13",
+     "evenement": "recalcul",
+     "detail": "écho 2 → 1"
     }
    ],
    "trace": {
@@ -48616,7 +49184,7 @@
     }
    },
    "sujet_id": "enseignant-entree-metier",
-   "echo": 2,
+   "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -49893,6 +50461,118 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "cdaa4102740719be",
+   "titre_fr": "Ressources pour accompagner la recherche d'emploi des cadres dirigeants",
+   "resume_fr": "Le billet recense des ressources pour les conseillers qui accompagnent des cadres dirigeants. Il rappelle que ces recherches sont longues et passent surtout par les réseaux, les recommandations et les cabinets de recherche. Les postes de direction à temps partagé ou intérimaires se développent. Il s'agit d'une liste commentée, sans étude.",
+   "affirmation": "Une sélection de blogs, sites d'offres, livres et podcasts peut aider les conseillers en carrière à accompagner des dirigeants dans une recherche discrète et ciblée.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Ce répertoire rappelle des pratiques courantes d'accompagnement des cadres, sans changer la façon d'accompagner.",
+   "importance": 36,
+   "fiabilite": 34,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Ressources pour les professionnels de l'orientation qui accompagnent des cadres dirigeants dans leur recherche d'emploi.",
+     "importance": 29,
+     "fiabilite": 34,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Ce répertoire rappelle des pratiques courantes d'accompagnement des cadres, sans changer la façon d'accompagner.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Public de cadres dirigeants éloigné des structures d'insertion, avec une liste de ressources sans nouveauté.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Revue professionnelle, mais simple liste de ressources sans méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La sélection porte sur le conseil en recherche d’emploi auprès de cadres dirigeants.",
+     "importance": 42,
+     "fiabilite": 50,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "La sélection aide le conseiller à préparer avec un dirigeant une prise de contact ciblée avec des recruteurs.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le ciblage des interlocuteurs se prête au conseil en mobilité, avec des canaux de recrutement propres aux postes de direction.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 3
+     },
+     "raison_fiabilite": "La presse professionnelle identifie les ressources et leurs auteurs, mais ne documente ni la fréquence des recrutements par réseau ni l’efficacité des conseils."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "recherche-emploi-cadres-dirigeants",
+   "sujet_libelle": "Recherche d'emploi des cadres dirigeants",
+   "origine": {
+    "titre": "Resources to support executive job search",
+    "url": "https://careerwise.ceric.ca/2026/12/12/resources-to-support-executive-job-search/",
+    "source_nom": "CareerWise (CERIC)",
+    "source_id": "careerwise",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-12-12",
+    "auteurs": "Rachel So",
+    "domaine_editorial": "ceric.ca"
+   },
+   "date_detection": "2026-12-13",
+   "historique": [
+    {
+     "date": "2026-12-13",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 36, fiabilité 34, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "cadres-emploi-recherche-seniors",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "675074d92c21ed40",
@@ -63086,6 +63766,115 @@
    }
   },
   {
+   "id": "b5479c36e69f008d",
+   "titre_fr": "Émilie Tremblay prend la direction générale de l’ICÉA au Québec",
+   "resume_fr": "Émilie Tremblay annonce sa prise de fonction à la direction générale de l’ICÉA. Chercheuse dans l’organisme depuis 2021, elle y a contribué à la diffusion des recherches et aux collaborations avec les acteurs de l’éducation des adultes. Sa présentation aux membres et partenaires retrace ce parcours.",
+   "affirmation": "L’ICÉA confie sa direction générale à Émilie Tremblay, qui exerçait depuis 2021 des responsabilités de recherche et de qualité scientifique dans l’organisme.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "L’annonce permet aux partenaires d’identifier la nouvelle responsable et de situer son expérience dans le réseau québécois.",
+   "importance": 21,
+   "fiabilite": 86,
+   "methode": 5,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Annonce de nomination interne, sans contenu sur les pratiques.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Annonce institutionnelle sans effet sur la conception ou l'accompagnement.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Annonce de personnel.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La nomination situe un changement d’interlocutrice pour les partenaires québécois de l’éducation des adultes.",
+     "importance": 21,
+     "fiabilite": 86,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’annonce permet aux partenaires d’identifier la nouvelle responsable et de situer son expérience dans le réseau québécois.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 0
+     },
+     "raison_importance": "La nomination concerne un organisme québécois et ses partenaires, sans changement de pratique décrit pour les équipes de formation.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 5,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’organisme annonce lui-même la nomination et la personne concernée précise sa fonction précédente et son ancienneté."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "acteurs-education-adultes",
+   "sujet_libelle": "Acteurs de l’éducation des adultes",
+   "origine": {
+    "titre": "Nouvelle 26 mars 2026 4 min Nomination d'Émilie Tremblay à la direction générale de l'ICÉA",
+    "url": "https://icea.qc.ca/nouvelles/nomination-demilie-tremblay-a-la-direction-generale-de-licea",
+    "source_nom": "ICÉA, Institut de coopération pour l'éducation des adultes",
+    "source_id": "icea",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "icea.qc.ca"
+   },
+   "date_detection": "2026-12-13",
+   "historique": [
+    {
+     "date": "2026-12-13",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 21, fiabilité 86, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "adultes-education-politique",
+   "echo": 4,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": "adultes-education-politique"
+  },
+  {
    "id": "27caba599146ce37",
    "titre_fr": "L'éducation des adultes à la journée portes ouvertes du ministère autrichien",
    "resume_fr": "Compte rendu d'une journée portes ouvertes où le ministère a présenté ses thèmes. Il souligne l'enjeu de rendre visible la diversité de l'éducation des adultes. Pas de donnée ni de dispositif nouveau.",
@@ -66136,7 +66925,8 @@
     "aspirations-education-civique",
     "metiers-education-adultes",
     "reconnaissance-education-adultes",
-    "histoire-education-adultes"
+    "histoire-education-adultes",
+    "acteurs-education-adultes"
    ],
    "cree_le": "2026-12-02",
    "origines_30j": [
@@ -66710,9 +67500,7 @@
     "intelligence-emotionnelle-genre-travail"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "theconversation.com"
-   ]
+   "origines_30j": []
   },
   "enseignant-entree-metier": {
    "libelle": "Entrée dans le métier enseignant",
@@ -66722,8 +67510,7 @@
    ],
    "cree_le": "2026-12-03",
    "origines_30j": [
-    "doi.org",
-    "theconversation.com"
+    "doi.org"
    ]
   },
   "adultes-autriche-conseil-formation": {
@@ -66732,9 +67519,7 @@
     "conseil-formation-adultes-autriche"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "erwachsenenbildung.at"
-   ]
+   "origines_30j": []
   },
   "formation-plateformes-salaries-terrain": {
    "libelle": "Formation des salariés de terrain et plateformes",
@@ -67931,9 +68716,7 @@
     "illettrisme-adultes-journees-nationales"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "anlci.gouv.fr"
-   ]
+   "origines_30j": []
   },
   "jeunes-locales-missions-sante": {
    "libelle": "Santé des jeunes accompagnés en Missions Locales",
@@ -67943,9 +68726,7 @@
     "culture-accompagnement-jeunes-missions-locales"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "unml.info"
-   ]
+   "origines_30j": []
   },
   "formation-insertion-maraichage": {
    "libelle": "Formation en maraîchage et insertion professionnelle",
@@ -68560,9 +69341,7 @@
     "audit-ia-recrutement"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "arxiv.org"
-   ]
+   "origines_30j": []
   },
   "crise-inondation-simulation": {
    "libelle": "Simulation de décisions en cas d’inondation",
@@ -68570,9 +69349,7 @@
     "simulation-crise-inondation"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "arxiv.org"
-   ]
+   "origines_30j": []
   },
   "donnees-gouvernance-participative": {
    "libelle": "Gouvernance participative des données",
@@ -69669,10 +70446,12 @@
   "cadres-emploi-recherche-seniors": {
    "libelle": "Cadres seniors et recherche d'emploi",
    "cles": [
-    "cadres-seniors-recherche-emploi"
+    "cadres-seniors-recherche-emploi",
+    "recherche-emploi-cadres-dirigeants"
    ],
    "cree_le": "2026-12-08",
    "origines_30j": [
+    "ceric.ca",
     "francetravail.org"
    ]
   },
@@ -70405,6 +71184,36 @@
    "cree_le": "2026-12-12",
    "origines_30j": [
     "frontiersin.org"
+   ]
+  },
+  "diplome-valeur": {
+   "libelle": "Valeur professionnelle et sociale du diplôme",
+   "cles": [
+    "valeur-du-diplome"
+   ],
+   "cree_le": "2026-12-13",
+   "origines_30j": [
+    "hal.science"
+   ]
+  },
+  "femmes-insertion-jeunes-qpv": {
+   "libelle": "Insertion des jeunes femmes des QPV",
+   "cles": [
+    "insertion-jeunes-femmes-qpv"
+   ],
+   "cree_le": "2026-12-13",
+   "origines_30j": [
+    "cereq.fr"
+   ]
+  },
+  "alternance-branches-opco2i": {
+   "libelle": "Alternance dans les branches de l'OPCO 2i",
+   "cles": [
+    "alternance-branches-opco2i"
+   ],
+   "cree_le": "2026-12-13",
+   "origines_30j": [
+    "observatoire-competences-industries.fr"
    ]
   }
  }
