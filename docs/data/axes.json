@@ -1,5 +1,5 @@
 {
- "revise_le": "2026-12-07",
+ "revise_le": "2026-12-14",
  "axes": {
   "competences-intelligence-talent": {
    "libelle": "Talent Intelligence et gestion des compétences",
@@ -98,8 +98,8 @@
    "premiere_revue_seuil": null,
    "semaines_contribution": [],
    "sous_seuil_depuis": null,
-   "n30": 2,
-   "origines30": 2,
+   "n30": 1,
+   "origines30": 1,
    "origines90": 2
   },
   "formation-insertion-maraichage": {
@@ -123,9 +123,9 @@
    "premiere_revue_seuil": null,
    "semaines_contribution": [],
    "sous_seuil_depuis": null,
-   "n30": 2,
-   "origines30": 2,
-   "origines90": 2
+   "n30": 4,
+   "origines30": 4,
+   "origines90": 4
   },
   "competences-critique-esprit-ia": {
    "libelle": "Esprit critique et compétences à l'ère de l'IA",
@@ -173,9 +173,9 @@
    "premiere_revue_seuil": null,
    "semaines_contribution": [],
    "sous_seuil_depuis": null,
-   "n30": 2,
-   "origines30": 2,
-   "origines90": 2
+   "n30": 3,
+   "origines30": 3,
+   "origines90": 3
   },
   "adultes-education-politique": {
    "libelle": "Éducation politique des adultes",
@@ -204,9 +204,11 @@
      "origines30": 4
     }
    ],
-   "lundis_au_seuil": 1,
+   "lundis_au_seuil": 2,
    "premiere_revue_seuil": "2026-12-07",
-   "semaines_contribution": [],
+   "semaines_contribution": [
+    "2026-S50"
+   ],
    "sous_seuil_depuis": null,
    "n30": 12,
    "origines30": 4,
@@ -233,7 +235,7 @@
      "origines30": 3
     }
    ],
-   "lundis_au_seuil": 1,
+   "lundis_au_seuil": 2,
    "premiere_revue_seuil": "2026-12-07",
    "semaines_contribution": [],
    "sous_seuil_depuis": null,
@@ -243,7 +245,7 @@
   },
   "financement-formation-iae": {
    "libelle": "Financement de la formation dans l'IAE",
-   "statut": "surveille",
+   "statut": "emergent",
    "cree_le": "2026-12-07",
    "historique": [
     {
@@ -256,19 +258,40 @@
      ],
      "n30": 2,
      "origines30": 2
+    },
+    {
+     "date": "2026-12-14",
+     "decision": "emergent",
+     "regle": "au moins 5 signaux et 3 origines indépendantes en 30 jours",
+     "signaux": [
+      "d3dee2a69fef23b6",
+      "ff0b1270483e76d6",
+      "0a6dd00dfbe226fb",
+      "0c7243f4dd083bc1",
+      "18e86d2d3a4d12fd",
+      "65286c06c4eeff63",
+      "945383394d1a8042",
+      "9cc08328b91dd277",
+      "bb87af86179c6196",
+      "d3722e4d55e5fdcd",
+      "e40549c666a758d7",
+      "fe06c9479856609c"
+     ],
+     "n30": 12,
+     "origines30": 3
     }
    ],
-   "lundis_au_seuil": 0,
-   "premiere_revue_seuil": null,
+   "lundis_au_seuil": 1,
+   "premiere_revue_seuil": "2026-12-14",
    "semaines_contribution": [],
    "sous_seuil_depuis": null,
-   "n30": 2,
-   "origines30": 2,
-   "origines90": 2
+   "n30": 12,
+   "origines30": 3,
+   "origines90": 3
   },
   "insertion-partenariats-territoriaux": {
    "libelle": "Partenariats territoriaux des entreprises d’insertion",
-   "statut": "surveille",
+   "statut": "emergent",
    "cree_le": "2026-12-07",
    "historique": [
     {
@@ -283,15 +306,31 @@
      ],
      "n30": 4,
      "origines30": 2
+    },
+    {
+     "date": "2026-12-14",
+     "decision": "emergent",
+     "regle": "au moins 5 signaux et 3 origines indépendantes en 30 jours",
+     "signaux": [
+      "52a3bfe168ad3455",
+      "ef479c7fb8b4d613",
+      "498e4b113998527c",
+      "011cbf54028ad4b6",
+      "4d6d02c6cc52ce25",
+      "c44a97ac8884bcd0",
+      "23c5a8612b7a1efd"
+     ],
+     "n30": 7,
+     "origines30": 4
     }
    ],
-   "lundis_au_seuil": 0,
-   "premiere_revue_seuil": null,
+   "lundis_au_seuil": 1,
+   "premiere_revue_seuil": "2026-12-14",
    "semaines_contribution": [],
    "sous_seuil_depuis": null,
-   "n30": 4,
-   "origines30": 2,
-   "origines90": 3
+   "n30": 7,
+   "origines30": 4,
+   "origines90": 5
   },
   "debutants-enseignants-insertion": {
    "libelle": "Insertion professionnelle des enseignants débutants",
@@ -365,9 +404,289 @@
    "premiere_revue_seuil": null,
    "semaines_contribution": [],
    "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 6
+  },
+  "adultes-autriche-democratie-education": {
+   "libelle": "Éducation des adultes et démocratie en Autriche",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "338c3d33c421073d",
+      "0388ee2ea479d699",
+      "93fc407a91afc0e9",
+      "7acc82c3c82b597d"
+     ],
+     "n30": 4,
+     "origines30": 3
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 4,
+   "origines30": 3,
+   "origines90": 3
+  },
+  "cadres-emploi-recherche-seniors": {
+   "libelle": "Cadres seniors et recherche d'emploi",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "a36fc3765dccbc6e",
+      "cdaa4102740719be"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "crises-formation-organisations": {
+   "libelle": "Crises et organisations de formation",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "5341169d0b7b1930",
+      "8f89481cf05c8e9d",
+      "3970a5b96180c978"
+     ],
+     "n30": 3,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
    "n30": 3,
    "origines30": 2,
+   "origines90": 2
+  },
+  "chercheurs-ia-travail": {
+   "libelle": "IA et conditions de travail des chercheurs",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "c42b854127ce34b0",
+      "9306d6377fcf0fda",
+      "c937b4fc9948020c",
+      "9e5758f6d34e14aa"
+     ],
+     "n30": 4,
+     "origines30": 4
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 4,
+   "origines30": 4,
    "origines90": 5
+  },
+  "adultes-formation-handicap-inclusion": {
+   "libelle": "Inclusion des publics éloignés en formation d'adultes",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "04b10fb9d7da5774",
+      "1da6215a715b8be4"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "apprentissage-long-tout-vie": {
+   "libelle": "Système de l'apprentissage tout au long de la vie",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "e328424ea96eda19",
+      "526c5ab02ea41165"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "acces-allemagne-apprentissage": {
+   "libelle": "Accès à l'apprentissage en Allemagne",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "a8fdfad5109d83c6",
+      "be6cbbe3d2c4624f"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "2027-budget-iae": {
+   "libelle": "Budget 2027 de l'insertion par l'activité économique",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "64b8d318fabcefaf",
+      "a07844b379f4da74"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "continue-formation-histoire-individualisation": {
+   "libelle": "Histoire et individualisation de la formation continue",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "569a583910ec7f5b",
+      "25c4e23749640c75"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "autriche-competences-validation": {
+   "libelle": "Validation des compétences en Autriche",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "31b42360d1cabb70",
+      "6f76b1abe1232918"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
+  },
+  "demographie-main-oeuvre-penurie": {
+   "libelle": "Démographie et disponibilité de la main-d'œuvre",
+   "statut": "surveille",
+   "cree_le": "2026-12-14",
+   "historique": [
+    {
+     "date": "2026-12-14",
+     "decision": "surveille",
+     "regle": "pépite, ou 2 origines en 30 jours, ou 3 origines en 90 jours",
+     "signaux": [
+      "db70e41f146acd8d",
+      "50223647a9c1897b"
+     ],
+     "n30": 2,
+     "origines30": 2
+    }
+   ],
+   "lundis_au_seuil": 0,
+   "premiere_revue_seuil": null,
+   "semaines_contribution": [],
+   "sous_seuil_depuis": null,
+   "n30": 2,
+   "origines30": 2,
+   "origines90": 2
   }
  }
 }
