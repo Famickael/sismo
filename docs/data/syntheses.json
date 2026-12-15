@@ -1,116 +1,82 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "fenetre_jours": 30,
  "modele": "claude-sonnet-5-5",
  "syntheses": {
   "sante-conditions-travail": {
-   "titre": "Risques psychosociaux : le regard se déplace vers l'organisation",
-   "resume": "Aucune innovation n'apparaît dans ces signaux : ce sont des connaissances nouvelles. Elles convergent vers les facteurs organisationnels, la culture de travail et les différences d'exposition (genre, handicap, âge). Plusieurs études sont corrélationnelles ou qualitatives. Elles éclairent les pratiques sans les changer encore.",
+   "titre": "Santé au travail : le psychosocial et l'organisation au premier plan",
+   "resume": "Aucune innovation n'apparaît dans cette thématique. Les signaux sont des connaissances nouvelles. Elles relient la santé au travail à l'organisation, au climat de travail et aux différences de genre. Elles éclairent l'accompagnement sans encore changer les pratiques.",
    "points": [
     {
-     "idee": "Connaissance nouvelle : une faible sécurité psychosociale perçue est associée à un risque de blessure plus que doublé. Cela plaide pour traiter ensemble prévention physique et psychosociale, sans preuve de causalité.",
+     "idee": "Connaissance nouvelle : une faible sécurité psychosociale perçue est associée à un risque de blessure plus que doublé. Les auteurs plaident pour traiter ensemble prévention physique et psychosociale, mais l'étude est corrélationnelle.",
      "nature": "connaissance",
      "signaux": [
       "6c3f51c675c0b70e"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : les juridictions canadiennes et australiennes passent de consignes prescriptives à la préparation organisationnelle, avec plus de conseil et de formation. C'est une cartographie, sans mesure des effets.",
+     "idee": "Connaissance nouvelle : la prévention des risques psychosociaux se déplace, dans 22 juridictions canadiennes et australiennes, vers les facteurs organisationnels, le conseil et la formation. Les effets de ce virage ne sont pas mesurés.",
      "nature": "connaissance",
      "signaux": [
       "9efdfbe5ed50eeb0"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : les risques des femmes restent sous-estimés dans la prévention et la réparation. Près de la moitié des travailleurs handicapés cachent l'impact de leur santé, selon la culture perçue et la stabilité d'emploi.",
+     "idee": "Connaissance nouvelle : les risques des femmes restent sous-estimés dans la prévention et la réparation, malgré quelques avancées. Cette analyse invite à tenir compte des expositions différenciées.",
      "nature": "connaissance",
      "signaux": [
-      "7d18eab22dc269c4",
+      "7d18eab22dc269c4"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : près de la moitié des travailleurs handicapés cacheraient l'impact de leur état de santé, selon la culture perçue et la stabilité d'emploi. Cela éclaire l'emploi accompagné ; il s'agit d'associations.",
+     "nature": "connaissance",
+     "signaux": [
       "12278c788be03843"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : les jeunes ont de fortes attentes envers le travail et un tiers souhaite se réorienter. Chez les conseillers de Pôle Emploi, le leadership participatif est associé à un meilleur bien-être en période de changement.",
+     "idee": "Connaissance nouvelle : les jeunes expriment de fortes attentes envers le travail et un tiers souhaite se réorienter. Un cadre sur la santé et l'IA est proposé, mais il resterait conceptuel et non testé, vu sa fiabilité faible.",
      "nature": "connaissance",
      "signaux": [
       "225e7f2d4bed6911",
-      "676dab0d142e2deb"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle, à lire au conditionnel : l'effet des lois sur la déconnexion dépendrait du dialogue social existant. Un cadre de santé-sécurité pour l'IA serait proposé, mais il reste conceptuel et non testé.",
-     "nature": "connaissance",
-     "signaux": [
-      "223d29d14841ae7d",
       "6cf7806ab73983fc"
      ]
     }
    ],
-   "limites": "Ces signaux sont surtout observationnels, qualitatifs ou issus de contextes étrangers ou de grandes organisations, et ne disent rien de l'effet sur les TPE et l'artisanat.",
+   "limites": "Ces signaux viennent surtout d'études corrélationnelles, souvent hors France et rarement centrées sur les très petites entreprises.",
    "nb_signaux": 15,
    "libelle": "Santé et conditions de travail"
   },
-  "politiques-financement-formation": {
-   "titre": "Formation des adultes : stagnation, inégalités et lecture prudente des indicateurs",
-   "resume": "Un seul signal relève de l'innovation : Francobadges, encore sans usage documenté. Le reste apporte des connaissances. La participation des adultes stagne et les inégalités persistent. Les chiffres du CPF et des CFA appellent une lecture prudente.",
-   "points": [
-    {
-     "idee": "Connaissance nouvelle : au Royaume-Uni, 43 % des adultes se forment contre 40 % en 1996, avec un financement en recul. La classe sociale, l'âge et le diplôme freinent l'accès, et « se sentir trop âgé » est le premier obstacle.",
-     "nature": "connaissance",
-     "signaux": [
-      "8339a1ecea41fa5f",
-      "07ca46c9c93afe76"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : en 2025, le CPF finance 1,2 million de formations (-11 %) pour un effort financier stable. Les écarts d'insertion entre CFA tiennent surtout à leurs différences structurelles.",
-     "nature": "connaissance",
-     "signaux": [
-      "8aac60d3cde0adcf",
-      "4acb473d53e6691c"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : les projets PIA et France 2030 adaptent l'offre par petites touches, en coopération avec entreprises et collectivités. Cela éclaire le montage de partenariats.",
-     "nature": "connaissance",
-     "signaux": [
-      "7b3027604b1cc2f8",
-      "760915a83b729305"
-     ]
-    },
-    {
-     "idee": "Innovation à instruire, au conditionnel : Francobadges proposerait des badges numériques en français pour reconnaître les acquis informels. Seul un prototype existe, sans usage ni effet connus.",
-     "nature": "innovation",
-     "signaux": [
-      "731206013016f624"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle, au conditionnel : un référentiel de neuf mandats de représentants du personnel est relié au RNCP pour faire reconnaître ces compétences. Aucun usage n'est décrit.",
-     "nature": "connaissance",
-     "signaux": [
-      "0e5454ba5bd63771",
-      "8b41fc458ee2040c"
-     ]
-    }
-   ],
-   "limites": "Ces signaux viennent en bonne partie du Royaume-Uni, de grandes enquêtes ou de branches précises, et ne permettent pas de conclure sur l'accès des TPE et des artisans à ces financements.",
-   "nb_signaux": 15,
-   "libelle": "Politiques et financement formation"
-  },
   "accompagnement-emploi": {
-   "titre": "Accompagnement : freins cumulés et premières expérimentations à instruire",
-   "resume": "Trois innovations apparaissent, toutes sans évaluation : les EITI, le suivi des heures d'insertion de l'UGAP et le filtre « Accueil handicap » de QuiForme. Les connaissances montrent surtout des freins cumulés (territoire, genre, parentalité, logement). Elles invitent à ajuster les parcours.",
+   "titre": "Accompagnement : freins matériels, hors-les-murs et nouvelles formes d'insertion",
+   "resume": "Peu d'innovations, et toutes encore sans évaluation. L'EITI, une cinquième forme d'insertion à l'essai, est la plus nette. Le reste est de la connaissance sur les freins cumulés des publics et sur les pratiques d'accompagnement.",
    "points": [
     {
-     "idee": "Innovation à suivre, au conditionnel : les EITI, expérimentées jusqu'au 22 décembre 2026, ne sont pas employeuses. Elles apportent des missions à des indépendants en insertion, sans évaluation connue.",
+     "idee": "Innovation : l'EITI, expérimentée jusqu'au 22 décembre 2026, fait de la structure un apporteur d'affaires pour des indépendants en insertion, au lieu de les employer. Aucune évaluation n'existe et la fiabilité est faible : l'intérêt reste à confirmer.",
      "nature": "innovation",
      "signaux": [
       "da6d774eb81f23d6"
      ]
     },
     {
-     "idee": "Innovation au conditionnel : un suivi national restitue les heures d'insertion des achats UGAP à ses clients. Un filtre QuiForme repère les organismes engagés pour le handicap. Ni l'un ni l'autre n'a d'effet mesuré.",
+     "idee": "Connaissance nouvelle : les freins se cumulent. La précarité financière et le coût des déplacements font renoncer des jeunes. Le territoire, le genre et la parentalité pèsent sur les jeunes femmes des quartiers prioritaires. Le programme Emile perd beaucoup de ses publics et reproduit des inégalités.",
+     "nature": "connaissance",
+     "signaux": [
+      "eeb70e2cf5be4e83",
+      "ee029d0599bf3cf8",
+      "ffd1963c88a96084"
+     ]
+    },
+    {
+     "idee": "Innovation : un cadre sensible au trauma en trois étapes et huit ajustements serait proposé aux conseillers. Il s'appuie sur l'expérience de praticiens, sans preuve d'effet.",
+     "nature": "innovation",
+     "signaux": [
+      "00073599fbe0e89a"
+     ]
+    },
+    {
+     "idee": "Innovation : le suivi national des heures d'insertion des achats de l'UGAP rendrait cet impact mesurable. Le texte est une candidature à un concours, et l'effet sur l'emploi n'est pas établi. Un filtre « Accueil handicap » dans QuiForme est aussi décrit, sans usage mesuré.",
      "nature": "innovation",
      "signaux": [
       "755a08b5642d279e",
@@ -118,40 +84,72 @@
      ]
     },
     {
-     "idee": "Connaissance nouvelle : le programme Emile perd beaucoup de public entre inscription et installation et reproduit des inégalités. Les jeunes femmes des QPV cumulent territoire, genre et parentalité.",
-     "nature": "connaissance",
-     "signaux": [
-      "ffd1963c88a96084",
-      "ee029d0599bf3cf8"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : 40 % des demandeurs d'emploi retrouvent un métier différent de celui recherché. Les offres mal ciblées freinent le placement en Allemagne, tandis qu'un appui ciblé aide.",
+     "idee": "Connaissance nouvelle : 40 % des demandeurs d'emploi qui retrouvent un emploi changent de métier, et les écarts de insertion entre formations tiennent en grande partie aux profils. Le hors-les-murs en mission locale est défini plus largement que l'aller-vers.",
      "nature": "connaissance",
      "signaux": [
       "91c600a02762755e",
-      "5fd6c97eb91ec9a8"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : le hors-les-murs en Mission Locale est défini comme plus large que l'aller-vers. Le dispositif démission-reconversion serait jugé efficace, sur la foi de la publication seule.",
-     "nature": "connaissance",
-     "signaux": [
-      "0e31480571818349",
-      "d8db7d4e7a53bb4e"
+      "87823644cbf8bb30",
+      "0e31480571818349"
      ]
     }
    ],
-   "limites": "Ces signaux décrivent des publics et des dispositifs variés, sans évaluation d'effet pour les innovations, et ne portent pas spécifiquement sur l'accompagnement des dirigeants de TPE.",
+   "limites": "Aucun signal ne mesure l'effet d'un dispositif d'accompagnement, et peu concernent directement les indépendants ou les très petites entreprises.",
    "nb_signaux": 15,
    "libelle": "Accompagnement vers l'emploi"
   },
-  "ia-competences-numeriques": {
-   "titre": "IA : usage inégal, compétences en retard sur les besoins",
-   "resume": "L'IA progresse dans les entreprises, mais la formation reste en retrait. Les innovations (cadre de compétences canadien, Grande Bibliothèque) ne sont pas évaluées. Les connaissances montrent des usages intuitifs, un esprit critique à travailler et le rôle central du formateur.",
+  "politiques-financement-formation": {
+   "titre": "Formation des adultes : stagnation, inégalités et financements en mutation",
+   "resume": "Une seule innovation, Francobadges, reste très peu documentée. L'essentiel est de la connaissance : la participation des adultes stagne, les inégalités persistent, et le CPF finance moins de formations pour un effort financier stable. Les indicateurs de performance des CFA demandent de la prudence.",
    "points": [
     {
-     "idee": "Connaissance nouvelle : 38 % des établissements utilisent ou testent l'IA, 71 % au-delà de 200 salariés. Un décalage existe entre compétences demandées et formation proposée. Les employeurs perçoivent un effet très inégal selon les métiers.",
+     "idee": "Connaissance nouvelle : la participation des adultes à la formation au Royaume-Uni est de 43 %, contre 40 % en 1996. Les inégalités de classe, d'âge et de diplôme persistent, « se sentir trop âgé » étant le premier obstacle.",
+     "nature": "connaissance",
+     "signaux": [
+      "8339a1ecea41fa5f",
+      "07ca46c9c93afe76"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : en 2025, le CPF finance 1,2 million de formations (-11 %) pour 2,2 Md€, soit un effort stable. Le recours des demandeurs d'emploi augmente.",
+     "nature": "connaissance",
+     "signaux": [
+      "8aac60d3cde0adcf"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : les écarts d'insertion entre CFA tiennent surtout à leurs différences structurelles. Leurs indicateurs doivent être lus avec prudence.",
+     "nature": "connaissance",
+     "signaux": [
+      "4acb473d53e6691c"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : près de 500 projets PIA et France 2030 adaptent l'offre par petites touches, en coopération avec entreprises et collectivités. Erasmus+ aiderait les petits organismes allemands mais avec une charge administrative lourde, d'après une étude de fiabilité faible.",
+     "nature": "connaissance",
+     "signaux": [
+      "7b3027604b1cc2f8",
+      "760915a83b729305",
+      "97ba33cd0d2c798c"
+     ]
+    },
+    {
+     "idee": "Innovation à instruire : Francobadges proposerait des badges numériques en français pour reconnaître les acquis informels. Aucun usage ni effet n'est documenté et la fiabilité est faible.",
+     "nature": "innovation",
+     "signaux": [
+      "731206013016f624"
+     ]
+    }
+   ],
+   "limites": "Ces signaux décrivent des volumes et des écarts, pas l'effet des financements sur les très petites entreprises, et plusieurs viennent du Royaume-Uni.",
+   "nb_signaux": 15,
+   "libelle": "Politiques et financement formation"
+  },
+  "ia-competences-numeriques": {
+   "titre": "IA : usages en hausse, compétences et esprit critique à construire",
+   "resume": "Aucune innovation établie. Les signaux montrent un usage de l'IA en entreprise encore inégal et un décalage avec la formation. Ils montrent aussi des effets sur l'embauche des débutants et des questions sur l'évaluation des apprenants.",
+   "points": [
+    {
+     "idee": "Connaissance nouvelle : 38 % des établissements utilisent ou testent l'IA (71 % au-dessus de 200 salariés). Les employeurs demandent des compétences que la formation fournit peu. Le BTP et la restauration sont jugés peu touchés.",
      "nature": "connaissance",
      "signaux": [
       "e8ea2745656fc8c6",
@@ -159,32 +157,32 @@
      ]
     },
     {
-     "idee": "Connaissance nouvelle : des adultes peu lettrés utilisent ChatGPT de façon intuitive, avec peu d'esprit critique. Une tribune plaide pour l'éducation aux médias plutôt que la seule prise en main d'outils, mais sans étude empirique, donc au conditionnel.",
+     "idee": "Connaissance nouvelle : l'adoption d'un assistant de codage réduit de 29 % l'embauche technique, surtout de juniors. L'IA améliore aussi la performance immédiate d'apprentis informaticiens, sans prouver l'apprentissage.",
+     "nature": "connaissance",
+     "signaux": [
+      "8aa7485a22aefc1c",
+      "6b0d6a5d6c70dbe9"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : des adultes peu lettrés utilisent ChatGPT de façon intuitive mais avec peu d'esprit critique. Le formateur reste central dans l'usage de l'IA, dès les consignes. Une tribune de fiabilité faible défend l'éducation aux médias plutôt que la seule prise en main.",
      "nature": "connaissance",
      "signaux": [
       "a2ae9fd6e57a9762",
+      "65e1eb65f9890a3c",
       "d541c745987ca00d"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : l'IA améliore la performance immédiate d'apprentis informaticiens, sans prouver l'apprentissage. Les détecteurs de textes d'IA seraient peu fiables ; documenter le processus d'écriture serait préférable.",
+     "idee": "Connaissance nouvelle : détecter les textes écrits par IA serait peu fiable. Documenter le processus d'écriture est proposé comme alternative, par deux articles surtout conceptuels.",
      "nature": "connaissance",
      "signaux": [
-      "6b0d6a5d6c70dbe9",
       "edb4f964a6c45fbd",
       "05848dbbffe51e91"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : l'adoption d'assistants de codage réduit l'embauche de juniors de 29 %. En alphabétisation d'adultes, le formateur intervient dès la rédaction des consignes à l'IA.",
-     "nature": "connaissance",
-     "signaux": [
-      "8aa7485a22aefc1c",
-      "65e1eb65f9890a3c"
-     ]
-    },
-    {
-     "idee": "Innovation à instruire, au conditionnel : un cadre canadien à trois niveaux de compétences en IA viserait les PME. La Grande Bibliothèque de France compétences réunirait les études de branches. Aucune des deux n'a d'évaluation.",
+     "idee": "Innovation à instruire : un cadre à trois niveaux de compétences en IA pour les PME canadiennes, sans preuve ni évaluation. La Grande Bibliothèque de France compétences regrouperait des études de branches, sans donnée d'usage.",
      "nature": "innovation",
      "signaux": [
       "5f1bab6ca1586cd3",
@@ -192,16 +190,16 @@
      ]
     }
    ],
-   "limites": "Ces signaux mêlent perceptions déclarées, cas isolés et contextes étrangers, et ne mesurent pas l'usage de l'IA dans les très petites entreprises.",
+   "limites": "Ces signaux reposent souvent sur des perceptions déclarées ou des contextes étrangers, et ne disent presque rien de l'IA dans les très petites entreprises.",
    "nb_signaux": 15,
    "libelle": "IA et compétences numériques"
   },
   "marche-emploi-branches": {
-   "titre": "Marché du travail : tensions de compétences et apprentissage ciblé",
-   "resume": "Aucune innovation dans ces signaux. Les données de branches et du Céreq montrent des tensions durables et un avantage d'insertion de l'apprentissage surtout pour les moins diplômés. Plusieurs textes d'opinion sur la démographie sont faiblement étayés.",
+   "titre": "Marché du travail : tensions de compétences et prospectives de branches",
+   "resume": "Aucune innovation n'apparaît. Les signaux apportent des repères chiffrés sur l'apprentissage, les tensions de recrutement et les besoins de plusieurs branches. Les textes d'opinion sur la démographie sont à manier avec prudence.",
    "points": [
     {
-     "idee": "Connaissance nouvelle : l'avantage d'insertion de l'apprentissage est plus fort pour les diplômés du secondaire et s'atténue dans le supérieur. Les apprentis de CAP s'insèrent plus souvent en emploi.",
+     "idee": "Connaissance nouvelle : l'apprentissage favorise l'insertion, surtout pour les diplômés du secondaire, et moins pour le supérieur. Parmi les entrants en CAP de 2021, les apprentis s'insèrent plus souvent en emploi.",
      "nature": "connaissance",
      "signaux": [
       "2f6a3416652d0a45",
@@ -209,7 +207,15 @@
      ]
     },
     {
-     "idee": "Connaissance nouvelle : les branches signalent des tensions sur les métiers de production dans le textile, des recrutements importants dans les carrières et matériaux, et une faible ingénierie dans l'ameublement.",
+     "idee": "Connaissance nouvelle : les recrutements restent difficiles malgré la baisse des embauches, 50,1 % des projets étant jugés difficiles en 2025. Les textes sur la rareté de la main-d'œuvre sont des opinions, d'où une portée limitée.",
+     "nature": "connaissance",
+     "signaux": [
+      "46e4f8c525b23bb7",
+      "db70e41f146acd8d"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : les branches signalent des tensions et des mutations. Le textile a des tensions sur les métiers de production. Carrières et Matériaux prévoit 7 000 à 10 000 recrutements par an. L'ameublement manque d'ingénierie.",
      "nature": "connaissance",
      "signaux": [
       "1a328477ba27c2da",
@@ -218,138 +224,122 @@
      ]
     },
     {
-     "idee": "Connaissance nouvelle : au Royaume-Uni, des pénuries de compétences menacent la neutralité carbone, avec un déficit projeté de plus de 43 000 techniciens de véhicules électriques d'ici 2035.",
+     "idee": "Connaissance nouvelle : au Royaume-Uni, les pénuries de compétences freineraient la décarbonation, avec un déficit de plus de 43 000 techniciens de véhicules électriques projeté pour 2035.",
      "nature": "connaissance",
      "signaux": [
       "fba96f17750acfb3"
      ]
     },
     {
-     "idee": "Connaissance nouvelle, au conditionnel : 50,1 % des projets de recrutement restent jugés difficiles en 2025. Les entreprises arbitreraient entre recruter, former, mobiliser en interne ou externaliser. Ces textes sont des opinions ou des cadres conceptuels.",
-     "nature": "connaissance",
-     "signaux": [
-      "46e4f8c525b23bb7",
-      "268ee09cebcf4d59",
-      "db70e41f146acd8d"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle : 89 % des certifiés CQP de l'industrie sont en emploi à six mois, selon un suivi déclaratif sans groupe de comparaison.",
+     "idee": "Connaissance nouvelle : 89 % des certifiés CQP des branches industrielles sont en emploi à six mois. Ce suivi déclaratif n'a pas de groupe de comparaison.",
      "nature": "connaissance",
      "signaux": [
       "0f667e0bd60b2688"
      ]
     }
    ],
-   "limites": "Ces signaux concernent surtout l'industrie, des cohortes de jeunes et des contextes étrangers, et ne couvrent pas directement l'artisanat ni les professions libérales.",
+   "limites": "Ces signaux concernent surtout des branches industrielles et des cohortes de jeunes, peu l'artisanat et les professions libérales.",
    "nb_signaux": 15,
    "libelle": "Marché du travail et branches"
   },
   "organisation-management": {
-   "titre": "Management : une seule innovation, des vigilances sur l'engagement",
-   "resume": "Un seul signal est une innovation : le guide canadien Retain and Gain, sans évaluation. Le reste est de la connaissance, souvent peu étayée. Il touche à l'engagement, à l'adaptation à la prise de poste et au dialogue sur le travail.",
+   "titre": "Management : engagement, sens au travail et conduite du changement",
+   "resume": "Une seule innovation, un guide de conversations de carrière, reste à instruire. Le reste est de la connaissance, souvent qualitative ou d'opinion. Elle porte sur l'engagement, la résignation des salariés et l'adaptation à la prise de poste.",
    "points": [
     {
-     "idee": "Connaissance nouvelle : le dialogue professionnel organisé entre équipes et hiérarchie aiderait à agir sur la qualité du travail, d'après une recherche-intervention sans résultats chiffrés. L'adaptation des débutants dépend du contexte local et des relations.",
+     "idee": "Connaissance nouvelle : la baisse des démissions pourrait traduire une résignation plus qu'un bien-être. Cette lecture d'auteur est au conditionnel, sa fiabilité étant faible.",
+     "nature": "connaissance",
+     "signaux": [
+      "5d25f12c34d576bc"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : l'adaptation des enseignants débutants dépend du contexte local et des relations. Les personnels universitaires réagissent aux financements par projets par l'acceptation, la résignation ou l'application critique.",
+     "nature": "connaissance",
+     "signaux": [
+      "bb012089318dc550",
+      "6a7c3e7863eb90ed"
+     ]
+    },
+    {
+     "idee": "Connaissance nouvelle : un dialogue professionnel organisé sur la qualité du travail a été expérimenté deux ans dans une collectivité. S'appuyer sur les métiers existants aiderait à faire durer un changement, dans des musées.",
      "nature": "connaissance",
      "signaux": [
       "ab836bcb4719bb01",
-      "bb012089318dc550"
+      "bccefbfe68dc478b"
      ]
     },
     {
-     "idee": "Connaissance nouvelle, au conditionnel : la baisse des démissions traduirait une résignation plus qu'un bien-être. Le détachement vis-à-vis de l'entreprise toucherait toutes les générations. Ce sont des interprétations d'auteurs.",
-     "nature": "connaissance",
-     "signaux": [
-      "5d25f12c34d576bc",
-      "edc9b6c8044aa5b7"
-     ]
-    },
-    {
-     "idee": "Innovation à instruire, au conditionnel : un guide bilingue de plus de 40 actions aiderait les managers publics canadiens à mener des conversations de carrière. Aucun effet n'est évalué.",
+     "idee": "Innovation à instruire : le guide Retain and Gain propose plus de 40 actions pour les conversations de carrière des managers publics. Aucun effet n'est évalué.",
      "nature": "innovation",
      "signaux": [
       "f11101b7f0a1ba1f"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : les PME plus grandes déclarent plus souvent des pratiques de décarbonation. Les métiers de la conservation serviraient d'appui aux projets écologiques des musées.",
-     "nature": "connaissance",
-     "signaux": [
-      "840d4e50d2052dca",
-      "bccefbfe68dc478b"
-     ]
-    },
-    {
-     "idee": "Connaissance nouvelle, au conditionnel : la gouvernance partagée des Scic exposerait au surengagement. Le « meat proxy », relais d'une réponse d'IA sans lecture, serait une pratique émergente reposant sur des témoignages.",
+     "idee": "Connaissance nouvelle : la gouvernance partagée des Scic pourrait provoquer du surengagement. Le désengagement ne serait pas qu'une affaire de génération. Ces deux points reposent sur des preuves faibles.",
      "nature": "connaissance",
      "signaux": [
       "b4d61c6090aba21e",
-      "ec57c30aa430df5f"
+      "edc9b6c8044aa5b7"
      ]
     }
    ],
-   "limites": "Ces signaux viennent souvent d'opinions, de grandes organisations ou du secteur public, et ne permettent pas de conclure sur le management des TPE.",
+   "limites": "Beaucoup de signaux sont des opinions ou des études qualitatives sur le secteur public, et n'établissent rien pour les très petites entreprises.",
    "nb_signaux": 15,
    "libelle": "Organisation et management"
   },
   "education-adultes-citoyenne": {
-   "titre": "Éducation citoyenne : des démarches participatives encore à évaluer",
-   "resume": "Deux innovations sont signalées, à Salzbourg et en Allemagne. Toutes deux sont à instruire, sans résultat auprès des participants. Les connaissances apportent un recul historique et un exemple finlandais d'orientation intégrée.",
+   "titre": "Éducation citoyenne : démarches participatives encore peu évaluées",
+   "resume": "Deux démarches innovantes sont décrites, un projet autrichien d'éducation aux médias et un projet allemand d'éducation civique. Aucune ne montre de résultat auprès des participants. Le reste est un regard historique et un rapport finlandais sur l'orientation.",
    "points": [
     {
-     "idee": "Innovation à instruire, au conditionnel : à Salzbourg, des adolescents coaniment avec une professionnelle l'éducation aux médias des adultes. Les acquis des adultes ne sont pas mesurés.",
+     "idee": "Innovation à instruire : à Salzbourg, des adolescents coaniment l'éducation aux médias des adultes. Les acquis ne sont pas mesurés et la fiabilité est faible.",
      "nature": "innovation",
      "signaux": [
       "e619527100371fa7"
      ]
     },
     {
-     "idee": "Innovation à instruire, au conditionnel : le projet S.P.I.E.G.E.L. part des aspirations des participants, avec ateliers et jeu, et a reçu un prix en 2026. Aucun résultat n'est donné.",
+     "idee": "Innovation à instruire : le projet allemand S.P.I.E.G.E.L. part des aspirations des adultes, avec ateliers et jeu. Il a reçu un prix en 2026, sans résultat présenté.",
      "nature": "innovation",
      "signaux": [
       "4a23861e01060529"
      ]
     },
     {
-     "idee": "Connaissance nouvelle : en Finlande, l'orientation dans l'éducation libre est intégrée à l'enseignement et centrée sur la participation et le bien-être. Les moyens manquent pour la proposer à tous.",
+     "idee": "Connaissance nouvelle : en Finlande, l'orientation dans l'éducation libre est intégrée à l'enseignement et relationnelle. Elle vise la participation et le bien-être plus que l'emploi, avec peu de moyens.",
      "nature": "connaissance",
      "signaux": [
       "16cd8659afc0ec8b"
      ]
     },
     {
-     "idee": "Connaissance nouvelle, au conditionnel : selon une chercheuse, la formation continue a été pensée pour des hommes qualifiés, en écartant femmes et alternatives collectives. C'est un point de vue fondé sur des travaux historiques.",
+     "idee": "Connaissance nouvelle : une chercheuse rappelle que la formation continue a été pensée pour des hommes qualifiés, en privilégiant l'individualisation et la certification. C'est un point de vue historique.",
      "nature": "connaissance",
      "signaux": [
       "569a583910ec7f5b"
      ]
     }
    ],
-   "limites": "Ces signaux ne contiennent aucune mesure d'effet et viennent de contextes étrangers, ce qui limite toute conclusion sur les publics de TPE.",
+   "limites": "Ces signaux ne permettent pas de savoir si ces démarches fonctionnent, ni si elles conviennent aux publics des entreprises de proximité.",
    "nb_signaux": 4,
    "libelle": "Éducation populaire et citoyenne"
   },
   "ingenierie-pedagogique": {
-   "titre": "Formats pédagogiques : simulation et outils numériques à confirmer",
-   "resume": "Plusieurs innovations apparaissent : simulation par IA, réalité virtuelle, test de positionnement raccourci. Leurs preuves restent fragiles : petit échantillon, simple prix, simulation. Les connaissances rappellent que l'expérience ne forme que si elle est travaillée.",
+   "titre": "Formats pédagogiques : simulation et IA testées, preuves fragiles",
+   "resume": "Les innovations portent sur la simulation, la réalité virtuelle et l'IA. Presque toutes reposent sur des preuves faibles ou des pilotes réduits. Elles sont à suivre plutôt qu'à adopter. Les connaissances rappellent l'importance de l'articulation entre centre et entreprise.",
    "points": [
     {
-     "idee": "Innovation, au conditionnel : des patients virtuels par IA ajoutés à la formation linguistique feraient passer l'échec au B2 de 66,7 % à 25 %. L'échantillon est de 25 personnes.",
+     "idee": "Innovation : des patients virtuels par IA, ajoutés à une formation identique en durée, feraient passer l'échec à l'examen B2 de 66,7 % à 25 % chez des infirmiers étrangers. L'échantillon est de 25 personnes, donc la preuve est fragile. Une plateforme à trois agents d'IA pour la communication clinique n'a qu'un pilote de six rencontres.",
      "nature": "innovation",
      "signaux": [
-      "9886afc466d00ef9"
+      "9886afc466d00ef9",
+      "0d59d599f29e9862"
      ]
     },
     {
-     "idee": "Innovation : une méthode de positionnement réduit de 24,1 % à 35,3 % le nombre de questions à qualité comparable. Le résultat vient de simulations, à vérifier en situation réelle.",
-     "nature": "innovation",
-     "signaux": [
-      "9cb37621f5833b66"
-     ]
-    },
-    {
-     "idee": "Innovation, au conditionnel : un simulateur de peinture en réalité virtuelle est déployé dans quatre centres Afpa. La preuve est un prix, sans mesure d'apprentissage. Un guide de 70 cas numériques donne des gains déclarés, sans comparaison.",
+     "idee": "Innovation : un simulateur de peinture en réalité virtuelle est déployé dans quatre centres de l'Afpa. Il a reçu un prix, sans mesure d'apprentissage, et sa fiabilité est faible. Un guide européen de 70 cas fait état de gains déclarés par les centres eux-mêmes.",
      "nature": "innovation",
      "signaux": [
       "9c0a3115f896a4ea",
@@ -357,26 +347,31 @@
      ]
     },
     {
-     "idee": "Connaissance nouvelle : l'expérience ne développe des compétences qu'avec réflexivité sur l'activité. L'articulation entre centre de formation et entreprise reste difficile en alternance. Un texte conceptuel invite à juger la réussite par le parcours.",
-     "nature": "connaissance",
+     "idee": "Innovation : une méthode de test de positionnement réduirait de 24,1 % à 35,3 % le nombre de questions à qualité comparable. Cela vient de simulations, le gain réel reste à vérifier.",
+     "nature": "innovation",
      "signaux": [
-      "bd561ef15fa00d0d",
-      "11af13662040f070",
-      "0e5236b1b6b379ee"
+      "9cb37621f5833b66"
      ]
     },
     {
-     "idee": "Innovation à instruire, au conditionnel : les hackathons écologiques d'ENNEPlus, un espace numérique allemand école-entreprise et l'application Sensonym n'ont aucune évaluation. Laisser l'adulte contrôler le défilement faciliterait le repérage d'une information.",
+     "idee": "Connaissance nouvelle : l'articulation entre centre de formation et lieu de travail reste difficile en alternance. L'expérience ne développe des compétences que si elle est accompagnée de réflexion, selon des textes théoriques.",
+     "nature": "connaissance",
+     "signaux": [
+      "11af13662040f070",
+      "1a9dcb80ff6504fc",
+      "bd561ef15fa00d0d"
+     ]
+    },
+    {
+     "idee": "Innovation à instruire : des hackathons écologiques (ENNEPlus) et un espace numérique allemand de coopération entre écoles et entreprises sont décrits sans résultat mesuré.",
      "nature": "innovation",
      "signaux": [
       "f97f36c5a6a6014d",
-      "16644b1b53e522e3",
-      "c549d5a1fea06119",
-      "631536864a6638c2"
+      "16644b1b53e522e3"
      ]
     }
    ],
-   "limites": "Ces signaux reposent sur de petits échantillons, des simulations ou des déclarations des porteurs, et ne permettent pas de conclure sur l'efficacité de ces formats auprès des adultes en TPE.",
+   "limites": "Ces signaux ne permettent pas de dire quel format améliore réellement l'apprentissage d'adultes en entreprise de proximité.",
    "nb_signaux": 15,
    "libelle": "Ingénierie pédagogique et formats"
   }

@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-14T06:17:14+00:00",
- "date": "2026-12-14",
+ "maj": "2026-12-15T06:24:01+00:00",
+ "date": "2026-12-15",
  "premier_jour": "2026-12-02",
  "jours_recolte": [
   "2026-12-02",
@@ -14,13 +14,14 @@
   "2026-12-11",
   "2026-12-12",
   "2026-12-13",
-  "2026-12-14"
+  "2026-12-14",
+  "2026-12-15"
  ],
  "recolte": {
-  "elements": 17,
+  "elements": 47,
   "rejetes": 0,
   "navigateur": true,
-  "sources_ok": 45,
+  "sources_ok": 47,
   "sources": 70,
   "journal": [
    {
@@ -47,9 +48,9 @@
    {
     "source": "injep",
     "statut": "echec",
-    "jours_vides": 7,
-    "erreur": "HTTPSConnectionPool(host='injep.fr', port=443): Max retries exceeded with url: /feed/?post_type=publication (Caused by ConnectTimeoutError( HTTPSConnection(host='injep.fr', port=443) at 0x79510e085520",
-    "date_controle": "2026-12-14"
+    "jours_vides": 8,
+    "erreur": "HTTPSConnectionPool(host='injep.fr', port=443): Max retries exceeded with url: /feed/?post_type=publication (Caused by ConnectTimeoutError( HTTPSConnection(host='injep.fr', port=443) at 0x7b2d18c7a990",
+    "date_controle": "2026-12-15"
    },
    {
     "source": "conversation-fr-education",
@@ -57,15 +58,15 @@
     "n": 17,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "conversation-fr-economie",
     "statut": "ok",
-    "n": 17,
+    "n": 14,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "thot-cursus",
@@ -73,7 +74,7 @@
     "n": 7,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "conversation-ca",
@@ -81,7 +82,7 @@
     "n": 8,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "cedefop",
@@ -89,7 +90,7 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "eurofound",
@@ -111,7 +112,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "cipd",
@@ -126,7 +127,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "conversation-uk",
@@ -134,15 +135,15 @@
     "n": 11,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "edsurge",
     "statut": "ok",
-    "n": 11,
+    "n": 12,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "npj-scilearn",
@@ -150,15 +151,15 @@
     "n": 2,
     "lus": 8,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "frontiers-education",
     "statut": "ok",
-    "n": 9,
+    "n": 8,
     "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "cjsae-rceea",
@@ -173,7 +174,7 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "erwachsenenbildung-at",
@@ -181,30 +182,31 @@
     "n": 20,
     "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "openalex",
     "statut": "ok",
-    "n": 73,
-    "lus": 73,
+    "n": 74,
+    "lus": 74,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "hal",
     "statut": "ok",
-    "n": 19,
-    "lus": 19,
+    "n": 20,
+    "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "arxiv",
-    "statut": "echec",
-    "jours_vides": 1,
-    "erreur": "HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=25)",
-    "date_controle": "2026-12-14"
+    "statut": "ok",
+    "n": 18,
+    "lus": 18,
+    "jours_vides": 0,
+    "date_controle": "2026-12-15"
    },
    {
     "source": "innovation-pedagogique",
@@ -212,7 +214,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "reseau-carif-oref",
@@ -220,14 +222,14 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "agefiph",
     "statut": "echec",
-    "jours_vides": 5,
+    "jours_vides": 6,
     "erreur": "403 Client Error: Forbidden for url: https://www.agefiph.fr/rss.xml",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "anlci",
@@ -235,7 +237,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "unml",
@@ -243,7 +245,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "tzcld",
@@ -251,7 +253,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "federation-acteurs-solidarite",
@@ -259,7 +261,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "parlons-rh",
@@ -267,7 +269,7 @@
     "n": 15,
     "lus": 15,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "sydologie",
@@ -275,7 +277,7 @@
     "n": 4,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "erasmus-plus-france",
@@ -283,7 +285,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "ceric",
@@ -291,7 +293,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "careerwise",
@@ -299,7 +301,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "srdc",
@@ -307,7 +309,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "magnet",
@@ -315,7 +317,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "occoq",
@@ -323,14 +325,15 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "ceiq",
-    "statut": "echec",
+    "statut": "ok",
+    "n": 10,
+    "lus": 10,
     "jours_vides": 0,
-    "erreur": "500 Server Error: Internal Server Error for url: https://collectif.qc.ca/feed/",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "etf",
@@ -338,7 +341,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "eaea",
@@ -346,7 +349,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "elm-magazine",
@@ -354,7 +357,7 @@
     "n": 2,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "efvet",
@@ -362,7 +365,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "wb-web",
@@ -370,7 +373,7 @@
     "n": 24,
     "lus": 24,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "youth-futures",
@@ -378,7 +381,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "mdrc",
@@ -386,15 +389,14 @@
     "n": 20,
     "lus": 20,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "jobs-for-the-future",
-    "statut": "ok",
-    "n": 10,
-    "lus": 10,
+    "statut": "echec",
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "erreur": "HTTPSConnectionPool(host='www.jff.org', port=443): Read timed out. (read timeout=25)",
+    "date_controle": "2026-12-15"
    },
    {
     "source": "chantier-ecole",
@@ -402,7 +404,7 @@
     "n": 10,
     "lus": 10,
     "jours_vides": 0,
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "cereq",
@@ -410,24 +412,23 @@
     "n": 2,
     "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "strategie",
-    "statut": "vide",
-    "n": 0,
-    "jours_vides": 2,
-    "erreur": "12 déjà vus",
+    "statut": "ok",
+    "n": 1,
+    "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "injep",
     "statut": "echec",
-    "jours_vides": 7,
+    "jours_vides": 8,
     "erreur": "Page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://injep.fr/publications/\", waiting until \"domcontentloaded\"",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "icea",
@@ -435,42 +436,42 @@
     "n": 1,
     "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "fsc-ccf",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 6,
+    "jours_vides": 7,
     "erreur": "10 déjà vus",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "epale",
     "statut": "echec",
-    "jours_vides": 7,
+    "jours_vides": 8,
     "erreur": "liste inaccessible (HTTP 403)",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "die-bonn",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 4,
+    "jours_vides": 5,
     "erreur": "8 déjà vus, 1 page écartée",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "bibb",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 4,
+    "jours_vides": 5,
     "erreur": "4 déjà vus",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "nvl",
@@ -478,7 +479,7 @@
     "n": 3,
     "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "oci",
@@ -486,7 +487,7 @@
     "n": 3,
     "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "iwh",
@@ -494,32 +495,32 @@
     "n": 2,
     "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "agefiph",
     "statut": "echec",
-    "jours_vides": 5,
+    "jours_vides": 6,
     "erreur": "liste inaccessible (HTTP 403)",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
-    "source": "ceiq",
+    "source": "jobs-for-the-future",
     "statut": "ok",
     "n": 3,
     "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "avise",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 3,
+    "jours_vides": 4,
     "erreur": "1 déjà vus",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "federation-entreprises-insertion",
@@ -527,60 +528,59 @@
     "n": 4,
     "jours_vides": 0,
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "alliance-villes-emploi",
-    "statut": "vide",
-    "n": 0,
-    "jours_vides": 5,
-    "erreur": "12 déjà vus",
+    "statut": "echec",
+    "jours_vides": 6,
+    "erreur": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.ville-emploi.asso.fr/toutes-les-actualites Call log: - navigating to \"https://www.ville-emploi.asso.fr/toutes-les-actualites\", waiting until \"do",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "fej",
     "statut": "echec",
-    "jours_vides": 7,
+    "jours_vides": 8,
     "erreur": "Page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://injep.fr/le-fonds-dexperimentation-pour-la-jeunesse/les-publications-du-fonds-dexperimentation-pour-la-jeunesse/\", waiting unt",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "france-competences",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 3,
+    "jours_vides": 4,
     "erreur": "9 déjà vus",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "france-travail-etudes",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 6,
+    "jours_vides": 7,
     "erreur": "8 déjà vus",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "afpa",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 5,
+    "jours_vides": 6,
     "erreur": "4 déjà vus",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    },
    {
     "source": "cheops",
     "statut": "vide",
     "n": 0,
-    "jours_vides": 2,
+    "jours_vides": 3,
     "erreur": "12 déjà vus",
     "via": "navigateur",
-    "date_controle": "2026-12-14"
+    "date_controle": "2026-12-15"
    }
   ]
  },
@@ -588,18 +588,18 @@
   "l1": {
    "lecteur": "Claude (Anthropic)",
    "modele": "claude-sonnet-5-5",
-   "lus": 17,
+   "lus": 47,
    "anomalies": []
   },
   "l2": {
    "lecteur": "Codex (OpenAI)",
    "modele": "codex gpt-6.2-astra",
-   "lus": 17,
+   "lus": 47,
    "anomalies": []
   }
  },
- "nouveaux": 12,
- "ecartes": 5,
+ "nouveaux": 23,
+ "ecartes": 24,
  "injections_suspectees": [],
- "total_affiches": 587
+ "total_affiches": 610
 }

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "revise_le": "2026-12-14",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2441,6 +2441,98 @@
   "20acf33ae52fc44d": {
    "t": "ia-competences-numeriques",
    "n": "donnees-mesure"
+  },
+  "87823644cbf8bb30": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "00073599fbe0e89a": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "a017344f4f407bee": {
+   "t": "sante-conditions-travail",
+   "n": "donnees-mesure"
+  },
+  "eeb70e2cf5be4e83": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "02fb317038c2ae2e": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "0d59d599f29e9862": {
+   "t": "ingenierie-pedagogique",
+   "n": "simulation-jeu"
+  },
+  "4dc66e611126e598": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "377953c483e9826b": {
+   "t": "organisation-management",
+   "n": "donnees-mesure"
+  },
+  "87ec768e04b3e95b": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "afc48b1d5d48c27e": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "75558276925f38aa": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "ab92dbe38305efb4": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "06e3dc2409a62606": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "25859e5a3dcd3d84": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "860674efff1bbeea": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "2a8f3da5755d65f6": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "096c6e23f371b0ec": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "421d51e95e06eabf": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "1f13bfc4d673c7fc": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "c9a411a2001bc114": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "3c7e1d79d76c6456": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "f0e689c004c542c8": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "ed511926df738961": {
+   "t": "education-adultes-citoyenne",
+   "n": "organisation-travail"
   }
  },
  "evenements": [
