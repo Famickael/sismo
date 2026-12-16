@@ -1148,3 +1148,13 @@ body.avec-dock .sismographe { bottom: 10px; }
 }
 @media (max-width: 640px) { .maj { font-size: .68rem; padding: 0; } }
 .c-bas { overflow: hidden; }
+
+/* ---------- v22 : onglets à égale distance du titre et des indicateurs (16 décembre 2026) ---------- */
+/* Deux marges automatiques se partagent l'espace libre : les onglets se placent au milieu,
+   entre le titre (ou la marque) et la légende (ou la date de mise à jour quand la légende est masquée). */
+@media (min-width: 641px) {
+  .onglets-veille { margin-left: auto; }
+  .legende, .maj { margin-left: auto; }
+  .legende + .maj { margin-left: 0; }
+}
+@media (min-width: 641px) and (max-width: 1220px) { .legende + .maj { margin-left: auto; } }
