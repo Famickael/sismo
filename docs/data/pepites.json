@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -29,6 +29,10 @@
   "259562a6d4dc6bab": {
    "angle": "Des associations composent elles-mêmes les clauses de leurs licences pour décider des usages de leurs données : piste de gouvernance partagée, transposable aux collectifs et réseaux de branches.",
    "depuis": "2026-12-13"
+  },
+  "cbaad5ea9cb87cbc": {
+   "angle": "Partir des expériences essentielles dont une personne a besoin, plutôt que de ses seuls intérêts et valeurs, pour guider les choix de fin de carrière : utile aux conseillers et aux seniors en entreprise.",
+   "depuis": "2026-12-16"
   }
  }
 }

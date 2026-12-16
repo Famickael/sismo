@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "revise_le": "2026-12-14",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2531,6 +2531,102 @@
    "n": "methode-pedagogique"
   },
   "ed511926df738961": {
+   "t": "education-adultes-citoyenne",
+   "n": "organisation-travail"
+  },
+  "825ba968cea8c636": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "84a5ba351dedfc5e": {
+   "t": "ia-competences-numeriques",
+   "n": "donnees-mesure"
+  },
+  "87368257a39321d0": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "df28c27b0ff49a74": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "065d6c7b9ce3116e": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "b6b69bbbcedfe4e5": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "c1cdf8f4b53c7d12": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "b4a3d299874f9ba8": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "211c9ef0cf2f91e6": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "30d70f51fb6d255d": {
+   "t": "accompagnement-emploi",
+   "n": "donnees-mesure"
+  },
+  "472462cbdbb653cf": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "7222c1ddac8274f9": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "ecb02aa2ed15d5ae": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "bd37e545b4a3722a": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "9e31e922b55d4427": {
+   "t": "education-adultes-citoyenne",
+   "n": "dispositif-accompagnement"
+  },
+  "4427e12e3567df25": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "f8b361840cac7ffb": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "fd819bec8e921c25": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "cd7d61354df82410": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "fb327367270c56bd": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "990cdfca241460d4": {
+   "t": "sante-conditions-travail",
+   "n": "donnees-mesure"
+  },
+  "ec4fb22242e1e1a1": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "0b65c8f1485692f9": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "6df32873d48a389b": {
    "t": "education-adultes-citoyenne",
    "n": "organisation-travail"
   }

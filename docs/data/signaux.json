@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "signaux": [
   {
    "id": "225e7f2d4bed6911",
@@ -1631,6 +1631,118 @@
    },
    "sujet_id": "2027-budget-iae",
    "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "825ba968cea8c636",
+   "titre_fr": "Jeunes actifs satisfaits mais désireux de changer : un paradoxe éclairé par le Céreq",
+   "resume_fr": "Ce Céreq Bref mobilise l'enquête Génération et d'autres sources pour comprendre pourquoi une part importante de jeunes actifs veut changer d'emploi malgré leur satisfaction. L'hypothèse avancée est une adaptation aux mutations du marché, à un système éducatif rigide et à des conditions de travail dégradées. Cela intéresse les conseillers qui accompagnent les premières transitions.",
+   "affirmation": "Le Céreq montre, à partir de l'enquête Génération, que les jeunes actifs épanouis souhaitent aussi changer d'emploi ou se réorienter, reflet d'une adaptation au marché du travail plus que d'une insatisfaction.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Aide à comprendre que le désir de changement n'est pas un désengagement et à adapter l'accompagnement.",
+   "importance": 70,
+   "fiabilite": 78,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Étude sur les aspirations de mobilité et de réorientation des jeunes actifs en France.",
+     "importance": 67,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Aide à comprendre que le désir de changement n'est pas un désengagement et à adapter l'accompagnement.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Enquête nationale utile pour l'orientation et l'accompagnement des jeunes.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institution publique, enquête représentative, texte court en synthèse."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude éclaire les demandes de mobilité et de réorientation des jeunes en début de vie professionnelle.",
+     "importance": 73,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "En entretien, un conseiller peut explorer à la fois ce qui plaît dans l’emploi actuel et ce qui motive le projet de départ.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 5
+     },
+     "raison_importance": "Le constat français concerne les premières années de carrière et donne aux conseillers une raison concrète d’explorer ce qu’un jeune souhaite conserver dans un futur emploi.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Les auteurs identifiés mobilisent une enquête nationale du Céreq adaptée aux aspirations déclarées, mais l’extrait ne chiffre pas leur fréquence parmi les jeunes satisfaits."
+    }
+   },
+   "nouveaute": 2.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "accompagnement",
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail",
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "aspirations-mobilite-jeunes-actifs",
+   "sujet_libelle": "Mobilité souhaitée des jeunes actifs",
+   "origine": {
+    "titre": "Des jeunes actifs satisfaits mais en quête d’ailleurs : les ressorts d'un paradoxe | Cereq",
+    "url": "https://www.cereq.fr/publications/cereq-bref/des-jeunes-actifs-satisfaits-mais-en-quete-dailleurs-les-ressorts-dun",
+    "source_nom": "Céreq",
+    "source_id": "cereq",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cereq.fr"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 70, fiabilité 78, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "actifs-aspirations-jeunes-mobilite",
+   "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -12768,6 +12880,118 @@
    }
   },
   {
+   "id": "84a5ba351dedfc5e",
+   "titre_fr": "IA au travail : seuls 22 % des employeurs utilisateurs ont formé leurs équipes",
+   "resume_fr": "Une chronique relaie deux chiffres d'une infographie de France Travail sur l'IA et les métiers. Elle souligne le manque de formation des salariés et le besoin d'apprendre à discerner l'usage de l'outil. Le propos est un commentaire, sans nouvelle donnée.",
+   "affirmation": "Selon France Travail, seuls 22 % des employeurs utilisant l'IA ont formé leurs équipes et 61 % veulent que leurs salariés sachent quand s'en passer.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Montre un déficit de formation à l'IA que les organismes de formation peuvent adresser.",
+   "importance": 59,
+   "fiabilite": 44,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation des salariés à l'IA et évolution des métiers, d'après une enquête de France Travail.",
+     "importance": 55,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Montre un déficit de formation à l'IA que les organismes de formation peuvent adresser.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Enjeu large en France, mais constat sans dispositif décrit.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Presse spécialisée relayant des chiffres de France Travail, sans protocole détaillé."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les chiffres portent sur la formation des salariés et sur la capacité que les employeurs attendent d’eux pour décider quand utiliser l’IA au travail.",
+     "importance": 63,
+     "fiabilite": 44,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour un formateur, savoir justifier le recours à l’IA dans une tâche donnée constitue un objectif pédagogique identifiable.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "L’attente exprimée touche la décision quotidienne de déléguer une tâche à l’IA et peut guider la conception de formations dans des structures de toute taille.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La presse spécialisée attribue les chiffres à France Travail, sans préciser l’échantillon, le questionnaire ni la population de référence du second chiffre."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "travail_changement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "ia",
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "formation-ia-employeurs",
+   "sujet_libelle": "Formation des salariés à l'IA",
+   "origine": {
+    "titre": "L’IA, à consommer avec modération (et discernement)",
+    "url": "https://www.parlonsrh.com/lia-a-consommer-avec-moderation-et-discernement/",
+    "source_nom": "Parlons RH",
+    "source_id": "parlons-rh",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-15",
+    "auteurs": "Stéphane Varisellaz",
+    "domaine_editorial": "parlonsrh.com"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 59, fiabilité 44, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "enseignants-formation-pairs",
+   "echo": 4,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "ec57c30aa430df5f",
    "titre_fr": "« Meat proxy » : relayer une réponse d'IA sans la lire",
    "resume_fr": "L'article décrit le « meat proxy », un collègue qui transmet telle quelle une réponse d'IA. Le phénomène a été popularisé par un billet d'un ingénieur, très commenté. Les textes générés coûtent plus de temps à lire qu'à écrire, ce qui crée de l'exaspération. L'auteur évoque des mesures que les entreprises peuvent prendre ; la preuve repose sur des témoignages et un cas médiatisé.",
@@ -12875,6 +13099,128 @@
     }
    },
    "sujet_id": "collegues-ia-meat-proxy",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "87368257a39321d0",
+   "titre_fr": "Un site pour aider des enseignants à examiner et à réviser ensemble leur pratique",
+   "resume_fr": "En Équateur, une équipe a conçu un site pour que des enseignants travaillent sur un problème pédagogique commun, examinent une action puis la révisent. En janvier 2026, les retours de 38 enseignants ont conduit à revoir les consignes, la lisibilité sur mobile et le classement des ressources. En mars, 25 des 28 répondants ont jugé les trois éléments révisés satisfaisants, soit 25 des 38 participants initiaux. L’évaluation porte sur le site et laisse ouverte la question des apprentissages professionnels.",
+   "affirmation": "Après révision du premier site à partir des retours de 38 enseignants, 25 des 28 répondants au second tour jugent adéquats les trois éléments modifiés qui doivent soutenir leur travail collectif.",
+   "nature": "innovation",
+   "innovation": {
+    "chez_nous": "Une équipe de formateurs doit pouvoir choisir un problème commun, partager ses observations et retrouver sur un espace numérique les consignes et les ressources.",
+    "question": "Comment vérifierons-nous que les échanges entre formateurs conduisent à essayer puis à réviser un geste pédagogique précis ?",
+    "nouveaute": "Le modèle organise la collaboration autour d’un problème pédagogique partagé et guide sur un site le passage d’une première action à son analyse puis à sa révision.",
+    "valeur": "Les enseignants disposent de consignes, d’un affichage mobile et de ressources que la majorité du groupe initial juge adaptés après révision.",
+    "mise_en_oeuvre": "Au département de pédagogie de l’Université technique de Manabí, 38 enseignants ont essayé le site en janvier 2026 et 28 l’ont réévalué en mars.",
+    "degre": "incremental",
+    "maturite": "experimentation",
+    "type": "dispositif"
+   },
+   "verdict": "a_instruire",
+   "verdict_raison": "Les enseignants ont apprécié le site révisé, mais les consultations ne montrent pas encore comment le travail collectif modifie leur façon d’enseigner.",
+   "importance": 58,
+   "fiabilite": 84,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Développement professionnel d'enseignants universitaires, hors formation continue des publics visés.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les bénéficiaires sont des enseignants en développement professionnel continu, réunis autour de problèmes rencontrés dans leur travail.",
+     "importance": 58,
+     "fiabilite": 84,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "Les enseignants ont apprécié le site révisé, mais les consultations ne montrent pas encore comment le travail collectif modifie leur façon d’enseigner.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 2,
+      "transferabilite": 4
+     },
+     "raison_importance": "L’essai concerne un département universitaire, mais le cycle de révision collective peut se reprendre entre formateurs qui rencontrent un même problème pédagogique.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’article évalué par les pairs précise les révisions, les dates et les effectifs des deux consultations, ce qui permet de situer l’avis des répondants malgré les dix absences au second tour."
+    }
+   },
+   "nouveaute": 3.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education",
+    "ergonomie_design"
+   ],
+   "objet": [
+    "methode_dispositif",
+    "outil_numerique"
+   ],
+   "zone": "monde",
+   "pays": "Équateur",
+   "sujet_cle": "collaboration-formation-formateurs",
+   "sujet_libelle": "Collaboration en formation de formateurs",
+   "origine": {
+    "titre": "Developing a technology-mediated transformative collaboration model for university faculty development",
+    "url": "https://www.frontiersin.org/articles/10.3389/feduc.2026.1993819",
+    "source_nom": "Frontiers in Education",
+    "source_id": "frontiers-education",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "Ulises Mestre Gómez, Dayana Margarita Lescay Blanco, Rafael Tejeda Díaz",
+    "domaine_editorial": "frontiersin.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature innovation, importance 58, fiabilité 84, verdict a_instruire ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "collaboration-formateurs-formation",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -17250,6 +17596,131 @@
    }
   },
   {
+   "id": "df28c27b0ff49a74",
+   "titre_fr": "MICROIDEA : curriculum par micro-certifications et portail IA pour les serveurs du tourisme",
+   "resume_fr": "Au terme de trois ans, le projet livre un curriculum de serveur organisé en micro-certifications avec trois parcours d'entrée selon les besoins. Un schéma de certification aligné sur ISO 17024 a été validé par un partenaire. Un portail IA analyse les offres d'emploi à Chypre, en Grèce et en Espagne et oriente les apprenants selon leur CV. Aucune preuve d'effet n'est donnée.",
+   "affirmation": "Le projet MICROIDEA a produit un curriculum de serveur en micro-certifications avec trois parcours, un schéma de certification ISO 17024 et un portail IA d'offres d'emploi, sans évaluation d'effets présentée.",
+   "nature": "innovation",
+   "innovation": {
+    "chez_nous": "Concerne organismes de formation de l'hôtellerie-restauration et publics en recherche d'emploi ; demande un organisme certificateur et des données d'offres.",
+    "question": "Nos parcours courts seraient-ils reconnus par les employeurs locaux du secteur ?",
+    "nouveaute": "Un curriculum en micro-certifications avec trois parcours et certification ISO 17024 remplace une formation de serveur d'un seul bloc.",
+    "valeur": "Apprenants et demandeurs d'emploi peuvent entrer selon leurs besoins ; bénéfice attendu, non mesuré.",
+    "mise_en_oeuvre": "Projet européen de janvier 2024 à décembre 2026, partenaires de Chypre, Grèce, Espagne, Autriche, Pologne.",
+    "degre": "incremental",
+    "maturite": "idee",
+    "type": "dispositif"
+   },
+   "verdict": "a_instruire",
+   "verdict_raison": "Livrables décrits mais sans preuve d'usage ni de bénéfice, donc impossible de trancher.",
+   "importance": 57,
+   "fiabilite": 34,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Projet européen de formation professionnelle avec micro-certifications pour adultes et demandeurs d'emploi du secteur touristique.",
+     "importance": 54,
+     "fiabilite": 34,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "Livrables décrits mais sans preuve d'usage ni de bénéfice, donc impossible de trancher.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Métier précis, trois pays, résultats de projet transposables mais non évalués.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Bilan de projet publié par une organisation professionnelle, sans évaluation d'effets."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le projet articule formation au service en salle, reconnaissance des compétences et orientation de professionnels ou de demandeurs d’emploi.",
+     "importance": 60,
+     "fiabilite": 60,
+     "nature": "innovation",
+     "verdict": "a_instruire",
+     "verdict_raison": "Les trois parcours et les règles de certification sont décrits, mais la capacité du portail à orienter les personnes vers une formation adaptée reste à vérifier.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 3,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Pour un métier présent dans plusieurs pays européens, les trois parcours modifient le choix de formation, mais leur transfert suppose des offres d’emploi pertinentes et un cadre de certification.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Le bilan professionnel décrit les livrables et identifie le partenaire qui a validé le cadre de certification, sans documenter l’usage du portail ni la réussite des apprenants."
+    }
+   },
+   "nouveaute": 3.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite",
+    "maturite"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "ia",
+    "outil_numerique",
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Europe",
+   "sujet_cle": "microcertifications-formation-professionnelle",
+   "sujet_libelle": "Micro-certifications en formation professionnelle",
+   "origine": {
+    "titre": "MICROIDEA – A long-lasting effect on VET and Tourism",
+    "url": "https://efvet.org/microidea-a-long-lasting-effect-on-vet-and-tourism/",
+    "source_nom": "EfVET (prestataires de formation professionnelle, Europe)",
+    "source_id": "efvet",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "Jaime Rivas",
+    "domaine_editorial": "efvet.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature innovation, importance 57, fiabilité 34, verdict a_instruire ; divergences : fiabilite, maturite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "financement-formation-iae",
+   "echo": 4,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": "financement-formation-iae"
+  },
+  {
    "id": "16644b1b53e522e3",
    "titre_fr": "Allemagne : un espace numérique pour relier écoles et entreprises formatrices",
    "resume_fr": "Le BIBB présente un futur espace en ligne destiné à faciliter l'échange entre écoles professionnelles et entreprises formatrices, ainsi que le personnel d'examen. Il s'adresse aux acteurs de l'alternance. L'outil vient d'être présenté et aucune évaluation n'est fournie.",
@@ -17598,6 +18069,116 @@
    "axe": ""
   },
   {
+   "id": "065d6c7b9ce3116e",
+   "titre_fr": "Allemagne : 4,2 millions de diplômés professionnels en moins d'ici 2045",
+   "resume_fr": "Les nouvelles projections BIBB-IAB tablent sur 55,5 millions d'habitants de 15 à 75 ans en 2045, soit 7 millions de moins qu'en 2025. L'immigration nette moyenne est revue à 140 000 par an contre 270 000. Malgré une participation en hausse, la population active diminue. La qualification professionnelle est présentée comme clé pour sécuriser les compétences.",
+   "affirmation": "Les projections BIBB-IAB prévoient que le nombre de personnes avec un diplôme professionnel baisse de 4,2 millions d'ici 2045 et la population active de 2,5 millions, en raison d'une immigration nette plus faible.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire le besoin de qualification et de reconversion face au recul de la main-d'œuvre.",
+   "importance": 56,
+   "fiabilite": 76,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Projections d'emploi et de qualification en Allemagne, enjeux de formation professionnelle et de main-d'œuvre.",
+     "importance": 56,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire le besoin de qualification et de reconversion face au recul de la main-d'œuvre.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 3,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Enjeu démographique large, terrain allemand, transposable comme tendance.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Instituts publics, projections modélisées, hypothèses détaillées ailleurs."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La projection estime les ressources de main-d’œuvre et de qualification qui orientent la planification de la formation professionnelle.",
+     "importance": 55,
+     "fiabilite": 74,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’évolution de l’hypothèse migratoire montre aux branches combien leurs estimations de main-d’œuvre disponible dépendent du scénario démographique.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "La révision porte sur plusieurs millions de personnes en Allemagne, mais l’échelle nationale limite son usage pour dimensionner une formation locale.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Deux instituts publics de recherche explicitent l’horizon et la révision de l’hypothèse migratoire, mais l’extrait ne donne ni détail du modèle ni fourchette d’incertitude."
+    }
+   },
+   "nouveaute": 2.5,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "europe",
+   "pays": "Allemagne",
+   "sujet_cle": "projections-qualifications-2045",
+   "sujet_libelle": "Projections de qualifications et d'emploi",
+   "origine": {
+    "titre": "BIBB / Weniger Arbeitskräfte – berufliche Qualifizierung als Schlüssel zur Fachkräftesicherung",
+    "url": "https://www.bibb.de/de/pressemitteilung_232153.php",
+    "source_nom": "BIBB, Institut fédéral allemand de la formation professionnelle",
+    "source_id": "bibb",
+    "type_source": "institution",
+    "langue": "de",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "bibb.de"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 56, fiabilité 76, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "2045-projections-qualifications",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "93363773f84b7dd7",
    "titre_fr": "Un outil de 20 questions validé pour mesurer le risque de lésion de stress professionnel",
    "resume_fr": "Une étude valide un questionnaire court d'évaluation du risque psychosocial des organisations. Son score est lié à l'épuisement et à la détresse, y compris un an plus tard. Il performe comme deux outils établis, d'où un intérêt de simplicité pour les employeurs.",
@@ -17820,6 +18401,119 @@
     }
    },
    "sujet_id": "formation-metiers-tension-textile",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "b6b69bbbcedfe4e5",
+   "titre_fr": "Parcours étudiants plus variés mais inégalités persistantes dans le supérieur",
+   "resume_fr": "Les études du numéro décrivent réorientations, mobilités et interruptions d'études. Les choix restent conditionnés par les ressources sociales et les établissements. Le parcours linéaire demeure valorisé par les employeurs. Cela éclaire l'accueil des publics aux parcours atypiques en insertion.",
+   "affirmation": "Le numéro 175 de Formation Emploi montre que la diversification des parcours dans le supérieur recompose les inégalités sans les réduire et que le parcours linéaire reste la référence pour le marché du travail.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle que les parcours atypiques sont pénalisés sur le marché du travail, à prendre en compte en orientation.",
+   "importance": 56,
+   "fiabilite": 68,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Numéro de revue sur les parcours d'études, réorientations et interruptions, lié à l'insertion professionnelle.",
+     "importance": 56,
+     "fiabilite": 68,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle que les parcours atypiques sont pénalisés sur le marché du travail, à prendre en compte en orientation.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Enseignement supérieur, lien indirect avec l'insertion des adultes.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Revue du Céreq, études multiples, présentation synthétique seulement."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "Les études portent sur les trajectoires étudiantes en formation initiale. La mention du marché du travail ne s’accompagne d’aucun résultat sur l’insertion professionnelle.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le dossier éclaire les inégalités d’orientation au cours des études.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Parcours étudiants hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Notes minimales de classement hors périmètre."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail",
+    "sciences_education"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "parcours-etudiants-inegalites",
+   "sujet_libelle": "Parcours étudiants et inégalités",
+   "origine": {
+    "titre": "Diversification des parcours étudiants et persistance des inégalités dans l’enseignement supérieur | Cereq",
+    "url": "https://www.cereq.fr/publications/formation-emploi/diversification-des-parcours-etudiants-et-persistance-des-inegalites",
+    "source_nom": "Céreq",
+    "source_id": "cereq",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "cereq.fr"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 56, fiabilité 68, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "etudiants-inegalites-parcours",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -22026,10 +22720,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : connaissance → connaissance, verdict sans_objet → sans_objet, importance 27 → 54, fiabilité 0 → 74"
+    },
+    {
+     "date": "2026-12-16",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "conception-ia-pedagogique",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -26474,6 +27173,116 @@
    "axe": ""
   },
   {
+   "id": "c1cdf8f4b53c7d12",
+   "titre_fr": "Italie : l'emploi féminin progresse de 2019 à 2025 selon l'INAPP",
+   "resume_fr": "L'institut public INAPP rapporte une hausse du taux d'emploi féminin de 50,2 % à 53,8 %, une baisse du chômage de 11,2 % à 6,9 % et du temps partiel involontaire. L'écart avec la moyenne européenne reste important. L'institut recommande une stratégie d'économie du soin pour concilier charges familiales et travail. Il s'agit de données statistiques nationales.",
+   "affirmation": "Le Gender Policy Report 2026 de l'INAPP indique que de 2019 à 2025 le taux d'emploi des Italiennes a gagné 3,6 points, avec plus de CDI et moins de temps partiel subi.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire l'évolution de l'emploi féminin et le rôle des services de soin pour l'insertion.",
+   "importance": 52,
+   "fiabilite": 73,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur l'emploi des femmes et politiques de l'emploi en Italie.",
+     "importance": 46,
+     "fiabilite": 68,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire l'évolution de l'emploi féminin et le rôle des services de soin pour l'insertion.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Données nationales larges, peu d'effet direct sur les pratiques françaises.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institut public d'analyse, communiqué de presse avec chiffres, méthode non détaillée ici."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le rapport suit l’accès des femmes à l’emploi en Italie et la qualité des emplois occupés.",
+     "importance": 59,
+     "fiabilite": 78,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "La baisse du temps partiel subi donne aux équipes un repère pour apprécier la qualité de l’insertion au-delà de la seule prise de poste.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 2,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’évolution nationale actualise les repères sur la stabilité des emplois et le temps de travail, deux dimensions que les structures locales peuvent aussi suivre.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’institut public d’analyse des politiques compare plusieurs indicateurs sur une période définie, mais le communiqué ne détaille pas leurs sources ni tous leurs dénominateurs."
+    }
+   },
+   "nouveaute": 2.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail",
+    "politiques_droit"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "europe",
+   "pays": "Italie",
+   "sujet_cle": "emploi-feminin-italie",
+   "sujet_libelle": "Emploi des femmes en Italie",
+   "origine": {
+    "titre": "15.12.2026 – INAPP: “Dal 2019 al 2025 l ’occupazione femminile cresce e migliora: 395mila donne in più nel mercato del lavoro sono una risorsa per la transizione demografica”",
+    "url": "https://www.inapp.gov.it/stampa-e-media/comunicati-stampa/15-10-2026-inapp-dal-2019-al-2025-l-occupazione-femminile-cresce-e-migliora-395mila-donne-in-piu-nel-mercato-del-lavoro-sono-una-risorsa-per-la-transizione-demografica",
+    "source_nom": "INAPP, Institut national d'analyse des politiques publiques (Italie)",
+    "source_id": "inapp",
+    "type_source": "institution",
+    "langue": "it",
+    "date_pub": "2026-12-10",
+    "auteurs": "ecamurri",
+    "domaine_editorial": "inapp.gov.it"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 52, fiabilité 73, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "emploi-italie-transitions",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "c6b6b6c887390e04",
    "titre_fr": "Italie : l'apprentissage en duale progresse, 54,9 % des stages débouchent sur un contrat",
    "resume_fr": "Le 24e rapport de l'INAPP, réalisé pour le ministère du Travail avec l'Inps, suit l'apprentissage en 2024. L'apprentissage de premier niveau compte 13 519 contrats et l'alta formazione progresse. Plus de la moitié des stages extracurriculaires mènent à un contrat. Le fossé Nord-Sud reste marqué.",
@@ -26799,10 +27608,15 @@
      "date": "2026-12-03",
      "evenement": "requalification",
      "detail": "Requalification (une lecture Claude, sur le titre et le résumé) : innovation → innovation, verdict a_instruire → amelioration. Innovation : outil, incremental, experimentation."
+    },
+    {
+     "date": "2026-12-16",
+     "evenement": "recalcul",
+     "detail": "écho 1 → 2"
     }
    ],
    "sujet_id": "conception-ia-pedagogique",
-   "echo": 1,
+   "echo": 2,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -29232,6 +30046,11 @@
      "date": "2026-12-12",
      "evenement": "recalcul",
      "detail": "écho 2 → 3"
+    },
+    {
+     "date": "2026-12-16",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 4"
     }
    ],
    "trace": {
@@ -29242,7 +30061,7 @@
     }
    },
    "sujet_id": "enseignants-formation-pairs",
-   "echo": 3,
+   "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -37813,6 +38632,118 @@
    "axe": ""
   },
   {
+   "id": "b4a3d299874f9ba8",
+   "titre_fr": "Note sur le marché du travail britannique, décembre 2026",
+   "resume_fr": "Le Learning and Work Institute analyse les statistiques officielles de l'ONS. Le chômage baisse légèrement, mais 716 000 personnes inactives pour raison de santé voudraient travailler. Les aides à l'embauche des jeunes pourraient aider certains groupes, pas les autres.",
+   "affirmation": "Le taux d'emploi britannique des 16-64 ans est de 75,3 %, loin de l'objectif de 80 %, avec 5,4 personnes en recherche d'emploi par offre disponible.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Éclaire le contexte de recrutement et le poids des freins de santé pour les publics accompagnés.",
+   "importance": 46,
+   "fiabilite": 74,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Analyse du marché du travail britannique, avec focus sur les publics éloignés de l'emploi et les dispositifs d'insertion.",
+     "importance": 46,
+     "fiabilite": 74,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclaire le contexte de recrutement et le poids des freins de santé pour les publics accompagnés.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 2,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Données nationales sur l'emploi et les publics éloignés, transposables en partie.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Analyse d'un institut reconnu fondée sur les statistiques officielles de l'ONS."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le rapport situe les obstacles au retour à l’emploi des jeunes et des personnes qui souhaitent travailler malgré des problèmes de santé durables.",
+     "importance": 45,
+     "fiabilite": 74,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le rapport aide à dimensionner les besoins d’accompagnement en comptant aussi les personnes inactives qui souhaitent travailler.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "La mesure nationale couvre un large public et offre aux équipes d’insertion un indicateur de la demande d’emploi, sans décrire de changement dans leur pratique.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Un institut d’analyse exploite des statistiques publiques adaptées au constat, mais l’extrait donne peu de détails sur le calcul du ratio et son incertitude."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "nature"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "reglementation_financement"
+   ],
+   "zone": "europe",
+   "pays": "Royaume-Uni",
+   "sujet_cle": "marche-travail-royaume-uni",
+   "sujet_libelle": "Marché du travail britannique",
+   "origine": {
+    "titre": "Labour Market Briefing: December 2026",
+    "url": "https://learningandwork.org.uk/labour-market-briefing-december-2026/",
+    "source_nom": "Learning and Work Institute",
+    "source_id": "learning-work",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "Lucy Vigar",
+    "domaine_editorial": "learningandwork.org.uk"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 46, fiabilité 74, verdict sans_objet ; divergences : nature"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "marche-royaume-travail-uni",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "89444fc924375430",
    "titre_fr": "Au Canada, la mortalité par surdose est plus élevée chez les personnes au chômage ou à faible revenu",
    "resume_fr": "Les chercheurs ont étudié la mortalité par surdose selon les caractéristiques socioéconomiques relevées par le recensement canadien. Les taux les plus élevés concernent notamment les personnes aux revenus les plus faibles, au chômage ou hors de la population active. Chez les femmes comme chez les hommes, le risque augmente aussi à mesure que le niveau de formation diminue.",
@@ -37929,6 +38860,116 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "211c9ef0cf2f91e6",
+   "titre_fr": "Alternance dans l'interindustrie : infographie des industries pétrolières",
+   "resume_fr": "Une infographie rassemble des indicateurs : nouveaux alternants par dispositif, effectifs, répartition régionale et poids dans l'emploi salarié. Elle exploite des données administratives de l'OPCO jusque-là peu utilisées pour le pilotage. Le texte ne donne pas les chiffres.",
+   "affirmation": "L'Observatoire Compétences Industries valorise les données de l'OPCO 2i en indicateurs sur l'alternance par branche pour aider les partenaires sociaux à la piloter.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Fournit des repères chiffrés pour piloter l'alternance par branche.",
+   "importance": 46,
+   "fiabilite": 64,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur l'alternance dans les industries pétrolières pour piloter la politique de branche.",
+     "importance": 39,
+     "fiabilite": 58,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Fournit des repères chiffrés pour piloter l'alternance par branche.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Branche étroite, indicateurs de pilotage.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire de branche, données administratives, chiffres absents du texte."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les indicateurs décrivent le recours à l’alternance dans une branche professionnelle française.",
+     "importance": 53,
+     "fiabilite": 70,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Distinguer les entrées en contrat, les effectifs présents et leur poids dans l’emploi aide à interpréter le recours régional à l’alternance.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "La fiche concerne une branche française et propose des indicateurs réutilisables par les partenaires de l’alternance à l’échelle régionale.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’observatoire de branche identifie la source administrative et les indicateurs, mais les séries chiffrées et leur période manquent dans l’extrait."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "alternance-branches-industrie",
+   "sujet_libelle": "Alternance dans les branches industrielles",
+   "origine": {
+    "titre": "Bilan et évolution de l’alternance dans l’interindustrie – Infographie Industries pétrolières",
+    "url": "https://observatoire-competences-industries.fr/etudes/bilan-evolution-alternance-interindustrie-infographie-industries-petrolieres/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 46, fiabilité 64, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "4d6eae2344ac2012",
@@ -38163,6 +39204,117 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "30d70f51fb6d255d",
+   "titre_fr": "Hauts-de-France : suivi des demandes d’hébergement d’urgence sans solution en novembre 2026",
+   "resume_fr": "L’observatoire régional suit chaque mois les demandes d’hébergement d’urgence et les réponses apportées aux ménages. Il distingue le manque de places et l’absence de solution adaptée aux besoins ou à la composition familiale. L’extrait présente les indicateurs suivis, sans donner les effectifs de novembre ni leur évolution.",
+   "affirmation": "Le suivi régional distingue, parmi les demandes d’hébergement insatisfaites, celles qui se heurtent au manque de places et celles pour lesquelles l’offre ne répond pas aux besoins du ménage.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Distinguer une place indisponible d’une place inadaptée aide le référent à décrire pourquoi l’orientation d’un ménage reste sans solution.",
+   "importance": 46,
+   "fiabilite": 54,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Observatoire de l'hébergement d'urgence : enjeu social et de logement, sans lien direct avec l'emploi ou la formation.",
+     "importance": 0,
+     "fiabilite": 44,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors champ emploi-formation ; donne seulement un contexte social.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Organisation professionnelle, données du 115 non détaillées ici."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Pour les référents de parcours en accompagnement global, le suivi des demandes d’hébergement documente une difficulté concrète d’orientation des ménages en précarité.",
+     "importance": 46,
+     "fiabilite": 54,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Distinguer une place indisponible d’une place inadaptée aide le référent à décrire pourquoi l’orientation d’un ménage reste sans solution.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Ce suivi régional fournit une distinction facilement réutilisable en accompagnement global, dans le cadre d’une observation mensuelle déjà établie.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "La fédération précise le territoire, la périodicité et les catégories suivies, mais l’extrait ne livre ni décompte mensuel ni règle de traitement des demandes répétées."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "accompagnement"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "orientation-hebergement-urgence",
+   "sujet_libelle": "Orientation vers l’hébergement d’urgence",
+   "origine": {
+    "titre": "Observatoire Hauts-de-France｜Novembre 2026 : analyse des demandes d’hébergement d’urgence et des réponses apportées",
+    "url": "https://www.federationsolidarite.org/actualites/observatoire-hauts-de-france/",
+    "source_nom": "Fédération des acteurs de la solidarité",
+    "source_id": "federation-acteurs-solidarite",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "2026-12-15",
+    "auteurs": "Delphine Morreuw",
+    "domaine_editorial": "federationsolidarite.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 46, fiabilité 54, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "hebergement-orientation-urgence",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "4f1bf6ef4ec08c1a",
@@ -38514,6 +39666,118 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "472462cbdbb653cf",
+   "titre_fr": "Bilan de l'alternance dans l'interindustrie : infographie pour l'industrie pharmaceutique",
+   "resume_fr": "L'Observatoire Compétences Industries a exploité les données administratives et financières de l'OPCO 2i sur l'apprentissage et la professionnalisation. Il en tire une infographie d'indicateurs communs à l'interindustrie et à chaque branche. Elle s'adresse aux partenaires sociaux pour piloter l'alternance. Les chiffres ne figurent pas dans l'extrait.",
+   "affirmation": "L'Observatoire Compétences Industries valorise les données de l'OPCO 2i pour fournir des indicateurs clés de l'alternance aux branches, afin d'aider les partenaires sociaux à piloter leur politique.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Les indicateurs offrent aux acteurs de la formation une référence pour situer l’alternance de la branche dans son environnement industriel.",
+   "importance": 46,
+   "fiabilite": 51,
+   "methode": 2,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur l'alternance dans l'industrie pour piloter la politique d'alternance des branches.",
+     "importance": 46,
+     "fiabilite": 48,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il donne aux branches des repères chiffrés pour piloter l'alternance.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Indicateurs de pilotage par branche en France, sans changement de pratique décrit.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire de branche, mais l'extrait ne décrit ni méthode ni chiffres."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Les indicateurs concernent le pilotage de l’apprentissage et de la professionnalisation dans une branche industrielle française.",
+     "importance": 46,
+     "fiabilite": 54,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Les indicateurs offrent aux acteurs de la formation une référence pour situer l’alternance de la branche dans son environnement industriel.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "La comparaison couvre une branche nationale et peut éclairer les échanges avec les organismes de formation, sans changement décrit dans le travail des tuteurs.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’observatoire professionnel identifie le producteur des données administratives et leur périmètre, mais l’extrait ne donne ni valeurs ni définitions des indicateurs."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "nature"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "alternance-industrie-indicateurs",
+   "sujet_libelle": "Indicateurs de l'alternance dans l'industrie",
+   "origine": {
+    "titre": "Bilan et évolution de l’alternance dans l’interindustrie – Infographie Industrie pharmaceutique",
+    "url": "https://observatoire-competences-industries.fr/etudes/bilan-et-evolution-de-lalternance-dans-linterindustrie-infographie-industrie-pharmaceutique/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 46, fiabilité 51, verdict sans_objet ; divergences : nature"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "d53b98fcf3aaa937",
@@ -39101,10 +40365,15 @@
      "date": "2026-12-12",
      "evenement": "recalcul",
      "detail": "écho 2 → 3"
+    },
+    {
+     "date": "2026-12-16",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 4"
     }
    ],
    "sujet_id": "enseignants-formation-pairs",
-   "echo": 3,
+   "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
    "axe": "",
@@ -39930,6 +41199,117 @@
     }
    },
    "sujet_id": "metiers-mixite-trophees",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "7222c1ddac8274f9",
+   "titre_fr": "Au Danemark, des habitants apprennent à participer aux décisions en travaillant sur des enjeux de quartier",
+   "resume_fr": "L’association Sager der Samler réunit des habitants autour de questions qui concernent leur quartier. Elle entend ainsi donner à davantage de personnes l’occasion de pratiquer la participation démocratique. Un prix danois d’éducation populaire a distingué cette démarche en 2026. Le récit ne précise ni le nombre de participants ni les apprentissages observés.",
+   "affirmation": "Selon le réseau nordique, le travail collectif sur des enjeux de quartier donne à davantage d’habitants une expérience de la participation démocratique, sans comparaison chiffrée avec les pratiques antérieures.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Le projet illustre comment une question qui touche directement les habitants peut servir de support à l’éducation populaire.",
+   "importance": 46,
+   "fiabilite": 28,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Prix danois de l'éducation populaire sur la participation démocratique locale ; pas de lien avec la formation professionnelle, l'accompagnement ou l'emploi.",
+     "importance": 0,
+     "fiabilite": 18,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Annonce de prix sans apport pour l'accompagnement des adultes.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Annonce de prix hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Annonce d'un réseau professionnel sans méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le projet relève de l’éducation populaire et décrit un apprentissage de la participation démocratique dans la vie quotidienne.",
+     "importance": 46,
+     "fiabilite": 28,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le projet illustre comment une question qui touche directement les habitants peut servir de support à l’éducation populaire.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le quartier fournit des situations concrètes d’apprentissage collectif, mais le récit précise peu le rôle de l’animateur ou la spécificité de la méthode.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Le réseau nordique identifie le porteur et le prix reçu, mais ne décrit aucune observation des acquis des habitants."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Danemark",
+   "sujet_cle": "apprentissage-participation-citoyenne",
+   "sujet_libelle": "Apprentissage de la participation citoyenne",
+   "origine": {
+    "titre": "Demokratiske Nabolag vinder Folkeoplysningens Pris 2026 - NLL",
+    "url": "https://nll.org/nyheder/demokratiske-nabolag-vinder-folkeoplysningens-pris-2026/",
+    "source_nom": "NLL, réseau nordique pour l’apprentissage tout au long de la vie",
+    "source_id": "nvl",
+    "type_source": "organisation_pro",
+    "langue": "multi",
+    "date_pub": "2026-12-16",
+    "auteurs": "",
+    "domaine_editorial": "nll.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 46, fiabilité 28, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "apprentissage-citoyenne-participation",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -41326,6 +42706,118 @@
    "axe": ""
   },
   {
+   "id": "ecb02aa2ed15d5ae",
+   "titre_fr": "Réaction aux statistiques du marché du travail britannique, décembre 2026",
+   "resume_fr": "Le texte reprend les chiffres de l'ONS du 15 décembre 2026 : 75,3 % d'emploi, 5,4 demandeurs par offre. Il pointe que les subventions à l'embauche des jeunes ne suffiront pas pour les personnes inactives pour raison de santé. C'est un commentaire d'expert sans méthode détaillée.",
+   "affirmation": "L'économiste en chef du L&W Institute estime que l'objectif de 80 % d'emploi est lointain et que les publics à freins, dont les inactifs pour santé, demandent plus d'aide.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Rappelle que l'accès à l'emploi des personnes en santé fragile reste un point dur.",
+   "importance": 44,
+   "fiabilite": 69,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Réaction aux statistiques britanniques de l'emploi, centrée sur l'insertion et les publics éloignés.",
+     "importance": 42,
+     "fiabilite": 64,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Rappelle que l'accès à l'emploi des personnes en santé fragile reste un point dur.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Commentaire redondant avec la note mensuelle, même enjeu.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Commentaire d'un institut reconnu appuyé sur des données officielles."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La réaction aux statistiques britanniques éclaire les besoins d’insertion de publics dont une partie échappe au décompte officiel du chômage.",
+     "importance": 45,
+     "fiabilite": 74,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le chiffre attire l’attention des équipes emploi-santé sur les personnes qui expriment un souhait de travailler alors qu’elles sont classées comme inactives.",
+     "notes_importance": {
+      "ampleur": 5,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le volume national rend visible un public important pour les structures d’insertion, sans préciser les modalités d’accompagnement adaptées.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’économiste de l’institut cite une estimation statistique publique datée, dont l’extrait ne détaille ni le recueil ni la marge d’incertitude."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "nature"
+   ],
+   "champ": [
+    "emploi_insertion"
+   ],
+   "champ_principal": "emploi_insertion",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure",
+    "reglementation_financement"
+   ],
+   "zone": "europe",
+   "pays": "Royaume-Uni",
+   "sujet_cle": "marche-travail-royaume-uni",
+   "sujet_libelle": "Marché du travail britannique",
+   "origine": {
+    "titre": "Labour market stats response, December 2026",
+    "url": "https://learningandwork.org.uk/labour-market-stats-response-december-2026/",
+    "source_nom": "Learning and Work Institute",
+    "source_id": "learning-work",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "Lucy Vigar",
+    "domaine_editorial": "learningandwork.org.uk"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 44, fiabilité 69, verdict sans_objet ; divergences : nature"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "marche-royaume-travail-uni",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "3c3aff061bd6cb26",
    "titre_fr": "En Ontario, cinq syndicats de l’éducation prévoient un vote sur un mandat de grève",
    "resume_fr": "Après l’expiration de leurs conventions collectives fin août 2026, cinq syndicats ont prévu de consulter leurs membres en novembre sur un mandat de grève. Les négociations portent notamment sur le calendrier des affectations, les fonds de formation professionnelle et la sous-traitance, sujets sur lesquels la province souhaite davantage de contrôle. Une chercheuse en relations du travail, également enseignante, présente la coordination des votes comme un moyen de peser sur les discussions. Au moment de l’article, l’issue des votes et des négociations reste ouverte.",
@@ -41796,6 +43288,118 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "bd37e545b4a3722a",
+   "titre_fr": "France compétences : décisions d'enregistrement aux répertoires nationaux, décembre 2026",
+   "resume_fr": "France compétences annonce ses décisions d'enregistrement aux répertoires nationaux après avis de la Commission de la certification professionnelle. Elles seront publiées au Journal officiel. L'extrait ne donne pas le détail des certifications concernées.",
+   "affirmation": "Après la séance du 15 décembre 2026, France compétences a pris des décisions d'enregistrement de certifications aux répertoires nationaux.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Il renseigne sur les certifications nouvellement enregistrées, utiles pour concevoir des parcours et financements.",
+   "importance": 44,
+   "fiabilite": 48,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Décisions d'enregistrement de certifications professionnelles, cadre de la formation professionnelle.",
+     "importance": 42,
+     "fiabilite": 48,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Il renseigne sur les certifications nouvellement enregistrées, utiles pour concevoir des parcours et financements.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Mise à jour mensuelle courante des répertoires, utile aux organismes de formation.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 1,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Institution publique, mais simple annonce sans contenu détaillé."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le statut d’une certification professionnelle intéresse les organismes de formation et les conseillers qui orientent des adultes vers un parcours certifiant.",
+     "importance": 46,
+     "fiabilite": 84,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La publication donne aux conseillers une date de référence pour vérifier le statut d’une certification envisagée avec un adulte.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 5,
+      "transferabilite": 4
+     },
+     "raison_importance": "Ces décisions nationales alimentent la vérification courante des certifications par les conseillers, mais le nombre de parcours concernés reste inconnu.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 5,
+      "transparence": 3
+     },
+     "raison_fiabilite": "L’autorité décisionnaire atteste directement l’acte, sa date et la procédure suivie, mais la liste des décisions figure hors de l’extrait."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "politiques_droit"
+   ],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "enregistrement-certifications-rncp",
+   "sujet_libelle": "Enregistrement des certifications professionnelles",
+   "origine": {
+    "titre": "Décisions d’enregistrement aux répertoires nationaux – Décembre 2026 - France compétences",
+    "url": "https://www.francecompetences.fr/fiche/decisions-denregistrement-aux-repertoires-nationaux-decembre-2026/",
+    "source_nom": "France compétences",
+    "source_id": "france-competences",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "francecompetences.fr"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 44, fiabilité 48, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "certifications-enregistrement-professionnelles",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "9fc7100dcceb2945",
@@ -42838,6 +44442,120 @@
    }
   },
   {
+   "id": "9e31e922b55d4427",
+   "titre_fr": "EAEA : document de fond 2026 sur résilience et vie communautaire",
+   "resume_fr": "L'association européenne publie un document de fond sur l'éducation qui renforce la résilience. Elle s'appuie sur l'exemple des centres d'apprentissage ukrainiens qui ont accueilli déplacés et vétérans. Seul un extrait est fourni, sans méthode ni données.",
+   "affirmation": "L'EAEA publie un document sur le rôle de l'éducation des adultes dans la résilience, illustré par les centres ukrainiens restés ouverts pendant la guerre.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Annonce une publication qui pourrait nourrir la réflexion sur l'apprentissage collectif des adultes.",
+   "importance": 44,
+   "fiabilite": 28,
+   "methode": 1,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Document de l'association européenne d'éducation des adultes sur la résilience et le lien communautaire par l'apprentissage adulte.",
+     "importance": 36,
+     "fiabilite": 28,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Annonce une publication qui pourrait nourrir la réflexion sur l'apprentissage collectif des adultes.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Thème large, sans pratique décrite, lié à un contexte de guerre.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 1,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Organisation professionnelle, extrait sans méthode."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’annonce documente la continuité de la formation d’adultes déplacés et de vétérans dans des centres ukrainiens confrontés à la guerre.",
+     "importance": 53,
+     "fiabilite": 44,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’annonce donne aux organismes de formation deux exemples concrets d’adaptation des conditions d’accès en période de crise.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 3,
+      "nouveaute": 2,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "Les centres adaptent les lieux et modalités de formation sous une contrainte majeure, une expérience partiellement transposable aux structures qui accueillent des adultes déplacés.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’association professionnelle identifie le pays, les publics et les modalités de continuité, mais l’extrait ne précise ni les sites, ni la durée, ni les effets pour les apprenants."
+    }
+   },
+   "nouveaute": 1.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "importance",
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "sciences_education"
+   ],
+   "objet": [
+    "organisation_travail",
+    "outil_numerique"
+   ],
+   "zone": "europe",
+   "pays": "Ukraine",
+   "sujet_cle": "education-adultes-resilience",
+   "sujet_libelle": "Éducation des adultes et résilience",
+   "origine": {
+    "titre": "EAEA presents the 2026 background paper on resilience and community building",
+    "url": "https://eaea.org/2026/12/15/eaea-presents-the-2026-background-paper-on-resilience-and-community-building/",
+    "source_nom": "EAEA, Association européenne pour l'éducation des adultes",
+    "source_id": "eaea",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "Greta Pelucco",
+    "domaine_editorial": "eaea.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 44, fiabilité 28, verdict sans_objet ; divergences : importance, fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "adultes-education-politique",
+   "echo": 4,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": "adultes-education-politique"
+  },
+  {
    "id": "a836d190a3b9b130",
    "titre_fr": "Série de 40 vidéos sur les réussites d'anciens travailleurs en entreprise d'insertion au Québec",
    "resume_fr": "Le collectif des entreprises d'insertion du Québec lance une série de 40 vidéos présentant des parcours d'anciens travailleurs en formation. Il avance que plus de 31 500 personnes ont été embauchées après leur passage en entreprise d'insertion en dix ans. Le propos insiste sur la formation en cadre réel de travail avec un accompagnement individuel. Il s'agit d'une communication de promotion, sans méthode d'évaluation décrite.",
@@ -43423,6 +45141,120 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "4427e12e3567df25",
+   "titre_fr": "IA dans les RH : pourquoi les entreprises tâtonnent encore",
+   "resume_fr": "Entretien avec un représentant d'un éditeur de logiciels RH sur le passage de l'expérimentation au déploiement. Il cite le recrutement comme usage prioritaire et l'enjeu de l'adhésion des équipes. Le point de vue vient d'un éditeur et ne s'appuie pas sur des données.",
+   "affirmation": "Un dirigeant de Cegid estime que l'IA se développe là où les besoins sont clairs, d'abord le recrutement, et exige une gestion plus agile des référentiels de compétences.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Donne le point de vue d'un éditeur sur les conditions d'adoption de l'IA en RH.",
+   "importance": 44,
+   "fiabilite": 10,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Déploiement de l'IA dans les RH et gestion des compétences, lié au travail et au changement en entreprise.",
+     "importance": 48,
+     "fiabilite": 10,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Donne le point de vue d'un éditeur sur les conditions d'adoption de l'IA en RH.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Regard général orienté grandes entreprises, peu transposable aux petites structures.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Parole d'un éditeur partenaire, sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’entretien aborde l’adoption de l’IA par les équipes RH à partir de tâches concrètes de recrutement et de gestion des compétences.",
+     "importance": 39,
+     "fiabilite": 26,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’entretien invite à examiner ensemble le volume de candidatures et les critères de compétences que les recruteurs doivent préserver.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 1,
+      "proximite": 2,
+      "transferabilite": 2
+     },
+     "raison_importance": "La gestion des candidatures concerne de nombreuses équipes RH, mais le propos vise surtout celles qui traitent de gros volumes et ne localise pas les entreprises observées.",
+     "notes_fiabilite": {
+      "provenance": 1,
+      "methode": 1,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’auteur du point de vue travaille pour l’éditeur partenaire de la publication et ne décrit ni cas suivi ni comparaison entre équipes."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "travail_changement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "ergonomie_design"
+   ],
+   "objet": [
+    "ia",
+    "outil_numerique",
+    "organisation_travail"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "ia-fonction-rh",
+   "sujet_libelle": "IA dans la fonction RH",
+   "origine": {
+    "titre": "IA dans les RH : pourquoi les entreprises tâtonnent-elles encore ?",
+    "url": "https://www.parlonsrh.com/ia-dans-les-rh-pourquoi-les-entreprises-tatonnent-elles-encore/",
+    "source_nom": "Parlons RH",
+    "source_id": "parlons-rh",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-15",
+    "auteurs": "Thomas Duc",
+    "domaine_editorial": "parlonsrh.com"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 44, fiabilité 10, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "fonction-ia-rh",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "2bc965c5df203ac8",
@@ -44227,6 +46059,118 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "f8b361840cac7ffb",
+   "titre_fr": "Après un changement de modèle d’IA, les utilisateurs poursuivent-ils davantage leurs échanges ?",
+   "resume_fr": "Les chercheurs ont analysé 866 527 conversations autour de neuf changements de modèle, dont sept sans annonce. Les réponses de l’assistant ont changé à chaque remplacement. Pour les cinq remplacements de GPT-4, la part des conversations poursuivies a varié de +0,2 point, avec une estimation comprise entre −1,0 et +2,9 points. En revanche, lorsque l’assistant refusait la première demande, la proportion d’échanges poursuivis était inférieure de 10,7 points.",
+   "affirmation": "Sur le service étudié, les cinq remplacements de GPT-4 ont modifié les réponses de l’assistant sans variation nette de la proportion d’utilisateurs poursuivant leur conversation.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Pour un formateur, l’étude montre qu’une habitude acquise face à des réponses de code incomplètes peut persister après un changement de modèle.",
+   "importance": 42,
+   "fiabilite": 76,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Étude sur l'usage d'un chatbot grand public lors de changements de modèle, sans lien avec les adultes en formation, travail ou accompagnement.",
+     "importance": 0,
+     "fiabilite": 66,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Éclairage éloigné du terrain, sans lien établi avec l'accompagnement.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 2,
+      "methode": 4,
+      "transparence": 3
+     },
+     "raison_fiabilite": "Préprint avec grand corpus de journaux, mais non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’étude éclaire la formation des adultes à l’usage de l’IA, notamment la façon dont les utilisateurs ajustent leurs demandes après avoir rencontré une limite de l’outil. Le terrain est un service grand public.",
+     "importance": 42,
+     "fiabilite": 76,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour un formateur, l’étude montre qu’une habitude acquise face à des réponses de code incomplètes peut persister après un changement de modèle.",
+     "notes_importance": {
+      "ampleur": 4,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "La stabilité des habitudes face à un assistant qui évolue concerne de nombreux utilisateurs, mais le transfert à la formation reste indirect.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "La prépublication date les remplacements, compare les conversations avant et après et chiffre l’incertitude, mais les traces d’un seul service renseignent peu sur ce que les utilisateurs ont consciemment remarqué."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "ergonomie_design",
+    "neuro_cognition"
+   ],
+   "objet": [
+    "ia"
+   ],
+   "zone": "monde",
+   "pays": "International",
+   "sujet_cle": "adaptation-usages-ia",
+   "sujet_libelle": "Adaptation des usages aux changements de modèle d’IA",
+   "origine": {
+    "titre": "Would You Notice? How Users Respond When a Large Language Model Assistant Is Silently Updated",
+    "url": "https://arxiv.org/abs/2612.22758v1",
+    "source_nom": "arXiv (informatique et société, interaction humain-machine)",
+    "source_id": "arxiv",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-14",
+    "auteurs": "Zihan Chen, Di Zhu, Lei Nico Zheng",
+    "domaine_editorial": "arxiv.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 42, fiabilité 76, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "adaptation-ia-usages",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "507eb9c1b66e7048",
@@ -47423,6 +49367,116 @@
    }
   },
   {
+   "id": "fd819bec8e921c25",
+   "titre_fr": "Alternance dans l'interindustrie : infographie des industries céramiques",
+   "resume_fr": "Cette infographie reprend la même démarche que pour les autres branches, à partir des données administratives de l'OPCO 2i. Elle sert au pilotage de l'alternance par les partenaires sociaux. Le texte fourni ne donne aucun chiffre.",
+   "affirmation": "L'Observatoire Compétences Industries publie des indicateurs sur l'alternance issus des données de l'OPCO 2i pour la branche des industries céramiques.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Fournit des repères pour piloter l'alternance dans une branche artisanale et industrielle.",
+   "importance": 40,
+   "fiabilite": 56,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Données sur l'alternance dans les industries céramiques pour le pilotage de branche.",
+     "importance": 36,
+     "fiabilite": 58,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Fournit des repères pour piloter l'alternance dans une branche artisanale et industrielle.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 2
+     },
+     "raison_importance": "Petite branche, indicateurs de pilotage.",
+     "notes_fiabilite": {
+      "provenance": 4,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Observatoire de branche, chiffres absents du texte."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La fiche fournit aux partenaires de la branche céramique un support de suivi de l’alternance.",
+     "importance": 43,
+     "fiabilite": 54,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "La fiche indique aux acteurs de la formation où trouver des repères communs pour situer l’alternance dans la branche céramique.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 5,
+      "transferabilite": 3
+     },
+     "raison_importance": "Le cadre commun facilite les comparaisons entre branches françaises, mais l’extrait donne peu de prises pour une exploitation locale.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "L’observatoire de branche précise l’origine administrative des données et la finalité de l’étude, mais l’extrait ne permet pas de vérifier les calculs ni les résultats."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "donnees_mesure"
+   ],
+   "zone": "france",
+   "pays": "France",
+   "sujet_cle": "alternance-branches-industrie",
+   "sujet_libelle": "Alternance dans les branches industrielles",
+   "origine": {
+    "titre": "Bilan et évolution de l’alternance dans l’interindustrie – Infographie Industries céramiques",
+    "url": "https://observatoire-competences-industries.fr/etudes/bilan-et-evolution-de-lalternance-dans-linterindustrie-infographie-industries-ceramiques/",
+    "source_nom": "Observatoire Compétences Industries",
+    "source_id": "oci",
+    "type_source": "institution",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "observatoire-competences-industries.fr"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature connaissance, importance 40, fiabilité 56, verdict sans_objet"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "branches-industrie-observatoire",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "5f29094b939881c2",
    "titre_fr": "Panorama statistique de l'industrie et des services nautiques",
    "resume_fr": "Le panorama dresse le portrait de la branche nautique : effectifs, structure des entreprises, offre de formation et enjeux RH. Il s'adresse aux acteurs de la branche et de la formation. Il repose sur des données statistiques d'un observatoire de branche, sans protocole détaillé dans l'extrait.",
@@ -48926,6 +50980,226 @@
    }
   },
   {
+   "id": "cd7d61354df82410",
+   "titre_fr": "Formation : créer une série de podcasts et vidéocasts avec l'IA",
+   "resume_fr": "Il s'agit d'une offre de formation de l'ISTF relayée par Thot Cursus. Elle vise à apprendre aux concepteurs à produire des séries audio ou vidéo avec des outils d'IA. Le texte tient en une phrase, sans méthode, public ni résultat.",
+   "affirmation": "Une formation propose d'utiliser des outils d'IA pour concevoir, produire et multiplier une série de podcasts ou vidéocasts pédagogiques.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Annonce d'offre de formation, elle éclaire seulement l'usage de l'IA par les concepteurs.",
+   "importance": 40,
+   "fiabilite": 12,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation à la conception de contenus de formation avec IA, destinée aux professionnels de la formation.",
+     "importance": 40,
+     "fiabilite": 12,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Annonce d'offre de formation, elle éclaire seulement l'usage de l'IA par les concepteurs.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Offre de stage sans contenu détaillé.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Annonce de formation, aucune observation."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "Cette accroche promotionnelle énonce un objectif de production de contenus sans décrire de pratique de formation ni d’usage auprès d’adultes.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’accroche ne documente aucun usage pédagogique.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Aucun terrain ni changement de pratique décrit.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "L’annonce se limite à un objectif."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "ia",
+    "outil_numerique"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "ia-production-contenus-formation",
+   "sujet_libelle": "IA et production de contenus de formation",
+   "origine": {
+    "titre": "Podcast et videocast learning : créer et massifier une série de contenus à l’ère de l’IA",
+    "url": "https://cursus.edu/fr/37201/podcast-et-videocast-learning-creer-et-massifier-une-serie-de-contenus-a-lere-de-lia",
+    "source_nom": "Thot Cursus",
+    "source_id": "thot-cursus",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-14",
+    "auteurs": "ISTF - Institut Supérieur des Technologies de la Formation",
+    "domaine_editorial": "cursus.edu"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 40, fiabilité 12, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "contenus-formation-ia-production",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "fb327367270c56bd",
+   "titre_fr": "IA générative : créer des contenus e-learning interactifs",
+   "resume_fr": "Il s'agit d'une offre de formation de l'ISTF destinée aux concepteurs de contenus e-learning. Elle couvre la chaîne de production assistée par l'IA. Aucun résultat ni évaluation n'est fourni.",
+   "affirmation": "Une formation propose d'apprendre un processus de production de contenus e-learning assisté par l'IA, de l'évaluation à l'intégration multimédia.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Signale l'offre de formation à l'IA pour les concepteurs, sans preuve d'effet.",
+   "importance": 40,
+   "fiabilite": 6,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Formation d'ingénierie pédagogique pour concevoir des contenus e-learning avec l'IA, utile aux formateurs d'adultes.",
+     "importance": 40,
+     "fiabilite": 6,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signale l'offre de formation à l'IA pour les concepteurs, sans preuve d'effet.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Offre de formation courante sur l'IA en ingénierie pédagogique, sans détail.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Descriptif commercial d'une formation, sans observation."
+    },
+    "l2": {
+     "pertinent": false,
+     "raison_pertinence": "L’extrait se limite à l’annonce d’un objectif de formation, sans description exploitable de la pratique ni retour d’usage.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "L’annonce renseigne sur le thème de l’offre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Annonce hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Annonce hors périmètre, non évaluée."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "ia",
+    "outil_numerique"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "ia-conception-elearning",
+   "sujet_libelle": "IA et conception de e-learning",
+   "origine": {
+    "titre": "IA génératives : créer des contenus e-learning interactifs",
+    "url": "https://cursus.edu/fr/37199/ia-generatives-creer-des-contenus-e-learning-interactifs",
+    "source_nom": "Thot Cursus",
+    "source_id": "thot-cursus",
+    "type_source": "presse_specialisee",
+    "langue": "fr",
+    "date_pub": "2026-12-15",
+    "auteurs": "ISTF - Institut Supérieur des Technologies de la Formation",
+    "domaine_editorial": "cursus.edu"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 40, fiabilité 6, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "conception-ia-pedagogique",
+   "echo": 2,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "2659eccdf4607a46",
    "titre_fr": "Certifications professionnelles : publication des décisions d’enregistrement de novembre 2026",
    "resume_fr": "Après la séance du 24 novembre 2026, le directeur général de France compétences a pris des décisions d’enregistrement aux répertoires nationaux. L’institution les a rendues publiques et annonce une publication ultérieure au Journal officiel. L’extrait indique où en est la procédure, sans donner la liste des certifications concernées.",
@@ -49143,6 +51417,118 @@
     }
    },
    "sujet_id": "adaptabilite-anxiete-carriere-ia",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
+   "id": "990cdfca241460d4",
+   "titre_fr": "Au Pérou, la charge de travail des enseignants est associée à un moindre engagement",
+   "resume_fr": "Une enquête transversale auprès de 284 enseignants péruviens examine les liens entre charge de travail, sentiment d’efficacité professionnelle, engagement et performance. Une charge plus élevée est associée à un engagement plus faible, tandis que les enseignants qui se sentent plus efficaces tendent à être plus engagés. L’engagement est lui-même associé à la performance et explique statistiquement une partie de ces liens. Le recueil à un seul moment laisse leur sens causal indéterminé.",
+   "affirmation": "Chez les 284 enseignants interrogés, le modèle associe en partie la charge de travail et le sentiment d’efficacité à la performance par l’intermédiaire de l’engagement, dans des directions opposées.",
+   "nature": "connaissance",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Pour analyser l’engagement d’une équipe, l’étude invite à examiner conjointement la charge de travail et le sentiment de pouvoir bien faire son métier.",
+   "importance": 39,
+   "fiabilite": 74,
+   "methode": 3,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Enseignants de l'éducation de base au Pérou : école, sans lien direct avec le périmètre.",
+     "importance": 0,
+     "fiabilite": 0,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Hors périmètre.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 0,
+      "transferabilite": 0
+     },
+     "raison_importance": "Hors périmètre.",
+     "notes_fiabilite": {
+      "provenance": 0,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Non évalué."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’enquête concerne la charge de travail, le sentiment d’efficacité et l’engagement d’enseignants adultes dans leur activité professionnelle.",
+     "importance": 39,
+     "fiabilite": 74,
+     "nature": "connaissance",
+     "verdict": "sans_objet",
+     "verdict_raison": "Pour analyser l’engagement d’une équipe, l’étude invite à examiner conjointement la charge de travail et le sentiment de pouvoir bien faire son métier.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 2,
+      "nouveaute": 0,
+      "proximite": 2,
+      "transferabilite": 3
+     },
+     "raison_importance": "L’étude éclaire une question de travail partagée par les équipes pédagogiques, mais porte sur un seul milieu professionnel et n’évalue aucun changement d’organisation.",
+     "notes_fiabilite": {
+      "provenance": 5,
+      "methode": 3,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’article évalué par les pairs donne l’effectif, le recrutement non probabiliste et les coefficients du modèle, dont la portée reste limitée aux associations transversales."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "travail_changement"
+   ],
+   "champ_principal": "travail_changement",
+   "domaine": [
+    "psycho_sociale_travail"
+   ],
+   "objet": [
+    "organisation_travail",
+    "donnees_mesure"
+   ],
+   "zone": "monde",
+   "pays": "Pérou",
+   "sujet_cle": "charge-travail-engagement",
+   "sujet_libelle": "Charge de travail et engagement professionnel",
+   "origine": {
+    "titre": "Workload and professional self-efficacy as predictors of job performance: the mediating role of work engagement in Regular Basic Education teachers",
+    "url": "https://www.frontiersin.org/articles/10.3389/feduc.2026.1981685",
+    "source_nom": "Frontiers in Education",
+    "source_id": "frontiers-education",
+    "type_source": "recherche",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "Adriana Román-Baldeon, Noemí Riquez-Rodríguez, Cristhian Flores-Herrera, Jose Joel Cruz-Tarrillo",
+    "domaine_editorial": "frontiersin.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature connaissance, importance 39, fiabilité 74, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "charge-engagement-travail",
    "echo": 1,
    "pepite": false,
    "echo_provisoire": true,
@@ -49608,6 +51994,119 @@
    "trace": {
     "requalification": "c4adeb434267"
    }
+  },
+  {
+   "id": "ec4fb22242e1e1a1",
+   "titre_fr": "Webinaire européen sur l'égalité femmes-hommes et les nouvelles formes de travail",
+   "resume_fr": "Le groupe de travail égalité d'EfVET, d'EARLALL et de l'EAEA a tenu un webinaire le 4 décembre sur l'accès des femmes à l'économie numérique et à l'emploi. Il traite des freins comme les compétences numériques limitées, les réseaux professionnels plus faibles, les biais de genre et la sécurité. Deux initiatives concrètes de soutien sont présentées. Le texte fourni ne donne ni données ni évaluation.",
+   "affirmation": "Un webinaire du groupe de travail égalité de l'EfVET aborde les freins des femmes (compétences numériques, réseaux, biais, sécurité) dans l'économie des plateformes et présente deux initiatives de soutien.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Signale un événement et des enjeux d'égalité d'accès à l'emploi sans apporter de preuve.",
+   "importance": 39,
+   "fiabilite": 18,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Webinaire sur l'accès des femmes à l'emploi et à la formation dans les nouvelles formes de travail (économie des plateformes), soutien intégré.",
+     "importance": 43,
+     "fiabilite": 18,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signale un événement et des enjeux d'égalité d'accès à l'emploi sans apporter de preuve.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Sujet large mais compte rendu d'événement sans contenu détaillé.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Organisation professionnelle, annonce d'événement sans observation ni résultats."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "Le webinaire traite des obstacles que rencontrent les femmes pour se former et accéder au travail sur plateforme.",
+     "importance": 35,
+     "fiabilite": 54,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le compte rendu invite les équipes à examiner les réseaux professionnels et la sécurité en même temps que les besoins de formation numérique.",
+     "notes_importance": {
+      "ampleur": 3,
+      "profondeur": 1,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 2
+     },
+     "raison_importance": "Les obstacles évoqués concernent plusieurs métiers en Europe, mais le compte rendu donne peu de repères pour adapter un accompagnement local.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 3,
+      "transparence": 2
+     },
+     "raison_fiabilite": "Une organisation professionnelle coorganisatrice documente la date et les thèmes du webinaire, sans détailler les expériences présentées."
+    }
+   },
+   "nouveaute": 0.5,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "formation_adultes",
+    "emploi_insertion",
+    "accompagnement"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [
+    "socio_economie_travail"
+   ],
+   "objet": [
+    "methode_dispositif"
+   ],
+   "zone": "europe",
+   "pays": "Europe",
+   "sujet_cle": "femmes-economie-plateformes",
+   "sujet_libelle": "Femmes et nouvelles formes de travail",
+   "origine": {
+    "titre": "“Is the Future Fair and Equal? Approaches to Maximising the Potential of Women Workers” – A Gender Equality Task Force online webinar dedicated to new forms of work and the challenges they bring to women",
+    "url": "https://efvet.org/is-the-future-fair-and-equal/",
+    "source_nom": "EfVET (prestataires de formation professionnelle, Europe)",
+    "source_id": "efvet",
+    "type_source": "organisation_pro",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "Jaime Rivas",
+    "domaine_editorial": "efvet.org"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 39, fiabilité 18, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "economie-femmes-plateformes",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
   },
   {
    "id": "1da6215a715b8be4",
@@ -58467,6 +60966,116 @@
    }
   },
   {
+   "id": "0b65c8f1485692f9",
+   "titre_fr": "CareerWise Weekly : handicap et travail, CNP 2026, économie numérique",
+   "resume_fr": "Sommaire hebdomadaire de la revue CareerWise, qui liste plusieurs articles. On y trouve l'approche tenant compte des traumatismes pour les conseillers, de nouveaux codes de métiers et un financement de projets sur le handicap. Aucun contenu détaillé n'est fourni.",
+   "affirmation": "La lettre recense des articles sur la pratique de l'orientation, dont l'approche tenant compte des traumatismes, la CNP 2026 et l'IA en orientation.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "Signale des sujets de veille pour les conseillers en orientation, sans substance propre.",
+   "importance": 33,
+   "fiabilite": 18,
+   "methode": 0,
+   "lectures": {
+    "l1": {
+     "pertinent": true,
+     "raison_pertinence": "Lettre canadienne de développement de carrière : accompagnement, handicap et emploi, codes de métiers, IA et orientation.",
+     "importance": 40,
+     "fiabilite": 18,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Signale des sujets de veille pour les conseillers en orientation, sans substance propre.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 1,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 3
+     },
+     "raison_importance": "Simple sommaire de pistes utiles aux conseillers, sans contenu.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 1
+     },
+     "raison_fiabilite": "Sommaire de presse spécialisée sans détail."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "La sélection canadienne signale des projets sur le handicap et les parcours professionnels des jeunes, ainsi qu’une révision de la classification des professions utile aux conseillers.",
+     "importance": 26,
+     "fiabilite": 38,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Le sommaire permet aux équipes d’orientation de repérer des travaux financés sur l’accompagnement des personnes en situation de handicap.",
+     "notes_importance": {
+      "ampleur": 2,
+      "profondeur": 0,
+      "nouveaute": 1,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Les thèmes concernent directement les conseillers, mais le sommaire ne détaille aucun geste professionnel ni dispositif transposable.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 2,
+      "transparence": 1
+     },
+     "raison_fiabilite": "La lettre spécialisée identifie le financeur et les thèmes des projets, sans préciser les bénéficiaires, les montants ni le calendrier."
+    }
+   },
+   "nouveaute": 1.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "fiabilite"
+   ],
+   "champ": [
+    "accompagnement",
+    "emploi_insertion"
+   ],
+   "champ_principal": "accompagnement",
+   "domaine": [],
+   "objet": [
+    "reglementation_financement"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "orientation-carriere-canada",
+   "sujet_libelle": "Orientation et développement de carrière au Canada",
+   "origine": {
+    "titre": "CareerWise Weekly: Disability and work | NOC 2026 | Digital economy – Dec. 15, 2026",
+    "url": "https://careerwise.ceric.ca/2026/12/15/careerwise-weekly-disability-and-work-noc-2026-digital-economy-dec-15-2026/",
+    "source_nom": "CareerWise (CERIC)",
+    "source_id": "careerwise",
+    "type_source": "presse_specialisee",
+    "langue": "en",
+    "date_pub": "2026-12-15",
+    "auteurs": "CareerWise Weekly",
+    "domaine_editorial": "ceric.ca"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 2 lecture(s) : nature contexte, importance 33, fiabilité 18, verdict sans_objet ; divergences : fiabilite"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "canada-emploi-orientation-veille",
+   "echo": 1,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": ""
+  },
+  {
    "id": "165124f870261292",
    "titre_fr": "Fonds de 34 millions de dollars pour l'apprentissage dans les infrastructures critiques",
    "resume_fr": "Annonce d'un appel à candidatures aux États-Unis pour financer l'alternance dans des secteurs d'infrastructures. Le texte ne détaille ni critères ni résultats. C'est une donnée de financement, sans preuve d'effet.",
@@ -61118,6 +63727,11 @@
      "date": "2026-12-12",
      "evenement": "detection",
      "detail": "Lu par 1 lecture(s) : nature connaissance, importance 30, fiabilité 68, verdict sans_objet ; divergences : pertinence"
+    },
+    {
+     "date": "2026-12-16",
+     "evenement": "recalcul",
+     "detail": "écho 3 → 4"
     }
    ],
    "trace": {
@@ -61128,7 +63742,7 @@
     }
    },
    "sujet_id": "enseignants-formation-pairs",
-   "echo": 3,
+   "echo": 4,
    "pepite": false,
    "echo_provisoire": true,
    "axe": ""
@@ -68504,6 +71118,115 @@
    "axe": "adultes-education-politique"
   },
   {
+   "id": "6df32873d48a389b",
+   "titre_fr": "L’ICÉA a lancé en 2025 un recrutement pour sa direction générale par intérim",
+   "resume_fr": "L’ICÉA a publié en novembre 2025 une offre de direction générale par intérim, avec une clôture des candidatures fixée au 12 décembre 2025. La personne recherchée devait diriger l’équipe, représenter l’organisme auprès de ses partenaires et participer à des projets de recherche. L’annonce situe cette fonction dans un organisme qui travaille notamment sur le retour aux études et la reconnaissance des compétences.",
+   "affirmation": "Fin 2025, l’ICÉA recherchait une direction intérimaire chargée de l’équipe, des relations avec les partenaires et de la participation aux projets de recherche.",
+   "nature": "contexte",
+   "innovation": null,
+   "verdict": "sans_objet",
+   "verdict_raison": "La fiche de poste illustre la place des partenariats et de la recherche dans la direction d’un organisme d’éducation des adultes.",
+   "importance": 19,
+   "fiabilite": 76,
+   "methode": 4,
+   "lectures": {
+    "l1": {
+     "pertinent": false,
+     "raison_pertinence": "Offre d'emploi de direction générale d'une association, sans contenu de pratique.",
+     "importance": 12,
+     "fiabilite": 12,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "Offre d'emploi sans apport pour la pratique.",
+     "notes_importance": {
+      "ampleur": 0,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 0
+     },
+     "raison_importance": "Offre d'emploi.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 0,
+      "transparence": 0
+     },
+     "raison_fiabilite": "Annonce sans observation."
+    },
+    "l2": {
+     "pertinent": true,
+     "raison_pertinence": "L’offre concerne la direction d’un organisme d’éducation des adultes et renseigne sur les responsabilités de cette fonction.",
+     "importance": 19,
+     "fiabilite": 76,
+     "nature": "contexte",
+     "verdict": "sans_objet",
+     "verdict_raison": "La fiche de poste illustre la place des partenariats et de la recherche dans la direction d’un organisme d’éducation des adultes.",
+     "notes_importance": {
+      "ampleur": 1,
+      "profondeur": 0,
+      "nouveaute": 0,
+      "proximite": 4,
+      "transferabilite": 1
+     },
+     "raison_importance": "Cette offre canadienne échue concerne un seul poste et décrit des responsabilités de direction courantes.",
+     "notes_fiabilite": {
+      "provenance": 3,
+      "methode": 4,
+      "transparence": 4
+     },
+     "raison_fiabilite": "L’organisme recruteur précise directement le caractère intérimaire du poste, les missions et la date limite de candidature."
+    }
+   },
+   "nouveaute": 0.0,
+   "nb_lectures": 2,
+   "divergences": [
+    "pertinence"
+   ],
+   "champ": [
+    "formation_adultes"
+   ],
+   "champ_principal": "formation_adultes",
+   "domaine": [],
+   "objet": [
+    "organisation_travail"
+   ],
+   "zone": "canada",
+   "pays": "Canada",
+   "sujet_cle": "direction-education-adultes",
+   "sujet_libelle": "Direction d’un organisme d’éducation des adultes",
+   "origine": {
+    "titre": "Nouvelle 28 novembre 2025 4 min Appel de candidatures pour le poste de direction générale",
+    "url": "https://icea.qc.ca/nouvelles/appel-de-candidature-pour-le-poste-de-direction-generale",
+    "source_nom": "ICÉA, Institut de coopération pour l'éducation des adultes",
+    "source_id": "icea",
+    "type_source": "organisation_pro",
+    "langue": "fr",
+    "date_pub": "",
+    "auteurs": "",
+    "domaine_editorial": "icea.qc.ca"
+   },
+   "date_detection": "2026-12-16",
+   "historique": [
+    {
+     "date": "2026-12-16",
+     "evenement": "detection",
+     "detail": "Lu par 1 lecture(s) : nature contexte, importance 19, fiabilité 76, verdict sans_objet ; divergences : pertinence"
+    }
+   ],
+   "trace": {
+    "consigne": "c4adeb434267",
+    "modeles": {
+     "l1": "claude-sonnet-5-5",
+     "l2": "codex gpt-6.2-astra"
+    }
+   },
+   "sujet_id": "adultes-education-politique",
+   "echo": 4,
+   "pepite": false,
+   "echo_provisoire": true,
+   "axe": "adultes-education-politique"
+  },
+  {
    "id": "37c61bc7294e1543",
    "titre_fr": "Management spirituel, bien-être et contributions volontaires des enseignants au Bengale-Occidental",
    "resume_fr": "Dans des universités privées du Bengale-Occidental, 405 enseignants ont répondu à un questionnaire en ligne. Ceux qui perçoivent davantage de leadership spirituel déclarent aussi un meilleur bien-être au travail et davantage de contributions volontaires au collectif. L’analyse ne met pas en évidence de rôle intermédiaire du bien-être dans le lien entre management et contributions. Le recrutement par convenance limite la généralisation des résultats.",
@@ -71040,7 +73763,9 @@
     "metiers-education-adultes",
     "reconnaissance-education-adultes",
     "histoire-education-adultes",
-    "acteurs-education-adultes"
+    "acteurs-education-adultes",
+    "education-adultes-resilience",
+    "direction-education-adultes"
    ],
    "cree_le": "2026-12-02",
    "origines_30j": [
@@ -71425,7 +74150,9 @@
    "cles": [
     "observatoire-branches-industrie",
     "observatoire-branches-industrielles",
-    "observatoire-branches-industries"
+    "observatoire-branches-industries",
+    "alternance-branches-industrie",
+    "alternance-industrie-indicateurs"
    ],
    "cree_le": "2026-12-02",
    "origines_30j": [
@@ -72497,7 +75224,8 @@
    "libelle": "Veille orientation et emploi au Canada",
    "cles": [
     "veille-orientation-emploi-canada",
-    "veille-orientation-canada"
+    "veille-orientation-canada",
+    "orientation-carriere-canada"
    ],
    "cree_le": "2026-12-03",
    "origines_30j": [
@@ -72541,13 +75269,15 @@
    "cles": [
     "formation-pairs-enseignants",
     "formation-ia-enseignants",
-    "evaluation-formation-enseignants"
+    "evaluation-formation-enseignants",
+    "formation-ia-employeurs"
    ],
    "cree_le": "2026-12-03",
    "origines_30j": [
     "doi.org",
     "efvet.org",
-    "frontiersin.org"
+    "frontiersin.org",
+    "parlonsrh.com"
    ]
   },
   "adultes-allemagne-formateurs-ressources": {
@@ -72820,9 +75550,7 @@
     "veille-rapports-carriere"
    ],
    "cree_le": "2026-12-03",
-   "origines_30j": [
-    "ceric.ca"
-   ]
+   "origines_30j": []
   },
   "afrique-mobilite-qualifications-reconnaissance": {
    "libelle": "Reconnaissance des qualifications et mobilité en Afrique",
@@ -73381,11 +76109,13 @@
    "libelle": "Conception pédagogique avec l’IA",
    "cles": [
     "conception-pedagogique-ia",
-    "ia-ingenierie-pedagogique"
+    "ia-ingenierie-pedagogique",
+    "ia-conception-elearning"
    ],
    "cree_le": "2026-12-03",
    "origines_30j": [
-    "arxiv.org"
+    "arxiv.org",
+    "cursus.edu"
    ]
   },
   "classification-objectifs-pedagogiques": {
@@ -73647,7 +76377,8 @@
     "financement-formation-iae",
     "financement-formation-professionnelle",
     "suivi-formation-professionnelle",
-    "cooperation-formation-professionnelle"
+    "cooperation-formation-professionnelle",
+    "microcertifications-formation-professionnelle"
    ],
    "cree_le": "2026-12-04",
    "origines_30j": [
@@ -73720,7 +76451,8 @@
   "emploi-italie-transitions": {
    "libelle": "Transitions et emploi en Italie",
    "cles": [
-    "transitions-emploi-italie"
+    "transitions-emploi-italie",
+    "emploi-feminin-italie"
    ],
    "cree_le": "2026-12-04",
    "origines_30j": [
@@ -73952,7 +76684,8 @@
   "certifications-enregistrement-professionnelles": {
    "libelle": "Enregistrement des certifications professionnelles",
    "cles": [
-    "enregistrement-certifications-professionnelles"
+    "enregistrement-certifications-professionnelles",
+    "enregistrement-certifications-rncp"
    ],
    "cree_le": "2026-12-04",
    "origines_30j": [
@@ -75540,6 +78273,126 @@
    "cree_le": "2026-12-15",
    "origines_30j": [
     "jff.org"
+   ]
+  },
+  "apprentissage-citoyenne-participation": {
+   "libelle": "Apprentissage de la participation citoyenne",
+   "cles": [
+    "apprentissage-participation-citoyenne"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "nll.org"
+   ]
+  },
+  "marche-royaume-travail-uni": {
+   "libelle": "Marché du travail britannique",
+   "cles": [
+    "marche-travail-royaume-uni"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "learningandwork.org.uk"
+   ]
+  },
+  "hebergement-orientation-urgence": {
+   "libelle": "Orientation vers l’hébergement d’urgence",
+   "cles": [
+    "orientation-hebergement-urgence"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "federationsolidarite.org"
+   ]
+  },
+  "fonction-ia-rh": {
+   "libelle": "IA dans la fonction RH",
+   "cles": [
+    "ia-fonction-rh"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "parlonsrh.com"
+   ]
+  },
+  "economie-femmes-plateformes": {
+   "libelle": "Femmes et nouvelles formes de travail",
+   "cles": [
+    "femmes-economie-plateformes"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "efvet.org"
+   ]
+  },
+  "contenus-formation-ia-production": {
+   "libelle": "IA et production de contenus de formation",
+   "cles": [
+    "ia-production-contenus-formation"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "cursus.edu"
+   ]
+  },
+  "actifs-aspirations-jeunes-mobilite": {
+   "libelle": "Mobilité souhaitée des jeunes actifs",
+   "cles": [
+    "aspirations-mobilite-jeunes-actifs"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "cereq.fr"
+   ]
+  },
+  "etudiants-inegalites-parcours": {
+   "libelle": "Parcours étudiants et inégalités",
+   "cles": [
+    "parcours-etudiants-inegalites"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "cereq.fr"
+   ]
+  },
+  "2045-projections-qualifications": {
+   "libelle": "Projections de qualifications et d'emploi",
+   "cles": [
+    "projections-qualifications-2045"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "bibb.de"
+   ]
+  },
+  "collaboration-formateurs-formation": {
+   "libelle": "Collaboration en formation de formateurs",
+   "cles": [
+    "collaboration-formation-formateurs"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "frontiersin.org"
+   ]
+  },
+  "charge-engagement-travail": {
+   "libelle": "Charge de travail et engagement professionnel",
+   "cles": [
+    "charge-travail-engagement"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "frontiersin.org"
+   ]
+  },
+  "adaptation-ia-usages": {
+   "libelle": "Adaptation des usages aux changements de modèle d’IA",
+   "cles": [
+    "adaptation-usages-ia"
+   ],
+   "cree_le": "2026-12-16",
+   "origines_30j": [
+    "arxiv.org"
    ]
   }
  }
