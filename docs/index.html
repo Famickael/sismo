@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Sismo : veille quotidienne sur l'innovation en formation des adultes, accompagnement et travail. Chaque signal est un carreau, sa couleur dit sa thématique, sa taille sa notoriété, et les plus innovants sont à gauche.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://wjxyegigqvyvwspkzjoe.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
 <title>Sismo · Veille Innovation</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=23">
 <script type="module" src="app.js?v=22"></script>
-<script type="module" src="presence.js?v=1"></script>
+<script type="module" src="presence.js?v=2"></script>
 </head>
 <body>
 <a class="evitement" href="#mosaique">Aller aux signaux</a>
@@ -161,7 +161,7 @@
         <li>Pendant les 30 premiers jours de Sismo, l'écho est provisoire.</li>
       </ul>
           <h3>Vie privée</h3>
-      <p>Aucun cookie, aucune mesure d'audience, aucune donnée personnelle demandée. Vos réglages (accessibilité, tri, visite, signaux à lire plus tard) restent dans ce navigateur, sans être envoyés ; « Revenir aux réglages par défaut » (Accessibilité) les efface. La page est hébergée par GitHub, qui reçoit votre adresse IP pour l'afficher, comme tout hébergeur (voir sa politique de confidentialité). Proposer un site demande un compte GitHub, et la proposition est publique. Les noms d'auteurs affichés sont ceux des publications d'origine, cités pour référencer la source.</p>
+      <p>Aucun cookie, aucune mesure d'audience, aucune donnée personnelle demandée. Vos réglages (accessibilité, tri, visite, signaux à lire plus tard) restent dans ce navigateur, sans être envoyés ; « Revenir aux réglages par défaut » (Accessibilité) les efface. La page est hébergée par GitHub, qui reçoit votre adresse IP pour l'afficher, comme tout hébergeur (voir sa politique de confidentialité). Pour afficher le nombre de personnes connectées, la page ouvre une connexion en temps réel avec Supabase, qui reçoit aussi votre adresse IP : votre onglet y est compté sous un code tiré au hasard, oublié à sa fermeture, et rien n'est enregistré. Proposer un site demande un compte GitHub, et la proposition est publique. Les noms d'auteurs affichés sont ceux des publications d'origine, cités pour référencer la source.</p>
       <h3>Licence</h3>
       <p>Code sous licence MIT ; données de Sismo (reformulations, résumés, notes, classements, flux) sous licence Creative Commons Attribution 4.0 (CC BY 4.0). Les textes des sources restent la propriété de leurs auteurs et ne sont pas reproduits.</p>
     </section>

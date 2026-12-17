@@ -1,8 +1,8 @@
 // Nombre de personnes qui ont Sismo ouvert en ce moment (présence en temps réel, anonyme).
 // Rien n'est stocké : chaque onglet ouvert se signale sous une clé tirée au hasard, oubliée à la fermeture.
-// Tant que PRESENCE.url est vide, rien n'est chargé ni affiché. Pour l'activer, renseigner l'adresse du projet
+// Projet Supabase gratuit partagé avec EI Studio. Si PRESENCE.url est vide, rien n'est chargé ni affiché. Pour changer de projet, renseigner l'adresse
 // et sa clé publique, et ajouter l'hôte (wss://<projet>.supabase.co) à connect-src dans index.html.
-const PRESENCE = { url: '', cle: '', canal: 'sismo' };
+const PRESENCE = { url: 'https://wjxyegigqvyvwspkzjoe.supabase.co', cle: 'sb_publishable_eEXZKyyFIk6jbQ6A8gWL0g_y04DJgmt', canal: 'sismo' };
 
 function demarrer() {
   const zone = document.getElementById('presence');
@@ -25,7 +25,7 @@ function demarrer() {
     ws = new WebSocket(`wss://${hote}/realtime/v1/websocket?apikey=${encodeURIComponent(PRESENCE.cle)}&vsn=1.0.0`);
     ws.onopen = () => {
       attente = 2000;
-      envoyer(sujet, 'phx_join', { config: { presence: { key: cle }, broadcast: { self: false } }, access_token: PRESENCE.cle });
+      envoyer(sujet, 'phx_join', { config: { presence: { key: cle }, broadcast: { self: false } } });
       battement = setInterval(() => envoyer('phoenix', 'heartbeat', {}), 25000);
     };
     ws.onmessage = (m) => {
