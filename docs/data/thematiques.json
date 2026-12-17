@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "revise_le": "2026-12-14",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2628,6 +2628,142 @@
   },
   "6df32873d48a389b": {
    "t": "education-adultes-citoyenne",
+   "n": "organisation-travail"
+  },
+  "07a2ebc41f63a92d": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "bf686c8953afac81": {
+   "t": "ia-competences-numeriques",
+   "n": "methode-pedagogique"
+  },
+  "0cd29dd65f36ac5c": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "20f994a502cc113f": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "51eedcf7d528e276": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "bc716fcd67962af0": {
+   "t": "organisation-management",
+   "n": "regle-financement"
+  },
+  "79f4a3bb68ffdb22": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "a66af29888eec21f": {
+   "t": "ingenierie-pedagogique",
+   "n": "dispositif-accompagnement"
+  },
+  "9839795018fa5e04": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "b91453da0989daed": {
+   "t": "sante-conditions-travail",
+   "n": "organisation-travail"
+  },
+  "676838657e10695c": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "455de70009c03298": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "2ce4161529935f80": {
+   "t": "ingenierie-pedagogique",
+   "n": "outil-numerique"
+  },
+  "801152ac2b56d23d": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "62961b7326791592": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "ec8ba6ddde5d0e51": {
+   "t": "accompagnement-emploi",
+   "n": "methode-pedagogique"
+  },
+  "523adfb7d23ad3b4": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "cf3bc0cb1b5e3275": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "644851e4e7f9baf5": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "138bb483444b6dbc": {
+   "t": "marche-emploi-branches",
+   "n": "organisation-travail"
+  },
+  "4666cfb68b4f9955": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "722ffaa935e9e87b": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "80fffbb756c21cc8": {
+   "t": "ingenierie-pedagogique",
+   "n": "simulation-jeu"
+  },
+  "6a6a2fb46650a865": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "710df008469b7bbd": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "dbbd1e9085e57bee": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "e3972c7294d4601f": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "4fccc228f9e0a4bf": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "4c84804dda1e2ec3": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "de976d3930054c63": {
+   "t": "ingenierie-pedagogique",
+   "n": "donnees-mesure"
+  },
+  "5649b1091f2d1f68": {
+   "t": "education-adultes-citoyenne",
+   "n": "donnees-mesure"
+  },
+  "00b07526924c7ab2": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "5b1547b646d84196": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "0ff0d122805cf682": {
+   "t": "organisation-management",
    "n": "organisation-travail"
   }
  },

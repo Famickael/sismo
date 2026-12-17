@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -18,17 +18,17 @@
    "angle": "Référentiel de compétences socioémotionnelles fondé sur les savoirs traditionnels des Premières Nations, avec outil de reconnaissance : partir des savoirs d'un public pour valoriser ses compétences.",
    "depuis": "2026-12-14"
   },
-  "84c7f6eff3ee03f3": {
-   "angle": "Des ateliers de comédie avec de jeunes handicapés éloignés de l'emploi pour développer la confiance et partager leur expérience : voie d'accompagnement décalée, utile aux structures d'insertion.",
-   "depuis": "2026-12-15"
+  "20f994a502cc113f": {
+   "angle": "Des mères monoparentales devenues diplômées soutiennent le retour aux études d'autres mères, avec une trousse pour essaimer : accompagnement par les pairs, utile aux organismes de formation et aux entreprises.",
+   "depuis": "2026-12-17"
   },
-  "00073599fbe0e89a": {
-   "angle": "Lecture sensible au trauma intégrée à l'orientation sans former des thérapeutes : ajustements concrets du processus, utiles aux conseillers et aux structures accueillant des publics fragilisés.",
-   "depuis": "2026-12-15"
+  "51eedcf7d528e276": {
+   "angle": "Le rôle du conseiller se déplace de la transmission d'information vers l'aide à évaluer les réponses de l'IA : angle neuf sur le métier d'accompagnant.",
+   "depuis": "2026-12-17"
   },
-  "259562a6d4dc6bab": {
-   "angle": "Des associations composent elles-mêmes les clauses de leurs licences pour décider des usages de leurs données : piste de gouvernance partagée, transposable aux collectifs et réseaux de branches.",
-   "depuis": "2026-12-13"
+  "755a08b5642d279e": {
+   "angle": "Suivi national des heures d'insertion dans les achats publics, restitué aux clients de l'UGAP : rend visible les clauses sociales, utile aux entreprises répondant aux marchés.",
+   "depuis": "2026-12-17"
   },
   "cbaad5ea9cb87cbc": {
    "angle": "Partir des expériences essentielles dont une personne a besoin, plutôt que de ses seuls intérêts et valeurs, pour guider les choix de fin de carrière : utile aux conseillers et aux seniors en entreprise.",
