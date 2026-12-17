@@ -1158,3 +1158,10 @@ body.avec-dock .sismographe { bottom: 10px; }
   .legende + .maj { margin-left: 0; }
 }
 @media (min-width: 641px) and (max-width: 1220px) { .legende + .maj { margin-left: auto; } }
+
+/* Nombre de personnes connectées, à côté de la date de mise à jour (vide et masqué tant que la présence n'est pas branchée). */
+.presence { margin: 0 0 0 -.6rem; flex: 0 0 auto; font-size: .72rem; font-weight: 500; color: var(--texte-doux); white-space: nowrap; cursor: help; }
+.presence::before { content: "· "; }
+.presence[hidden] { display: none; }
+@media (max-width: 640px) { .presence { font-size: .68rem; margin-left: -.4rem; } }
+@media (max-width: 300px) { .presence { display: none; } }
