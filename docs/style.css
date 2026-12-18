@@ -1165,3 +1165,13 @@ body.avec-dock .sismographe { bottom: 10px; }
 .presence[hidden] { display: none; }
 @media (max-width: 640px) { .presence { font-size: .68rem; margin-left: -.4rem; } }
 @media (max-width: 300px) { .presence { display: none; } }
+
+/* ---------- Arrivée depuis le portail innovation (arrivee.js) ---------- */
+.arrivee .entete::before { content: ""; position: absolute; left: 34px; top: 24px; width: 24px; height: 24px; background: url(portail-symbole.svg) center / contain no-repeat; opacity: 1; }
+.arrivee .marque { transform: translateX(52px); }
+.arrivee .entete > :not(.marque) { opacity: 0; }
+.arrivee main { opacity: 0; }
+.arrivee-fin .marque { transform: none; transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+.arrivee-fin .entete::before { opacity: 0; transition: opacity .3s ease; }
+.arrivee-fin .entete > :not(.marque) { opacity: 1; transition: opacity .4s ease .25s; }
+.arrivee-fin main { opacity: 1; transition: opacity .45s ease .15s; }
