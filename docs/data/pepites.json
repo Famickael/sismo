@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -14,25 +14,25 @@
    "angle": "Des adolescents coaniment avec une professionnelle l'éducation aux médias des adultes : inversion des rôles rare en formation d'adultes, transposable à la médiation numérique.",
    "depuis": "2026-12-11"
   },
+  "20f994a502cc113f": {
+   "angle": "Des mères monoparentales devenues diplômées soutiennent le retour aux études d'autres mères, avec une trousse pour essaimer : accompagnement par les pairs, utile aux organismes de formation.",
+   "depuis": "2026-12-17"
+  },
+  "bf686c8953afac81": {
+   "angle": "Évaluer les décisions que l'apprenant sait justifier sur son usage de l'IA, et non seulement le texte produit : piste neuve d'évaluation pour les formateurs.",
+   "depuis": "2026-12-18"
+  },
+  "84c7f6eff3ee03f3": {
+   "angle": "Des ateliers de comédie avec de jeunes handicapés éloignés de l'emploi, pour regagner confiance et partager leur expérience : approche singulière pour les accompagnants et les employeurs.",
+   "depuis": "2026-12-18"
+  },
+  "755a08b5642d279e": {
+   "angle": "Suivi national des heures d'insertion dans les achats publics, restitué aux clients de l'UGAP : rend visibles les clauses sociales, utile aux entreprises répondant aux marchés.",
+   "depuis": "2026-12-17"
+  },
   "e48ef8c22be178ef": {
    "angle": "Référentiel de compétences socioémotionnelles fondé sur les savoirs traditionnels des Premières Nations, avec outil de reconnaissance : partir des savoirs d'un public pour valoriser ses compétences.",
    "depuis": "2026-12-14"
-  },
-  "20f994a502cc113f": {
-   "angle": "Des mères monoparentales devenues diplômées soutiennent le retour aux études d'autres mères, avec une trousse pour essaimer : accompagnement par les pairs, utile aux organismes de formation et aux entreprises.",
-   "depuis": "2026-12-17"
-  },
-  "51eedcf7d528e276": {
-   "angle": "Le rôle du conseiller se déplace de la transmission d'information vers l'aide à évaluer les réponses de l'IA : angle neuf sur le métier d'accompagnant.",
-   "depuis": "2026-12-17"
-  },
-  "755a08b5642d279e": {
-   "angle": "Suivi national des heures d'insertion dans les achats publics, restitué aux clients de l'UGAP : rend visible les clauses sociales, utile aux entreprises répondant aux marchés.",
-   "depuis": "2026-12-17"
-  },
-  "cbaad5ea9cb87cbc": {
-   "angle": "Partir des expériences essentielles dont une personne a besoin, plutôt que de ses seuls intérêts et valeurs, pour guider les choix de fin de carrière : utile aux conseillers et aux seniors en entreprise.",
-   "depuis": "2026-12-16"
   }
  }
 }

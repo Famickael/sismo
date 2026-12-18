@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "revise_le": "2026-12-14",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2765,6 +2765,110 @@
   "0ff0d122805cf682": {
    "t": "organisation-management",
    "n": "organisation-travail"
+  },
+  "f66c693969392fd3": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "1d8acb7462a763e4": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "42610302b8b60376": {
+   "t": "accompagnement-emploi",
+   "n": "regle-financement"
+  },
+  "8a587723516a169f": {
+   "t": "marche-emploi-branches",
+   "n": "dispositif-accompagnement"
+  },
+  "119cf436fcaf8757": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "f50d8157dea541f2": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "d05cd2ba2a4fcf7a": {
+   "t": "ingenierie-pedagogique",
+   "n": "methode-pedagogique"
+  },
+  "1e05dc582c0b6ea5": {
+   "t": "ingenierie-pedagogique",
+   "n": "donnees-mesure"
+  },
+  "0236c6adf6bcf524": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "6624019e45f9e13a": {
+   "t": "accompagnement-emploi",
+   "n": "methode-pedagogique"
+  },
+  "7bd354ff86eae138": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "2a1fdedc6e05803a": {
+   "t": "ingenierie-pedagogique",
+   "n": "simulation-jeu"
+  },
+  "53301e835fed24b2": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "5145d9de93ee52c2": {
+   "t": "ia-competences-numeriques",
+   "n": "ia-automatisation"
+  },
+  "d8a16f5c513e3de4": {
+   "t": "politiques-financement-formation",
+   "n": "donnees-mesure"
+  },
+  "19a71bd7dea195fb": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "458850342069f185": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "14ff196236a0a9a3": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "75b72c59d9270869": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "8eea146020c06525": {
+   "t": "ingenierie-pedagogique",
+   "n": "simulation-jeu"
+  },
+  "b65266b4701b69cd": {
+   "t": "accompagnement-emploi",
+   "n": "regle-financement"
+  },
+  "2570f882eb2b51d1": {
+   "t": "sante-conditions-travail",
+   "n": "dispositif-accompagnement"
+  },
+  "7bcb03bd1ba67e53": {
+   "t": "ia-competences-numeriques",
+   "n": "outil-numerique"
+  },
+  "861d17900276a3ff": {
+   "t": "education-adultes-citoyenne",
+   "n": "regle-financement"
+  },
+  "f1bbe18391662448": {
+   "t": "education-adultes-citoyenne",
+   "n": "donnees-mesure"
+  },
+  "34fcffbca908a6ee": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
   }
  },
  "evenements": [
