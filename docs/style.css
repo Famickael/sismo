@@ -1166,12 +1166,42 @@ body.avec-dock .sismographe { bottom: 10px; }
 @media (max-width: 640px) { .presence { font-size: .68rem; margin-left: -.4rem; } }
 @media (max-width: 300px) { .presence { display: none; } }
 
-/* ---------- Arrivée depuis le portail innovation (arrivee.js) ---------- */
-.arrivee .entete::before { content: ""; position: absolute; left: 34px; top: 24px; width: 24px; height: 24px; background: url(portail-symbole.svg) center / contain no-repeat; opacity: 1; }
-.arrivee .marque { transform: translateX(52px); }
-.arrivee .entete > :not(.marque) { opacity: 0; }
+/* ---------- Logo du portail à gauche du bandeau : il ramène au portail (comme dans les autres modules) ---------- */
+.retour-portail { position: absolute; left: 18px; top: 0; z-index: 3; width: 52px; height: var(--entete-h); color: var(--marine); text-decoration: none; border-radius: 8px; }
+.retour-portail .ampoule { position: absolute; left: 16.8px; top: calc(var(--entete-h) / 2 - 8px); width: 24px; height: 24px; overflow: visible; transition: color .3s ease .12s, transform var(--duree) cubic-bezier(.2, .8, .2, 1); }
+.amp-verre { fill: var(--jaune); fill-opacity: 0; transition: fill-opacity .3s ease; }
+.amp-rayons { stroke-dasharray: 2.7; stroke-dashoffset: 2.7; opacity: 0; transition: stroke-dashoffset .35s cubic-bezier(.2, .8, .2, 1), opacity .2s ease; }
+.retour-portail:hover .ampoule, .retour-portail:focus-visible .ampoule { transform: scale(1.1); }
+.retour-portail:hover .amp-verre, .retour-portail:focus-visible .amp-verre { fill-opacity: 1; }
+.retour-portail:hover .amp-rayons, .retour-portail:focus-visible .amp-rayons { stroke-dashoffset: 0; opacity: 1; }
+.allume .amp-verre { animation: amp-allume .75s ease forwards; }
+.allume .amp-rayons { stroke-dashoffset: 0; opacity: 1; transition-delay: .32s; }
+@keyframes amp-allume { 0% { fill-opacity: 0; } 18% { fill-opacity: .7; } 30% { fill-opacity: .15; } 46% { fill-opacity: .9; } 58% { fill-opacity: .5; } 100% { fill-opacity: 1; } }
+.retour-portail .bulle { left: 0; right: auto; top: calc(var(--entete-h) + 16px); }
+.retour-portail:hover .bulle, .retour-portail:focus-visible .bulle { opacity: 1; visibility: visible; transform: none; transition-delay: .35s, .35s, 0s; }
+.retour-portail + .marque { position: relative; z-index: 2; margin-left: 52px; }
+.mot-portail { position: absolute; left: calc(1.05rem + 24px + .5rem); top: 50%; transform: translateY(-50%); font-family: var(--police-titre); font-weight: 800; font-size: 1.375rem; line-height: 1; letter-spacing: -.01em; white-space: nowrap; opacity: 0; pointer-events: none; }
+.entete::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 4px; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; pointer-events: none; }
+@media (max-width: 640px) {
+  .retour-portail { left: 10px; width: 44px; }
+  .retour-portail .ampoule { left: 12.8px; }
+  .retour-portail + .marque { margin-left: 44px; }
+  .mot-portail { left: calc(.8rem + 24px + .4rem); }
+}
+/* Retour au portail : le bloc marine se redécale vers la gauche et reprend le nom du portail,
+   l'ampoule s'allume, le filet jaune file sous le bandeau, puis le portail s'affiche. */
+.retour .marque { overflow: hidden; transform: translateX(-52px); transition: transform .6s cubic-bezier(.2, .8, .2, 1), width .6s cubic-bezier(.2, .8, .2, 1); }
+.retour .marque > :not(.mot-portail) { opacity: 0; transition: opacity .2s ease; }
+.retour .mot-portail { opacity: 1; transition: opacity .3s ease .25s; }
+.retour .retour-portail { color: var(--jaune); }
+.retour .retour-portail .bulle { display: none; }
+.retour .entete > :not(.marque):not(.retour-portail) { opacity: 0; transition: opacity .2s ease; }
+.retour main { opacity: 0; transition: opacity .35s ease .1s; }
+.retour .entete::after { opacity: 1; transform: scaleX(.9); transition: transform .75s cubic-bezier(.3, .7, .2, 1); }
+
+/* ---------- Arrivée depuis le portail innovation (arrivee.js) : le bandeau reprend l'état où le portail
+   l'a laissé (logo du portail à gauche, bloc marine de Sismo), le reste apparaît en fondu. ---------- */
+.arrivee .entete > :not(.marque):not(.retour-portail) { opacity: 0; }
 .arrivee main { opacity: 0; }
-.arrivee-fin .marque { transform: none; transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
-.arrivee-fin .entete::before { opacity: 0; transition: opacity .3s ease; }
-.arrivee-fin .entete > :not(.marque) { opacity: 1; transition: opacity .4s ease .25s; }
-.arrivee-fin main { opacity: 1; transition: opacity .45s ease .15s; }
+.arrivee-fin .entete > :not(.marque):not(.retour-portail) { opacity: 1; transition: opacity .4s ease .2s; }
+.arrivee-fin main { opacity: 1; transition: opacity .45s ease .1s; }
