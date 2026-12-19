@@ -20,7 +20,7 @@
       var cible = mot.offsetLeft + mot.offsetWidth + 26.4; /* marges du bloc marine du portail */
       bloc.style.width = bloc.getBoundingClientRect().width + "px";
       void bloc.offsetWidth;
-      h.classList.add("retour"); lien.classList.add("allume");
+      h.classList.add("retour"); lien.classList.add("allume"); try { sessionStorage.setItem("ei-portail-ampoule", String(Date.now())); } catch (e2) {} /* le portail garde l'ampoule allumée à l'arrivée */
       bloc.style.width = cible + "px";
       setTimeout(function () { location.href = lien.href; }, 780);
     });
