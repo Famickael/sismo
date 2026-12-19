@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "modele": "claude-sonnet-5-5",
  "pepites": {
   "da6d774eb81f23d6": {
@@ -14,10 +14,6 @@
    "angle": "Des adolescents coaniment avec une professionnelle l'éducation aux médias des adultes : inversion des rôles rare en formation d'adultes, transposable à la médiation numérique.",
    "depuis": "2026-12-11"
   },
-  "20f994a502cc113f": {
-   "angle": "Des mères monoparentales devenues diplômées soutiennent le retour aux études d'autres mères, avec une trousse pour essaimer : accompagnement par les pairs, utile aux organismes de formation.",
-   "depuis": "2026-12-17"
-  },
   "bf686c8953afac81": {
    "angle": "Évaluer les décisions que l'apprenant sait justifier sur son usage de l'IA, et non seulement le texte produit : piste neuve d'évaluation pour les formateurs.",
    "depuis": "2026-12-18"
@@ -26,13 +22,17 @@
    "angle": "Des ateliers de comédie avec de jeunes handicapés éloignés de l'emploi, pour regagner confiance et partager leur expérience : approche singulière pour les accompagnants et les employeurs.",
    "depuis": "2026-12-18"
   },
-  "755a08b5642d279e": {
-   "angle": "Suivi national des heures d'insertion dans les achats publics, restitué aux clients de l'UGAP : rend visibles les clauses sociales, utile aux entreprises répondant aux marchés.",
-   "depuis": "2026-12-17"
-  },
   "e48ef8c22be178ef": {
    "angle": "Référentiel de compétences socioémotionnelles fondé sur les savoirs traditionnels des Premières Nations, avec outil de reconnaissance : partir des savoirs d'un public pour valoriser ses compétences.",
    "depuis": "2026-12-14"
+  },
+  "5f1bab6ca1586cd3": {
+   "angle": "Cadre de compétences en IA à trois niveaux pensé pour les petites organisations, qui rappelle que la formation technique seule ne suffit pas : utile pour concevoir des offres destinées aux TPE et PME.",
+   "depuis": "2026-12-19"
+  },
+  "00073599fbe0e89a": {
+   "angle": "Lecture sensible au trauma intégrée à l'orientation par huit ajustements, sans former les conseillers comme thérapeutes : angle rare pour les accompagnants de publics fragilisés.",
+   "depuis": "2026-12-19"
   }
  }
 }

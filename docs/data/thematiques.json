@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "revise_le": "2026-12-14",
  "thematiques": {
   "accompagnement-emploi": {
@@ -2869,6 +2869,94 @@
   "34fcffbca908a6ee": {
    "t": "accompagnement-emploi",
    "n": "dispositif-accompagnement"
+  },
+  "975522c105d115c5": {
+   "t": "accompagnement-emploi",
+   "n": "regle-financement"
+  },
+  "596e3b49e8a7be06": {
+   "t": "ia-competences-numeriques",
+   "n": "donnees-mesure"
+  },
+  "c6a5ca659cfa34c3": {
+   "t": "organisation-management",
+   "n": "outil-numerique"
+  },
+  "1fb4fe874a625a08": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "ad1148007b188087": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "a5f8676681ff623b": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "e1f5a30e62d2f917": {
+   "t": "organisation-management",
+   "n": "organisation-travail"
+  },
+  "c9fde4d3e7b73fdc": {
+   "t": "sante-conditions-travail",
+   "n": "donnees-mesure"
+  },
+  "538d79ced8726fb2": {
+   "t": "organisation-management",
+   "n": "outil-numerique"
+  },
+  "93119b5c6eb8e902": {
+   "t": "sante-conditions-travail",
+   "n": "donnees-mesure"
+  },
+  "b06cb5df1bdec8d4": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "9a6137ea844fa5dd": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "78ced1d14063d7e0": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "2df8045825c087a4": {
+   "t": "marche-emploi-branches",
+   "n": "donnees-mesure"
+  },
+  "fafa7ec67761a7af": {
+   "t": "sante-conditions-travail",
+   "n": "dispositif-accompagnement"
+  },
+  "44c97ba2553a12e2": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "ccb41e64b859d108": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
+  },
+  "5ca3c3355ddd5fb3": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "81b492d804fdd184": {
+   "t": "accompagnement-emploi",
+   "n": "dispositif-accompagnement"
+  },
+  "ed7fe12605582117": {
+   "t": "sante-conditions-travail",
+   "n": "donnees-mesure"
+  },
+  "6bd3c25020eb57ec": {
+   "t": "education-adultes-citoyenne",
+   "n": "methode-pedagogique"
+  },
+  "b38061dd39362fab": {
+   "t": "politiques-financement-formation",
+   "n": "regle-financement"
   }
  },
  "evenements": [
